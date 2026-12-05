@@ -7,6 +7,7 @@ import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { ChoiceGroup, type ChoiceOption } from "@/components/ChoiceGroup";
 import { Badge, Button, inputClass } from "@/components/ui";
 import { CustomRequirementForm, type CustomRequirementInput } from "@/components/CustomRequirementForm";
+import { RequirementChoices } from "@/components/RequirementChoices";
 import { findDocumentOfType } from "@/lib/documentKinds";
 import { formatDateTime, todayString } from "@/lib/format";
 import { noRuleMessage } from "@/lib/i18n/caseNew";
@@ -16,6 +17,7 @@ import { useLabels } from "@/lib/i18n/labels";
 import { ruleText } from "@/lib/i18n/ruleTexts";
 import { evaluate, type EvaluatedItem, type Result } from "@/lib/requirements/evaluate";
 import { ruleSetComparedAt } from "@/lib/requirements/rules";
+import { choiceOf, selectedOptions, withSelection, type RequirementChoice } from "@/lib/requirements/choices";
 import { isOverdue, progressOf } from "@/lib/requirements/progress";
 import { sswFields } from "@/lib/sswOptions";
 import { logAudit, newId, updateCase } from "@/lib/store";
@@ -108,6 +110,7 @@ export function RequirementsPanel({
   const t = useT();
   const { lang } = useLang();
   const ev = evaluate(record);
+  const ruleSetId = ev.ruleSet?.id ?? "";
   const ssw = sswFields(record, lang, t);
   // 区分（カテゴリー）・取得の事由が未選択のときの案内。両方が未選択の技人国の取得は、1つの文にまとめる（Issue #402）
   const notices = selectionNotices(ev);
@@ -154,6 +157,11 @@ export function RequirementsPanel({
       return { ...c, requirementStates: { ...c.requirementStates, [id]: { ...prev, ...change } } };
     });
     logAudit(record.id, action, { requirementId: id, ...change });
+  }
+
+  function choose(id: string, selected: string[]) {
+    updateCase(record.id, (c) => ({ ...c, requirementStates: withSelection(c.requirementStates, id, selected) }));
+    logAudit(record.id, "requirement_choice_changed", { requirementId: id, selected });
   }
 
   /** 進捗の項目（規則の書類、または追加した書類）の表示名。規則の書類は訳し、追加した書類は入力のまま */
@@ -307,6 +315,9 @@ export function RequirementsPanel({
                   item={i}
                   today={today}
                   onPatch={patch}
+                  choice={choiceOf(ruleSetId, i.rule.id)}
+                  selected={selectedOptions(record.requirementStates, i.rule.id)}
+                  onChoose={choose}
                   photo={i.rule.id === "photo" ? findDocumentOfType(record.documents, "photo") : undefined}
                   onGoDocuments={onGoDocuments}
                 />
@@ -416,12 +427,19 @@ export function Row({
   item,
   today,
   onPatch,
+  choice,
+  selected = [],
+  onChoose,
   photo,
   onGoDocuments,
 }: {
   item: EvaluatedItem;
   today: string;
   onPatch: (id: string, change: Partial<RequirementState>, action: string) => void;
+  /** 原文の選択肢（lib/requirements/choices.ts）。あれば、条件・必要数・選択肢を分けて出し、注記の全文は畳む */
+  choice?: RequirementChoice;
+  selected?: string[];
+  onChoose?: (id: string, selected: string[]) => void;
   /** 「書類」タブに登録済みの証明写真（写真の行のみ） */
   photo?: DocumentRecord;
   onGoDocuments: () => void;
@@ -437,13 +455,24 @@ export function Row({
       <td className={TD_CLASS}>
         <p className={`${NAME_CLASS} ${item.effective === "not_required" ? "text-muted" : ""}`}>{ruleName}</p>
         <p className="mt-1 text-xs text-muted">
-          {rule.note
+          {rule.note && !choice
             ? t("caseRequirements.reasonWithNote", {
                 reason: reasonText(t, item.reasonCode, (n) => requirementNote(lang, n)),
                 note: requirementNote(lang, rule.note),
               })
             : reasonText(t, item.reasonCode, (n) => requirementNote(lang, n))}
         </p>
+        {choice && onChoose && (
+          <>
+            <RequirementChoices choice={choice} label={ruleName} selected={selected} onChange={(v) => onChoose(rule.id, v)} />
+            {rule.note && (
+              <details className="mt-1 text-xs text-muted">
+                <summary className="min-h-[44px] cursor-pointer py-3">{t("caseRequirements.choiceNoteFull")}</summary>
+                <p>{requirementNote(lang, rule.note)}</p>
+              </details>
+            )}
+          </>
+        )}
         {rule.verify && <Badge tone="blue">{t("caseRequirements.verifyBadge")}</Badge>}
         {rule.id === "photo" && (
           <div className="mt-2 text-xs">

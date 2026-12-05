@@ -27,6 +27,7 @@ export const AUDIT_KEYS: Record<string, MessageKey> = {
   custom_requirement_deleted: "account.audit_custom_requirement_deleted",
   requirement_overridden: "account.audit_requirement_overridden",
   requirement_note: "account.audit_requirement_note",
+  requirement_choice_changed: "account.audit_requirement_choice_changed",
   check_updated: "account.audit_check_updated",
   check_added: "account.audit_check_added",
   check_removed: "account.audit_check_removed",
