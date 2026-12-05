@@ -791,13 +791,26 @@ button:not(:disabled):active {
 
 /* 読み込み中の表示：細い線が静かに引かれる */
 .loader { display: inline-block; position: relative; width: 120px; height: 1px; overflow: hidden; background: color-mix(in srgb, var(--accent) 14%, transparent); }
-.loader::after { content: ""; position: absolute; inset: 0; background: var(--accent); transform-origin: left; animation: loader-line 1.6s infinite; }
-/* 緩急：ゆっくり出て、一気に伸び、少し留まってから消える */
+.loader::after { content: ""; position: absolute; inset: 0; background: var(--accent); transform-origin: left; animation: loader-line 1.8s infinite; }
+/* 緩急：すっと出て、長くかけて落ち着き、留まってから消える。曲線は vaul（MIT, © Emil Kowalski）より */
 @keyframes loader-line {
-  0% { transform: scaleX(0); animation-timing-function: cubic-bezier(0.8, 0, 0.1, 1); }
-  60%, 80% { transform: scaleX(1); opacity: 1; }
+  0% { transform: scaleX(0); animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1); }
+  70%, 85% { transform: scaleX(1); opacity: 1; }
   100% { transform: scaleX(1); opacity: 0; }
 }
+
+/* 待ちの文字：淡い光がゆっくり渡る。motion-primitives の TextShimmer（MIT, © ibelick）を CSS に移したもの */
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .loading-text {
+    color: transparent;
+    background: linear-gradient(90deg, #0000 calc(50% - 3em), var(--accent), #0000 calc(50% + 3em)) no-repeat, var(--color-slate-500);
+    background-size: 250% 100%, auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: loading-shimmer 1.8s linear infinite;
+  }
+}
+@keyframes loading-shimmer { from { background-position: 100% center, 0 0; } to { background-position: 0% center, 0 0; } }
 
 /* 一覧の行：行全体を押せるようにし、ホバーはごく淡い地色だけ */
 .home-row { position: relative; transition: background-color 0.12s; }
