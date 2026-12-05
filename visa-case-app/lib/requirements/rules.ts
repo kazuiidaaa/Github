@@ -1,5 +1,5 @@
 import { eijuuOtherRuleSets } from "./eijuuOtherRules";
-import type { ApplicantIdentity, EijuuType, FormDetails, MedicalApplicantType, RenewalTimes, SchoolType, TeijushaType, TokuteiKatsudoType } from "../formDetails";
+import type { ApplicantIdentity, ConditionKey, EijuuType, FormDetails, MedicalApplicantType, RenewalTimes, SchoolType, TeijushaType, TokuteiKatsudoType } from "../formDetails";
 import { ryugakuSheetRules } from "./ryugakuSheets";
 import { tokuteiginouRuleSet, type TokuteiginouGrade } from "./tokuteiginouRules";
 import { bunkaKatsudoRuleSet } from "./bunkaKatsudoRules";
@@ -50,6 +50,8 @@ export interface RequirementRule {
   identities?: ApplicantIdentity[];
   /** required：必要、check：必要となる場合があり確認を要する、optional：提出は必須でないが、実務では取得するのが通例（不足にも要確認にも数えない） */
   level: "required" | "check" | "optional";
+  /** 当てはまるかを案件で尋ねる条件（level が check の書類）。「はい」で必要、「いいえ」で不要、未回答は check のまま */
+  ask?: ConditionKey;
   /** 入力された雇用・会社情報が真の場合のみ適用する条件 */
   when?: keyof Pick<EmploymentInfo, "withholdingSpecial">;
   note?: string;
@@ -5515,7 +5517,7 @@ export const GINOU_JISSHU_RENEWAL: RuleSet = {
   rules: [
     ...procedureCommonRules("renewal"),
     { id: "resident_tax_certificates", name: "住民税の課税（又は非課税）証明書及び納税証明書", party: "applicant", categories: ALL, level: "required", note: "各1通。1年間の総所得及び納税状況が記載されたもの。両方が記載されている証明書であれば、いずれか一方でよい（1月1日現在の住所地の市区町村から発行される）。発行されない場合は、最寄りの地方出入国在留管理官署に問い合わせる" },
-    { id: "myanmar_explanation", name: "説明書（第3号技能実習の一時帰国を行わなかった場合の参考様式）", party: "applicant", categories: ALL, level: "check", note: "ミャンマーにおける情勢不安を理由に、第3号技能実習における一時帰国を行わなかった技能実習生のみ", verify: true },
+    { id: "myanmar_explanation", name: "説明書（第3号技能実習の一時帰国を行わなかった場合の参考様式）", party: "applicant", categories: ALL, level: "check", ask: "myanmar", note: "ミャンマーにおける情勢不安を理由に、第3号技能実習における一時帰国を行わなかった技能実習生のみ", verify: true },
   ],
 };
 
@@ -5532,9 +5534,9 @@ export const KENSHU_COE: RuleSet = {
     { id: "invitation_reason", name: "招へい理由書", party: "organization", categories: ALL, level: "required", note: "1通。修得する技能等、招へいの経緯、研修の必要性等を記載する（書式自由）" },
     { id: "training_schedule", name: "研修実施予定表", party: "organization", categories: ALL, level: "required", note: "1通" },
     { id: "trainee_treatment", name: "研修生処遇概要書", party: "organization", categories: ALL, level: "required", note: "1通" },
-    { id: "abroad_relation", name: "本邦外で実施した研修と本邦の研修との関係を立証する資料", party: "organization", categories: ALL, level: "check", note: "1通。本邦外で研修（入国予定日前6か月以内に1か月以上、かつ160時間以上の非実務研修）を実施した場合のみ" },
-    { id: "abroad_organization", name: "本邦外で事前に研修を実施した機関の概要を明らかにする資料", party: "organization", categories: ALL, level: "check", note: "1通。本邦外で研修（入国予定日前6か月以内に1か月以上、かつ160時間以上の非実務研修）を実施した場合のみ" },
-    { id: "abroad_contents", name: "本邦外で実施した研修の内容を明らかにする資料", party: "organization", categories: ALL, level: "check", note: "1通。本邦外で研修（入国予定日前6か月以内に1か月以上、かつ160時間以上の非実務研修）を実施した場合のみ" },
+    { id: "abroad_relation", name: "本邦外で実施した研修と本邦の研修との関係を立証する資料", party: "organization", categories: ALL, level: "check", ask: "abroadTraining", note: "1通。本邦外で研修（入国予定日前6か月以内に1か月以上、かつ160時間以上の非実務研修）を実施した場合のみ" },
+    { id: "abroad_organization", name: "本邦外で事前に研修を実施した機関の概要を明らかにする資料", party: "organization", categories: ALL, level: "check", ask: "abroadTraining", note: "1通。本邦外で研修（入国予定日前6か月以内に1か月以上、かつ160時間以上の非実務研修）を実施した場合のみ" },
+    { id: "abroad_contents", name: "本邦外で実施した研修の内容を明らかにする資料", party: "organization", categories: ALL, level: "check", ask: "abroadTraining", note: "1通。本邦外で研修（入国予定日前6か月以内に1か月以上、かつ160時間以上の非実務研修）を実施した場合のみ" },
     { id: "return_duty_proof", name: "研修生派遣状又は復職予定証明書", party: "organization", categories: ALL, level: "required", note: "いずれか1通。本国の所属機関が作成した、帰国後に修得した技能等を要する業務に従事することを証する文書（書式自由）", verify: true },
     { id: "applicant_resume", name: "履歴書（職務経歴を含む）", party: "applicant", categories: ALL, level: "required", note: "1通" },
     { id: "instructor_resume", name: "研修指導員履歴書（職務経歴を含む）", party: "organization", categories: ALL, level: "required", note: "1通。研修指導員は、受入れ機関の常勤の職員で、修得しようとする技能等について5年以上の経験を有する者" },
@@ -5543,10 +5545,10 @@ export const KENSHU_COE: RuleSet = {
     { id: "host_overview", name: "受入れ機関概要書", party: "organization", categories: ALL, level: "required", note: "1通" },
     { id: "host_registration", name: "受入れ機関の登記事項証明書（履歴全部事項証明書）又は概要が分かるパンフレット等", party: "organization", categories: ALL, level: "required", note: "1通" },
     { id: "host_financials", name: "受入れ機関の損益計算書、貸借対照表等", party: "organization", categories: ALL, level: "required", note: "適宜", verify: true },
-    { id: "broker_overview", name: "あっせん機関概要書", party: "organization", categories: ALL, level: "check", note: "1通。あっせん機関がある場合のみ" },
-    { id: "broker_registration", name: "あっせん機関の登記事項証明書（履歴全部事項証明書）又は概要が分かるパンフレット等", party: "organization", categories: ALL, level: "check", note: "1通。あっせん機関がある場合のみ" },
-    { id: "broker_financials", name: "あっせん機関の損益計算書、貸借対照表等", party: "organization", categories: ALL, level: "check", note: "適宜。あっせん機関がある場合のみ" },
-    { id: "particle_dispatch_proof", name: "所属機関の業務の一環として派遣されるものであることを証する文書", party: "applicant", categories: ALL, level: "check", note: "1通。診療用粒子線照射装置臨床修練外国医師等に関する申請の場合のみ" },
+    { id: "broker_overview", name: "あっせん機関概要書", party: "organization", categories: ALL, level: "check", ask: "broker", note: "1通。あっせん機関がある場合のみ" },
+    { id: "broker_registration", name: "あっせん機関の登記事項証明書（履歴全部事項証明書）又は概要が分かるパンフレット等", party: "organization", categories: ALL, level: "check", ask: "broker", note: "1通。あっせん機関がある場合のみ" },
+    { id: "broker_financials", name: "あっせん機関の損益計算書、貸借対照表等", party: "organization", categories: ALL, level: "check", ask: "broker", note: "適宜。あっせん機関がある場合のみ" },
+    { id: "particle_dispatch_proof", name: "所属機関の業務の一環として派遣されるものであることを証する文書", party: "applicant", categories: ALL, level: "check", ask: "particleBeam", note: "1通。診療用粒子線照射装置臨床修練外国医師等に関する申請の場合のみ" },
   ],
 };
 
