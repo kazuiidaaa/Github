@@ -113,7 +113,7 @@ export default function HomePage() {
             )}
           </section>
 
-          <section aria-label={t("home.countsAria")} className="mb-8">
+          <section aria-label={t("home.countsAria")} className="home-counts mb-8">
             <h2 className="mb-3 text-sm text-slate-600 md:mb-1 md:text-mac-title3 md:text-foreground">{t("home.countsTitle", { total: summary.total })}</h2>
             <HomeMetricCards summary={summary} />
           </section>

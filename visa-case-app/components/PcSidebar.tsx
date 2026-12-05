@@ -50,10 +50,10 @@ function Group({ heading, items }: { heading?: string; items: Item[] }) {
               href={it.href}
               title={it.title}
               aria-current={it.current ? "page" : undefined}
-              // 選択中は、背景・太字・左の線（色に頼らない印）で示す
+              // 選択中は、背景と太字（色に頼らない印）で示す
               className={`flex min-h-(--control-height-mac-large) items-center gap-2 rounded-mac-control px-2 py-1 text-mac-body ${
                 it.current
-                  ? "bg-sidebar-selected font-bold text-slate-900 shadow-[inset_3px_0_0_var(--accent)]"
+                  ? "bg-sidebar-selected font-bold text-slate-900"
                   : "text-slate-700 hover:bg-separator"
               }`}
             >
