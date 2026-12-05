@@ -66,12 +66,8 @@
   --color-accent-text: var(--accent-text);
   --color-line-strong: var(--line-strong);
 
-  /* Noto Sans JP・KR を先頭にする（Issue #283）。Apple・Windows のシステム書体は、読み込めないときの予備 */
+  /* 端末の書体を先に使う（Web フォントの読み込みを省く。Issue #283 の Noto 先頭から変更）。Noto は、端末に字形が無いときの予備 */
   --font-sans:
-    var(--font-noto-sans-jp),
-    var(--font-noto-sans-kr),
-    "Noto Sans JP",
-    "Noto Sans KR",
     -apple-system,
     BlinkMacSystemFont,
     "Hiragino Sans",
@@ -80,6 +76,10 @@
     "Yu Gothic",
     "Malgun Gothic",
     "Segoe UI",
+    var(--font-noto-sans-jp),
+    var(--font-noto-sans-kr),
+    "Noto Sans JP",
+    "Noto Sans KR",
     sans-serif;
   --font-mono: var(--font-sans);
 

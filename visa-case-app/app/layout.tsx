@@ -7,7 +7,7 @@ import { THEME_INIT_SCRIPT } from "@/components/ThemeToggle";
 import { ToastProvider } from "@/components/Toast";
 import "./globals.css";
 
-// 画面の書体は、全端末で Noto Sans JP・Noto Sans KR を先頭にする（Issue #283）。システム書体は、読み込めないときの予備。
+// 画面の書体は端末のものを先に使う（globals.css の --font-sans）。Noto は印刷と、端末に字形が無いときの予備。
 // 可変フォント（太さ 100〜900）を使い、500・600・700 を 1 組の字形データで賄う。
 // 日本語・韓国語は、文字の範囲ごとに分割（unicode-range）して配信されるため、画面に出る文字を含む分だけ取得される。
 // subsets は指定しない（next/font の subsets 名は英数字などに限られ、指定すると日本語・韓国語の字形が含まれないため）。preload は止める。
