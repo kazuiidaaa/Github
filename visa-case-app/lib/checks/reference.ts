@@ -1,4 +1,4 @@
-import { daysUntil, isValidDate } from "../format";
+import { daysUntil, todayString, isValidDate } from "../format";
 import { jaT, type T } from "../i18n/caseRequirements";
 import { evaluate } from "../requirements/evaluate";
 import { progressOf } from "../requirements/progress";
@@ -42,8 +42,7 @@ export function referenceFor(c: CaseRecord, key: string, t: T = jaT): Reference 
       if (!ev.ruleSet && c.customRequirements.length === 0) {
         return { text: t("caseChecks.refNoRules"), tone: "none" };
       }
-      const today = new Date().toISOString().slice(0, 10);
-      const p = progressOf(ev, c.customRequirements, today);
+      const p = progressOf(ev, c.customRequirements, todayString());
       const overdue = p.overdue.length > 0 ? t("caseChecks.refProgressOverdue", { count: p.overdue.length }) : "";
       return {
         text: t("caseChecks.refProgress", { required: p.requiredCount, received: p.receivedCount, missing: p.missing.length, overdue }),
