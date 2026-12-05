@@ -1,3 +1,4 @@
+import { eijuuOtherRuleSets } from "./eijuuOtherRules";
 import type { ApplicantIdentity, EijuuType, FormDetails, MedicalApplicantType, RenewalTimes, SchoolType, TeijushaType, TokuteiKatsudoType } from "../formDetails";
 import { ryugakuSheetRules } from "./ryugakuSheets";
 import { tokuteiginouRuleSet, type TokuteiginouGrade } from "./tokuteiginouRules";
@@ -5456,6 +5457,8 @@ export const EIJUU_EIJUSHA_HAIGUSHA: RuleSet = {
   ],
   rules: eijuuRulesOf("eijusha"),
 };
+// 定住者・就労関係・家族滞在・高度専門職の永住（データは eijuuOtherRules.ts）
+export const EIJUU_OTHER_RULE_SETS: RuleSet[] = eijuuOtherRuleSets(EIJUU_NIHONJIN_HAIGUSHA.rules);
 // ===== ここまで（永住許可申請） =====
 
 // 特定技能の認定・変更・更新（第1表・第2表。データは tokuteiginouRules.ts）。
@@ -5663,6 +5666,7 @@ export const RULE_SETS: RuleSet[] = [
   // 永住許可申請（Issue #420。照合 2026-10-24）
   EIJUU_NIHONJIN_HAIGUSHA,
   EIJUU_EIJUSHA_HAIGUSHA,
+  ...EIJUU_OTHER_RULE_SETS,
   // 介護（Issue #297）
   KAIGO_RENEWAL,
   KAIGO_CHANGE,
