@@ -1,6 +1,6 @@
 # 自動検査（CI）（Issue #177）
 
-`.github/workflows/ci.yml` が、`main` 向けの PR と、`main` への push で、次を順に実行する。
+`.github/workflows/ci.yml` が、`main` 向けの PR と、`main` への push で、次を実行する。テスト（5）は別のジョブで同時に実行する。
 
 1. `npm ci`
 2. `npm run lint`
@@ -17,6 +17,6 @@
 
 ## 必須化の手順（利用者の操作）
 1. `main` で、このワークフローが全件成功していることを確認する。
-2. `ci.yml` の `continue-on-error: true` の行を削除する。
+2. `ci.yml` の `continue-on-error: true` の行（2か所）を削除する。
 3. GitHub のリポジトリで、Settings → Rules（または Branches）→ `main` の保護規則を開く。
-4. 「Require status checks to pass before merging」を有効にし、検査の一覧から「lint・型検査・ビルド・テスト」を追加して保存する。
+4. 「Require status checks to pass before merging」を有効にし、検査の一覧から「lint・型検査・ビルド」「テスト」を追加して保存する。

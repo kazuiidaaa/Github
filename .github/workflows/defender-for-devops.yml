@@ -21,8 +21,7 @@ name: "Microsoft Defender For Devops"
 on:
   push:
     branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
+  # PR では実行しない（Windows で約2分半かかり、待ち時間が一番長いため）。main への push と週1回で検査する
   schedule:
     - cron: '36 5 * * 5'
 
