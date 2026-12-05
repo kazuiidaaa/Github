@@ -423,7 +423,7 @@ describe("高度専門職の規則（Issue #186）", () => {
   });
 
   it("高度専門職2号の更新は、手続がないため、規則に載せない（2号の変更・1号の規則のみ）", () => {
-    expect(RULE_SETS.some((r) => r.procedureType === "renewal" && r.residenceStatus.includes("2号"))).toBe(false);
+    expect(RULE_SETS.some((r) => r.procedureType === "renewal" && r.residenceStatus.includes("高度専門職") && r.residenceStatus.includes("2号"))).toBe(false);
   });
 
   it("高度専門職2号の更新・認定は、手続がないため、1号の規則に一致させない（evaluate の結果でも規則なし）（Issue #212）", () => {
