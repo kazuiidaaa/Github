@@ -118,6 +118,7 @@ export function MobileCaseDetail({ record }: { record: CaseRecord }) {
 
       <GroupedList>
         <GroupedRow href={`/m/cases/${record.id}/documents`} title={t("mobileDocuments.entry")} />
+        <GroupedRow href={`/m/cases/${record.id}/consult`} title={t("casePage.tab_consult")} />
       </GroupedList>
 
       <GroupedList header={t("mobileDetail.documents")}>
