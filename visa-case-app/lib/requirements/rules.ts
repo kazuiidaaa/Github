@@ -1,5 +1,6 @@
 import type { ApplicantIdentity, EijuuType, FormDetails, MedicalApplicantType, RenewalTimes, SchoolType, TeijushaType, TokuteiKatsudoType } from "../formDetails";
 import { ryugakuSheetRules } from "./ryugakuSheets";
+import { tokuteiginouRuleSet, type TokuteiginouGrade } from "./tokuteiginouRules";
 import { EIJUU_TYPES } from "../formDetails";
 import { HSP_EVIDENCE } from "../hspPoints";
 import type { EmploymentInfo, OrgCategory, ProcedureType } from "../types";
@@ -5457,6 +5458,12 @@ export const EIJUU_EIJUSHA_HAIGUSHA: RuleSet = {
 };
 // ===== ここまで（永住許可申請） =====
 
+// 特定技能の認定・変更・更新（第1表・第2表。データは tokuteiginouRules.ts）。
+// 「特定技能」は号の指定がない表記にも一致するため、号つき（1号・2号）を先に並べる
+export const TOKUTEIGINOU_RULE_SETS: RuleSet[] = ([1, 2, 0] as TokuteiginouGrade[]).flatMap((grade) =>
+  (["renewal", "change", "coe"] as const).map((procedure) => tokuteiginouRuleSet(procedure, grade, procedureCommonRules(procedure))),
+);
+
 export const RULE_SETS: RuleSet[] = [
   GIJINKOKU_RENEWAL,
   GIJINKOKU_CHANGE,
@@ -5565,6 +5572,8 @@ export const RULE_SETS: RuleSet[] = [
   EIJUSHA_HAIGUSHA_RENEWAL,
   EIJUSHA_HAIGUSHA_CHANGE,
   EIJUSHA_HAIGUSHA_COE,
+  // 特定技能（1号・2号・号の指定なし）
+  ...TOKUTEIGINOU_RULE_SETS,
   // 特定活動（特定研究等活動。Issue #299）
   TOKUTEI_KENKYU_RENEWAL,
   TOKUTEI_KENKYU_CHANGE,
