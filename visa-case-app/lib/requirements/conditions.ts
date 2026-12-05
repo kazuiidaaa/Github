@@ -14,7 +14,6 @@ export interface Ask {
  * 注記が phrase だけ（後ろに「。」だけ）のときは「当てはまる」で必要。後ろに別の文があるときは、別の条件や例外がありうるため partial。
  * whole が true のものは、後ろの文が条件ではない（出典の注記だけ）ことを確かめてある。
  * partial が true のものは、1つの質問が複数の人の分をまとめて尋ねるため、「当てはまる」でも必要と決めない。
- * partial が true のものは、1つの質問が複数の人の分をまとめて尋ねるため、「当てはまる」でも必要と決めない。
  */
 const NOTE_ASKS: { key: ConditionKey; phrase: RegExp; whole?: boolean; partial?: boolean; name?: RegExp }[] = [
   // 永住の一覧表「現在、国民健康保険に加入している方は提出してください」。ほかの文は対象者・黒塗り・理由書の案内で、条件ではない
@@ -40,9 +39,7 @@ const NOTE_ASKS: { key: ConditionKey; phrase: RegExp; whole?: boolean; partial?:
   { key: "jskipRoute", phrase: /「特別高度人材」の基準に該当するが確認を受けていない方として申請する場合のみ/ },
   // 永住の一覧表「我が国への貢献に係る資料（※ある場合のみ）」。後ろは資料の例
   { key: "contribution", phrase: /^ある場合のみ/, name: /我が国への貢献/, whole: true },
-  // 永住の一覧表「住民税が特別徴収されていない期間がある方は、当該期間分について提出」「社会保険適用事業所の事業主である期間がある方は」
-  { key: "residentTaxSelfPaid", phrase: /住民税が特別徴収（給与から天引き）されていない期間がある場合/ },
-  { key: "socialInsuranceOwner", phrase: /社会保険適用事業所の事業主である期間がある(場合|方)/ },
+  // 永住の住民税・社会保険（事業主）の書類は結ばない。対象期間が1年・2年・3年・5年と分かれ、1問の答えでは「不要」と言い切れない
   // 就労資格の案内「源泉徴収の免除を受ける機関の場合」「事業の管理に従事する場合に添付」「専門学校を卒業し、専門士又は高度専門士の称号を付与された者」
   { key: "withholdingExempt", phrase: /源泉徴収の免除を受ける機関の場合のみ/ },
   { key: "manages", phrase: /^申請人が事業の管理に従事する場合のみ/ },

@@ -118,8 +118,6 @@ export const CONDITION_KEYS = [
   "pointRoute",
   "jskipRoute",
   "contribution",
-  "residentTaxSelfPaid",
-  "socialInsuranceOwner",
   "withholdingExempt",
   "manages",
   "vocationalGraduate",

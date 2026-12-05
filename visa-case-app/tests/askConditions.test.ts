@@ -155,3 +155,12 @@ describe("画面：当てはまるかの確認", () => {
     expect(html).not.toContain("派遣契約に基づいて就労する（被派遣者である）場合");
   });
 });
+
+describe("1問で言い切れない組は結ばない", () => {
+  it("永住の住民税・社会保険（事業主）の書類には質問を付けない", () => {
+    const rules = RULE_SETS.filter((s) => s.id.startsWith("eijuu_")).flatMap((s) => s.rules);
+    const target = rules.filter((r) => /eijuu_(resident_tax_timely|social_insurance_(receipt|certificate))/.test(r.id));
+    expect(target.length).toBeGreaterThan(0);
+    expect(target.filter((r) => askOf(r))).toEqual([]);
+  });
+});
