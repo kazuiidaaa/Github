@@ -2,6 +2,7 @@ import { eijuuOtherRuleSets } from "./eijuuOtherRules";
 import type { ApplicantIdentity, EijuuType, FormDetails, MedicalApplicantType, RenewalTimes, SchoolType, TeijushaType, TokuteiKatsudoType } from "../formDetails";
 import { ryugakuSheetRules } from "./ryugakuSheets";
 import { tokuteiginouRuleSet, type TokuteiginouGrade } from "./tokuteiginouRules";
+import { bunkaKatsudoRuleSet } from "./bunkaKatsudoRules";
 import { EIJUU_TYPES } from "../formDetails";
 import { HSP_EVIDENCE } from "../hspPoints";
 import type { EmploymentInfo, OrgCategory, ProcedureType } from "../types";
@@ -5724,6 +5725,8 @@ export const RULE_SETS: RuleSet[] = [
   KOYO_COE,
   KOYO_CHANGE,
   KOYO_RENEWAL,
+  // 文化活動の認定・変更・更新（データは bunkaKatsudoRules.ts）
+  ...(["renewal", "change", "coe"] as const).map((procedure) => bunkaKatsudoRuleSet(procedure, procedureCommonRules(procedure))),
   // 特定活動（特定研究等活動。Issue #299）
   TOKUTEI_KENKYU_RENEWAL,
   TOKUTEI_KENKYU_CHANGE,

@@ -136,7 +136,7 @@ describe("他の在留資格・手続に影響しない", () => {
   it("技術・人文知識・国際業務・文化活動の認定・変更・更新は、芸術・宗教の規則集合を引かない", () => {
     for (const proc of ["coe", "change", "renewal"]) {
       expect(evaluate(make("技術・人文知識・国際業務", proc)).ruleSet?.id).toBe(`gijinkoku_${proc}`);
-      expect(evaluate(make("文化活動", proc)).ruleSet).toBeNull();
+      expect(evaluate(make("文化活動", proc)).ruleSet?.id).toBe(`bunka_katsudo_${proc}`);
     }
   });
   it("芸術・宗教の認定・変更・更新の規則集合は6件で、自分の在留資格だけ", () => {
