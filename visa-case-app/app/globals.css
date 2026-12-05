@@ -841,3 +841,19 @@ button:not(:disabled):active {
   .loader-sheets > span:not(:first-child) { display: none; }
   .cursor-follower { display: none; }
 }
+
+/* 見た目の手直し：画面に強弱を付ける（impeccable の指摘を反映） */
+::placeholder { color: var(--color-slate-500); opacity: 1; }
+::selection { background: color-mix(in srgb, var(--accent) 30%, transparent); }
+:root { caret-color: var(--accent); }
+@media (min-width: 768px) {
+  /* ホームの件数：1枚の帯に区切って並べ、数を大きくする */
+  :root:not(:has(.m-root)) .plain-ui .home-counts .mac-metric-row {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 1px;
+    overflow: hidden; padding: 0; border: 1px solid var(--color-slate-200); border-radius: 6px; background: var(--color-slate-200);
+  }
+  :root:not(:has(.m-root)) .plain-ui .home-counts .mac-metric { background: var(--color-white); }
+  :root:not(:has(.m-root)) .plain-ui .home-counts .mac-metric > a { display: flex; flex-direction: column; align-items: flex-start; padding: 14px 16px; }
+  :root:not(:has(.m-root)) .plain-ui .home-counts .mac-metric > a:hover { background: var(--color-slate-100); }
+  :root:not(:has(.m-root)) .plain-ui .home-counts .mac-metric-value { margin: 6px 0 0; font-size: 2rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+}
