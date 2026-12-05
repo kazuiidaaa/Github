@@ -20,3 +20,7 @@
 2. `ci.yml` の `continue-on-error: true` の行（2か所）を削除する。
 3. GitHub のリポジトリで、Settings → Rules（または Branches）→ `main` の保護規則を開く。
 4. 「Require status checks to pass before merging」を有効にし、検査の一覧から「lint・型検査・ビルド」「テスト」を追加して保存する。
+
+## 法令の版の確認
+
+`.github/workflows/law-watch.yml` が、週 1 回と手動実行で、`scripts/law-watch.mjs` を実行する。e-Gov 法令API v2 の版が `scripts/law-versions.json` の控えと違うか、取得できないと、実行は失敗し、実行の概要に差分が出る。控えは、内容を確認した人が書き換える。
