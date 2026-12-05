@@ -1817,7 +1817,7 @@ const iryoOtherLicense: RequirementRule = {
   categories: ALL,
   applicantTypes: ["other"],
   level: "required",
-  note: "医師・歯科医師以外の場合のみ（入管庁の案内の「カテゴリー2」）。薬剤師、保健師、助産師、看護師、准看護師、歯科衛生士、診療放射線技師、理学療法士、作業療法士、視能訓練士、臨床工学技士、義肢装具士のいずれか",
+  note: "医師・歯科医師以外の場合のみ（入管庁の案内の「カテゴリー2」）。薬剤師、保健師、助産師、看護師、准看護師、歯科衛生士、診療放射線技師、理学療法士、作業療法士、視能訓練士、臨床工学技士、義肢装具士、歯科技工士、言語聴覚士のいずれか（歯科技工士と言語聴覚士は2026年11月16日施行の省令改正で追加）",
 };
 const iryoFacilityOverview: RequirementRule = {
   id: "facility_overview",
