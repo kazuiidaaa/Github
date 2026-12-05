@@ -5469,7 +5469,7 @@ export const TOKUTEIGINOU_RULE_SETS: RuleSet[] = ([1, 2, 0] as TokuteiginouGrade
 );
 
 // 技能実習・研修・公用の認定・変更・更新（Issue #504・#442）。原文は docs/official/ の ginoujisshu_2026-10-24.txt・kenshu_2026-10-24.txt・koyo_2026-10-18.txt。
-// 照合表は docs/official/reconciliation/trainee-official-2026-12-05.md（推奨・未判断）。研修のページの URL は控えに無いため、出典の欄は空にする（推測しない）。英語・韓国語は仮訳。
+// 照合表は docs/official/reconciliation/trainee-official-2026-12-05.md（推奨・未判断）。研修のページは 2026-12-05 に取得し、控えの本文と一致することを確認した。英語・韓国語は仮訳。
 const SET514_CHECKED_AT = "2026-12-05";
 const set514Source = (status: string, page: string): RuleSource => ({
   title: `在留資格「${status}」（出入国在留管理庁）`,
@@ -5525,7 +5525,7 @@ export const KENSHU_COE: RuleSet = {
   procedureType: "coe",
   residenceStatus: "研修",
   checkedAt: "2026-12-05",
-  sources: [],
+  sources: [set514Source("研修", "trainee.html")],
   rules: [
     ...procedureCommonRules("coe"),
     { id: "return_envelope", name: "返信用封筒（定形封筒に宛先を明記し、簡易書留用の切手を貼付したもの）", party: "organization", categories: ALL, level: "required", note: "申請結果（認定証明書等）の返送に使用する" },
@@ -5556,7 +5556,7 @@ export const KENSHU_RENEWAL: RuleSet = {
   procedureType: "renewal",
   residenceStatus: "研修",
   checkedAt: "2026-12-05",
-  sources: [],
+  sources: [set514Source("研修", "trainee.html")],
   rules: [
     ...procedureCommonRules("renewal"),
     { id: "training_schedule", name: "研修実施予定表", party: "organization", categories: ALL, level: "required", note: "1通。在留資格認定証明書交付申請の際に提出したものの写し。計画の変更がある場合は、内容を朱書する" },
