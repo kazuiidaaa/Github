@@ -106,7 +106,7 @@ export const caseGroup = defineMessages({
     removeNote: "그룹에서 빼도 사건은 삭제되지 않습니다.",
     bulkNote: "입력한 그룹명은 그룹의 이름으로 남고, 만든 사건은 그 그룹에 들어갑니다. 주신청인과의 관계는 각 사건의 상세에서 설정할 수 있습니다.",
     sortNote: "그룹 안에서는 주신청인이 맨 앞에 오고, 같은 관계라면 등록 순서로 정렬됩니다.",
-    manage: "이름 변경・삭제",
+    manage: "이름 변경·삭제",
     renameOpen: "그룹 이름 변경",
     renameLabel: "그룹 이름",
     renameSaved: "그룹 이름을 변경했습니다.",

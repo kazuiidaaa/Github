@@ -566,3 +566,22 @@ button:not(:disabled):active {
     }
   }
 }
+
+/*
+ * PC 版のホーム・案件一覧・案件詳細（.plain-ui）：丸みを 4〜6px にそろえ、カードは影なしの枠1本にする。
+ * iPhone 版（/m）は .plain-ui を使わないため、変わらない。
+ */
+@media (min-width: 48rem) {
+  :root:not(:has(.m-root)) .plain-ui {
+    --radius-xl: 6px;
+    --radius-2xl: 6px;
+    --radius-mac-control: 4px;
+    --radius-mac-group: 6px;
+  }
+  :root:not(:has(.m-root)) .plain-ui .rounded-full {
+    border-radius: 4px;
+  }
+  :root:not(:has(.m-root)) .plain-ui .mac-card {
+    box-shadow: none;
+  }
+}

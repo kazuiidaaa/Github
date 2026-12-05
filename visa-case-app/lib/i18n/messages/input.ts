@@ -134,8 +134,8 @@ export const input = defineMessages({
     statusSelect_gradeLegend: "고도전문직 호",
     statusSelect_gradeHint: "호를 선택해 주십시오(선택하지 않아도 저장할 수 있습니다)",
     statusSelect_gradeClear: "호 선택 해제",
-    statusSelect_hintCurrent: "현재 가지고 있는 체류자격을 재류카드의 「在留資格」 란에 적힌 내용에서 선택합니다. 예: 技術・人文知識・国際業務",
-    statusSelect_hintTarget: "변경 후(또는 취득하려는) 체류자격을 선택합니다. 현재 체류자격과는 별도의 항목입니다. 예: 技術・人文知識・国際業務",
+    statusSelect_hintCurrent: "현재 가지고 있는 체류자격을 재류카드의 「在留資格」 란에 적힌 내용에서 선택합니다. 예: 技術·人文知識·国際業務",
+    statusSelect_hintTarget: "변경 후(또는 취득하려는) 체류자격을 선택합니다. 현재 체류자격과는 별도의 항목입니다. 예: 技術·人文知識·国際業務",
     statusSelect_hintCard: "재류카드의 「在留資格」 란에 적힌 그대로 선택합니다.",
 
     dateField_placeholder: "예 2000/01/31",

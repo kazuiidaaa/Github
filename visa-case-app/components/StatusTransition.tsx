@@ -1,5 +1,6 @@
 "use client";
 
+import { useTerm } from "@/lib/i18n/terms";
 import type { ReactNode } from "react";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { procedureNeedsTarget, type ProcedureType } from "@/lib/types";
@@ -66,8 +67,9 @@ function Arrow() {
 
 function Value({ value }: { value: string | null }) {
   const t = useT();
+  const term = useTerm();
   if (value === null) return <span className="text-muted">{t("display.statusNotEntered")}</span>;
-  return <span className="min-w-0 break-words">{value}</span>;
+  return <span className="min-w-0 break-words">{term(value)}</span>;
 }
 
 export function StatusTransition({
