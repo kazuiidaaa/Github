@@ -116,6 +116,7 @@ describe("質問に結ぶ書類（注記の文言から）", () => {
       "bunka_expense_capacity", // 支弁者ごとに出す資料が違うだけで、書類は必要
       "eijuu_pension_record_child", // 書類は必要。国民年金の文は追加の画面の案内
       "eijuu_pension_record_spouse",
+      "business_description", // 経営・管理：書類は必要。法人の登記前は登記事項証明書に代えて定款等を出すだけ（#548 の注記）
     ]);
     const scope = /国民健康保険に加入|国民健康保険の被保険者|国民年金の被保険者|派遣契約|派遣形態|転職|法人において|本人以外|滞在費を/;
     const missing = RULE_SETS.flatMap((s) => s.rules)
