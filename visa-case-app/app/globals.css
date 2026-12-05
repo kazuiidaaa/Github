@@ -788,3 +788,56 @@ button:not(:disabled):active {
     padding-inline: 0.5rem;
   }
 }
+
+/* 読み込み中の動き（利用者の指示 2026-12-05：なめらかに、少し貯めて見せる） */
+.loader { display: inline-flex; flex-direction: column; align-items: center; gap: 14px; }
+.loader-sheets { position: relative; width: 44px; height: 52px; }
+.loader-sheets > span {
+  position: absolute; inset: 0; border-radius: 7px;
+  border: 1.5px solid var(--accent); background: var(--background);
+  animation: loader-sheet 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite both;
+}
+.loader-sheets > span:nth-child(2) { animation-delay: -0.6s; }
+.loader-sheets > span:nth-child(3) { animation-delay: -1.2s; }
+@keyframes loader-sheet {
+  0% { opacity: 0; transform: translate(14px, 8px) rotate(10deg) scale(0.9); }
+  35%, 60% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translate(-14px, -6px) rotate(-10deg) scale(0.9); }
+}
+.loader-bar { position: relative; width: 96px; height: 3px; overflow: hidden; border-radius: 3px; background: color-mix(in srgb, var(--accent) 18%, transparent); }
+.loader-bar::after {
+  content: ""; position: absolute; inset: 0; background: var(--accent); border-radius: inherit;
+  animation: loader-bar 1.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes loader-bar {
+  0% { transform: translateX(-100%) scaleX(0.4); }
+  50% { transform: translateX(0) scaleX(0.7); }
+  100% { transform: translateX(100%) scaleX(0.4); }
+}
+
+/* ホバーとカーソルの追従（マウス操作の端末だけ） */
+.cursor-follower { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .mac-card { position: relative; transition: border-color 0.25s var(--ease-apple), box-shadow 0.25s var(--ease-apple); }
+  .mac-card::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%);
+    transition: opacity 0.3s var(--ease-apple);
+  }
+  .mac-card:hover::after { opacity: 1; }
+  .mac-card:hover { border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+  button:not(:disabled):hover { box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 18%, transparent); }
+  .cursor-follower {
+    display: block; position: fixed; top: -14px; left: -14px; z-index: 100; width: 28px; height: 28px;
+    border-radius: 50%; border: 1.5px solid var(--accent); pointer-events: none; opacity: 0;
+    transition: opacity 0.2s, scale 0.2s var(--ease-apple), background-color 0.2s;
+  }
+  .cursor-follower[data-on] { opacity: 0.6; }
+  .cursor-follower[data-hover="true"] { scale: 1.5; background-color: color-mix(in srgb, var(--accent) 14%, transparent); }
+}
+@media print { .cursor-follower { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .loader-sheets > span, .loader-bar::after { animation: none !important; }
+  .loader-sheets > span:not(:first-child) { display: none; }
+  .cursor-follower { display: none; }
+}

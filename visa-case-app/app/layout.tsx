@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Noto_Sans_JP, Noto_Sans_KR } from "next/font/google";
 import { AppFrame } from "@/components/AppFrame";
+import { CursorFollower } from "@/components/CursorFollower";
 import { LanguageProvider } from "@/lib/i18n/LanguageProvider";
 import { THEME_INIT_SCRIPT } from "@/components/ThemeToggle";
 import { ToastProvider } from "@/components/Toast";
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <LanguageProvider>
           {/* 外枠（ヘッダー・本文・フッター）は、パスで出し分ける。/m（iPhone 版）では PC 版の枠を出さない。理由は AppFrame のコメントを参照 */}
           <AppFrame>{children}</AppFrame>
+          <CursorFollower />
           </LanguageProvider>
         </ToastProvider>
       </body>

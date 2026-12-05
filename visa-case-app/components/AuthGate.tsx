@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useSessionState } from "@/lib/auth";
 import { LoadingNotice } from "@/components/LoadingNotice";
 import { useDemo } from "@/lib/demo";
@@ -11,6 +11,8 @@ import { isMobileLoginPath, isMobilePath, isMobileResetPath, MOBILE_LOGIN } from
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { isMisconfigured, isSupabaseEnabled } from "@/lib/supabase";
 
+const MIN_LOADING_MS = 900;
+
 /** Supabase 利用時、未ログインの場合はログイン画面へ移動する（データ自体は行単位の保護で守られる） */
 export function AuthGate({ children }: { children: ReactNode }) {
   const { session, failed } = useSessionState();
@@ -18,6 +20,12 @@ export function AuthGate({ children }: { children: ReactNode }) {
   const demo = useDemo();
   const pathname = usePathname();
   const router = useRouter();
+  // 最初の確認中は、読み込みの動きが一瞬で消えないよう、少しの間だけ見せる（開いたときの1回だけ）
+  const [held, setHeld] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setHeld(true), MIN_LOADING_MS);
+    return () => clearTimeout(timer);
+  }, []);
   const onLogin = pathname === "/login" || isMobileLoginPath(pathname);
   // /m 配下（iPhone 版）では、ログイン画面も iPhone 版へ誘導する。判定（session）と画面を出す条件は PC 版と同じ
   const mobile = isMobilePath(pathname);
@@ -62,7 +70,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
     );
   }
   if (session === undefined && failed) return <>{children}</>;
-  if (session === undefined) return <LoadingNotice />;
+  if (session === undefined || !held) return <LoadingNotice />;
   if (!session && !onLogin && !onReset) return null;
   return <>{children}</>;
 }

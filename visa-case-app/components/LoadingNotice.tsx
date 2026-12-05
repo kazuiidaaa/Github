@@ -1,5 +1,6 @@
 "use client";
 
+import { FancyLoader } from "@/components/FancyLoader";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { useStoreError } from "@/lib/store";
 
@@ -16,8 +17,9 @@ export function LoadingNotice({ error }: { error?: string }) {
     );
   }
   return (
-    <p role="status" className="text-sm text-slate-500">
-      {t("common.loading")}
-    </p>
+    <div role="status" className="flex flex-col items-center gap-3 px-4 py-16 text-sm text-slate-500">
+      <FancyLoader />
+      <p>{t("common.loading")}</p>
+    </div>
   );
 }
