@@ -2097,6 +2097,7 @@ export const RULE_TEXT_TRANSLATIONS: Record<string, Translated> = {
   // 技能実習・研修・公用の認定・変更・更新（Issue #504・#442。英語・韓国語は仮訳）
   "在留資格「技能実習」（出入国在留管理庁）": ["Status of residence: Technical Intern Training (Immigration Services Agency)", "재류자격 「기능실습」(출입국재류관리청)"],
   "在留資格「公用」（出入国在留管理庁）": ["Status of residence: Official (Immigration Services Agency)", "재류자격 「공용」(출입국재류관리청)"],
+  "在留資格「研修」（出入国在留管理庁）": ["Status of residence: Trainee (Immigration Services Agency)", "재류자격 「연수」(출입국재류관리청)"],
   "各1通。1年間の総所得及び納税状況が記載されたもの。両方が記載されている証明書であれば、いずれか一方でよい（1月1日現在の住所地の市区町村から発行される）。発行されない場合は、最寄りの地方出入国在留管理官署に問い合わせる": ["1 copy each, showing total income and tax payment status for one year. A single certificate showing both is sufficient (issued by the municipality where you lived on January 1). If it cannot be issued, contact the nearest regional immigration office", "각 1통. 1년간의 총소득 및 납세 상황이 기재된 것. 두 가지가 모두 기재된 증명서라면 하나만으로 된다(1월 1일 현재 주소지의 시구정촌에서 발급). 발급되지 않는 경우에는 가까운 지방출입국재류관리관서에 문의한다"],
   "説明書（第3号技能実習の一時帰国を行わなかった場合の参考様式）": ["Written explanation (reference form for those who did not make the temporary return before Technical Intern Training (iii))", "설명서(제3호 기능실습의 일시 귀국을 하지 않은 경우의 참고 양식)"],
   "ミャンマーにおける情勢不安を理由に、第3号技能実習における一時帰国を行わなかった技能実習生のみ": ["Only for technical intern trainees who did not make the temporary return for Technical Intern Training (iii) because of the unrest in Myanmar", "미얀마의 정세 불안을 이유로 제3호 기능실습의 일시 귀국을 하지 않은 기능실습생만"],
