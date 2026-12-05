@@ -13,25 +13,25 @@
   },
   "dependencies": {
     "@pdf-lib/fontkit": "^1.1.1",
-    "@supabase/supabase-js": "^2.118.0",
-    "docx": "^9.15.2",
+    "@supabase/supabase-js": "^2.120.0",
+    "docx": "^9.16.2",
     "exceljs": "^4.4.0",
-    "next": "16.4.5",
+    "next": "16.4.6",
     "pdf-lib": "^1.17.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "eslint": "10.13.0",
-    "eslint-config-next": "16.4.5",
+    "eslint": "10.16.0",
+    "eslint-config-next": "16.4.6",
     "jszip": "^3.10.2",
-    "style-dictionary": "^5.7.1",
+    "style-dictionary": "^5.8.0",
     "tailwindcss": "^4",
     "typescript": "5.9.3",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.2"
   }
 }
