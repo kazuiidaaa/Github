@@ -1,4 +1,4 @@
-import { APPLICANT_IDENTITIES, EIJUU_TYPES, MEDICAL_APPLICANT_TYPES, RENEWAL_TIMES, SCHOOL_TYPES, TEIJUSHA_TYPES, type FormDetails } from "../formDetails";
+import { APPLICANT_IDENTITIES, EIJUU_TYPES, MEDICAL_APPLICANT_TYPES, RENEWAL_TIMES, SCHOOL_TYPES, TEIJUSHA_TYPES, type ConditionKey, type FormDetails } from "../formDetails";
 import { tailorTokuteiginouRuleSet } from "./tokuteiginouRules";
 import { PROCEDURE_TYPES, type CaseRecord, type RequirementState } from "../types";
 import { evidenceNumbers, resolveHspPointSheet } from "../hspPoints";
@@ -157,8 +157,25 @@ function hspEvidenceItems(c: CaseRecord, ruleSet: RuleSet): EvaluatedItem[] {
   });
 }
 
+/** 当てはまるかの回答がある書類は、check を必要・不要に確定する（行政書士の判断の上書きが優先） */
+/** 身分を証する文書は多くの規則の表にあるため、ここでまとめて質問に結ぶ。注記の条件が「本人以外」でない行は対象にしない */
+export function askOf(rule: RequirementRule): ConditionKey | undefined {
+  if (rule.ask) return rule.ask;
+  return /^(eijuu_)?agent_identity_document$/.test(rule.id) && rule.note?.includes("本人以外") ? "proxy" : undefined;
+}
+
+function applyAnswer(c: CaseRecord, item: EvaluatedItem): EvaluatedItem {
+  const ask = askOf(item.rule);
+  const answer = ask && c.formDetails.conditions[ask];
+  if (!answer || item.result !== "check") return item;
+  const result = answer === "yes" ? "required" : "not_required";
+  const reasonCode: ReasonCode = { kind: "answered", answer };
+  return { ...item, result, effective: item.state.override ?? result, reason: reasonText(jaT, reasonCode), reasonCode };
+}
+
 /** 規則の1件を、判定結果に足す。疎明資料の親は、番号ごとの項目が出ているとき、入力済みの状態がなければ隠す（重複するため） */
-function pushItem(items: EvaluatedItem[], c: CaseRecord, ruleSet: RuleSet, item: EvaluatedItem): void {
+function pushItem(items: EvaluatedItem[], c: CaseRecord, ruleSet: RuleSet, evaluated: EvaluatedItem): void {
+  const item = applyAnswer(c, evaluated);
   const evidence = item.rule.id === "hsp_point_evidence" ? hspEvidenceItems(c, ruleSet) : [];
   const { state } = item;
   // 親に入力済みの状態（受領・期限・判断・メモ）があれば残す

@@ -5,7 +5,7 @@ import { DateField } from "@/components/DateField";
 import { useState } from "react";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { ChoiceGroup, type ChoiceOption } from "@/components/ChoiceGroup";
-import { Badge, Button, inputClass } from "@/components/ui";
+import { Badge, Button, Field, inputClass } from "@/components/ui";
 import { CustomRequirementForm, type CustomRequirementInput } from "@/components/CustomRequirementForm";
 import { RequirementChoices } from "@/components/RequirementChoices";
 import { findDocumentOfType } from "@/lib/documentKinds";
@@ -15,11 +15,12 @@ import { applicantTypeNotice, identityNotice, reasonText, schoolTypeNotice, requ
 import { useLang, useT } from "@/lib/i18n/LanguageProvider";
 import { useLabels } from "@/lib/i18n/labels";
 import { ruleText } from "@/lib/i18n/ruleTexts";
-import { evaluate, type EvaluatedItem, type Result } from "@/lib/requirements/evaluate";
+import { askOf, evaluate, type EvaluatedItem, type Result } from "@/lib/requirements/evaluate";
 import { ruleSetComparedAt } from "@/lib/requirements/rules";
 import { choiceOf, selectedOptions, withSelection, type RequirementChoice } from "@/lib/requirements/choices";
 import { isOverdue, progressOf } from "@/lib/requirements/progress";
 import { sswFields } from "@/lib/sswOptions";
+import { CONDITION_KEYS, type ConditionKey } from "@/lib/formDetails";
 import { logAudit, newId, updateCase } from "@/lib/store";
 import { useAutoSave } from "@/lib/useAutoSave";
 import {
@@ -124,6 +125,19 @@ export function RequirementsPanel({
   const [adding, setAdding] = useState(false);
   const [removing, setRemoving] = useState<CustomRequirement | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
+
+  // この案件の書類が尋ねる条件だけを出す
+  const asked = CONDITION_KEYS.filter((k) => ev.items.some((i) => askOf(i.rule) === k));
+
+  function answer(key: ConditionKey, value: "" | "yes" | "no") {
+    updateCase(record.id, (c) => {
+      const conditions = { ...c.formDetails.conditions };
+      if (value) conditions[key] = value;
+      else delete conditions[key];
+      return { ...c, formDetails: { ...c.formDetails, conditions } };
+    });
+    logAudit(record.id, "form_details_saved", { condition: key, answer: value });
+  }
 
   function patchCustom(id: string, change: Partial<CustomRequirement>, action: string) {
     updateCase(record.id, (c) => ({
@@ -263,6 +277,22 @@ export function RequirementsPanel({
         <p className="mac-notice rounded-xl bg-blue-50 p-4 text-sm text-blue-900">
           {t("caseRequirements.needsCause")}
         </p>
+      )}
+
+      {asked.length > 0 && (
+        <section className="mac-card space-y-3 rounded-2xl border border-slate-200 bg-white p-4 text-sm">
+          <h3 className="font-bold">{t("caseRequirements.conditionsTitle")}</h3>
+          <p className="text-xs text-muted">{t("caseRequirements.conditionsHint")}</p>
+          {asked.map((k) => (
+            <Field key={k} label={t(`caseRequirements.condition_${k}`)}>
+              <select className={inputClass} value={record.formDetails.conditions[k] ?? ""} onChange={(e) => answer(k, e.target.value as "" | "yes" | "no")}>
+                <option value="">{t("caseForm.unselected")}</option>
+                <option value="yes">{t("caseRequirements.answerYes")}</option>
+                <option value="no">{t("caseRequirements.answerNo")}</option>
+              </select>
+            </Field>
+          ))}
+        </section>
       )}
 
       <section className="mac-card rounded-2xl border border-slate-200 bg-white p-4 text-sm">
