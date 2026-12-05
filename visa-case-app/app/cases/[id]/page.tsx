@@ -414,7 +414,7 @@ export default function CaseDetailPage() {
 
         {tab === "formDetails" && <FormDetailsForm record={record} onGoOverview={() => setTab("overview")} />}
 
-        {tab === "requirements" && <RequirementsPanel record={record} onGoEmployment={() => setTab("employment")} onGoDocuments={() => setTab("documents")} />}
+        {tab === "requirements" && <RequirementsPanel record={record} onGoFormDetails={() => setTab("formDetails")} onGoEmployment={() => setTab("employment")} onGoDocuments={() => setTab("documents")} />}
 
         {tab === "checks" && <ChecksPanel record={record} />}
       </fieldset>

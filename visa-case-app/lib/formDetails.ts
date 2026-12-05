@@ -1,6 +1,8 @@
 import { sanitizePointChecks } from "./hspPoints";
 import { isValidDate } from "./format";
 import { jaT, type T } from "./i18n/jaT";
+import { SSW_ORG_TYPES, type SswOrgType } from "./requirements/tokuteiginouRules";
+import { SSW_SECTORS, type SswSector } from "./requirements/tokuteiginouSectors";
 import type { ProcedureType } from "./types";
 
 // 公式の在留期間更新許可申請書（技術・人文知識・国際業務）にあって、
@@ -164,6 +166,9 @@ export interface FormDetails {
   eijuuType: "" | EijuuType;
   /** 定住者（日系3世）の更新が、初めてか2回目以降か。"" は未選択（この項目がない既存の案件も ""） */
   renewalTimes: "" | RenewalTimes;
+  /** 特定技能の所属機関の区分（第2表の1・2・3）と分野（第3表）。在留資格が特定技能のときだけ使う */
+  sswOrgType: "" | SswOrgType;
+  sswSector: "" | SswSector;
   // 在留資格取得許可申請（別記第三十六号様式）固有の項目。根拠：docs/official-forms-research.md（取得編）
   /** 11 在留資格取得の事由 */
   acquisitionCause: "" | "birth" | "nationalityLoss" | "other";
@@ -275,6 +280,8 @@ export const EMPTY_FORM_DETAILS: FormDetails = {
   schoolType: "",
   eijuuType: "",
   renewalTimes: "",
+  sswOrgType: "",
+  sswSector: "",
   acquisitionCause: "",
   acquisitionCauseOther: "",
   hspActivity: "",
@@ -332,6 +339,8 @@ export function normalizeFormDetails(raw: unknown): FormDetails {
     schoolType: (SCHOOL_TYPES as readonly unknown[]).includes(r.schoolType) ? (r.schoolType as SchoolType) : "",
     eijuuType: (EIJUU_TYPES as readonly unknown[]).includes(r.eijuuType) ? (r.eijuuType as EijuuType) : "",
     renewalTimes: (RENEWAL_TIMES as readonly unknown[]).includes(r.renewalTimes) ? (r.renewalTimes as RenewalTimes) : "",
+    sswOrgType: (SSW_ORG_TYPES as readonly unknown[]).includes(r.sswOrgType) ? (r.sswOrgType as SswOrgType) : "",
+    sswSector: (SSW_SECTORS as readonly unknown[]).includes(r.sswSector) ? (r.sswSector as SswSector) : "",
   };
 }
 

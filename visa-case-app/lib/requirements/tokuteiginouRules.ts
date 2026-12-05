@@ -1,9 +1,10 @@
 // 特定技能の提出書類（認定・変更・更新 × 1号・2号）。入管庁の「提出書類一覧・確認表」の第1表（申請人）・第2表（所属機関）による。
 // 原本は docs/official/tokuteiginou*.xlsx（取得 2026-12-05）、照合表は docs/official/reconciliation/tokuteiginou-2026-12-05.md。
-// 第1表の○は required、△は check。第2表は、どの表（1・2・3）に当たるかを判定する入力がないため、すべて check（推奨・未判断）。
-// 分野を判定する入力がないため、第3表は「確認する」の1行にまとめる。
+// 第1表の○は required、△は check。第2表は、所属機関の区分が未選択なら すべて check、選ぶとその表の書類だけにする。
+// 第3表は、分野が未選択なら「確認する」の1行、選ぶとその分野の書類にする（組み替えは tailorTokuteiginouRuleSet。中身は tokuteiginouSectors.ts）。
 // 日本語・英語・韓国語を1か所に並べて持つ（英語・韓国語は仮訳。lib/i18n/ruleTexts.ts が TOKUTEIGINOU_TRANSLATIONS を取り込む）。
 import type { RequirementRule, RuleSet, RuleSource, CommonProcedure } from "./rules";
+import { SSW_GRADE2_SECTORS, SSW_SECTOR_ROWS, SSW_SECTOR_TEXTS, SSW_SECTORS, type SswEmployment, type SswSector } from "./tokuteiginouSectors";
 
 /** 号。0 は、号の指定がない「特定技能」（案件の入力で号を選べないため、1号・2号の両方を示す） */
 export type TokuteiginouGrade = 0 | 1 | 2;
@@ -265,4 +266,126 @@ export function tokuteiginouRuleSet(procedure: CommonProcedure, grade: Tokuteigi
     sources: sourcesOf(procedure, grade),
     rules: [...commonRules, ...tokuteiginouRules(procedure, grade)],
   };
+}
+
+// ---- 入力（所属機関の区分・分野）による組み替え ----
+
+/** 所属機関の区分（第2表の1・2・3） */
+export const SSW_ORG_TYPES = ["trackRecord", "corporation", "soleProprietor"] as const;
+export type SswOrgType = (typeof SSW_ORG_TYPES)[number];
+
+/** 区分ごとに出す第2表の書類。値が true の書類は、原本が○（どちらか一方でよい組を除く）のため required にする */
+const ORG_TABLE: Record<SswOrgType, Record<string, boolean>> = {
+  trackRecord: {
+    ssw_org_listed: false,
+    ssw_org_innovation: false,
+    ssw_org_certified: false,
+    ssw_org_statutory_report: false,
+    ssw_org_overview: false,
+    ssw_org_omission_pledge: true,
+  },
+  corporation: {
+    ssw_org_overview: true,
+    ssw_org_accepted_list: false,
+    ssw_org_consultation_list: false,
+    ssw_org_support_manager_cv: false,
+    ssw_org_support_staff_cv: false,
+    ssw_org_support_explanation: false,
+    ssw_org_support_evidence: false,
+    ssw_org_registry: true,
+    ssw_org_officer_residence: true,
+    ssw_org_officer_pledge: false,
+    ssw_org_labor_insurance: true,
+    ssw_org_social_insurance: true,
+    ssw_org_tax_corporation: true,
+    ssw_org_resident_tax_corporation: true,
+  },
+  soleProprietor: {
+    ssw_org_overview: true,
+    ssw_org_accepted_list: false,
+    ssw_org_consultation_list: false,
+    ssw_org_support_manager_cv: false,
+    ssw_org_support_staff_cv: false,
+    ssw_org_support_explanation: false,
+    ssw_org_support_evidence: false,
+    ssw_org_owner_residence: true,
+    ssw_org_labor_insurance: false,
+    ssw_org_private_insurance: false,
+    ssw_org_social_insurance: false,
+    ssw_org_owner_health_insurance: false,
+    ssw_org_owner_nhi: false,
+    ssw_org_owner_pension_record: false,
+    ssw_org_owner_pension_payment: false,
+    ssw_org_tax_owner: true,
+    ssw_org_resident_tax_owner: true,
+  },
+};
+
+const SECTOR_NOTE = t("条件や省略できる場合は、第3表の留意事項を確認", "See the remarks in Table 3 for conditions and omissions", "조건과 생략 가능한 경우는 제3표의 유의사항을 확인");
+const FARM_NOTE = t("雇用形態（直接雇用・派遣）で要否が変わる", "Requirement depends on the employment type (direct or dispatch)", "고용 형태(직접고용·파견)에 따라 필요 여부가 달라짐");
+const EMPLOYMENT_NOTE: Record<Exclude<SswEmployment, "">, Text> = {
+  d: t("派遣雇用の場合", "For dispatch employment", "파견고용의 경우"),
+  dc: t("法人派遣雇用の場合", "For dispatch employment by a corporation", "법인 파견고용의 경우"),
+  ds: t("個人事業主派遣雇用の場合", "For dispatch employment by a sole proprietor", "개인사업주 파견고용의 경우"),
+};
+
+function sectorRules(group: "apply" | "renewal", grade: TokuteiginouGrade, sector: SswSector): RequirementRule[] {
+  const grades: Grade[] = (grade === 0 ? [1, 2] : [grade]).filter((g): g is Grade => g === 1 || SSW_GRADE2_SECTORS.includes(sector));
+  const found = new Map<string, { employment: SswEmployment; texts: readonly number[]; required: boolean; grades: Grade[] }>();
+  for (const g of grades) {
+    for (const [employment, texts, mark] of SSW_SECTOR_ROWS[`${group}${g}.${sector}`] ?? []) {
+      const id = `ssw_t3_${sector}_${texts.join("_")}`;
+      const row = found.get(id);
+      if (row) row.grades.push(g);
+      else found.set(id, { employment, texts, required: mark === 1, grades: [g] });
+    }
+  }
+  const farm = sector === "agriculture" || sector === "fishery";
+  return [...found].map(([id, row]) => {
+    const headings = row.texts.slice(0, -1).map((i) => SSW_SECTOR_TEXTS[i]);
+    const only = grade === 0 && row.grades.length === 1 ? ONLY[row.grades[0]] : undefined;
+    // 場合分け・雇用形態・号で要否が変わる書類は、原本が○でも「確認」にする
+    const required = row.required && !farm && !only && headings.length === 0 && row.employment === "";
+    return rule(id, SSW_SECTOR_TEXTS[row.texts[row.texts.length - 1]], "organization", required ? "required" : "check", [
+      only,
+      ...headings,
+      row.employment ? EMPLOYMENT_NOTE[row.employment] : farm ? FARM_NOTE : undefined,
+      SECTOR_NOTE,
+    ]);
+  });
+}
+
+// 訳は読み込み時に登録する必要があるため、全分野ぶんを先に組み立てる
+const SECTOR_RULES = new Map<string, RequirementRule[]>();
+for (const group of ["apply", "renewal"] as const) {
+  for (const grade of [0, 1, 2] as const) {
+    for (const sector of SSW_SECTORS) {
+      const rules = sectorRules(group, grade, sector);
+      if (rules.length > 0) SECTOR_RULES.set(`${group}${grade}.${sector}`, rules);
+    }
+  }
+}
+
+/** 分野の書類の全規則（訳の確認の試験用） */
+export const tokuteiginouAllSectorRules = (): RequirementRule[] => [...SECTOR_RULES.values()].flat();
+
+/**
+ * 特定技能の規則集合を、所属機関の区分と分野の入力に合わせて組み替える。
+ * 特定技能以外の規則集合と、どちらも未選択の場合は、そのまま返す。
+ */
+export function tailorTokuteiginouRuleSet(ruleSet: RuleSet, input: { sswOrgType?: SswOrgType | ""; sswSector?: SswSector | "" }): RuleSet {
+  const m = /^tokuteiginou([12]?)_(coe|change|renewal)$/.exec(ruleSet.id);
+  if (!m) return ruleSet;
+  const grade = Number(m[1] || 0) as TokuteiginouGrade;
+  const group = m[2] === "renewal" ? "renewal" : "apply";
+  const org = input.sswOrgType ? ORG_TABLE[input.sswOrgType] : undefined;
+  const sector = input.sswSector ? SECTOR_RULES.get(`${group}${grade}.${input.sswSector}`) : undefined;
+  if (!org && !sector) return ruleSet;
+  const rules = ruleSet.rules.flatMap((r): RequirementRule[] => {
+    if (r.id === "ssw_sector_table3") return sector ?? [r];
+    if (!org || !r.id.startsWith("ssw_org_")) return [r];
+    if (!(r.id in org)) return [];
+    return [org[r.id] ? { ...r, level: "required" } : r];
+  });
+  return { ...ruleSet, rules };
 }

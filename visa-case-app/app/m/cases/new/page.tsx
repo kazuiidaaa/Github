@@ -10,7 +10,7 @@ import { LargeTitleHeader } from "@/components/mobile/LargeTitleHeader";
 import { SelectRow, TextRow, type PickerOption } from "@/components/mobile/FormRows";
 import { StatusPickerRow } from "@/components/mobile/StatusPickerRow";
 import type { ChoiceOption } from "@/components/ChoiceGroup";
-import { gradeOptions, PROCEDURE_OPTIONS, residenceOptionText, residenceStatusOptions } from "@/components/StatusSelect";
+import { gradeField, PROCEDURE_OPTIONS, residenceOptionText, residenceStatusOptions } from "@/components/StatusSelect";
 import { StatusTransition } from "@/components/StatusTransition";
 import { useToast } from "@/components/Toast";
 import { ToneIcon } from "@/components/ui";
@@ -21,7 +21,6 @@ import { procedureDescriptionText, targetStatusLegend } from "@/lib/i18n/caseNew
 import { buildNewCaseRecord, NEW_CASE_ERROR_ORDER, newCaseNames, validateNewCase, type NewCaseErrorKey } from "@/lib/newCaseSubmit";
 import { createGroup, logAudit, newId, saveCase, useCan, useGroupsAvailable } from "@/lib/store";
 import {
-  ADVANCED_PROFESSIONAL_GRADE_2,
   ADVANCED_PROFESSIONAL_STATUS,
   baseResidenceStatus,
   EMPTY_EMPLOYMENT,
@@ -74,16 +73,17 @@ export default function MobileNewCasePage() {
 
   // 高度専門職は、号（イ・ロ・ハ。変更では2号も）を続けて選ぶ。号なしの値（高度専門職）へも戻せる
   function gradeRow(id: string, value: string, onChange: (v: string) => void, withGrade2: boolean) {
-    if (baseResidenceStatus(value) !== ADVANCED_PROFESSIONAL_STATUS) return null;
-    const opts = [...gradeOptions(withGrade2 || value === ADVANCED_PROFESSIONAL_GRADE_2, term), { value: ADVANCED_PROFESSIONAL_STATUS, label: t("mobileNew.gradeNone") }];
+    const grade = gradeField(value, withGrade2, term);
+    if (!grade) return null;
+    const opts = [...grade.options, { value: grade.base, label: t("mobileNew.gradeNone") }];
     return (
       <SelectRow
         id={id}
-        label={t("mobileNew.gradeLegend")}
-        hint={t("input.statusSelect_gradeHint")}
+        label={t(grade.base === ADVANCED_PROFESSIONAL_STATUS ? "mobileNew.gradeLegend" : "input.statusSelect_sswGradeLegend")}
+        hint={t(grade.hint)}
         options={opts.map((o) => ({ value: o.value, label: o.label }))}
         value={value}
-        onChange={(v) => onChange(v || ADVANCED_PROFESSIONAL_STATUS)}
+        onChange={(v) => onChange(v || grade.base)}
         placeholder={t("mobileNew.gradeNone")}
         // 訳を併記すると長くなるため、日本語以外では折り返して全文を見せる
         wrapValue={lang !== "ja"}

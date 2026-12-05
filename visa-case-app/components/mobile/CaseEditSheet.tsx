@@ -8,7 +8,7 @@ import { DateRow, SelectRow, TextRow, type PickerOption } from "@/components/mob
 import { GroupedList } from "@/components/mobile/GroupedList";
 import { Sheet } from "@/components/mobile/Sheet";
 import { StatusPickerRow } from "@/components/mobile/StatusPickerRow";
-import { gradeOptions, PROCEDURE_OPTIONS, residenceOptionText, residenceStatusOptions } from "@/components/StatusSelect";
+import { gradeField, PROCEDURE_OPTIONS, residenceOptionText, residenceStatusOptions } from "@/components/StatusSelect";
 import { useToast } from "@/components/Toast";
 import { ToneIcon } from "@/components/ui";
 import { isAcceptedAfterPlanned } from "@/lib/acceptedDate";
@@ -25,9 +25,9 @@ import { focusField } from "@/lib/formFocus";
 import { procedureDescriptionText, targetStatusLegend } from "@/lib/i18n/caseNew";
 import { useLang, useT } from "@/lib/i18n/LanguageProvider";
 import { useTerm } from "@/lib/i18n/terms";
+import { sswFields } from "@/lib/sswOptions";
 import { logAudit, settleWrites, updateCase, useCan } from "@/lib/store";
 import {
-  ADVANCED_PROFESSIONAL_GRADE_2,
   ADVANCED_PROFESSIONAL_STATUS,
   baseResidenceStatus,
   needsTargetStatus,
@@ -89,6 +89,7 @@ export function CaseEditSheet({ record, onClose }: { record: CaseRecord; onClose
   };
   const needsTarget = needsTargetStatus(draft.procedureType);
   const targetLegend = targetStatusLegend(t, draft.procedureType);
+  const ssw = sswFields(draft, lang, t);
   const errorList = CASE_EDIT_ERROR_ORDER.filter((k) => errors[k] && (k !== "targetStatus" || needsTarget));
 
   const optionText = { ...residenceOptionText(t), term };
@@ -101,16 +102,17 @@ export function CaseEditSheet({ record, onClose }: { record: CaseRecord; onClose
 
   // 高度専門職は、号を続けて選ぶ（新規登録と同じ）
   function gradeRow(id: string, value: string, onChange: (v: string) => void, withGrade2: boolean) {
-    if (baseResidenceStatus(value) !== ADVANCED_PROFESSIONAL_STATUS) return null;
-    const opts = [...gradeOptions(withGrade2 || value === ADVANCED_PROFESSIONAL_GRADE_2, term), { value: ADVANCED_PROFESSIONAL_STATUS, label: t("mobileNew.gradeNone") }];
+    const grade = gradeField(value, withGrade2, term);
+    if (!grade) return null;
+    const opts = [...grade.options, { value: grade.base, label: t("mobileNew.gradeNone") }];
     return (
       <SelectRow
         id={id}
-        label={t("mobileNew.gradeLegend")}
-        hint={t("input.statusSelect_gradeHint")}
+        label={t(grade.base === ADVANCED_PROFESSIONAL_STATUS ? "mobileNew.gradeLegend" : "input.statusSelect_sswGradeLegend")}
+        hint={t(grade.hint)}
         options={opts.map((o) => ({ value: o.value, label: o.label }))}
         value={value}
-        onChange={(v) => onChange(v || ADVANCED_PROFESSIONAL_STATUS)}
+        onChange={(v) => onChange(v || grade.base)}
         placeholder={t("mobileNew.gradeNone")}
         // 訳を併記すると長くなるため、日本語以外では折り返して全文を見せる
         wrapValue={lang !== "ja"}
@@ -243,6 +245,31 @@ export function CaseEditSheet({ record, onClose }: { record: CaseRecord; onClose
           )}
           {needsTarget && gradeRow(fieldId("targetGrade"), draft.targetStatus, (v) => set({ targetStatus: v }), draft.procedureType === "change")}
         </GroupedList>
+
+        {ssw && (
+          <GroupedList header={term("特定技能")}>
+            {ssw.orgTypes && (
+              <SelectRow
+                id={fieldId("sswOrgType")}
+                label={t("caseRequirements.sswOrgTypeLabel")}
+                options={ssw.orgTypes.map(([value, label]) => ({ value, label }))}
+                value={draft.sswOrgType}
+                onChange={(v) => set({ sswOrgType: v as CaseEditDraft["sswOrgType"] })}
+                placeholder={t("caseForm.unselected")}
+                wrapValue
+              />
+            )}
+            <SelectRow
+              id={fieldId("sswSector")}
+              label={t("caseRequirements.sswSectorLabel")}
+              options={ssw.sectors.map(([value, label]) => ({ value, label }))}
+              value={draft.sswSector}
+              onChange={(v) => set({ sswSector: v as CaseEditDraft["sswSector"] })}
+              placeholder={t("caseForm.unselected")}
+              wrapValue
+            />
+          </GroupedList>
+        )}
 
         <GroupedList header={t("mobileDetail.editSectionDate")}>
           <DateRow
