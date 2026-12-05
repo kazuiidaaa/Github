@@ -8,7 +8,7 @@ import { ChoiceGroup, type ChoiceOption } from "@/components/ChoiceGroup";
 import { StatusSelect, useStatusHints } from "@/components/StatusSelect";
 import { Badge, Button, Field, inputClass } from "@/components/ui";
 import { DateField } from "@/components/DateField";
-import { fillCurrentStatus, initialResidenceStatus, validateApplicant, validateDraft, type ApplicantField } from "@/lib/applicant";
+import { fillCurrentStatus, initialResidenceStatus, residenceRequired, validateApplicant, validateDraft, type ApplicantField } from "@/lib/applicant";
 import { applicantFieldId } from "@/lib/applicantFields";
 import { firstErrorKey, focusField } from "@/lib/formFocus";
 import { findDocumentOfType } from "@/lib/documentKinds";
@@ -68,6 +68,7 @@ export function ApplicantForm({ record, onGoDocuments }: { record: CaseRecord; o
   const [message, setMessage] = useState("");
   const confirmed = record.applicant.confirmationStatus === "confirmed";
   const doc = findDocumentOfType(record.documents, "residence_card");
+  const residenceIsRequired = residenceRequired(record.procedureType);
   const errorFields = (Object.keys(FIELD_LABEL_KEYS) as ApplicantField[]).filter((k) => errors[k]);
 
   function set<K extends keyof Applicant>(key: K, value: Applicant[K]) {
@@ -91,9 +92,9 @@ export function ApplicantForm({ record, onGoDocuments }: { record: CaseRecord; o
     );
   }
 
-  function date(key: "dateOfBirth" | "residenceExpiryDate", label: string) {
+  function date(key: "dateOfBirth" | "residenceExpiryDate", label: string, required = true) {
     return (
-      <Field label={label} required>
+      <Field label={label} required={required}>
         <DateField
           id={applicantFieldId(key)}
           className={inputClass}
@@ -136,7 +137,7 @@ export function ApplicantForm({ record, onGoDocuments }: { record: CaseRecord; o
   }
 
   async function confirm() {
-    const next = validateApplicant(form, t);
+    const next = validateApplicant(form, t, record.procedureType);
     showErrors(next);
     if (Object.keys(next).length > 0) {
       setMessage("");
@@ -209,9 +210,9 @@ export function ApplicantForm({ record, onGoDocuments }: { record: CaseRecord; o
           </div>
           {/* 選択肢が多いため、2 列の片側ではなく、横いっぱいに置く（狭い列に置くと、項目名が 1 文字ずつ折れていた） */}
           <div className="md:col-span-2">
-            <StatusSelect id={applicantFieldId("residenceStatus")} legend={t("casePage.field_residenceStatus")} required error={errors.residenceStatus} hint={hints.card} value={form.residenceStatus} disabled={confirmed} onChange={(v) => set("residenceStatus", v)} withGrade />
+            <StatusSelect id={applicantFieldId("residenceStatus")} legend={t("casePage.field_residenceStatus")} required={residenceIsRequired} error={errors.residenceStatus} hint={hints.card} value={form.residenceStatus} disabled={confirmed} onChange={(v) => set("residenceStatus", v)} withGrade />
           </div>
-          {date("residenceExpiryDate", t("casePage.field_residenceExpiryDate"))}
+          {date("residenceExpiryDate", t("casePage.field_residenceExpiryDate"), residenceIsRequired)}
           {text("residenceCardNumber", t("casePage.field_residenceCardNumber"))}
           {text("workRestriction", t("casePage.field_workRestriction"), { placeholder: t("caseApplicant.exWorkRestriction") })}
         </div>

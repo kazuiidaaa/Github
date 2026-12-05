@@ -34,6 +34,25 @@ describe("validateApplicant", () => {
   });
 });
 
+describe("validateApplicant（手続ごとの必須）", () => {
+  const noResidence = { ...valid, residenceStatus: "", residenceExpiryDate: "" };
+
+  it("認定・取得は、在留資格と満了日が無くても確認済みにできる", () => {
+    expect(validateApplicant(noResidence, undefined, "coe")).toEqual({});
+    expect(validateApplicant(noResidence, undefined, "acquisition")).toEqual({});
+  });
+
+  it("認定・取得でも、入力された満了日の形式は確認する", () => {
+    expect(validateApplicant({ ...noResidence, residenceExpiryDate: "2027/06/30" }, undefined, "coe").residenceExpiryDate).toBeTruthy();
+  });
+
+  it("更新・変更・永住・その他は、従来どおり必須", () => {
+    for (const p of ["renewal", "change", "permanent", "other"] as const) {
+      expect(Object.keys(validateApplicant(noResidence, undefined, p)).sort()).toEqual(["residenceExpiryDate", "residenceStatus"]);
+    }
+  });
+});
+
 describe("validateDraft", () => {
   it("未入力でも下書き保存できるが、入力済みの日付は形式を確認する", () => {
     expect(validateDraft(EMPTY_APPLICANT)).toEqual({});
