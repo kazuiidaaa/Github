@@ -324,7 +324,7 @@ export default function CaseDetailPage() {
         ];
         // 置き場所の幅が十分なとき（@container）は、右にインスペクタ（申請人情報）、左に次の作業と案件情報
         return (
-          <div className="@container space-y-4 md:space-y-6">
+          <div className="overview-flat @container space-y-4 md:space-y-6">
             {banner && <DeadlineBanner date={a.residenceExpiryDate} />}
             {/* 狭いときは、次の作業・申請人情報・案件情報の順に1列。広いときは、左に次の作業と案件情報、右にインスペクタ */}
             <div className="grid gap-4 md:gap-6 @[60rem]:grid-cols-[minmax(0,1fr)_24rem] @[60rem]:grid-rows-[auto_1fr] @[60rem]:items-start">

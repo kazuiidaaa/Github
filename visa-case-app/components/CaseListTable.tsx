@@ -42,7 +42,7 @@ export function ResidenceStatusCell({ record: c }: { record: CaseRecord }) {
 export function StatusBadges({ record: c, metrics: m }: { record: CaseRecord; metrics: CaseMetrics }) {
   const t = useT();
   return (
-    <div className="flex flex-col items-start gap-1">
+    <div className="flex flex-col items-start gap-1 md:gap-0">
       <WorkflowBadge status={c.workflowStatus} />
       {m.missingCount > 0 && <Badge tone="yellow">{t("caseList.missingBadge", { count: m.missingCount })}</Badge>}
       {m.unconfirmed && <Badge tone="gray">{t("caseList.unconfirmedInfo")}</Badge>}

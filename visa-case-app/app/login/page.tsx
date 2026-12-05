@@ -60,8 +60,8 @@ export default function LoginPage() {
 
   if (mode === "reset") {
     return (
-      <form onSubmit={submitReset} className="mx-auto max-w-sm space-y-5 mac-card rounded-2xl border border-slate-200 bg-white p-6">
-        <h1 className="text-center text-xl font-semibold">{t("auth.resetTitle")}</h1>
+      <form onSubmit={submitReset} className="plain-ui login-flat mx-auto max-w-sm space-y-5 mac-card rounded-2xl border border-slate-200 bg-white p-6">
+        <h1 className="text-center text-xl font-semibold md:text-left md:text-mac-title1">{t("auth.resetTitle")}</h1>
         <p className="text-sm text-slate-600">{t("auth.resetIntro")}</p>
         <fieldset disabled={busy} className="space-y-5">
           <Field label={t("auth.email")}>
@@ -89,8 +89,8 @@ export default function LoginPage() {
   }
 
   return (
-    <form onSubmit={submit} className="mx-auto max-w-sm space-y-5 mac-card rounded-2xl border border-slate-200 bg-white p-6">
-      <h1 className="text-center text-xl font-semibold">{t("auth.loginTitle")}</h1>
+    <form onSubmit={submit} className="plain-ui login-flat mx-auto max-w-sm space-y-5 mac-card rounded-2xl border border-slate-200 bg-white p-6">
+      <h1 className="text-center text-xl font-semibold md:text-left md:text-mac-title1">{t("auth.loginTitle")}</h1>
       <p className="text-sm text-slate-600">{t("auth.loginIntro")}</p>
       <fieldset disabled={busy} className="space-y-5">
         <Field label={t("auth.email")}>

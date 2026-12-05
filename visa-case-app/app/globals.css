@@ -585,3 +585,140 @@ button:not(:disabled):active {
     box-shadow: none;
   }
 }
+
+/*
+ * PC 版の見せ方：箱とピルを減らし、一覧（行）と文字の大きさで階層を示す。幅 md 以上かつ iPhone 版を除く。
+ */
+@media (min-width: 48rem) {
+  /* 状態の印：地の色を外し、図形と文字だけにする（色に頼らない表示は保つ） */
+  :root:not(:has(.m-root)) .plain-ui .ui-badge {
+    background: transparent;
+    padding: 0;
+    font-weight: 500;
+  }
+
+  /* ホームの一覧：1件ずつの箱をやめ、1つの面の中の行にする */
+  :root:not(:has(.m-root)) .plain-ui .plain-list {
+    overflow: hidden;
+    border: 1px solid var(--color-separator);
+    border-radius: var(--radius-mac-group);
+    background: var(--color-grouped-surface);
+  }
+  :root:not(:has(.m-root)) .plain-ui .plain-list > li {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    padding: 0.625rem 1rem;
+  }
+  :root:not(:has(.m-root)) .plain-ui .plain-list > li + li {
+    border-top: 1px solid var(--color-separator);
+  }
+
+  /* 件数：同じ形のカードの横並びをやめ、「項目名 数」の文字の列にする */
+  :root:not(:has(.m-root)) .plain-ui .mac-metric-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+  }
+  :root:not(:has(.m-root)) .plain-ui .mac-metric-row > .mac-metric {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    transform: none;
+  }
+  :root:not(:has(.m-root)) .plain-ui .mac-metric > :is(button[aria-describedby], a) {
+    display: flex;
+    min-height: 44px;
+    align-items: baseline;
+    gap: 0.5rem;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    padding: 0.5rem 0;
+  }
+  :root:not(:has(.m-root)) .plain-ui .mac-metric > button[aria-pressed="true"] {
+    border-bottom-color: var(--accent);
+    font-weight: 700;
+  }
+  :root:not(:has(.m-root)) .plain-ui .mac-metric-label {
+    font-size: var(--text-mac-footnote);
+  }
+  :root:not(:has(.m-root)) .plain-ui .mac-metric-value {
+    margin: 0;
+    font-size: var(--text-mac-title3);
+  }
+
+  /* 絞り込み：一段小さい部品にする */
+  :root:not(:has(.m-root)) .plain-ui .case-filters select {
+    min-height: var(--control-height-mac-large);
+    padding-block: 0.25rem;
+    font-size: var(--text-mac-footnote);
+  }
+  :root:not(:has(.m-root)) .plain-ui .case-filters label {
+    min-height: var(--control-height-mac-large);
+    font-size: var(--text-mac-footnote);
+  }
+  :root:not(:has(.m-root)) .plain-ui .case-filters input[type="checkbox"] {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  /* 次に行うこと：青い箱をやめ、左の線で示す */
+  :root:not(:has(.m-root)) .plain-ui .next-action {
+    border-width: 0 0 0 3px;
+    border-color: var(--accent);
+    border-radius: 0;
+    background: transparent;
+    padding: 0 0 0 1rem;
+    color: var(--foreground);
+  }
+
+  /* 案件詳細の概要：箱の入れ子をやめ、見出しと余白で区切る */
+  :root:not(:has(.m-root)) .plain-ui .overview-flat .mac-card {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    padding: 0.5rem 0 0;
+  }
+  :root:not(:has(.m-root)) .plain-ui .overview-flat h2 {
+    font-size: var(--text-mac-title3);
+  }
+  :root:not(:has(.m-root)) .plain-ui .overview-flat dl.overflow-hidden {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  :root:not(:has(.m-root)) .plain-ui .overview-flat dl.overflow-hidden > div {
+    border: 0;
+    align-items: center;
+    padding: 0.125rem 0.25rem;
+  }
+  :root:not(:has(.m-root)) .plain-ui .overview-flat .mac-card ul {
+    border-width: 0;
+  }
+  :root:not(:has(.m-root)) .plain-ui .overview-flat .mac-card li {
+    padding-inline: 0;
+  }
+
+  /* ログイン：浮いた箱をやめる */
+  :root:not(:has(.m-root)) .plain-ui.login-flat {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    padding-top: 2rem;
+  }
+
+  /* 上のツールバー：枠のない部品にして、混み具合を下げる */
+  :root:not(:has(.m-root)) [data-pc-toolbar] :is(select, button) {
+    border-color: transparent;
+    border-radius: var(--radius-mac-control);
+    background-color: transparent;
+    font-weight: 500;
+  }
+  :root:not(:has(.m-root)) [data-pc-toolbar] :is(select, button):hover {
+    background-color: var(--color-sidebar);
+  }
+  :root:not(:has(.m-root)) [data-pc-toolbar] [role="note"] {
+    max-width: 14rem;
+  }
+}
