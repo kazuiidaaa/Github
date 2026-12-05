@@ -6,6 +6,7 @@ import { CHECK_DEFINITIONS } from "@/lib/checks/definitions";
 import { CHECK_NAME_KEYS, checkDisplayName } from "@/lib/i18n/caseChecks";
 import { jaT, reasonText, requirementName } from "@/lib/i18n/caseRequirements";
 import { tokuteiginouAllSectorRules } from "@/lib/requirements/tokuteiginouRules";
+import { TB_SOURCES, allNationalityRuleNotes } from "@/lib/requirements/nationalityRules";
 import { RULE_TEXT_TRANSLATIONS, ruleDocumentName, ruleText } from "@/lib/i18n/ruleTexts";
 import { CATALOG } from "@/lib/i18n/messages";
 import { translate } from "@/lib/i18n/translate";
@@ -36,6 +37,10 @@ function ruleStrings() {
     if (!r.id.startsWith("hsp_point_evidence_")) names.add(r.name);
     if (r.note) others.add(r.note);
   }
+  // 国籍で足す結核非発病証明書（evaluate で足すため、RULE_SETS にない）
+  names.add("結核非発病証明書（入国前結核スクリーニング）");
+  allNationalityRuleNotes().forEach((x) => others.add(x));
+  TB_SOURCES.forEach((x) => others.add(x.title));
   return { names, others };
 }
 

@@ -23,7 +23,8 @@ interface Expected {
 function makeCase(rs: RuleSet, over: { category?: OrgCategory; withholdingSpecial?: boolean; formDetails?: Partial<FormDetails> }): CaseRecord {
   return {
     id: "c1", caseName: "試験", procedureType: rs.procedureType, currentStatus: rs.residenceStatus, targetStatus: rs.residenceStatus, memo: "",
-    workflowStatus: "preparing", createdAt: "", updatedAt: "", applicant: { ...EMPTY_APPLICANT },
+    workflowStatus: "preparing", createdAt: "", updatedAt: "", // 国籍で足す・絞る書類（結核非発病証明書・二国間取決）が変わらない国籍。特定技能は結核の対象外のため未入力にする
+    applicant: { ...EMPTY_APPLICANT, nationality: rs.id.startsWith("tokuteiginou") ? "" : "Canada" },
     employment: { ...EMPTY_EMPLOYMENT, category: over.category ?? "", withholdingSpecial: over.withholdingSpecial ?? false },
     formDetails: { ...EMPTY_FORM_DETAILS, tokuteiKatsudoType: rs.subtype ?? "", ...over.formDetails },
     requirementStates: {}, customRequirements: [], acceptedDate: "", plannedApplicationDate: "", checkMemo: "", checks: [], documents: [],
