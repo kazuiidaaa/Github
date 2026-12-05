@@ -631,9 +631,9 @@ export const RULE_TEXT_TRANSLATIONS: Record<string, Translated> = {
     "Only for applicants other than doctors and dentists (\"Category 2\" in the guidance). Marked ○ on the checklist only for applicants other than doctors and dentists",
     "의사·치과의사 이외의 경우에만(안내의 '카테고리 2'). 체크시트에서는 의사·치과의사 이외에만 ○",
   ],
-  "医師・歯科医師以外の場合のみ（入管庁の案内の「カテゴリー2」）。薬剤師、保健師、助産師、看護師、准看護師、歯科衛生士、診療放射線技師、理学療法士、作業療法士、視能訓練士、臨床工学技士、義肢装具士のいずれか": [
-    "Only for applicants other than doctors and dentists (\"Category 2\" in the guidance). One of: pharmacist, public health nurse, midwife, nurse, assistant nurse, dental hygienist, radiological technologist, physical therapist, occupational therapist, orthoptist, clinical engineer, prosthetist/orthotist",
-    "의사·치과의사 이외의 경우에만(안내의 '카테고리 2'). 약사, 보건사, 조산사, 간호사, 준간호사, 치과위생사, 진료방사선기사, 물리치료사, 작업치료사, 시능훈련사, 임상공학기사, 의지보조기기사 중 하나",
+  "医師・歯科医師以外の場合のみ（入管庁の案内の「カテゴリー2」）。薬剤師、保健師、助産師、看護師、准看護師、歯科衛生士、診療放射線技師、理学療法士、作業療法士、視能訓練士、臨床工学技士、義肢装具士、歯科技工士、言語聴覚士のいずれか（歯科技工士と言語聴覚士は2026年11月16日施行の省令改正で追加）": [
+    "Only for applicants other than doctors and dentists (\"Category 2\" in the guidance). One of: pharmacist, public health nurse, midwife, nurse, assistant nurse, dental hygienist, radiological technologist, physical therapist, occupational therapist, orthoptist, clinical engineer, prosthetist/orthotist, dental technician, speech-language-hearing therapist (the last two were added by the ministerial ordinance amendment in force from 16 November 2026)",
+    "의사·치과의사 이외의 경우에만(안내의 '카테고리 2'). 약사, 보건사, 조산사, 간호사, 준간호사, 치과위생사, 진료방사선기사, 물리치료사, 작업치료사, 시능훈련사, 임상공학기사, 의지보조기기사, 치과기공사, 언어청각사 중 하나(치과기공사와 언어청각사는 2026년 11월 16일 시행 성령 개정으로 추가)",
   ],
   "チェックシートで○（医師・歯科医師以外）。案内ページには記載なし": [
     "Marked ○ on the checklist (for applicants other than doctors and dentists). Not listed on the guidance page",
