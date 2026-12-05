@@ -33,7 +33,6 @@ import { focusField } from "@/lib/formFocus";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import type { MessageKey } from "@/lib/i18n/messages";
 import { useLabels } from "@/lib/i18n/labels";
-import { scrollBehavior } from "@/lib/motion";
 import { evaluate } from "@/lib/requirements/evaluate";
 import { deleteCase, getDocumentSignedUrl, logAudit, updateCase, useCan, useCase, useStoreLoaded } from "@/lib/store";
 import { PROCEDURE_TYPES, type DocumentRecord } from "@/lib/types";
@@ -145,12 +144,8 @@ export default function CaseDetailPage() {
     setTab(TABS[target].key);
     document.getElementById(`case-tab-${TABS[target].key}`)?.focus();
   }
-  // 案件の読み込み後にタブバーが現れるため、その時点でも位置を合わせる
+  // 案件の読み込み後にタブと入力欄が現れるため、その時点でもフォーカスを合わせる
   const tabBarShown = !!record;
-  useEffect(() => {
-    // 選択中のタブが見える位置へ、タブバーだけを横にスクロールする（動きを減らす設定では即時）
-    document.getElementById(`case-tab-${tab}`)?.scrollIntoView({ inline: "nearest", block: "nearest", behavior: scrollBehavior() });
-  }, [tab, tabBarShown]);
   // 概要の「未入力」から移動するとき、タブの描画後にフォーカスする欄の id
   const pendingFocusId = useRef<string | null>(null);
   function jumpToField(id: string) {
@@ -220,7 +215,7 @@ export default function CaseDetailPage() {
             <StatusTransition procedureType={record.procedureType} current={currentStatusOf(record)} target={record.targetStatus} />
           </p>
         </div>
-        <div className="flex w-full flex-wrap items-center justify-between gap-2 md:w-auto md:shrink-0 md:flex-nowrap md:justify-start">
+        <div className="case-actions flex w-full flex-wrap items-center justify-between gap-2 md:w-auto md:shrink-0 md:flex-nowrap md:justify-start">
           <Link
             href={`/cases/${record.id}/documents`}
             className="mac-button inline-flex min-h-[44px] items-center rounded-full border border-line-strong bg-white px-4 py-2 text-sm font-bold hover:bg-slate-50 active:bg-slate-100 md:whitespace-nowrap"
@@ -265,7 +260,7 @@ export default function CaseDetailPage() {
       <div
         role="tablist"
         aria-label={t("casePage.tabListLabel")}
-        className="relative mb-6 flex gap-1 overflow-x-auto border-b border-slate-200"
+        className="mb-6 flex flex-wrap gap-x-1 border-b border-slate-200"
       >
         {TABS.map((tb, i) => (
           <button
@@ -290,7 +285,7 @@ export default function CaseDetailPage() {
         ))}
       </div>
 
-      <div key={tab} id="case-tabpanel" role="tabpanel" aria-labelledby={`case-tab-${tab}`} className={switched ? "anim-page-enter" : undefined}>
+      <div key={tab} id="case-tabpanel" role="tabpanel" aria-labelledby={`case-tab-${tab}`} className={[tab !== "overview" && "tab-flat", switched && "anim-page-enter"].filter(Boolean).join(" ") || undefined}>
       {tab === "overview" && (() => {
         const level = expiryLevel(daysUntil(a.residenceExpiryDate));
         const banner = level === "urgent" || level === "overdue";

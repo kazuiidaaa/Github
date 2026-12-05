@@ -722,3 +722,69 @@ button:not(:disabled):active {
     max-width: 14rem;
   }
 }
+
+/*
+ * PC 版の案件詳細（概要以外のタブと、右上の操作）：外側の箱を外して見出しと余白で区切り、枠は一覧・表の1段にする。
+ */
+@media (min-width: 48rem) {
+  :root:not(:has(.m-root)) .plain-ui .tab-flat section.mac-card {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    padding: 0;
+  }
+  :root:not(:has(.m-root)) .plain-ui .tab-flat section.mac-card > :not(ul, .mac-notice) {
+    padding-inline: 0;
+  }
+  :root:not(:has(.m-root)) .plain-ui .tab-flat section.mac-card > h2 {
+    padding-top: 0;
+    font-size: var(--text-mac-title3);
+  }
+  /* 確認項目の一覧と、登録書類の行は、1つの面にまとめる */
+  :root:not(:has(.m-root)) .plain-ui .tab-flat section.mac-card > ul {
+    border: 1px solid var(--color-separator);
+    border-radius: var(--radius-mac-group);
+    background: var(--color-grouped-surface);
+  }
+  :root:not(:has(.m-root)) .plain-ui .tab-flat section.mac-card > ul:empty {
+    display: none;
+  }
+
+  /* 右上の操作：ツールバーと同じ高さにそろえ、削除は枠を出さない */
+  :root:not(:has(.m-root)) .plain-ui .case-actions > :is(a, button) {
+    min-height: var(--control-height-mac-large);
+    border-radius: var(--radius-mac-control);
+    padding: 0.25rem 0.75rem;
+    font-size: var(--text-mac-footnote);
+    font-weight: 500;
+  }
+  :root:not(:has(.m-root)) .plain-ui .case-actions > button {
+    border-color: transparent;
+    background-color: transparent;
+  }
+  :root:not(:has(.m-root)) .plain-ui .case-actions > button:hover {
+    background-color: var(--color-sidebar);
+  }
+}
+
+/* PC 版の必要書類の表：列の左右の余白を詰め、英語でも幅 1280 で右端が切れにくくする */
+@media (min-width: 48rem) {
+  :root:not(:has(.m-root)) .plain-ui .tab-flat table :is(th, td) {
+    padding-inline: 0.5rem;
+  }
+}
+
+/* PC 版の必要書類の表：書類名の列が極端に細くならないようにし、その分は提出者の列の折り返しと期限の入力欄の幅で詰める */
+@media (min-width: 48rem) {
+  :root:not(:has(.m-root)) .plain-ui .tab-flat table :is(th, td):first-child {
+    min-width: 12rem;
+  }
+  :root:not(:has(.m-root)) .plain-ui .tab-flat table :is(th, td):nth-child(2) {
+    min-width: 6.25rem;
+    white-space: normal;
+  }
+  :root:not(:has(.m-root)) .plain-ui .tab-flat table td:nth-child(5) input {
+    width: 9rem;
+    padding-inline: 0.5rem;
+  }
+}
