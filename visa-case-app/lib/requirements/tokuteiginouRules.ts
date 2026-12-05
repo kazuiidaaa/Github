@@ -117,6 +117,12 @@ const BILATERAL: Record<"coe" | "change", Record<TokuteiginouGrade, Text>> = {
   },
 };
 
+/** 上の注記と同じ対象国（ISO 3166-1 の2文字）。国籍で絞るのに使う（lib/requirements/nationalityRules.ts）。注記を直したら、ここも直す */
+export const BILATERAL_COUNTRIES: Record<"coe" | "change", Record<Grade, string[]>> = {
+  coe: { 1: ["KH", "VN"], 2: ["KH", "VN"] },
+  change: { 1: ["KH", "TH", "VN"], 2: ["KH", "VN"] },
+};
+
 // ---- 第2表（所属機関に関する必要書類。認定・変更のみ） ----
 const T2_1 = t("第2表の1（一定の実績があり適正な受入れが見込まれる機関）の場合", "Table 2-1 (organizations with a track record expected to accept properly)", "제2표의 1(일정한 실적이 있어 적정한 수용이 예상되는 기관)의 경우");
 const T2_23 = t("第2表の2（法人）・第2表の3（個人事業主）の場合", "Table 2-2 (corporations) and Table 2-3 (sole proprietors)", "제2표의 2(법인)·제2표의 3(개인사업주)의 경우");

@@ -15,7 +15,7 @@ const levelOf = (s: RuleSet, id: string) => s.rules.find((r) => r.id === id)?.le
 function make(procedureType: string, type: "tokuteiJoho" | "tokuteiKenkyu" | ""): CaseRecord {
   return {
     id: "c1", caseName: "試験", procedureType, currentStatus: procedureType === "coe" ? "" : "特定活動", targetStatus: procedureType === "renewal" ? "" : "特定活動", memo: "",
-    workflowStatus: "preparing", createdAt: "", updatedAt: "", applicant: { ...EMPTY_APPLICANT }, employment: { ...EMPTY_EMPLOYMENT },
+    workflowStatus: "preparing", createdAt: "", updatedAt: "", applicant: { ...EMPTY_APPLICANT, nationality: "Canada" /* 結核非発病証明書の対象外の国籍 */ }, employment: { ...EMPTY_EMPLOYMENT },
     formDetails: { ...EMPTY_FORM_DETAILS, tokuteiKatsudoType: type }, requirementStates: {}, customRequirements: [], acceptedDate: "", plannedApplicationDate: "",
     checkMemo: "", checks: [], documents: [],
   } as CaseRecord;

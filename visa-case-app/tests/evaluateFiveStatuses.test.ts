@@ -8,7 +8,7 @@ import { EMPTY_APPLICANT, EMPTY_EMPLOYMENT, type CaseRecord, type OrgCategory } 
 function make(status: string, procedureType: string, category: OrgCategory = ""): CaseRecord {
   return {
     id: "c1", caseName: "試験", procedureType, currentStatus: status, targetStatus: status, memo: "",
-    workflowStatus: "preparing", createdAt: "", updatedAt: "", applicant: { ...EMPTY_APPLICANT },
+    workflowStatus: "preparing", createdAt: "", updatedAt: "", applicant: { ...EMPTY_APPLICANT, nationality: "Canada" /* 結核非発病証明書の対象外の国籍 */ },
     employment: { ...EMPTY_EMPLOYMENT, category }, formDetails: { ...EMPTY_FORM_DETAILS },
     requirementStates: {}, customRequirements: [], acceptedDate: "", plannedApplicationDate: "", checkMemo: "", checks: [], documents: [],
   } as CaseRecord;
