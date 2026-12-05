@@ -140,7 +140,7 @@ export function ChecksPanel({ record }: { record: CaseRecord }) {
         if (items.length === 0 && type !== "manual") return null;
         return (
           <section key={type} className="mac-card rounded-2xl border border-slate-200 bg-white">
-            <h2 className="border-b border-slate-100 px-4 py-3 font-semibold md:px-6">{labels.checkType(type)}</h2>
+            <h2 className="px-4 pt-4 pb-2 font-semibold md:px-6">{labels.checkType(type)}</h2>
             <ul className="divide-y divide-slate-100">
               {items.map((k) => (
                 <CheckRow

@@ -1,5 +1,7 @@
 "use client";
 
+import { readUiLang } from "./i18n/store";
+import { localizeDemoCases, localizeDemoGroups } from "./demoLocalize";
 import type { Session } from "@supabase/supabase-js";
 import { useEffect, useState } from "react";
 import { checkFullName, FULL_NAME_KEY } from "./accountName";
@@ -99,8 +101,8 @@ export async function setNewPassword(next: string): Promise<string | null> {
 function seedDemoCases() {
   if (!isDemo()) return; // デモに切り替えられなかった場合は、通常の保存領域へ書かない
   try {
-    localStorage.setItem(localKey(CASES_KEY), JSON.stringify(buildDemoSeedCases()));
-    localStorage.setItem(localKey(GROUPS_KEY), JSON.stringify(buildDemoSeedGroups()));
+    localStorage.setItem(localKey(CASES_KEY), JSON.stringify(localizeDemoCases(buildDemoSeedCases(), readUiLang())));
+    localStorage.setItem(localKey(GROUPS_KEY), JSON.stringify(localizeDemoGroups(buildDemoSeedGroups(), readUiLang())));
   } catch {
     // 保存できない場合は、案件のない状態で開始する
   }

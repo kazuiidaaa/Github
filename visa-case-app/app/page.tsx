@@ -51,7 +51,7 @@ export default function HomePage() {
   const recent = useMemo(() => applyFilter(cases, DEFAULT_FILTER).slice(0, LIST_SIZE), [cases]);
 
   return (
-    <div>
+    <div className="plain-ui">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold md:text-mac-title1">{t("home.title")}</h1>
         <span className="flex items-center gap-3">

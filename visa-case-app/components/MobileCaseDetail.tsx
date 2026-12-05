@@ -1,5 +1,6 @@
 "use client";
 
+import { useTerm } from "@/lib/i18n/terms";
 import { ExpiryBadge } from "@/components/ExpiryBadge";
 import { CaseEditAction } from "@/components/mobile/CaseEditSheet";
 import { BackLink } from "@/components/mobile/BackLink";
@@ -58,6 +59,7 @@ export function MobileCaseNotFound() {
  */
 export function MobileCaseDetail({ record }: { record: CaseRecord }) {
   const t = useT();
+  const term = useTerm();
   const { lang } = useLang();
   const labels = useLabels();
   const a = record.applicant;
@@ -82,9 +84,9 @@ export function MobileCaseDetail({ record }: { record: CaseRecord }) {
       <LargeTitleHeader title={record.caseName} leading={<BackToCases />} trailing={<CaseEditAction record={record} />} />
 
       <GroupedList header={t("mobileDetail.overview")}>
-        <GroupedRow label={t("mobileDetail.procedure")} value={procedure} />
-        <GroupedRow label={t("mobileDetail.currentStatus")} value={record.currentStatus || empty} />
-        {record.targetStatus && <GroupedRow label={t("mobileDetail.targetStatus")} value={record.targetStatus} />}
+        <GroupedRow label={t("mobileDetail.procedure")} value={term(procedure)} />
+        <GroupedRow label={t("mobileDetail.currentStatus")} value={term(record.currentStatus) || empty} />
+        {record.targetStatus && <GroupedRow label={t("mobileDetail.targetStatus")} value={term(record.targetStatus)} />}
         <GroupedRow label={t("mobileDetail.state")} value={<WorkflowBadge status={record.workflowStatus} />} />
         <GroupedRow
           label={t("casePage.applicantInfo")}

@@ -32,7 +32,7 @@ export function PcToolbar() {
     <div
       role="toolbar"
       aria-label={t("header.toolbarAria")}
-      className="sticky top-0 z-30 hidden min-h-12 flex-wrap items-center gap-x-3 gap-y-2 border-b border-separator bg-window/80 px-4 py-2 backdrop-blur-xl backdrop-saturate-150 print:hidden md:flex lg:px-6"
+      className="sticky top-0 z-30 hidden min-h-12 flex-wrap items-center gap-x-3 gap-y-2 border-b border-separator bg-window px-4 py-2 print:hidden md:flex lg:px-6"
     >
       {canEdit && (
         <Link
