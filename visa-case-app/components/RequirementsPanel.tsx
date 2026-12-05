@@ -480,7 +480,7 @@ export function Row({
         <DueInput
           label={ruleName}
           value={state.dueDate}
-          overdue={item.effective === "required" && isOverdue(state.status, state.dueDate, today)}
+          overdue={(item.effective === "required" || item.effective === "check") && isOverdue(state.status, state.dueDate, today)}
           onChange={(v) => onPatch(rule.id, { dueDate: v || undefined }, "requirement_due_changed")}
         />
       </td>

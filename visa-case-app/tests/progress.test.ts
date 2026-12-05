@@ -1,7 +1,7 @@
 import { EMPTY_FORM_DETAILS } from "../lib/formDetails";
 import { describe, expect, it } from "vitest";
 import { evaluate } from "../lib/requirements/evaluate";
-import { isCollected, isOverdue, progressOf } from "../lib/requirements/progress";
+import { isCollected, isOverdue, progressOf, tracksDue } from "../lib/requirements/progress";
 import { EMPTY_APPLICANT, EMPTY_EMPLOYMENT, type CaseRecord, type CustomRequirement } from "../lib/types";
 
 function make(over: Partial<CaseRecord> = {}): CaseRecord {
@@ -79,5 +79,22 @@ describe("進捗", () => {
     const c = make({ requirementStates: { photo: { status: "not_received", override: "not_required" } } });
     const p = progressOf(evaluate(c), [], "2026-10-02");
     expect(p.missing.map((i) => i.key)).not.toContain("photo");
+  });
+
+  it("期限切れは、要確認の書類と、任意で追加した書類も出す（不要にした書類と分母は変えない）", () => {
+    const c = make({
+      requirementStates: {
+        photo: { status: "requested", dueDate: "2026-09-30" },
+        application_form: { status: "requested", dueDate: "2026-09-30", override: "not_required" },
+      },
+      customRequirements: [custom({ id: "x2", name: "任意資料", isRequired: false, dueDate: "2026-09-30" })],
+    });
+    const ev = evaluate(c);
+    ev.items = ev.items.map((i) => (i.rule.id === "photo" ? { ...i, effective: "check" as const } : i));
+    const p = progressOf(ev, c.customRequirements, "2026-10-02");
+    expect(p.overdue.map((i) => i.key)).toEqual(["photo", "x2"]);
+    expect(p.requiredCount).toBe(ev.items.filter((i) => i.effective === "required").length);
+    expect(tracksDue("check")).toBe(true);
+    expect(tracksDue("not_required")).toBe(false);
   });
 });
