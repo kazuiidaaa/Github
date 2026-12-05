@@ -1889,5 +1889,43 @@
       "ssw_sector_table3"
     ],
     "digest": "cb09dfae9395eba03d3847c3020add85339a140aeba027a143a4c6adc7a82525"
+  },
+  "bunka_katsudo_renewal": {
+    "ruleIds": [
+      "application_form",
+      "photo",
+      "passport_card",
+      "bunka_activity_documents",
+      "bunka_expense_capacity",
+      "agent_identity_document"
+    ],
+    "digest": "f428889cb0dad1cd096a490c7120c58e5a7f4a5647663a39690980807fcb315b"
+  },
+  "bunka_katsudo_change": {
+    "ruleIds": [
+      "application_form",
+      "photo",
+      "passport_card",
+      "bunka_activity_documents",
+      "bunka_achievements",
+      "bunka_expense_capacity",
+      "bunka_expert_career",
+      "agent_identity_document"
+    ],
+    "digest": "2ba4ac76b63b2bde9f4bd84e8228b38f5ca197d460ce66dbc92aaf0b6252cd22"
+  },
+  "bunka_katsudo_coe": {
+    "ruleIds": [
+      "application_form",
+      "photo",
+      "passport_copy",
+      "return_envelope",
+      "bunka_activity_documents",
+      "bunka_achievements",
+      "bunka_expense_capacity",
+      "bunka_expert_career",
+      "agent_identity_document"
+    ],
+    "digest": "6e6a1fc8eeefdbed047d67b646db778b5bd513db332ce05fbc63511d5dcd5e2b"
   }
 }
