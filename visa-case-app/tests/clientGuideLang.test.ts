@@ -215,6 +215,14 @@ describe("規則の書類名の訳", () => {
     expect(JSON.stringify(buildBlocks(doc, "ja"))).not.toContain("untranslated");
   });
 
+  it("英語・韓国語の出力には、仮訳である旨の注記が出る（日本語には出ない）", () => {
+    const doc = make();
+    for (const lang of OTHER_LANGS) {
+      expect(buildBlocks(doc, lang)).toContainEqual({ kind: "note", text: CLIENT_GUIDE_TEXTS[lang].provisionalNote });
+    }
+    expect(buildBlocks(doc, "ja").some((b) => b.kind === "note" && b.text === "")).toBe(false);
+  });
+
   it("訳表の書類名は、現在の規則に実在する（規則の書類名を変えたときの、訳の取り残しを防ぐ）", () => {
     const current = new Set(ruleNames.map((r) => r.name));
     for (const name of Object.keys(REQUIREMENT_NAME_TRANSLATIONS)) expect(current.has(name), name).toBe(true);

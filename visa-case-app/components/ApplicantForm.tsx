@@ -34,7 +34,7 @@ type TextKey = "legalName" | "nationality" | "address" | "residenceCardNumber" |
 
 function Original({ doc }: { doc: DocumentRecord }) {
   const t = useT();
-  const url = useDocumentUrl(doc);
+  const { url, failed } = useDocumentUrl(doc);
   const cardLabel = t("display.docResidenceCard");
   return (
     <>
@@ -45,7 +45,7 @@ function Original({ doc }: { doc: DocumentRecord }) {
       )}
       {!url && (
         <p className="rounded bg-slate-50 p-8 text-center text-sm text-slate-500">
-          {t("caseApplicant.previewUnavailable")}
+          {t(failed ? "caseApplicant.previewFailed" : "caseApplicant.previewUnavailable")}
         </p>
       )}
     </>

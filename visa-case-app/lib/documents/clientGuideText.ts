@@ -40,6 +40,8 @@ export interface ClientGuideTexts {
   /** 訳がない書類名に付ける目印（原文のあとに、全角の括弧で付ける） */
   untranslatedMark: string;
   untranslatedNote: string;
+  /** 訳文が行政書士の確認前（仮訳）であることの注記 */
+  provisionalNote: string;
   cautions: {
     copy: string;
     original: string;
@@ -79,6 +81,7 @@ export const CLIENT_GUIDE_TEXTS: Record<Lang, ClientGuideTexts> = {
     docDescription: "依頼者向けのご案内",
     untranslatedMark: "",
     untranslatedNote: "",
+    provisionalNote: "",
     cautions: {
       copy: "写しで提出",
       original: "原本で提出",
@@ -130,6 +133,8 @@ export const CLIENT_GUIDE_TEXTS: Record<Lang, ClientGuideTexts> = {
     untranslatedMark: "Not translated",
     untranslatedNote:
       "Items marked \"Not translated\" are shown in the Japanese original only. Please ask the person in charge about these items.",
+    provisionalNote:
+      "This English text is a provisional translation that has not yet been checked by the administrative scrivener. If it differs from the Japanese original, the Japanese original prevails.",
     cautions: {
       copy: "Submit a copy",
       original: "Submit the original",
@@ -168,6 +173,8 @@ export const CLIENT_GUIDE_TEXTS: Record<Lang, ClientGuideTexts> = {
     untranslatedMark: "번역 미확인",
     untranslatedNote:
       "'번역 미확인'으로 표시된 항목은 일본어 원문만 기재했습니다. 해당 항목은 담당자에게 문의해 주십시오.",
+    provisionalNote:
+      "이 한국어 문장은 행정서사(行政書士)가 아직 확인하지 않은 임시 번역입니다. 일본어 원문과 다른 경우에는 일본어 원문이 우선합니다.",
     cautions: {
       copy: "사본으로 제출",
       original: "원본으로 제출",
