@@ -221,7 +221,8 @@ export function FormDetailsForm({ record, onGoOverview }: { record: CaseRecord; 
   function persist(f: FormDetails): boolean {
     // 誤りのある内容は保存しない（自動保存でも同じ）
     if (Object.keys(validateFormDetails(f, layout)).length > 0) return false;
-    updateCase(record.id, (c) => ({ ...c, formDetails: f }));
+    // 費用のタブで保存した値を、この画面の古い写しで上書きしない
+    updateCase(record.id, (c) => ({ ...c, formDetails: { ...f, expenses: c.formDetails.expenses, expenseBudget: c.formDetails.expenseBudget } }));
     logAudit(record.id, "form_details_saved");
     setSaved(true);
     return true;

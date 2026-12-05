@@ -1,3 +1,4 @@
+import { normalizeExpenses, type ExpenseItem } from "./caseExpenses";
 import { sanitizePointChecks } from "./hspPoints";
 import { isValidDate } from "./format";
 import { jaT, type T } from "./i18n/jaT";
@@ -226,6 +227,10 @@ export interface FormDetails {
   hspPointSheet: string;
   /** ポイント計算表で選んだチェック欄（「シート:行」。例：「B:20」）。表の項目は lib/hspPointRows.ts */
   hspPointChecks: string[];
+  /** 事務所内の費用の控え（lib/caseExpenses.ts）。公式様式・依頼者向けの出力へは出さない（withoutOfficeOnly） */
+  expenses: ExpenseItem[];
+  /** 案件の事務所経費の予算（円） */
+  expenseBudget: string;
 }
 
 export const EMPTY_FORM_DETAILS: FormDetails = {
@@ -317,6 +322,8 @@ export const EMPTY_FORM_DETAILS: FormDetails = {
   deportationHistory: "",
   deportationCount: "",
   deportationLastDate: "",
+  expenses: [],
+  expenseBudget: "",
 };
 
 export const EDUCATION_LEVELS = [
@@ -354,7 +361,14 @@ export function normalizeFormDetails(raw: unknown): FormDetails {
     renewalTimes: (RENEWAL_TIMES as readonly unknown[]).includes(r.renewalTimes) ? (r.renewalTimes as RenewalTimes) : "",
     sswOrgType: (SSW_ORG_TYPES as readonly unknown[]).includes(r.sswOrgType) ? (r.sswOrgType as SswOrgType) : "",
     sswSector: (SSW_SECTORS as readonly unknown[]).includes(r.sswSector) ? (r.sswSector as SswSector) : "",
+    expenses: normalizeExpenses(r.expenses),
+    expenseBudget: typeof r.expenseBudget === "string" ? r.expenseBudget : "",
   };
+}
+
+/** 事務所内だけの項目（費用・予算）を空にした写し。公式様式の差し込み・生成文書の入力の控えに使う */
+export function withoutOfficeOnly(f: FormDetails): FormDetails {
+  return { ...f, expenses: [], expenseBudget: "" };
 }
 
 export type FormDetailsErrors = Partial<Record<keyof FormDetails, string>>;
