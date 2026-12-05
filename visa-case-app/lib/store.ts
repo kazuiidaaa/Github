@@ -1,9 +1,12 @@
 "use client";
 
+import { readUiLang, subscribeUiLang } from "./i18n/store";
+import type { Lang } from "./documents/lang";
+import { localizeDemoCases, localizeDemoGroups } from "./demoLocalize";
 import { useEffect, useSyncExternalStore } from "react";
 import { sanitizeAuditDetail, type AuditOutcome } from "./auditDetail";
 import { messageOf } from "./errors";
-import { localKey } from "./demo";
+import { isDemo, localKey } from "./demo";
 import { normalizeFormDetails } from "./formDetails";
 import { can, type Action } from "./permissions";
 import { usesSupabase } from "./supabase";
@@ -208,6 +211,22 @@ export function refetch(): Promise<boolean> {
   })();
   return refetching;
 }
+
+/** デモの仮データの文言を、表示言語に合わせる。デモの保存領域だけを書き換え、更新日時は変えない */
+export function relocalizeDemo(lang: Lang) {
+  if (!isDemo()) return;
+  const nextCases = localizeDemoCases(loaded ? cases : readLocal(), lang);
+  const nextGroups = localizeDemoGroups(loaded ? groups : readLocalGroups(), lang);
+  writeLocal(nextCases);
+  writeLocalGroups(nextGroups);
+  if (!loaded) return;
+  cases = nextCases;
+  groups = nextGroups;
+  emit();
+}
+
+// 言語の切替に合わせる（デモ以外では何もしない）
+subscribeUiLang(() => relocalizeDemo(readUiLang()));
 
 /** ログアウト時に、メモリ上の案件データを破棄する */
 export function resetStore() {

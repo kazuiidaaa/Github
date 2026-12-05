@@ -1,5 +1,6 @@
 "use client";
 
+import { useTerm } from "@/lib/i18n/terms";
 import Link from "next/link";
 import { Fragment, useState, type KeyboardEvent, type ReactNode } from "react";
 import { ExpiryBadge } from "@/components/ExpiryBadge";
@@ -16,7 +17,10 @@ import { decideNextAction } from "@/lib/nextAction";
 import { nextRowIndex } from "@/lib/listNav";
 import { PROCEDURE_TYPES, type CaseRecord } from "@/lib/types";
 
-export const procedureLabel = (c: CaseRecord) => PROCEDURE_TYPES.find((p) => p.value === c.procedureType)?.label;
+export function ProcedureLabel({ record: c }: { record: CaseRecord }) {
+  const term = useTerm();
+  return term(PROCEDURE_TYPES.find((p) => p.value === c.procedureType)?.label ?? "");
+}
 
 /**
  * 一覧の「在留資格」表示。手続に合わせて「今 → 申請後」の形で示す（共通部品 StatusTransition。Issue #433）。
@@ -38,7 +42,7 @@ export function ResidenceStatusCell({ record: c }: { record: CaseRecord }) {
 export function StatusBadges({ record: c, metrics: m }: { record: CaseRecord; metrics: CaseMetrics }) {
   const t = useT();
   return (
-    <div className="flex flex-col items-start gap-1">
+    <div className="flex flex-col items-start gap-1 md:gap-0">
       <WorkflowBadge status={c.workflowStatus} />
       {m.missingCount > 0 && <Badge tone="yellow">{t("caseList.missingBadge", { count: m.missingCount })}</Badge>}
       {m.unconfirmed && <Badge tone="gray">{t("caseList.unconfirmedInfo")}</Badge>}
@@ -177,7 +181,7 @@ export function CaseListTable({
                     </span>
                   )}
                 </td>
-                <td className="min-w-0 px-3 py-3 break-words">{procedureLabel(c)}</td>
+                <td className="min-w-0 px-3 py-3 break-words"><ProcedureLabel record={c} /></td>
                 <td className="min-w-0 px-3 py-3 break-words">
                   <ResidenceStatusCell record={c} />
                 </td>

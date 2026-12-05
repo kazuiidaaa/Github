@@ -1,5 +1,6 @@
 "use client";
 
+import { useTerm } from "@/lib/i18n/terms";
 import { useState } from "react";
 import { countActiveFilters, type CaseFilter, type SortKey } from "@/lib/caseMetrics";
 import { SORT_OPTION_KEYS } from "@/lib/i18n/caseList";
@@ -24,6 +25,7 @@ export function CaseFilters({
   onReset: () => void;
 }) {
   const t = useT();
+  const term = useTerm();
   const labels = useLabels();
   // スマートフォン幅では既定で折りたたみ、条件が有効なときは展開して開始する。md 以上は常時展開。
   const [open, setOpen] = useState(() => active || countActiveFilters(filter) > 0);
@@ -40,7 +42,7 @@ export function CaseFilters({
     onReset();
   };
   return (
-    <div className="mb-4 space-y-3">
+    <div className="case-filters mb-4 space-y-3 md:space-y-1">
       <div className="flex flex-wrap gap-3">
         {/* PC 版（md 以上）の検索欄はツールバー（PcToolbar）にある。ここは md 未満のみ */}
         <input
@@ -66,7 +68,7 @@ export function CaseFilters({
           <option value="all">{t("caseList.procedureAll")}</option>
           {PROCEDURE_TYPES.map((p) => (
             <option key={p.value} value={p.value}>
-              {p.label}
+              {term(p.label)}
             </option>
           ))}
         </select>

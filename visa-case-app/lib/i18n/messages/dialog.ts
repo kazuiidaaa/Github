@@ -88,7 +88,7 @@ export const dialog = defineMessages({
     confirm_cancel: "취소",
     confirmDelete_title: "사건 삭제",
     confirmDelete_body: "\"{caseName}\"의 이 사건과 관련 파일을 삭제합니다. 삭제 후에는 복원할 수 없습니다. 계속하시겠습니까?",
-    confirmDelete_item1: "신청인 정보・고용 정보",
+    confirmDelete_item1: "신청인 정보·고용 정보",
     confirmDelete_item2: "필요 서류 기록",
     confirmDelete_item3: "업로드한 서류와 추출 결과",
     confirmDelete_item4: "저장된 파일",

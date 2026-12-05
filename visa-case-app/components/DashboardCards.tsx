@@ -40,11 +40,11 @@ function CardShell({
   const t = useT();
   const { label, description } = useMetricText()(metric.key);
   return (
-    <div className={`${className} ${compact ? "mac-metric-compact" : ""} relative w-36 shrink-0 snap-start md:w-auto`}>
+    <div className={`${className} ${compact ? "mac-metric-compact" : ""} relative w-36 shrink-0 snap-start md:w-auto`} title={description}>
       {children(
         <>
-          <span className="block pr-7 text-xs text-slate-500 md:pr-0">{label}</span>
-          <span className="mt-1 block text-2xl font-semibold">{summary[metric.field]}</span>
+          <span className="mac-metric-label block pr-7 text-xs text-slate-500 md:pr-0">{label}</span>
+          <span className="mac-metric-value mt-1 block text-2xl font-semibold">{summary[metric.field]}</span>
         </>,
       )}
       <button
@@ -58,7 +58,7 @@ function CardShell({
           i
         </span>
       </button>
-      <p id={descId} className={`hidden px-4 pb-4 text-xs leading-relaxed text-slate-500 md:block ${compact ? "md:sr-only" : ""}`}>
+      <p id={descId} className={`hidden px-4 pb-4 text-xs leading-relaxed text-slate-500 md:block md:sr-only`}>
         {description}
       </p>
     </div>
@@ -96,7 +96,7 @@ function MetricRow({
     <div className={className}>
       <div
         ref={rowRef}
-        className={`anim-stagger flex snap-x snap-mandatory gap-3 overflow-x-auto px-1 py-1 md:snap-none md:overflow-visible md:p-0 ${gridClass}`}
+        className={`mac-metric-row anim-stagger flex snap-x snap-mandatory gap-3 overflow-x-auto px-1 py-1 md:snap-none md:overflow-visible md:p-0 ${gridClass}`}
       >
         {metrics.map((m) => renderCard(m, { open: infoKey === m.key, toggle: () => setInfoKey(infoKey === m.key ? null : m.key) }))}
       </div>

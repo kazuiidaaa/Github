@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Fragment, Suspense, useEffect, useMemo, useState, type ReactNode } from "react";
 import { CaseFilters } from "@/components/CaseFilters";
-import { CaseListTable, GroupHeading, procedureLabel, ResidenceStatusCell, StatusBadges } from "@/components/CaseListTable";
+import { CaseListTable, GroupHeading, ProcedureLabel, ResidenceStatusCell, StatusBadges } from "@/components/CaseListTable";
 import { ExpiryBadge } from "@/components/ExpiryBadge";
 import { GroupRelationBadge } from "@/components/GroupRelationBadge";
 import { DashboardCards } from "@/components/DashboardCards";
@@ -94,7 +94,7 @@ function CasesView() {
   const emptyRole = loaded ? undefined : error ? "alert" : "status";
 
   return (
-    <div>
+    <div className="plain-ui">
       <div className="mb-6 flex items-center justify-between">
         <h1 className="text-2xl font-semibold md:text-mac-title2">{t("caseList.pageTitle")}</h1>
         {canEdit && (
@@ -128,7 +128,7 @@ function CasesView() {
                       {c.caseName}
                     </Link>
                     <p className="mt-1 text-slate-600">{c.applicant.legalName || <span className="text-slate-400">{t("caseList.notEntered")}</span>}</p>
-                    <p className="text-xs text-slate-500">{procedureLabel(c)}</p>
+                    <p className="text-xs text-slate-500"><ProcedureLabel record={c} /></p>
                   </div>
                   {canEdit && <UploadBox caseId={c.id} compact onUploaded={() => {}} />}
                 </li>
@@ -229,7 +229,7 @@ function CasesView() {
               <dt className="text-slate-500">{t("caseList.colApplicant")}</dt>
               <dd>{c.applicant.legalName || <span className="text-slate-400">{t("caseList.notEntered")}</span>}</dd>
               <dt className="text-slate-500">{t("caseList.colProcedure")}</dt>
-              <dd>{procedureLabel(c)}</dd>
+              <dd><ProcedureLabel record={c} /></dd>
               <dt className="text-slate-500">{t("caseList.colStatus")}</dt>
               <dd className="min-w-0"><ResidenceStatusCell record={c} /></dd>
               <dt className="text-slate-500">{t("caseList.colExpiry")}</dt>

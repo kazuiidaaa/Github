@@ -1,5 +1,6 @@
 "use client";
 
+import { useTerm } from "@/lib/i18n/terms";
 import { useEffect, useRef, useState } from "react";
 import { AcceptedDateField } from "@/components/AcceptedDateField";
 import { ChoiceGroup } from "@/components/ChoiceGroup";
@@ -23,6 +24,7 @@ const EDIT_BUTTON_ID = "case-info-edit";
 
 export function CaseInfoEditor({ record, canEdit }: { record: CaseRecord; canEdit: boolean }) {
   const t = useT();
+  const term = useTerm();
   const toast = useToast();
   const hints = useStatusHints();
   const [editing, setEditing] = useState(false);
@@ -113,13 +115,13 @@ export function CaseInfoEditor({ record, canEdit }: { record: CaseRecord; canEdi
           <dt className="text-muted">{t("caseInfo.caseName")}</dt>
           <dd className="mb-2 break-words md:mb-0">{record.caseName}</dd>
           <dt className="text-muted">{t("caseInfo.procedureType")}</dt>
-          <dd className="mb-2 md:mb-0">{procedure}</dd>
+          <dd className="mb-2 md:mb-0">{term(procedure ?? "")}</dd>
           <dt className="text-muted">{t("caseInfo.currentStatus")}</dt>
-          <dd className="mb-2 break-words md:mb-0">{record.currentStatus || "-"}</dd>
+          <dd className="mb-2 break-words md:mb-0">{term(record.currentStatus) || "-"}</dd>
           {record.targetStatus && (
             <>
               <dt className="text-muted">{t("caseInfo.targetStatus")}</dt>
-              <dd className="mb-2 break-words md:mb-0">{record.targetStatus}</dd>
+              <dd className="mb-2 break-words md:mb-0">{term(record.targetStatus)}</dd>
             </>
           )}
           <dt className="text-muted">{t("input.acceptedDateField_label")}</dt>
@@ -168,7 +170,7 @@ export function CaseInfoEditor({ record, canEdit }: { record: CaseRecord; canEdi
       <ChoiceGroup
         legend={t("caseNew.procedureLegend")}
         required
-        options={PROCEDURE_OPTIONS}
+        options={PROCEDURE_OPTIONS.map((o) => ({ ...o, label: term(o.label) }))}
         value={procedureType}
         onChange={(v) => setProcedureType(v as ProcedureType)}
         hint={procedureDescriptionText(t, procedureType)}

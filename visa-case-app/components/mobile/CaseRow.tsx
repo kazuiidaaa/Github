@@ -1,5 +1,6 @@
 "use client";
 
+import { useTerm } from "@/lib/i18n/terms";
 import Link from "next/link";
 import { GroupRelationBadge } from "@/components/GroupRelationBadge";
 import { ToneIcon } from "@/components/ui";
@@ -25,6 +26,7 @@ import { PROCEDURE_TYPES } from "@/lib/types";
  */
 export function CaseRow({ row, inGroup = false }: { row: CaseRowData; inGroup?: boolean }) {
   const t = useT();
+  const term = useTerm();
   const { record: c, metrics: m } = row;
   const procedure = PROCEDURE_TYPES.find((p) => p.value === c.procedureType)?.label;
   // 期限が近い・過ぎている案件だけ、残り日数を添える。days が null（未入力）のときは within30 も false
@@ -46,7 +48,7 @@ export function CaseRow({ row, inGroup = false }: { row: CaseRowData; inGroup?: 
         </span>
         <span className="mt-0.5 block break-words text-sm text-slate-600">
           {c.applicant.legalName || t("caseList.notEntered")}
-          {procedure && <span> ・ {procedure}</span>}
+          {procedure && <span> ・ {term(procedure)}</span>}
           {urgent && (
             <span className="whitespace-nowrap font-bold text-danger-text">
               {" ・ "}

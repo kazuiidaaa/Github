@@ -1,5 +1,6 @@
 "use client";
 
+import { useTerm } from "@/lib/i18n/terms";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -33,6 +34,7 @@ export default function NewCasePage() {
   const router = useRouter();
   const toast = useToast();
   const t = useT();
+  const term = useTerm();
   const hints = useStatusHints();
   const canEdit = useCan("edit");
   const groupsAvailable = useGroupsAvailable();
@@ -240,7 +242,7 @@ export default function NewCasePage() {
           <ChoiceGroup
             legend={t("caseNew.procedureLegend")}
             required
-            options={PROCEDURE_OPTIONS}
+            options={PROCEDURE_OPTIONS.map((o) => ({ ...o, label: term(o.label) }))}
             value={procedureType}
             onChange={(v) => setProcedureType(v as ProcedureType)}
             error={errors.procedureType}

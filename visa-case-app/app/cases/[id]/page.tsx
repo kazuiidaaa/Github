@@ -1,8 +1,9 @@
 "use client";
 
+import { useTerm } from "@/lib/i18n/terms";
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AppError, messageOf } from "@/lib/errors";
 import { ConfirmDeleteDialog } from "@/components/ConfirmDeleteDialog";
 import { ConfirmDocumentDeleteDialog } from "@/components/ConfirmDocumentDeleteDialog";
@@ -54,12 +55,6 @@ function parseTab(value: string | null): Tab {
 
 /** 文字のリンクも、押しやすさのため高さ 44px（人の決定。Issue #392。新規登録と同じ） */
 const textLinkClass = "inline-flex min-h-[44px] items-center text-sm text-blue-700 hover:underline active:opacity-70";
-
-/** タブバーの端の見切れ表示（続きがある側を 16px 薄くする）。色だけでなく形（切れ目）で、横に続くことを示す */
-function edgeMask(start: boolean, end: boolean): string | undefined {
-  if (!start && !end) return undefined;
-  return `linear-gradient(to right, ${start ? "transparent, #000 16px" : "#000, #000"}, ${end ? "#000 calc(100% - 16px), transparent" : "#000"})`;
-}
 
 /** アップロードした書類の種別名（表示部品の訳表を共用する） */
 const UPLOADED_DOCUMENT_KEYS = {
@@ -123,6 +118,7 @@ export default function CaseDetailPage() {
   const router = useRouter();
   const toast = useToast();
   const t = useT();
+  const term = useTerm();
   const record = useCase(id);
   const loaded = useStoreLoaded();
   const canEdit = useCan("edit");
@@ -154,32 +150,6 @@ export default function CaseDetailPage() {
   useEffect(() => {
     // 選択中のタブが見える位置へ、タブバーだけを横にスクロールする（動きを減らす設定では即時）
     document.getElementById(`case-tab-${tab}`)?.scrollIntoView({ inline: "nearest", block: "nearest", behavior: scrollBehavior() });
-  }, [tab, tabBarShown]);
-  // 選択中のタブの下線（設計書 3章B-3）。1本の線を transform で隣のタブへ動かす（width は動かさない）。
-  // 連打しても CSS transition が現在の位置から動かし直す。動きを減らす設定では globals.css の指定で即時に移る。
-  const tabListRef = useRef<HTMLDivElement>(null);
-  const [indicator, setIndicator] = useState<{ x: number; w: number; animate: boolean } | null>(null);
-  const [edges, setEdges] = useState({ start: false, end: false });
-  function updateEdges() {
-    const list = tabListRef.current;
-    if (!list) return;
-    const start = list.scrollLeft > 1;
-    const end = list.scrollLeft + list.clientWidth < list.scrollWidth - 1;
-    setEdges((e) => (e.start === start && e.end === end ? e : { start, end }));
-  }
-  useLayoutEffect(() => {
-    const list = tabListRef.current;
-    if (!list || typeof ResizeObserver === "undefined") return;
-    // タブの幅は、言語の切替や件数の表示で変わるため、タブバーと各タブの大きさの変化で測り直す。
-    // ResizeObserver は監視を始めた直後にも1回呼ばれるため、最初の位置もここで決まる（描画の前）
-    const observer = new ResizeObserver(() => {
-      const el = document.getElementById(`case-tab-${tab}`);
-      if (el) setIndicator((prev) => ({ x: el.offsetLeft, w: el.offsetWidth, animate: prev !== null }));
-      updateEdges();
-    });
-    observer.observe(list);
-    for (const child of Array.from(list.children)) observer.observe(child);
-    return () => observer.disconnect();
   }, [tab, tabBarShown]);
   // 概要の「未入力」から移動するとき、タブの描画後にフォーカスする欄の id
   const pendingFocusId = useRef<string | null>(null);
@@ -235,7 +205,7 @@ export default function CaseDetailPage() {
   const procedure = PROCEDURE_TYPES.find((p) => p.value === record.procedureType)?.label;
 
   return (
-    <div>
+    <div className="plain-ui">
       <Link href="/cases" className={textLinkClass}>
         {t("casePage.backToCases")}
       </Link>
@@ -243,7 +213,7 @@ export default function CaseDetailPage() {
         <div className="min-w-0">
           <h1 className="text-2xl font-semibold break-words md:text-mac-title2">{record.caseName}</h1>
           <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-slate-600">
-            {procedure}
+            {term(procedure ?? "")}
             <WorkflowBadge status={record.workflowStatus} />
           </p>
           <p className="mt-1 text-sm">
@@ -293,11 +263,8 @@ export default function CaseDetailPage() {
       )}
 
       <div
-        ref={tabListRef}
         role="tablist"
         aria-label={t("casePage.tabListLabel")}
-        onScroll={updateEdges}
-        style={{ maskImage: edgeMask(edges.start, edges.end), WebkitMaskImage: edgeMask(edges.start, edges.end) }}
         className="relative mb-6 flex gap-1 overflow-x-auto border-b border-slate-200"
       >
         {TABS.map((tb, i) => (
@@ -313,26 +280,14 @@ export default function CaseDetailPage() {
             onKeyDown={(e) => onTabKeyDown(e, i)}
             className={`inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap px-4 py-2 text-sm font-medium active:bg-slate-100 ${
               tab === tb.key ? "text-foreground" : "text-muted hover:text-slate-800"
-            } ${indicator ? "" : tab === tb.key ? "border-b-2 border-accent" : ""}`}
+            } border-b-2 ${tab === tb.key ? "border-accent" : "border-transparent"}`}
           >
             {t(tb.label)}
             {tabIndicators[tb.key] && (
-              <span className="ml-1.5">
-                <Badge tone="yellow" icon={false}>{tabIndicators[tb.key]}</Badge>
-              </span>
+              <span className="ml-1.5 text-xs font-normal text-muted">({tabIndicators[tb.key]})</span>
             )}
           </button>
         ))}
-        {indicator && (
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute bottom-0 left-0 h-0.5 w-px origin-left bg-accent"
-            style={{
-              transform: `translateX(${indicator.x}px) scaleX(${indicator.w})`,
-              transition: indicator.animate ? "transform var(--spring-move-duration) var(--ease-spring-move)" : "none",
-            }}
-          />
-        )}
       </div>
 
       <div key={tab} id="case-tabpanel" role="tabpanel" aria-labelledby={`case-tab-${tab}`} className={switched ? "anim-page-enter" : undefined}>
@@ -348,7 +303,7 @@ export default function CaseDetailPage() {
               { field: "legalName", label: t("casePage.field_legalName"), value: a.legalName },
               { field: "nationality", label: t("casePage.field_nationality"), value: a.nationality },
               { field: "dateOfBirth", label: t("casePage.field_dateOfBirth"), value: a.dateOfBirth ? formatDate(a.dateOfBirth) : "" },
-              { field: "gender", label: t("casePage.field_gender"), value: a.gender },
+              { field: "gender", label: t("casePage.field_gender"), value: term(a.gender) },
             ],
           },
           {
@@ -360,7 +315,7 @@ export default function CaseDetailPage() {
             key: "residence",
             title: t("casePage.inspectorResidence"),
             rows: [
-              { field: "residenceStatus", label: t("casePage.field_residenceStatus"), value: a.residenceStatus },
+              { field: "residenceStatus", label: t("casePage.field_residenceStatus"), value: term(a.residenceStatus) },
               { field: "residenceExpiryDate", label: t("casePage.field_residenceExpiryDate"), value: a.residenceExpiryDate ? <ExpiryBadge date={a.residenceExpiryDate} /> : "" },
               { field: "residenceCardNumber", label: t("casePage.field_residenceCardNumber"), value: a.residenceCardNumber },
               { field: "workRestriction", label: t("casePage.field_workRestriction"), value: a.workRestriction },
@@ -369,7 +324,7 @@ export default function CaseDetailPage() {
         ];
         // 置き場所の幅が十分なとき（@container）は、右にインスペクタ（申請人情報）、左に次の作業と案件情報
         return (
-          <div className="@container space-y-4 md:space-y-6">
+          <div className="overview-flat @container space-y-4 md:space-y-6">
             {banner && <DeadlineBanner date={a.residenceExpiryDate} />}
             {/* 狭いときは、次の作業・申請人情報・案件情報の順に1列。広いときは、左に次の作業と案件情報、右にインスペクタ */}
             <div className="grid gap-4 md:gap-6 @[60rem]:grid-cols-[minmax(0,1fr)_24rem] @[60rem]:grid-rows-[auto_1fr] @[60rem]:items-start">
@@ -438,7 +393,7 @@ export default function CaseDetailPage() {
             <UploadBox caseId={record.id} documentType="photo" currentFileName={photo?.fileName} onUploaded={() => {}} />
           )}
           <section className="mac-card rounded-2xl border border-slate-200 bg-white">
-            <h2 className="border-b border-slate-100 px-4 py-3 font-semibold sm:px-6">{t("casePage.registeredDocuments")}</h2>
+            <h2 className="px-4 pt-4 pb-2 font-semibold sm:px-6">{t("casePage.registeredDocuments")}</h2>
             {record.documents.length === 0 && <p className="px-4 py-6 text-sm text-muted sm:px-6">{t("casePage.noDocuments")}</p>}
             {record.documents.map((d) => (
               <DocumentRow

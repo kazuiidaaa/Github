@@ -1,5 +1,6 @@
 "use client";
 
+import { useTerm } from "@/lib/i18n/terms";
 import { AddressField } from "@/components/AddressField";
 import { ImageZoom } from "@/components/ImageZoom";
 import { useState } from "react";
@@ -53,10 +54,11 @@ function Original({ doc }: { doc: DocumentRecord }) {
 
 export function ApplicantForm({ record, onGoDocuments }: { record: CaseRecord; onGoDocuments: () => void }) {
   const t = useT();
+  const term = useTerm();
   const hints = useStatusHints();
   const genderOptions: ChoiceOption[] = [
-    { value: "男", label: t("caseApplicant.genderMale") },
-    { value: "女", label: t("caseApplicant.genderFemale") },
+    { value: "男", label: term("男") },
+    { value: "女", label: term("女") },
   ];
   const [form, setForm] = useState<Applicant>(() => ({
     ...record.applicant,

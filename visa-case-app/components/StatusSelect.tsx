@@ -1,4 +1,5 @@
 import { ChoiceGroup, type ChoiceOption } from "@/components/ChoiceGroup";
+import { useTerm } from "@/lib/i18n/terms";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { ADVANCED_PROFESSIONAL_GRADE_2, ADVANCED_PROFESSIONAL_GRADES, ADVANCED_PROFESSIONAL_STATUS, baseResidenceStatus, PROCEDURE_TYPES, RESIDENCE_STATUSES } from "@/lib/types";
 
@@ -33,7 +34,7 @@ const ACTIVITY_GROUP = "活動内容に応じた在留資格";
 const IDENTITY_GROUP = "身分や地位に応じた在留資格";
 
 /** 選択肢の見出し・注記の文言。省略時は日本語（既存の呼び出し・テストと同じ）。在留資格名そのものは、訳さない */
-export type ResidenceOptionText = { activity: string; identity: string; legacyGroup: string; legacyLabel: (value: string) => string };
+export type ResidenceOptionText = { activity: string; identity: string; legacyGroup: string; legacyLabel: (value: string) => string; term?: (value: string) => string };
 
 /** 表示言語に合わせた ResidenceOptionText。t は useT() の返り値 */
 export function residenceOptionText(t: ReturnType<typeof useT>): ResidenceOptionText {
@@ -62,7 +63,7 @@ export function residenceStatusOptions(legacy?: string, text?: ResidenceOptionTe
   const legacyGroup = text?.legacyGroup ?? LEGACY_GROUP;
   const statuses = RESIDENCE_STATUSES.map((s) => ({
     value: s,
-    label: s,
+    label: text?.term?.(s) ?? s,
     group: IDENTITY_RESIDENCE_STATUSES.includes(s) ? identityGroup : activityGroup,
     ...(FEATURED_RESIDENCE_STATUSES.includes(s) ? { featured: true, featuredOrder: FEATURED_RESIDENCE_STATUSES.indexOf(s) } : {}),
   }));
@@ -71,9 +72,9 @@ export function residenceStatusOptions(legacy?: string, text?: ResidenceOptionTe
 }
 
 /** 高度専門職の号の選択肢。2号は、許可されるとき（または保存済みのとき）だけ加える */
-export function gradeOptions(withGrade2: boolean): ChoiceOption[] {
+export function gradeOptions(withGrade2: boolean, term: (value: string) => string = (v) => v): ChoiceOption[] {
   const grades: readonly string[] = withGrade2 ? [...ADVANCED_PROFESSIONAL_GRADES, ADVANCED_PROFESSIONAL_GRADE_2] : ADVANCED_PROFESSIONAL_GRADES;
-  return grades.map((g) => ({ value: g, label: g }));
+  return grades.map((g) => ({ value: g, label: term(g) }));
 }
 
 /** 手続種別の選択肢（横並びのボタン）。説明文は、選択後に呼び出し側が ChoiceGroup の hint として出す */
@@ -112,13 +113,14 @@ export function StatusSelect({
   error?: string;
 }) {
   const t = useT();
+  const term = useTerm();
   // 2号が保存済みの案件は、手続を変えても値を失わないよう、選択肢に残す
   const withGrade2 = !!allowGrade2 || value === ADVANCED_PROFESSIONAL_GRADE_2;
   const base = withGrade ? baseResidenceStatus(value) : value;
   // 過去に自由入力で保存した値も、選択肢として残して表示する
   const legacy = base && !(RESIDENCE_STATUSES as readonly string[]).includes(base) ? base : undefined;
   const name = legend ?? t("input.statusSelect_legend");
-  const optionText = residenceOptionText(t);
+  const optionText = { ...residenceOptionText(t), term };
   const main = (
     // id は、外から該当の欄へフォーカスを移すための目印（フォーカスは、中の選択済み・先頭の項目へ入る）
     <div id={id}>
@@ -142,7 +144,7 @@ export function StatusSelect({
       {main}
       <ChoiceGroup
         legend={t("input.statusSelect_gradeLegend")}
-        options={gradeOptions(withGrade2)}
+        options={gradeOptions(withGrade2, term)}
         value={value === ADVANCED_PROFESSIONAL_STATUS ? "" : value}
         onChange={onChange}
         disabled={disabled}
