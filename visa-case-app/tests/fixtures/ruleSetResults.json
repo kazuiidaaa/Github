@@ -1889,5 +1889,98 @@
       "ssw_sector_table3"
     ],
     "digest": "cb09dfae9395eba03d3847c3020add85339a140aeba027a143a4c6adc7a82525"
+  },
+  "ginou_jisshu_coe": {
+    "ruleIds": [
+      "application_form",
+      "photo",
+      "passport_copy",
+      "return_envelope",
+      "ginou_jisshu_plan_certificate"
+    ],
+    "digest": "828e96e12a4364528da21fc8a445e937a3d6bd41dcaaa87b44159a15541477a9"
+  },
+  "ginou_jisshu_change": {
+    "ruleIds": [
+      "application_form",
+      "photo",
+      "passport_card",
+      "ginou_jisshu_plan_certificate",
+      "resident_tax_certificates"
+    ],
+    "digest": "171e00ba67643ac2fa9a696e6c0f2b2b219a3bd7f98faf2053c6beb2ef289617"
+  },
+  "ginou_jisshu_renewal": {
+    "ruleIds": [
+      "application_form",
+      "photo",
+      "passport_card",
+      "resident_tax_certificates",
+      "myanmar_explanation"
+    ],
+    "digest": "c5195a49d5d6fd91c2f96f27e2c066c3264e85d1968a9220b0504572e71b7aee"
+  },
+  "kenshu_coe": {
+    "ruleIds": [
+      "application_form",
+      "photo",
+      "passport_copy",
+      "return_envelope",
+      "invitation_reason",
+      "training_schedule",
+      "trainee_treatment",
+      "abroad_relation",
+      "abroad_organization",
+      "abroad_contents",
+      "return_duty_proof",
+      "applicant_resume",
+      "instructor_resume",
+      "sender_overview",
+      "sender_registration",
+      "host_overview",
+      "host_registration",
+      "host_financials",
+      "broker_overview",
+      "broker_registration",
+      "broker_financials",
+      "particle_dispatch_proof"
+    ],
+    "digest": "5daa48efa1d8df91de70748624a777719c56646fb11ea42b06700e9b0fae227e"
+  },
+  "kenshu_renewal": {
+    "ruleIds": [
+      "application_form",
+      "photo",
+      "passport_card",
+      "training_schedule",
+      "training_report"
+    ],
+    "digest": "69fed5c3dcf70b570c5883ba8ca6e877ad906de77b9d62cd23b9b6aa359cc763"
+  },
+  "koyo_coe": {
+    "ruleIds": [
+      "application_form",
+      "photo",
+      "passport_copy",
+      "return_envelope",
+      "koyo_diplomatic_note"
+    ],
+    "digest": "49d0ba39ddc0023a94488dc781cbebca897be3f2655fb1d4baa514928879c307"
+  },
+  "koyo_change": {
+    "ruleIds": [
+      "application_form",
+      "passport_card",
+      "koyo_diplomatic_note"
+    ],
+    "digest": "7a6f3d41a81be24cdbfddf411f025ea5065c2e0d1511ebfd014ac6d60a491b84"
+  },
+  "koyo_renewal": {
+    "ruleIds": [
+      "application_form",
+      "passport_presentation",
+      "koyo_diplomatic_note"
+    ],
+    "digest": "083d5c8c1a96b54254feea99f23b9925d63723fb7a1caec1e14b4bf146b54983"
   }
 }
