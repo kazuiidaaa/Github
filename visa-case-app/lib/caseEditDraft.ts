@@ -1,4 +1,5 @@
 import { hasAcceptedDateError } from "@/lib/acceptedDate";
+import type { FormDetails } from "@/lib/formDetails";
 import type { MessageKey } from "@/lib/i18n/messages";
 import type { MessageParams } from "@/lib/i18n/translate";
 import { needsTargetStatus, type CaseRecord, type ProcedureType } from "@/lib/types";
@@ -21,6 +22,9 @@ export interface CaseEditDraft {
   /** 受任日（YYYY-MM-DD。未入力は空文字） */
   acceptedDate: string;
   memo: string;
+  /** 特定技能の所属機関の区分と分野（保存先は formDetails） */
+  sswOrgType: FormDetails["sswOrgType"];
+  sswSector: FormDetails["sswSector"];
 }
 
 /** 検証する欄（画面の上からの並び順）。保存時は、この順で最初の誤りの欄へフォーカスを移す */
@@ -39,6 +43,8 @@ export function draftFromRecord(record: CaseRecord): CaseEditDraft {
     targetStatus: record.targetStatus,
     acceptedDate: record.acceptedDate,
     memo: record.memo,
+    sswOrgType: record.formDetails.sswOrgType,
+    sswSector: record.formDetails.sswSector,
   };
 }
 
@@ -53,7 +59,9 @@ export function isDraftDirty(initial: CaseEditDraft, draft: CaseEditDraft): bool
     initial.currentStatus !== draft.currentStatus ||
     effectiveTarget(initial) !== effectiveTarget(draft) ||
     initial.acceptedDate !== draft.acceptedDate ||
-    initial.memo !== draft.memo
+    initial.memo !== draft.memo ||
+    initial.sswOrgType !== draft.sswOrgType ||
+    initial.sswSector !== draft.sswSector
   );
 }
 
@@ -77,6 +85,7 @@ export function applyCaseEdit(c: CaseRecord, draft: CaseEditDraft): CaseRecord {
     targetStatus: needsTargetStatus(draft.procedureType) ? draft.targetStatus.trim() : "",
     acceptedDate: draft.acceptedDate,
     memo: draft.memo,
+    formDetails: { ...c.formDetails, sswOrgType: draft.sswOrgType, sswSector: draft.sswSector },
   };
 }
 

@@ -17,6 +17,7 @@ import { ruleText } from "@/lib/i18n/ruleTexts";
 import { evaluate, type EvaluatedItem, type Result } from "@/lib/requirements/evaluate";
 import { ruleSetComparedAt } from "@/lib/requirements/rules";
 import { isOverdue, progressOf } from "@/lib/requirements/progress";
+import { sswFields } from "@/lib/sswOptions";
 import { logAudit, newId, updateCase } from "@/lib/store";
 import { useAutoSave } from "@/lib/useAutoSave";
 import {
@@ -97,14 +98,17 @@ export function RequirementsPanel({
   record,
   onGoEmployment,
   onGoDocuments,
+  onGoFormDetails,
 }: {
   record: CaseRecord;
   onGoEmployment: () => void;
   onGoDocuments: () => void;
+  onGoFormDetails?: () => void;
 }) {
   const t = useT();
   const { lang } = useLang();
   const ev = evaluate(record);
+  const ssw = sswFields(record, lang, t);
   // 区分（カテゴリー）・取得の事由が未選択のときの案内。両方が未選択の技人国の取得は、1つの文にまとめる（Issue #402）
   const notices = selectionNotices(ev);
   const applicantNotice = applicantTypeNotice(ev) ?? teijushaTypeNotice(ev) ?? eijuuTypeNotice(ev);
@@ -200,6 +204,17 @@ export function RequirementsPanel({
       {ev.needsSubtype && (
         <p className="mac-notice rounded-xl bg-blue-50 p-4 text-sm text-blue-900">
           {t("caseRequirements.needsSubtype")}
+        </p>
+      )}
+
+      {ssw && (
+        <p className="mac-notice rounded-xl bg-blue-50 p-4 text-sm text-blue-900">
+          {t("caseRequirements.sswInputNotice")}
+          {onGoFormDetails && (
+            <button type="button" onClick={onGoFormDetails} className="ml-2 inline-flex min-h-[44px] items-center underline active:opacity-70">
+              {t("caseRequirements.sswInputAction")}
+            </button>
+          )}
         </p>
       )}
 
