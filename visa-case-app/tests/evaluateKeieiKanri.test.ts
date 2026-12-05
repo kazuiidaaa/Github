@@ -179,11 +179,13 @@ function ruleOrder(id: string): number {
 }
 
 describe("経営・管理 更新・変更のカテゴリー別判定", () => {
-  it("更新：カテゴリー3・4で決算文書・登記事項証明書が必要、カテゴリー1は共通とカテゴリー証明のみ", () => {
+  it("更新：カテゴリー3・4で決算文書が必要（登記事項証明書は要確認）、カテゴリー1は共通とカテゴリー証明のみ", () => {
     const c1 = evaluate(make("renewal", "1"));
     expect(ids(c1, "required")).toEqual(["application_form", "photo", "passport_card", "category_proof"]);
     expect(ids(c1, "check")).toEqual([]);
-    expect(ids(evaluate(make("renewal", "4")), "required")).toEqual(expect.arrayContaining(["financial_statements", "registry_certificate"]));
+    expect(ids(evaluate(make("renewal", "4")), "required")).toContain("financial_statements");
+    // 登記事項証明書は「法人において行う場合」だけ。法人か個人事業かが未回答の間は要確認
+    expect(ids(evaluate(make("renewal", "4")), "check")).toContain("registry_certificate");
     expect(ids(evaluate(make("renewal", "2")), "required")).toContain("statutory_report_total");
   });
 

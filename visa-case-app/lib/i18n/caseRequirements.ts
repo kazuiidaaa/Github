@@ -22,7 +22,8 @@ export type ReasonCode =
   | { kind: "causeLevel"; cause: AcquisitionCause; level: RequirementRule["level"] }
   | { kind: "categoryNotRequired"; category: Category }
   | { kind: "conditionNotMet"; note?: string }
-  | { kind: "answered"; answer: "yes" | "no" }
+  /** 当てはまるかの回答による判定。partial は「当てはまる」でもほかの条件が残る（要確認のまま）。from は、未回答のとき回答の代わりにした入力 */
+  | { kind: "answered"; answer: "yes" | "no"; partial?: boolean; from?: "agentName" | "companyName" | "nhiNow" }
   | { kind: "categoryCommon" }
   | { kind: "categoryLevel"; category: Category; level: RequirementRule["level"] }
   | { kind: "applicantTypeNotRequired"; type: MedicalApplicantType }
@@ -133,8 +134,10 @@ export function reasonText(t: T, code: ReasonCode, noteText: (note: string) => s
       return code.note
         ? t("caseRequirements.reasonConditionNotMetNote", { note: noteText(code.note) })
         : t("caseRequirements.reasonConditionNotMet");
-    case "answered":
-      return t(code.answer === "yes" ? "caseRequirements.reasonAnsweredYes" : "caseRequirements.reasonAnsweredNo");
+    case "answered": {
+      const text = t(code.answer === "no" ? "caseRequirements.reasonAnsweredNo" : code.partial ? "caseRequirements.reasonAnsweredPartial" : "caseRequirements.reasonAnsweredYes");
+      return code.from ? `${text}（${t(`caseRequirements.answerFrom_${code.from}`)}）` : text;
+    }
     case "categoryCommon":
       return t("caseRequirements.reasonCategoryCommon");
     case "categoryLevel":
