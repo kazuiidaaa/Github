@@ -43,6 +43,9 @@ describe("手続共通の書類（Issue #291）", () => {
       for (const common of procedureCommonRules(set.procedureType as CommonProcedure)) {
         const found = set.rules.find((r) => r.id === common.id);
         if (set.id === "ryugaku_coe" && common.id === "passport_copy") continue;
+        // 公用の変更・更新は、原文に写真の項目が無い。更新の提示は旅券だけ（照合表 trainee-official-2026-12-05.md）
+        if (["koyo_change", "koyo_renewal"].includes(set.id) && common.id === "photo") continue;
+        if (set.id === "koyo_renewal" && common.id === "passport_card") continue;
         expect(found, `${set.id}:${common.id}`).toEqual(common);
       }
     }

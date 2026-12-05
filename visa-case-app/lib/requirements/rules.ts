@@ -5464,6 +5464,144 @@ export const TOKUTEIGINOU_RULE_SETS: RuleSet[] = ([1, 2, 0] as TokuteiginouGrade
   (["renewal", "change", "coe"] as const).map((procedure) => tokuteiginouRuleSet(procedure, grade, procedureCommonRules(procedure))),
 );
 
+// 技能実習・研修・公用の認定・変更・更新（Issue #504・#442）。原文は docs/official/ の ginoujisshu_2026-10-24.txt・kenshu_2026-10-24.txt・koyo_2026-10-18.txt。
+// 照合表は docs/official/reconciliation/trainee-official-2026-12-05.md（推奨・未判断）。研修のページの URL は控えに無いため、出典の欄は空にする（推測しない）。英語・韓国語は仮訳。
+const SET514_CHECKED_AT = "2026-12-05";
+const set514Source = (status: string, page: string): RuleSource => ({
+  title: `在留資格「${status}」（出入国在留管理庁）`,
+  url: `${ACQUISITION_STATUS_PAGE_BASE}${page}`,
+  kind: "page",
+  comparedAt: SET514_CHECKED_AT,
+});
+export const GINOU_JISSHU_COE: RuleSet = {
+  id: "ginou_jisshu_coe",
+  title: "技能実習 在留資格認定証明書交付申請",
+  procedureType: "coe",
+  residenceStatus: "技能実習",
+  checkedAt: "2026-12-05",
+  sources: [set514Source("技能実習", "technicalinterntraining.html")],
+  rules: [
+    ...procedureCommonRules("coe"),
+    { id: "return_envelope", name: "返信用封筒（定形封筒に宛先を明記し、簡易書留用の切手を貼付したもの）", party: "organization", categories: ALL, level: "required", note: "申請結果（認定証明書等）の返送に使用する" },
+    { id: "ginou_jisshu_plan_certificate", name: "技能実習計画認定通知書及び認定の申請書の写し", party: "organization", categories: ALL, level: "required", note: "1通。技能実習法第8条第1項の認定（変更の認定があったときは変更後のもの）を受けた技能実習計画に係るもの。申請する在留資格の技能実習の区分（1号〜3号、企業単独型・団体監理型）に対応する計画のもの" },
+  ],
+};
+
+export const GINOU_JISSHU_CHANGE: RuleSet = {
+  id: "ginou_jisshu_change",
+  title: "技能実習 在留資格変更許可申請（1号→2号・2号→3号）",
+  procedureType: "change",
+  residenceStatus: "技能実習",
+  checkedAt: "2026-12-05",
+  sources: [set514Source("技能実習", "technicalinterntraining.html")],
+  rules: [
+    ...procedureCommonRules("change"),
+    { id: "ginou_jisshu_plan_certificate", name: "技能実習計画認定通知書及び認定の申請書の写し", party: "organization", categories: ALL, level: "required", note: "1通。技能実習法第8条第1項の認定（変更の認定があったときは変更後のもの）を受けた技能実習計画に係るもの。申請する在留資格の技能実習の区分（1号〜3号、企業単独型・団体監理型）に対応する計画のもの" },
+    { id: "resident_tax_certificates", name: "住民税の課税（又は非課税）証明書及び納税証明書", party: "applicant", categories: ALL, level: "required", note: "各1通。1年間の総所得及び納税状況が記載されたもの。両方が記載されている証明書であれば、いずれか一方でよい（1月1日現在の住所地の市区町村から発行される）。発行されない場合は、最寄りの地方出入国在留管理官署に問い合わせる" },
+  ],
+};
+
+export const GINOU_JISSHU_RENEWAL: RuleSet = {
+  id: "ginou_jisshu_renewal",
+  title: "技能実習 在留期間更新許可申請",
+  procedureType: "renewal",
+  residenceStatus: "技能実習",
+  checkedAt: "2026-12-05",
+  sources: [set514Source("技能実習", "technicalinterntraining.html")],
+  rules: [
+    ...procedureCommonRules("renewal"),
+    { id: "resident_tax_certificates", name: "住民税の課税（又は非課税）証明書及び納税証明書", party: "applicant", categories: ALL, level: "required", note: "各1通。1年間の総所得及び納税状況が記載されたもの。両方が記載されている証明書であれば、いずれか一方でよい（1月1日現在の住所地の市区町村から発行される）。発行されない場合は、最寄りの地方出入国在留管理官署に問い合わせる" },
+    { id: "myanmar_explanation", name: "説明書（第3号技能実習の一時帰国を行わなかった場合の参考様式）", party: "applicant", categories: ALL, level: "check", note: "ミャンマーにおける情勢不安を理由に、第3号技能実習における一時帰国を行わなかった技能実習生のみ", verify: true },
+  ],
+};
+
+export const KENSHU_COE: RuleSet = {
+  id: "kenshu_coe",
+  title: "研修 在留資格認定証明書交付申請",
+  procedureType: "coe",
+  residenceStatus: "研修",
+  checkedAt: "2026-12-05",
+  sources: [],
+  rules: [
+    ...procedureCommonRules("coe"),
+    { id: "return_envelope", name: "返信用封筒（定形封筒に宛先を明記し、簡易書留用の切手を貼付したもの）", party: "organization", categories: ALL, level: "required", note: "申請結果（認定証明書等）の返送に使用する" },
+    { id: "invitation_reason", name: "招へい理由書", party: "organization", categories: ALL, level: "required", note: "1通。修得する技能等、招へいの経緯、研修の必要性等を記載する（書式自由）" },
+    { id: "training_schedule", name: "研修実施予定表", party: "organization", categories: ALL, level: "required", note: "1通" },
+    { id: "trainee_treatment", name: "研修生処遇概要書", party: "organization", categories: ALL, level: "required", note: "1通" },
+    { id: "abroad_relation", name: "本邦外で実施した研修と本邦の研修との関係を立証する資料", party: "organization", categories: ALL, level: "check", note: "1通。本邦外で研修（入国予定日前6か月以内に1か月以上、かつ160時間以上の非実務研修）を実施した場合のみ" },
+    { id: "abroad_organization", name: "本邦外で事前に研修を実施した機関の概要を明らかにする資料", party: "organization", categories: ALL, level: "check", note: "1通。本邦外で研修（入国予定日前6か月以内に1か月以上、かつ160時間以上の非実務研修）を実施した場合のみ" },
+    { id: "abroad_contents", name: "本邦外で実施した研修の内容を明らかにする資料", party: "organization", categories: ALL, level: "check", note: "1通。本邦外で研修（入国予定日前6か月以内に1か月以上、かつ160時間以上の非実務研修）を実施した場合のみ" },
+    { id: "return_duty_proof", name: "研修生派遣状又は復職予定証明書", party: "organization", categories: ALL, level: "required", note: "いずれか1通。本国の所属機関が作成した、帰国後に修得した技能等を要する業務に従事することを証する文書（書式自由）", verify: true },
+    { id: "applicant_resume", name: "履歴書（職務経歴を含む）", party: "applicant", categories: ALL, level: "required", note: "1通" },
+    { id: "instructor_resume", name: "研修指導員履歴書（職務経歴を含む）", party: "organization", categories: ALL, level: "required", note: "1通。研修指導員は、受入れ機関の常勤の職員で、修得しようとする技能等について5年以上の経験を有する者" },
+    { id: "sender_overview", name: "準備機関概要書", party: "organization", categories: ALL, level: "required", note: "1通" },
+    { id: "sender_registration", name: "送出し機関（準備機関）の案内書又は登記・登録を証する公的な資料", party: "organization", categories: ALL, level: "required", note: "1通。最新の内容（登記事項）が反映されたもの" },
+    { id: "host_overview", name: "受入れ機関概要書", party: "organization", categories: ALL, level: "required", note: "1通" },
+    { id: "host_registration", name: "受入れ機関の登記事項証明書（履歴全部事項証明書）又は概要が分かるパンフレット等", party: "organization", categories: ALL, level: "required", note: "1通" },
+    { id: "host_financials", name: "受入れ機関の損益計算書、貸借対照表等", party: "organization", categories: ALL, level: "required", note: "適宜", verify: true },
+    { id: "broker_overview", name: "あっせん機関概要書", party: "organization", categories: ALL, level: "check", note: "1通。あっせん機関がある場合のみ" },
+    { id: "broker_registration", name: "あっせん機関の登記事項証明書（履歴全部事項証明書）又は概要が分かるパンフレット等", party: "organization", categories: ALL, level: "check", note: "1通。あっせん機関がある場合のみ" },
+    { id: "broker_financials", name: "あっせん機関の損益計算書、貸借対照表等", party: "organization", categories: ALL, level: "check", note: "適宜。あっせん機関がある場合のみ" },
+    { id: "particle_dispatch_proof", name: "所属機関の業務の一環として派遣されるものであることを証する文書", party: "applicant", categories: ALL, level: "check", note: "1通。診療用粒子線照射装置臨床修練外国医師等に関する申請の場合のみ" },
+  ],
+};
+
+export const KENSHU_RENEWAL: RuleSet = {
+  id: "kenshu_renewal",
+  title: "研修 在留期間更新許可申請",
+  procedureType: "renewal",
+  residenceStatus: "研修",
+  checkedAt: "2026-12-05",
+  sources: [],
+  rules: [
+    ...procedureCommonRules("renewal"),
+    { id: "training_schedule", name: "研修実施予定表", party: "organization", categories: ALL, level: "required", note: "1通。在留資格認定証明書交付申請の際に提出したものの写し。計画の変更がある場合は、内容を朱書する" },
+    { id: "training_report", name: "研修・生活状況等報告書", party: "organization", categories: ALL, level: "required", note: "1通" },
+  ],
+};
+
+export const KOYO_COE: RuleSet = {
+  id: "koyo_coe",
+  title: "公用 在留資格認定証明書交付申請",
+  procedureType: "coe",
+  residenceStatus: "公用",
+  checkedAt: "2026-12-05",
+  sources: [set514Source("公用", "official.html")],
+  rules: [
+    ...procedureCommonRules("coe"),
+    { id: "return_envelope", name: "返信用封筒（定形封筒に宛先を明記し、簡易書留用の切手を貼付したもの）", party: "organization", categories: ALL, level: "required", note: "申請結果（認定証明書等）の返送に使用する" },
+    { id: "koyo_diplomatic_note", name: "口上書その他外国政府又は国際機関が発行した身分及び用務を証する文書", party: "applicant", categories: ALL, level: "required", note: "1通" },
+  ],
+};
+
+// 公用の変更・更新の原文には写真の項目が無い。更新の提示は旅券だけ（在留カードの記載が無い）。
+export const KOYO_CHANGE: RuleSet = {
+  id: "koyo_change",
+  title: "公用 在留資格変更許可申請",
+  procedureType: "change",
+  residenceStatus: "公用",
+  checkedAt: "2026-12-05",
+  sources: [set514Source("公用", "official.html")],
+  rules: [
+    ...procedureCommonRules("change").filter((r) => r.id !== "photo"),
+    { id: "koyo_diplomatic_note", name: "口上書その他外国政府又は国際機関が発行した身分及び用務を証する文書", party: "applicant", categories: ALL, level: "required", note: "1通" },
+  ],
+};
+
+export const KOYO_RENEWAL: RuleSet = {
+  id: "koyo_renewal",
+  title: "公用 在留期間更新許可申請",
+  procedureType: "renewal",
+  residenceStatus: "公用",
+  checkedAt: "2026-12-05",
+  sources: [set514Source("公用", "official.html")],
+  rules: [
+    ...procedureCommonRules("renewal").filter((r) => r.id === "application_form"),
+    { id: "passport_presentation", name: "旅券（提示）", party: "applicant", categories: ALL, level: "required" },
+    { id: "koyo_diplomatic_note", name: "口上書その他外国政府又は国際機関が発行した身分及び用務を証する文書", party: "applicant", categories: ALL, level: "required", note: "1通" },
+  ],
+};
+
 export const RULE_SETS: RuleSet[] = [
   GIJINKOKU_RENEWAL,
   GIJINKOKU_CHANGE,
@@ -5574,6 +5712,14 @@ export const RULE_SETS: RuleSet[] = [
   EIJUSHA_HAIGUSHA_COE,
   // 特定技能（1号・2号・号の指定なし）
   ...TOKUTEIGINOU_RULE_SETS,
+  GINOU_JISSHU_COE,
+  GINOU_JISSHU_CHANGE,
+  GINOU_JISSHU_RENEWAL,
+  KENSHU_COE,
+  KENSHU_RENEWAL,
+  KOYO_COE,
+  KOYO_CHANGE,
+  KOYO_RENEWAL,
   // 特定活動（特定研究等活動。Issue #299）
   TOKUTEI_KENKYU_RENEWAL,
   TOKUTEI_KENKYU_CHANGE,
