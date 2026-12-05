@@ -157,8 +157,18 @@ function hspEvidenceItems(c: CaseRecord, ruleSet: RuleSet): EvaluatedItem[] {
   });
 }
 
+/** 当てはまるかの回答がある書類は、check を必要・不要に確定する（行政書士の判断の上書きが優先） */
+function applyAnswer(c: CaseRecord, item: EvaluatedItem): EvaluatedItem {
+  const answer = item.rule.ask && c.formDetails.conditions[item.rule.ask];
+  if (!answer || item.result !== "check") return item;
+  const result = answer === "yes" ? "required" : "not_required";
+  const reasonCode: ReasonCode = { kind: "answered", answer };
+  return { ...item, result, effective: item.state.override ?? result, reason: reasonText(jaT, reasonCode), reasonCode };
+}
+
 /** 規則の1件を、判定結果に足す。疎明資料の親は、番号ごとの項目が出ているとき、入力済みの状態がなければ隠す（重複するため） */
-function pushItem(items: EvaluatedItem[], c: CaseRecord, ruleSet: RuleSet, item: EvaluatedItem): void {
+function pushItem(items: EvaluatedItem[], c: CaseRecord, ruleSet: RuleSet, evaluated: EvaluatedItem): void {
+  const item = applyAnswer(c, evaluated);
   const evidence = item.rule.id === "hsp_point_evidence" ? hspEvidenceItems(c, ruleSet) : [];
   const { state } = item;
   // 親に入力済みの状態（受領・期限・判断・メモ）があれば残す

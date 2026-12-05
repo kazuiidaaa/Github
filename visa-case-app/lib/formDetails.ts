@@ -95,6 +95,10 @@ export type EijuuType = (typeof EIJUU_TYPES)[number];
 export const RENEWAL_TIMES = ["first", "second"] as const;
 export type RenewalTimes = (typeof RENEWAL_TIMES)[number];
 
+/** 書類の要否を分ける質問。規則の ask がこの値を指す */
+export const CONDITION_KEYS = ["myanmar", "abroadTraining", "broker", "particleBeam"] as const;
+export type ConditionKey = (typeof CONDITION_KEYS)[number];
+
 export interface FormDetails {
   // 申請人等作成用1
   /** 出生地（変更・認定・取得の各様式にあり、更新様式にはない） */
@@ -154,6 +158,8 @@ export interface FormDetails {
   dispatchPeriod: string;
   /** 特定活動の種別。"" は未選択（この項目がない既存の案件も ""） */
   tokuteiKatsudoType: "" | TokuteiKatsudoType;
+  /** 書類の要否を分ける質問（当てはまるか）への回答。未回答の質問はキーを持たない */
+  conditions: Partial<Record<ConditionKey, "yes" | "no">>;
   /** 在留資格「医療」の申請人の区分。"" は未選択（この項目がない既存の案件も ""） */
   medicalApplicantType: "" | MedicalApplicantType;
   /** 在留資格「日本人の配偶者等」の申請人の身分。"" は未選択（この項目がない既存の案件も ""） */
@@ -274,6 +280,7 @@ export const EMPTY_FORM_DETAILS: FormDetails = {
   dispatchAnnualSales: "",
   dispatchPeriod: "",
   tokuteiKatsudoType: "",
+  conditions: {},
   medicalApplicantType: "",
   applicantIdentity: "",
   teijushaType: "",
@@ -332,6 +339,12 @@ export function normalizeFormDetails(raw: unknown): FormDetails {
     relatives: Array.isArray(r.relatives) ? r.relatives : [],
     workHistory: Array.isArray(r.workHistory) ? r.workHistory : [],
     hspPointChecks: sanitizePointChecks(r.hspPointChecks),
+    conditions: Object.fromEntries(
+      CONDITION_KEYS.flatMap((k) => {
+        const v = r.conditions?.[k];
+        return v === "yes" || v === "no" ? [[k, v]] : [];
+      }),
+    ),
     tokuteiKatsudoType: (TOKUTEI_KATSUDO_TYPES as readonly unknown[]).includes(r.tokuteiKatsudoType) ? (r.tokuteiKatsudoType as TokuteiKatsudoType) : "",
     medicalApplicantType: (MEDICAL_APPLICANT_TYPES as readonly unknown[]).includes(r.medicalApplicantType) ? (r.medicalApplicantType as MedicalApplicantType) : "",
     applicantIdentity: (APPLICANT_IDENTITIES as readonly unknown[]).includes(r.applicantIdentity) ? (r.applicantIdentity as ApplicantIdentity) : "",
