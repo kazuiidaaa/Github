@@ -331,18 +331,18 @@ const EMPLOYMENT_NOTE: Record<Exclude<SswEmployment, "">, Text> = {
 
 function sectorRules(group: "apply" | "renewal", grade: TokuteiginouGrade, sector: SswSector): RequirementRule[] {
   const grades: Grade[] = (grade === 0 ? [1, 2] : [grade]).filter((g): g is Grade => g === 1 || SSW_GRADE2_SECTORS.includes(sector));
-  const found = new Map<string, { employment: SswEmployment; texts: readonly number[]; required: boolean; grades: Grade[] }>();
+  const found = new Map<string, { employment: SswEmployment; texts: readonly number[]; section: readonly number[]; required: boolean; grades: Grade[] }>();
   for (const g of grades) {
-    for (const [employment, texts, mark] of SSW_SECTOR_ROWS[`${group}${g}.${sector}`] ?? []) {
+    for (const [employment, texts, mark, section = []] of SSW_SECTOR_ROWS[`${group}${g}.${sector}`] ?? []) {
       const id = `ssw_t3_${sector}_${texts.join("_")}`;
       const row = found.get(id);
       if (row) row.grades.push(g);
-      else found.set(id, { employment, texts, required: mark === 1, grades: [g] });
+      else found.set(id, { employment, texts, section, required: mark === 1, grades: [g] });
     }
   }
   const farm = sector === "agriculture" || sector === "fishery";
   return [...found].map(([id, row]) => {
-    const headings = row.texts.slice(0, -1).map((i) => SSW_SECTOR_TEXTS[i]);
+    const headings = [...row.section, ...row.texts.slice(0, -1)].map((i) => SSW_SECTOR_TEXTS[i]);
     const only = grade === 0 && row.grades.length === 1 ? ONLY[row.grades[0]] : undefined;
     // 場合分け・雇用形態・号で要否が変わる書類は、原本が○でも「確認」にする
     const required = row.required && !farm && !only && headings.length === 0 && row.employment === "";
