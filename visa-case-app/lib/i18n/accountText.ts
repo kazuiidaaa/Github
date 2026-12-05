@@ -19,6 +19,7 @@ export const AUDIT_KEYS: Record<string, MessageKey> = {
   applicant_reopened: "account.audit_applicant_reopened",
   employment_saved: "account.audit_employment_saved",
   form_details_saved: "account.audit_form_details_saved",
+  expenses_saved: "account.audit_expenses_saved",
   requirement_submitted: "account.audit_requirement_submitted",
   requirement_status_changed: "account.audit_requirement_status_changed",
   requirement_due_changed: "account.audit_requirement_due_changed",

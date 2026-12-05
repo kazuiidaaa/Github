@@ -13,6 +13,7 @@ import { CaseGroupSection } from "@/components/CaseGroupSection";
 import { CaseInfoEditor } from "@/components/CaseInfoEditor";
 import { ChecksPanel } from "@/components/ChecksPanel";
 import { EmploymentForm } from "@/components/EmploymentForm";
+import { ExpensesPanel } from "@/components/ExpensesPanel";
 import { FormDetailsForm } from "@/components/FormDetailsForm";
 import { RequirementsPanel } from "@/components/RequirementsPanel";
 import { LoadingNotice } from "@/components/LoadingNotice";
@@ -37,7 +38,7 @@ import { evaluate } from "@/lib/requirements/evaluate";
 import { deleteCase, getDocumentSignedUrl, logAudit, updateCase, useCan, useCase, useStoreLoaded } from "@/lib/store";
 import { PROCEDURE_TYPES, type DocumentRecord } from "@/lib/types";
 
-type Tab = "overview" | "documents" | "applicant" | "employment" | "formDetails" | "requirements" | "checks";
+type Tab = "overview" | "documents" | "applicant" | "employment" | "formDetails" | "requirements" | "checks" | "expenses";
 const TABS = [
   { key: "overview", label: "casePage.tab_overview" },
   { key: "documents", label: "casePage.tab_documents" },
@@ -46,6 +47,7 @@ const TABS = [
   { key: "formDetails", label: "casePage.tab_formDetails" },
   { key: "requirements", label: "casePage.tab_requirements" },
   { key: "checks", label: "casePage.tab_checks" },
+  { key: "expenses", label: "casePage.tab_expenses" },
 ] as const satisfies readonly { key: Tab; label: MessageKey }[];
 const TAB_KEYS = TABS.map((tb) => tb.key);
 function parseTab(value: string | null): Tab {
@@ -417,6 +419,8 @@ export default function CaseDetailPage() {
         {tab === "requirements" && <RequirementsPanel record={record} onGoFormDetails={() => setTab("formDetails")} onGoEmployment={() => setTab("employment")} onGoDocuments={() => setTab("documents")} />}
 
         {tab === "checks" && <ChecksPanel record={record} />}
+
+        {tab === "expenses" && <ExpensesPanel record={record} />}
       </fieldset>
       </div>
     </div>

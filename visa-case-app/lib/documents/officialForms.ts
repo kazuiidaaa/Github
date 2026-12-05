@@ -1,4 +1,5 @@
 import { FORM_STATUSES, changeFormPlan, coeFormPlan, isStatusInFormScope, renewalFormPlan, type CoeFormCode } from "../hspForm";
+import { withoutOfficeOnly } from "../formDetails";
 import type { CaseRecord, ProcedureType } from "../types";
 import type { OfficialFormContent } from "./types";
 
@@ -213,6 +214,6 @@ export const HSP_POINT_FORM: OfficialFormContent["form"] = {
 /** 案件の現在の内容から、差し込みの入力値の写しを作る（値はすべて複製し、案件への参照は持たない） */
 export function officialFormInputOf(c: CaseRecord): OfficialFormContent["input"] {
   return JSON.parse(
-    JSON.stringify({ applicant: c.applicant, employment: c.employment, formDetails: c.formDetails, currentStatus: c.currentStatus, targetStatus: c.targetStatus }),
+    JSON.stringify({ applicant: c.applicant, employment: c.employment, formDetails: withoutOfficeOnly(c.formDetails), currentStatus: c.currentStatus, targetStatus: c.targetStatus }),
   ) as OfficialFormContent["input"];
 }
