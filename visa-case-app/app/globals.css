@@ -773,3 +773,18 @@ button:not(:disabled):active {
     padding-inline: 0.5rem;
   }
 }
+
+/* PC 版の必要書類の表：書類名の列が極端に細くならないようにし、その分は提出者の列の折り返しと期限の入力欄の幅で詰める */
+@media (min-width: 48rem) {
+  :root:not(:has(.m-root)) .plain-ui .tab-flat table :is(th, td):first-child {
+    min-width: 12rem;
+  }
+  :root:not(:has(.m-root)) .plain-ui .tab-flat table :is(th, td):nth-child(2) {
+    min-width: 6.25rem;
+    white-space: normal;
+  }
+  :root:not(:has(.m-root)) .plain-ui .tab-flat table td:nth-child(5) input {
+    width: 9rem;
+    padding-inline: 0.5rem;
+  }
+}
