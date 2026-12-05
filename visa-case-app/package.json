@@ -33,5 +33,13 @@
     "tailwindcss": "^4",
     "typescript": "5.9.3",
     "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "@bundled-es-modules/glob": {
+      "glob": "^14.0.6"
+    },
+    "@typescript-eslint/typescript-estree": {
+      "minimatch": "^11.0.10"
+    }
   }
 }
