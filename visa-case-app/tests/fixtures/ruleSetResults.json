@@ -2618,5 +2618,127 @@
       "agent_identity_document"
     ],
     "digest": "6e6a1fc8eeefdbed047d67b646db778b5bd513db332ce05fbc63511d5dcd5e2b"
+  },
+  "kazokutaizai_renewal": {
+    "ruleIds": [
+      "application_form",
+      "photo",
+      "passport_card",
+      "family_relationship_proof",
+      "supporter_card_or_passport_copy",
+      "supporter_income_proof"
+    ],
+    "digest": "d053e6a358a47e393f204ba34bfcbc83e0e83d141fd41cce1b787812dd34311c"
+  },
+  "kazokutaizai_change": {
+    "ruleIds": [
+      "application_form",
+      "photo",
+      "passport_card",
+      "family_relationship_proof",
+      "supporter_card_or_passport_copy",
+      "supporter_income_proof"
+    ],
+    "digest": "383bfd546c1a9d4ee9a473e3229d46face5708e1a8075eb8c271037dca6a6fbd"
+  },
+  "kazokutaizai_coe": {
+    "ruleIds": [
+      "application_form",
+      "photo",
+      "passport_copy",
+      "return_envelope",
+      "family_relationship_proof",
+      "supporter_card_or_passport_copy",
+      "supporter_income_proof"
+    ],
+    "digest": "b7c196e5b6fcd4e0d07a89d365749be2b88c50961dd7dc665e704631b5a6bacf"
+  },
+  "tanki_taizai_renewal": {
+    "ruleIds": [
+      "application_form",
+      "passport_presentation",
+      "tanki_continuation_reason",
+      "tanki_activity_explanation",
+      "tanki_expenses_departure"
+    ],
+    "digest": "4635b9eb5dd07b2e4b9005f4d968333f727d9201eff92e101d180565872bf068"
+  },
+  "tanki_taizai_change": {
+    "ruleIds": [
+      "application_form",
+      "passport_card",
+      "tanki_reason_statement",
+      "tanki_departure_transport",
+      "tanki_onward_passport",
+      "tanki_stay_expenses"
+    ],
+    "digest": "e7fd2be33847baf6c9ff3a7d39e8d4369984a4c7a57c28b4255f66fc8c15a154"
+  },
+  "kogyo_renewal": {
+    "ruleIds": [
+      "application_form",
+      "photo",
+      "passport_card",
+      "kogyo_activity_period",
+      "kogyo_contract",
+      "kogyo_income_tax"
+    ],
+    "digest": "a484be63e340ca8188d4a6766b83ab945ea04a5a33038f9b6b39122d8e0a5780"
+  },
+  "kogyo_change": {
+    "ruleIds": [
+      "application_form",
+      "photo",
+      "passport_card",
+      "kogyo_career",
+      "kogyo_venue",
+      "kogyo_contract",
+      "kogyo_terms",
+      "kogyo_contract_agency_overview",
+      "kogyo_contract_agency_staff",
+      "kogyo_contract_agency_statement",
+      "kogyo_contract_agency_payment",
+      "kogyo_operator_overview",
+      "kogyo_operator_staff",
+      "kogyo_operator_statement",
+      "kogyo_organization_overview",
+      "kogyo_organization_staff",
+      "kogyo_organization_statement",
+      "kogyo_organization_payment",
+      "kogyo_inviter_overview",
+      "kogyo_inviter_registry_staff",
+      "kogyo_subcontract",
+      "kogyo_achievements",
+      "kogyo_entertainment_terms"
+    ],
+    "digest": "8bd894fd58f1e5eb5f3f66fc7a601423add39834f55e9c069f399a93a22ed388"
+  },
+  "kogyo_coe": {
+    "ruleIds": [
+      "application_form",
+      "photo",
+      "passport_copy",
+      "kogyo_career",
+      "kogyo_venue",
+      "kogyo_contract",
+      "kogyo_terms",
+      "kogyo_contract_agency_overview",
+      "kogyo_contract_agency_staff",
+      "kogyo_contract_agency_statement",
+      "kogyo_contract_agency_payment",
+      "kogyo_operator_overview",
+      "kogyo_operator_staff",
+      "kogyo_operator_statement",
+      "kogyo_organization_overview",
+      "kogyo_organization_staff",
+      "kogyo_organization_statement",
+      "kogyo_organization_payment",
+      "kogyo_inviter_overview",
+      "kogyo_inviter_registry_staff",
+      "kogyo_subcontract",
+      "kogyo_achievements",
+      "kogyo_entertainment_terms"
+    ],
+    "digest": "f49797999d94b6505ac613bed9a443b1c7dea1631bc4cfe55b610c2062cc1a54"
   }
 }

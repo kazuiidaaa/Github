@@ -46,6 +46,9 @@ describe("手続共通の書類（Issue #291）", () => {
         // 公用の変更・更新は、原文に写真の項目が無い。更新の提示は旅券だけ（照合表 trainee-official-2026-12-05.md）
         if (["koyo_change", "koyo_renewal"].includes(set.id) && common.id === "photo") continue;
         if (set.id === "koyo_renewal" && common.id === "passport_card") continue;
+        // 短期滞在の変更・更新は写真が不要（施行規則第20条第3項第3号・第21条第3項第2号）。更新の案内の提示は旅券だけ
+        if (["tanki_taizai_change", "tanki_taizai_renewal"].includes(set.id) && common.id === "photo") continue;
+        if (set.id === "tanki_taizai_renewal" && common.id === "passport_card") continue;
         expect(found, `${set.id}:${common.id}`).toEqual(common);
       }
     }

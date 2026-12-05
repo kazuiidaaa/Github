@@ -5642,6 +5642,115 @@ export const KOYO_RENEWAL: RuleSet = {
   ],
 };
 
+// ===== 家族滞在・短期滞在・興行の認定・変更・更新 =====
+// 家族滞在は案内ページ（kazokutaizai_2026-10-18.txt）と施行規則の別表第三・第三の七、短期滞在は案内ページ（tanki-taizai_2026-10-18.txt）と別表第三、
+// 興行は別表第三・第三の七（版は 356M50000010054_20261116_508M60000010052）による。チェックシートは照合していない。照合表は docs/official/reconciliation/coe-change-renewal-kazoku-tanki-kogyo-2026-12-06.md
+const THREE_STATUS_COMPARED_AT = "2026-12-06";
+const THREE_PROCEDURE_TITLES: Record<CommonProcedure, string> = {
+  coe: "在留資格認定証明書交付申請",
+  change: "在留資格変更許可申請",
+  renewal: "在留期間更新許可申請",
+};
+const IMMIGRATION_REGULATION_SOURCE: RuleSource = {
+  title: "出入国管理及び難民認定法施行規則（第6条の2・第20条・第21条、別表第三・第三の七。e-Gov法令検索）",
+  url: "https://laws.e-gov.go.jp/law/356M50000010054",
+  kind: "page",
+  comparedAt: THREE_STATUS_COMPARED_AT,
+};
+const threeStatusSet = (idPrefix: string, residenceStatus: string, procedure: CommonProcedure, sources: RuleSource[], rules: RequirementRule[]): RuleSet => ({
+  id: `${idPrefix}_${procedure}`,
+  title: `${residenceStatus} ${THREE_PROCEDURE_TITLES[procedure]}（一部のみ整備）`,
+  procedureType: procedure,
+  residenceStatus,
+  checkedAt: THREE_STATUS_COMPARED_AT,
+  sources,
+  rules,
+});
+const statusDoc = (id: string, name: string, rest: Partial<RequirementRule> = {}): RequirementRule => ({ id, name, party: "applicant", categories: ALL, level: "required", ...rest });
+
+const KAZOKU_PROCEDURE_INCOME_NOTE = KAZOKU_INCOME_NOTE.replace("（チェックシート No.8 は○）", "");
+const kazokuProcedureSet = (procedure: CommonProcedure): RuleSet =>
+  threeStatusSet(
+    "kazokutaizai",
+    "家族滞在",
+    procedure,
+    [
+      { title: "在留資格「家族滞在」（出入国在留管理庁）", url: "https://www.moj.go.jp/isa/applications/status/dependent.html", kind: "page", comparedAt: ACQUISITION_PAGE_COMPARED_AT },
+      IMMIGRATION_REGULATION_SOURCE,
+    ],
+    [
+      ...procedureCommonRules(procedure),
+      ...(procedure === "coe" ? [statusDoc("return_envelope", "返信用封筒（簡易書留用切手を貼付）")] : []),
+      statusDoc("family_relationship_proof", KAZOKU_RELATIONSHIP_NAME, { note: "次のいずれか。(1)戸籍謄本 1通 (2)婚姻届受理証明書 1通 (3)結婚証明書（写し）1通 (4)出生証明書（写し）1通 (5)(1)〜(4)に準ずる文書（適宜）" }),
+      statusDoc("supporter_card_or_passport_copy", KAZOKU_SUPPORTER_CARD_NAME, { note: "1通" }),
+      statusDoc("supporter_income_proof", KAZOKU_INCOME_NAME, { note: KAZOKU_PROCEDURE_INCOME_NOTE }),
+    ],
+  );
+
+// 短期滞在：認定証明書の対象外。変更は写真が不要（施行規則第20条第3項第3号）。更新の案内の提示は旅券だけ
+const TANKI_LAW_ONLY_NOTE = "施行規則の別表第三にあるが、案内ページの提出書類には無い。提出するかは行政書士が確認する";
+// 案内ページは URL が控えに無いため出典に URL を入れない（推測で書かない。acquisition-tanki-taizai の R-7 と同じ）
+const TANKI_SOURCE: RuleSource = { ...IMMIGRATION_REGULATION_SOURCE, title: "出入国管理及び難民認定法施行規則（e-Gov法令検索）。提出書類は入管庁の短期滞在の案内の控え（URL 未確認）による" };
+const TANKI_TAIZAI_RULES: Record<"change" | "renewal", RequirementRule[]> = {
+  change: [
+    statusDoc("application_form", COMMON_APPLICATION_FORM_NAMES.change),
+    statusDoc("passport_card", "パスポート及び在留カード（提示）"),
+    statusDoc("tanki_reason_statement", "「短期滞在」への変更を必要とする理由書（書式自由）", { note: "1通" }),
+    statusDoc("tanki_departure_transport", "出国するために必要な交通手段を確保していることを明らかにする資料（航空券等）", { level: "check", note: "適宜。提示" }),
+    statusDoc("tanki_onward_passport", "本邦以外の国に入国することができる有効な旅券", { level: "check", note: TANKI_LAW_ONLY_NOTE, verify: true }),
+    statusDoc("tanki_stay_expenses", "在留中の一切の経費の支弁能力を明らかにする資料", { level: "check", note: TANKI_LAW_ONLY_NOTE, verify: true }),
+  ],
+  renewal: [
+    statusDoc("application_form", COMMON_APPLICATION_FORM_NAMES.renewal),
+    statusDoc("passport_presentation", "旅券（提示）"),
+    statusDoc("tanki_continuation_reason", "「短期滞在」の在留資格に係る活動を引き続き必要とする理由を明らかにする資料", {
+      note: "1通。更新は、原則として、人道上の真にやむをえない事情又はこれに相当する特別な事情がある場合に認められる。病気治療が理由なら診断書",
+    }),
+    statusDoc("tanki_activity_explanation", "日本に入国してから現在までの活動を説明する資料（書式自由）", { note: "具体的に記載する" }),
+    statusDoc("tanki_expenses_departure", "滞在中の経費を支弁できることを証する資料及び出国のための手段又は経費を支弁できることを証する資料", { note: "1通。例：預金残高証明書、帰国用航空券" }),
+  ],
+};
+const tankiProcedureSet = (procedure: "change" | "renewal"): RuleSet =>
+  threeStatusSet("tanki_taizai", "短期滞在", procedure, [TANKI_SOURCE], TANKI_TAIZAI_RULES[procedure]);
+
+// 興行：認定・変更は別表第三の5区分。区分を選ぶ入力が無いため、区分の書類はすべて要確認にし、当てはまる区分を注記に書く。更新は別表第三の七
+const KOGYO_G1 = "演劇等（演劇、演芸、歌謡、舞踊又は演奏）の興行で、第2号・第3号に当たらない場合（別表第三 興行の第1号）";
+const KOGYO_G2 = "基準省令の興行の項の下欄第1号イに当たる場合（別表第三 興行の第2号）";
+const KOGYO_G3 = "基準省令の興行の項の下欄第1号ロ(1)〜(5)のいずれかに当たる場合（別表第三 興行の第3号）";
+const KOGYO_G4 = "演劇等の興行以外の興行（スポーツなど）の場合（別表第三 興行の第4号）";
+const KOGYO_G5 = "興行以外の芸能活動の場合（別表第三 興行の第5号）";
+const kogyoDoc = (id: string, name: string, ...cases: string[]): RequirementRule => statusDoc(id, name, { level: "check", note: cases.join("／") });
+const KOGYO_NEW_RULES: RequirementRule[] = [
+  kogyoDoc("kogyo_career", "経歴書及び活動に係る経歴を証する文書", KOGYO_G1, KOGYO_G2, KOGYO_G3, KOGYO_G4),
+  kogyoDoc("kogyo_venue", "興行を行う施設の概要を明らかにする資料", KOGYO_G1, KOGYO_G2, KOGYO_G3, KOGYO_G4),
+  kogyoDoc("kogyo_contract", "興行に係る契約書の写し", KOGYO_G1, KOGYO_G2, KOGYO_G3),
+  kogyoDoc("kogyo_terms", "活動の内容、期間、地位及び報酬を証する文書", KOGYO_G1, KOGYO_G2, KOGYO_G3, KOGYO_G4),
+  kogyoDoc("kogyo_contract_agency_overview", "興行契約機関の概要を明らかにする資料（登記事項証明書、損益計算書の写し等）", KOGYO_G1),
+  kogyoDoc("kogyo_contract_agency_staff", "興行契約機関の経営者及び常勤の職員の名簿", `${KOGYO_G1}のうち、興行契約に基づく場合`),
+  kogyoDoc("kogyo_contract_agency_statement", "興行契約機関の経営者及び常勤の職員が基準省令の欠格事由に該当しないことを申し立てる書面", `${KOGYO_G1}のうち、興行契約に基づく場合`),
+  kogyoDoc("kogyo_contract_agency_payment", "興行契約機関が過去3年間の興行契約の報酬を全額支払っていることを証する文書", `${KOGYO_G1}のうち、興行契約に基づく場合`),
+  kogyoDoc("kogyo_operator_overview", "運営機関の概要を明らかにする資料（登記事項証明書、損益計算書の写し等）", `${KOGYO_G1}。基準省令の興行の項の下欄第1号ハ(3)の施設の運営機関`),
+  kogyoDoc("kogyo_operator_staff", "運営機関の経営者及び施設の業務に従事する常勤の職員の名簿", `${KOGYO_G1}。基準省令の興行の項の下欄第1号ハ(3)の施設の運営機関`),
+  kogyoDoc("kogyo_operator_statement", "運営機関の経営者及び常勤の職員が基準省令の欠格事由に該当しないことを申し立てる書面", `${KOGYO_G1}。基準省令の興行の項の下欄第1号ハ(3)の施設の運営機関`),
+  kogyoDoc("kogyo_organization_overview", "基準省令の第1号イの機関の概要を明らかにする資料（登記事項証明書、損益計算書の写し等）", KOGYO_G2),
+  kogyoDoc("kogyo_organization_staff", "基準省令の第1号イの機関の経営者及び常勤の職員の名簿", KOGYO_G2),
+  kogyoDoc("kogyo_organization_statement", "基準省令の第1号イの機関の経営者及び常勤の職員が欠格事由に該当しないことを申し立てる書面", KOGYO_G2),
+  kogyoDoc("kogyo_organization_payment", "基準省令の第1号イの機関が過去3年間の契約の報酬を全額支払っていることを証する文書", KOGYO_G2),
+  kogyoDoc("kogyo_inviter_overview", "招へい機関の概要を明らかにする資料（登記事項証明書、損益計算書の写し等）", KOGYO_G3),
+  kogyoDoc("kogyo_inviter_registry_staff", "招へい機関の登記事項証明書、損益計算書の写し及び従業員名簿", KOGYO_G4),
+  kogyoDoc("kogyo_subcontract", "請負契約書の写し", `${KOGYO_G4}で、招へい機関が興行を請け負っているとき`),
+  kogyoDoc("kogyo_achievements", "芸能活動上の業績を証する資料", KOGYO_G5),
+  kogyoDoc("kogyo_entertainment_terms", "活動の内容、期間及び報酬を証する文書", KOGYO_G5),
+];
+const KOGYO_RENEWAL_RULES: RequirementRule[] = [
+  statusDoc("kogyo_activity_period", "活動の内容及び期間を証する文書"),
+  statusDoc("kogyo_contract", "興行に係る契約書の写し"),
+  statusDoc("kogyo_income_tax", "収入及び納税額に関する証明書"),
+];
+const kogyoProcedureSet = (procedure: CommonProcedure): RuleSet =>
+  threeStatusSet("kogyo", "興行", procedure, [IMMIGRATION_REGULATION_SOURCE], [...procedureCommonRules(procedure), ...(procedure === "renewal" ? KOGYO_RENEWAL_RULES : KOGYO_NEW_RULES)]);
+// ===== ここまで（家族滞在・短期滞在・興行） =====
+
 export const RULE_SETS: RuleSet[] = [
   GIJINKOKU_RENEWAL,
   GIJINKOKU_CHANGE,
@@ -5761,6 +5870,10 @@ export const RULE_SETS: RuleSet[] = [
   KOYO_COE,
   KOYO_CHANGE,
   KOYO_RENEWAL,
+  // 家族滞在・短期滞在・興行の認定・変更・更新
+  ...(["renewal", "change", "coe"] as const).map(kazokuProcedureSet),
+  ...(["renewal", "change"] as const).map(tankiProcedureSet),
+  ...(["renewal", "change", "coe"] as const).map(kogyoProcedureSet),
   // 文化活動の認定・変更・更新（データは bunkaKatsudoRules.ts）
   ...(["renewal", "change", "coe"] as const).map((procedure) => bunkaKatsudoRuleSet(procedure, procedureCommonRules(procedure))),
   // 特定活動（特定研究等活動。Issue #299）

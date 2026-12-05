@@ -1,9 +1,9 @@
 # 必要書類の選択肢（「いずれか」）の分類
 
-規則 2284 件（規則集合 130）のうち、書類名か注記に「いずれか」を含む **247 件** を、docs/official の原文で1件ずつ分類した一覧です（2026-12-06）。
+規則 2284 件（規則集合 130）のうち、書類名か注記に「いずれか」を含む **263 件** を、docs/official の原文で1件ずつ分類した一覧です（2026-12-06）。
 画面の選択肢のデータは `lib/requirements/choices.json`（規則集合 id と規則 id で引く。規則の本文 `rules.ts` は変えない）。
 
-- 原文で必要数と選択肢を確かめられた: **234 / 247 件**
+- 原文で必要数と選択肢を確かめられた: **250 / 263 件**
 - 確かめられなかった: **13 件**（画面は「必要な数は原文で未確認」と出す。理由は表のメモ）
 - 原文が「両方の記載がある証明書であれば、いずれか一方でかまいません」の住民税の証明書は、1つを選ぶ形にせず「原則は両方」とした
 - 「選択ではない」は、「いずれか」が条件の言い回しで、選ぶものが無い行（画面に選択欄を出さない）
@@ -11,14 +11,14 @@
 
 ## 内訳
 
-- 書類を選ぶ・1つ（ラジオ）: 110件
-- 該当する場合を選ぶ・1つ（ラジオ）: 71件
+- 書類を選ぶ・1つ（ラジオ）: 113件
+- 該当する場合を選ぶ・1つ（ラジオ）: 74件
 - 書類を選ぶ・原則両方・1通に両方の記載があれば一方（チェック）: 43件
-- 選択ではない（条件のみ）・—: 10件
+- 選択ではない（条件のみ）・—: 20件
 - 書類を選ぶ・必要な数は原文で未確認（チェック）: 9件
 - 該当する場合を選ぶ・必要な数は原文で未確認（チェック）: 4件
 
-## 一覧（247 件）
+## 一覧（263 件）
 
 | 規則集合 | 規則 | 分類 | 必要数 | 選択肢 | 原文 | 原文確認 | メモ |
 |---|---|---|---|---|---|---|---|
@@ -299,3 +299,19 @@
 | keiei_kanri_change | business_scale_documents | 書類を選ぶ | 必要な数は原文で未確認（チェック） | 4 | docs/official/businessmanager_2026-10-18.txt:114 | 済 | 原文は(1)〜(3)を並べるだけで「いずれか」「すべて」等の数の言葉が無い |
 | keiei_kanri_acquisition | business_scale_documents | 書類を選ぶ | 必要な数は原文で未確認（チェック） | 4 | docs/official/businessmanager_2026-10-18.txt:114 | 済 | 原文は(1)〜(3)を並べるだけで「いずれか」「すべて」等の数の言葉が無い |
 | keiei_kanri_renewal | public_dues_documents | 書類を選ぶ | 該当するものすべて（チェック） | 9 | docs/official/businessmanager_2026-10-18.txt:302 | 済 |  |
+| kazokutaizai_coe | family_relationship_proof | 書類を選ぶ | 1つ（ラジオ） | 5 | docs/official/kazokutaizai_2026-10-18.txt | 済 |  |
+| kazokutaizai_coe | supporter_income_proof | 該当する場合を選ぶ | 1つ（ラジオ） | 2 | docs/official/kazokutaizai_2026-10-18.txt | 済 | 取得と同じ場合分け。 |
+| kazokutaizai_change | family_relationship_proof | 書類を選ぶ | 1つ（ラジオ） | 5 | docs/official/kazokutaizai_2026-10-18.txt | 済 |  |
+| kazokutaizai_change | supporter_income_proof | 該当する場合を選ぶ | 1つ（ラジオ） | 2 | docs/official/kazokutaizai_2026-10-18.txt | 済 | 取得と同じ場合分け。 |
+| kazokutaizai_renewal | family_relationship_proof | 書類を選ぶ | 1つ（ラジオ） | 5 | docs/official/kazokutaizai_2026-10-18.txt | 済 |  |
+| kazokutaizai_renewal | supporter_income_proof | 該当する場合を選ぶ | 1つ（ラジオ） | 2 | docs/official/kazokutaizai_2026-10-18.txt | 済 | 取得と同じ場合分け。 |
+| kogyo_coe | kogyo_career | 選択ではない（条件のみ） | — | 0 | e-Gov 入管法施行規則 別表第三 興行 | 済 | いずれかは基準省令の区分（第1号ロ(1)〜(5)）の条件。 |
+| kogyo_coe | kogyo_venue | 選択ではない（条件のみ） | — | 0 | e-Gov 入管法施行規則 別表第三 興行 | 済 | いずれかは基準省令の区分（第1号ロ(1)〜(5)）の条件。 |
+| kogyo_coe | kogyo_contract | 選択ではない（条件のみ） | — | 0 | e-Gov 入管法施行規則 別表第三 興行 | 済 | いずれかは基準省令の区分（第1号ロ(1)〜(5)）の条件。 |
+| kogyo_coe | kogyo_terms | 選択ではない（条件のみ） | — | 0 | e-Gov 入管法施行規則 別表第三 興行 | 済 | いずれかは基準省令の区分（第1号ロ(1)〜(5)）の条件。 |
+| kogyo_coe | kogyo_inviter_overview | 選択ではない（条件のみ） | — | 0 | e-Gov 入管法施行規則 別表第三 興行 | 済 | いずれかは基準省令の区分（第1号ロ(1)〜(5)）の条件。 |
+| kogyo_change | kogyo_career | 選択ではない（条件のみ） | — | 0 | e-Gov 入管法施行規則 別表第三 興行 | 済 | いずれかは基準省令の区分（第1号ロ(1)〜(5)）の条件。 |
+| kogyo_change | kogyo_venue | 選択ではない（条件のみ） | — | 0 | e-Gov 入管法施行規則 別表第三 興行 | 済 | いずれかは基準省令の区分（第1号ロ(1)〜(5)）の条件。 |
+| kogyo_change | kogyo_contract | 選択ではない（条件のみ） | — | 0 | e-Gov 入管法施行規則 別表第三 興行 | 済 | いずれかは基準省令の区分（第1号ロ(1)〜(5)）の条件。 |
+| kogyo_change | kogyo_terms | 選択ではない（条件のみ） | — | 0 | e-Gov 入管法施行規則 別表第三 興行 | 済 | いずれかは基準省令の区分（第1号ロ(1)〜(5)）の条件。 |
+| kogyo_change | kogyo_inviter_overview | 選択ではない（条件のみ） | — | 0 | e-Gov 入管法施行規則 別表第三 興行 | 済 | いずれかは基準省令の区分（第1号ロ(1)〜(5)）の条件。 |
