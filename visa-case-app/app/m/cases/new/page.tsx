@@ -15,7 +15,8 @@ import { StatusTransition } from "@/components/StatusTransition";
 import { useToast } from "@/components/Toast";
 import { ToneIcon } from "@/components/ui";
 import { firstErrorKey, focusField } from "@/lib/formFocus";
-import { useT } from "@/lib/i18n/LanguageProvider";
+import { useLang, useT } from "@/lib/i18n/LanguageProvider";
+import { useTerm } from "@/lib/i18n/terms";
 import { procedureDescriptionText, targetStatusLegend } from "@/lib/i18n/caseNew";
 import { buildNewCaseRecord, NEW_CASE_ERROR_ORDER, newCaseNames, validateNewCase, type NewCaseErrorKey } from "@/lib/newCaseSubmit";
 import { createGroup, logAudit, newId, saveCase, useCan, useGroupsAvailable } from "@/lib/store";
@@ -41,6 +42,8 @@ export default function MobileNewCasePage() {
   const router = useRouter();
   const toast = useToast();
   const t = useT();
+  const term = useTerm();
+  const { lang } = useLang();
   const canEdit = useCan("edit");
   const groupsAvailable = useGroupsAvailable();
   const [bulk, setBulk] = useState(false);
@@ -61,18 +64,18 @@ export default function MobileNewCasePage() {
   const targetLegend = targetStatusLegend(t, procedureType);
   const description = procedureDescriptionText(t, procedureType);
 
-  const optionText = residenceOptionText(t);
+  const optionText = { ...residenceOptionText(t), term };
   const statusOptions = (value: string): ChoiceOption[] => {
     const base = baseResidenceStatus(value);
     const legacy = base && !(RESIDENCE_STATUSES as readonly string[]).includes(base) ? base : undefined;
     return residenceStatusOptions(legacy, optionText);
   };
-  const procedureOptions: PickerOption[] = PROCEDURE_OPTIONS.map((o) => ({ value: o.value, label: o.label }));
+  const procedureOptions: PickerOption[] = PROCEDURE_OPTIONS.map((o) => ({ value: o.value, label: term(o.label) }));
 
   // 高度専門職は、号（イ・ロ・ハ。変更では2号も）を続けて選ぶ。号なしの値（高度専門職）へも戻せる
   function gradeRow(id: string, value: string, onChange: (v: string) => void, withGrade2: boolean) {
     if (baseResidenceStatus(value) !== ADVANCED_PROFESSIONAL_STATUS) return null;
-    const opts = [...gradeOptions(withGrade2 || value === ADVANCED_PROFESSIONAL_GRADE_2), { value: ADVANCED_PROFESSIONAL_STATUS, label: t("mobileNew.gradeNone") }];
+    const opts = [...gradeOptions(withGrade2 || value === ADVANCED_PROFESSIONAL_GRADE_2, term), { value: ADVANCED_PROFESSIONAL_STATUS, label: t("mobileNew.gradeNone") }];
     return (
       <SelectRow
         id={id}
@@ -82,6 +85,8 @@ export default function MobileNewCasePage() {
         value={value}
         onChange={(v) => onChange(v || ADVANCED_PROFESSIONAL_STATUS)}
         placeholder={t("mobileNew.gradeNone")}
+        // 訳を併記すると長くなるため、日本語以外では折り返して全文を見せる
+        wrapValue={lang !== "ja"}
       />
     );
   }

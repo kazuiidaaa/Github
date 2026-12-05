@@ -10,6 +10,7 @@ import { logAudit, newId, updateCase, uploadDocumentFile } from "@/lib/store";
 import { PHOTO_GUIDANCE, replaceDocumentOfType } from "@/lib/documentKinds";
 import { useLang, useT } from "@/lib/i18n/LanguageProvider";
 import type { MessageKey } from "@/lib/i18n/messages";
+import { localizeError } from "@/lib/i18n/errorText";
 import { photoAspectWarning } from "@/lib/photoAspect";
 import type { DocumentRecord } from "@/lib/types";
 
@@ -50,7 +51,8 @@ export function UploadBox({
   const t = useT();
   const { lang } = useLang();
   const input = useRef<HTMLInputElement>(null);
-  const [error, setError] = useState("");
+  // 日本語の原文で持ち、表示のたびに現在の言語へ引き直す。upload は保存の失敗（text は理由）
+  const [error, setError] = useState<{ text: string; upload?: boolean } | null>(null);
   const [dragging, setDragging] = useState(false);
   const [uploading, setUploading] = useState<File | null>(null);
   const [failed, setFailed] = useState<File | null>(null);
@@ -62,7 +64,7 @@ export function UploadBox({
   const accept = isPhoto ? ".jpg,.jpeg,.png" : ".jpg,.jpeg,.png,.pdf";
 
   async function upload(file: File) {
-    setError("");
+    setError(null);
     setFailed(null);
     setNotice("");
     setUploading(file);
@@ -95,7 +97,7 @@ export function UploadBox({
       onUploaded(hasDocument);
     } catch (e) {
       logAudit(caseId, "document_upload_failed", undefined, "failure");
-      setError(t("display.uploadFailed", { reason: messageOf(e) }));
+      setError({ text: messageOf(e), upload: true });
       toast.error(t("display.uploadFailedToast", { label }));
       setFailed(file);
     } finally {
@@ -108,10 +110,10 @@ export function UploadBox({
     const problem = validateDocumentFile(file, documentType);
     if (problem) {
       setFailed(null);
-      setError(problem);
+      setError({ text: problem });
       return;
     }
-    setError("");
+    setError(null);
     if (hasDocument) setReplacing(file);
     else void upload(file);
   }
@@ -122,7 +124,7 @@ export function UploadBox({
         <>
           <h2 className="mb-1 font-semibold">{t(hasDocument ? "display.uploadReplaceTitle" : "display.uploadNewTitle", { label })}</h2>
           <p className="mb-4 text-xs text-muted">
-            {isPhoto ? PHOTO_GUIDANCE : t("display.uploadNoteCard")}
+            {isPhoto ? localizeError(t, PHOTO_GUIDANCE) : t("display.uploadNoteCard")}
             {lang === "ja" ? "" : " "}
             {t("display.uploadNotePrototype")}
           </p>
@@ -173,12 +175,12 @@ export function UploadBox({
       </div>
       {error && (
         <p role="alert" className="mt-2 break-words text-sm font-bold text-danger-text">
-          {error}
+          {error.upload ? t("display.uploadFailed", { reason: localizeError(t, error.text) }) : localizeError(t, error.text)}
         </p>
       )}
       {notice && !error && (
         <p role="status" className="mt-2 text-sm text-warning">
-          {notice}
+          {localizeError(t, notice)}
         </p>
       )}
       {replacing && currentFileName !== undefined && (
@@ -200,7 +202,7 @@ export function UploadBox({
             variant="secondary"
             onClick={() => {
               setFailed(null);
-              setError("");
+              setError(null);
             }}
           >
             {t("display.cancel")}
