@@ -241,7 +241,7 @@ export function ApplicantForm({ record, onGoDocuments }: { record: CaseRecord; o
                 </span>
               </div>
               <p className="mt-2 text-xs text-muted">
-                {t("caseApplicant.requiredNote")}
+                {t(residenceIsRequired ? "caseApplicant.requiredNote" : "caseApplicant.requiredNoteNoResidence")}
               </p>
             </>
           )}

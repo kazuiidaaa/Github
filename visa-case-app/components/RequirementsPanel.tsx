@@ -209,7 +209,7 @@ export function RequirementsPanel({
             <p className="mt-1">
               {t("caseRequirements.referenceNotice")}
             </p>
-            <ul className="mt-1 list-inside list-disc">
+            <ul className="mt-1 list-disc pl-5">
               {ev.ruleSet.sources.map((s) => (
                 <li key={s.url}>
                   <a href={s.url} target="_blank" rel="noreferrer" className={linkButtonClass}>
