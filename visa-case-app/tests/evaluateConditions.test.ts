@@ -31,3 +31,26 @@ describe("当てはまるかの回答で、書類の要否が分かれる", () =
     expect(normalizeFormDetails({}).conditions).toEqual({});
   });
 });
+
+const ssw = (targetStatus: string, conditions: Record<string, "yes" | "no">) =>
+  evaluate({
+    procedureType: "change",
+    currentStatus: "留学",
+    targetStatus,
+    applicant: { confirmationStatus: "unconfirmed" },
+    employment: { category: "" },
+    formDetails: { ...EMPTY_FORM_DETAILS, conditions },
+    requirementStates: {},
+  } as unknown as CaseRecord);
+
+describe("特定技能と本人以外の提出の質問", () => {
+  it("回答で分かれる", () => {
+    const e = ssw("特定技能（1号）", { fullEntrust: "yes", proxy: "no" });
+    expect(result(e, "ssw_support_entrustment")).toBe("required");
+    expect(result(e, "agent_identity_document") ?? "not_required").toBe("not_required");
+  });
+
+  it("号が未指定のときは、1号だけの行を答えで必須にしない", () => {
+    expect(result(ssw("特定技能", { fullEntrust: "yes" }), "ssw_support_entrustment")).toBe("check");
+  });
+});

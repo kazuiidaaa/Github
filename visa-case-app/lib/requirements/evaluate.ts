@@ -1,4 +1,4 @@
-import { APPLICANT_IDENTITIES, EIJUU_TYPES, MEDICAL_APPLICANT_TYPES, RENEWAL_TIMES, SCHOOL_TYPES, TEIJUSHA_TYPES, type FormDetails } from "../formDetails";
+import { APPLICANT_IDENTITIES, EIJUU_TYPES, MEDICAL_APPLICANT_TYPES, RENEWAL_TIMES, SCHOOL_TYPES, TEIJUSHA_TYPES, type ConditionKey, type FormDetails } from "../formDetails";
 import { tailorTokuteiginouRuleSet } from "./tokuteiginouRules";
 import { PROCEDURE_TYPES, type CaseRecord, type RequirementState } from "../types";
 import { evidenceNumbers, resolveHspPointSheet } from "../hspPoints";
@@ -158,8 +158,15 @@ function hspEvidenceItems(c: CaseRecord, ruleSet: RuleSet): EvaluatedItem[] {
 }
 
 /** 当てはまるかの回答がある書類は、check を必要・不要に確定する（行政書士の判断の上書きが優先） */
+/** 身分を証する文書は多くの規則の表にあるため、ここでまとめて質問に結ぶ。注記の条件が「本人以外」でない行は対象にしない */
+export function askOf(rule: RequirementRule): ConditionKey | undefined {
+  if (rule.ask) return rule.ask;
+  return /^(eijuu_)?agent_identity_document$/.test(rule.id) && rule.note?.includes("本人以外") ? "proxy" : undefined;
+}
+
 function applyAnswer(c: CaseRecord, item: EvaluatedItem): EvaluatedItem {
-  const answer = item.rule.ask && c.formDetails.conditions[item.rule.ask];
+  const ask = askOf(item.rule);
+  const answer = ask && c.formDetails.conditions[ask];
   if (!answer || item.result !== "check") return item;
   const result = answer === "yes" ? "required" : "not_required";
   const reasonCode: ReasonCode = { kind: "answered", answer };

@@ -61,6 +61,7 @@ type Row = {
   procedures: readonly CommonProcedure[];
   grades?: readonly Grade[];
   notes?: Text[];
+  ask?: RequirementRule["ask"];
   party?: "applicant" | "organization";
 };
 
@@ -71,7 +72,7 @@ const STAY_P: readonly CommonProcedure[] = ["change", "renewal"];
 // ---- 第1表（申請人に関する必要書類） ----
 const TABLE1: Row[] = [
   { id: "ssw_return_envelope", name: t("返信用封筒（宛名・宛先を明記し、郵便切手を貼付した簡易書留）又はレターパックプラス", "Return envelope (addressed and stamped for simplified registered mail) or Letter Pack Plus", "회신용 봉투(받는 사람·주소 기재, 간이등기 우표 부착) 또는 레터팩 플러스"), level: "required", procedures: ["coe"], notes: [t("認定証明書などの返送に使用", "Used to return the result such as the certificate of eligibility", "인정증명서 등의 반송에 사용")] },
-  { id: "ssw_applicant_list", name: t("申請人名簿", "List of applicants", "신청인 명부"), level: "check", procedures: ALL_P, notes: [t("同じ受入れ機関の複数の外国人が同時に申請する場合は必要", "Required if several foreign nationals of the same accepting organization apply at the same time", "같은 수용 기관의 여러 외국인이 동시에 신청하는 경우 필요")] },
+  { id: "ssw_applicant_list", ask: "simultaneous", name: t("申請人名簿", "List of applicants", "신청인 명부"), level: "check", procedures: ALL_P, notes: [t("同じ受入れ機関の複数の外国人が同時に申請する場合は必要", "Required if several foreign nationals of the same accepting organization apply at the same time", "같은 수용 기관의 여러 외국인이 동시에 신청하는 경우 필요")] },
   { id: "ssw_checklist", name: t("特定技能の提出書類一覧表（第1表〜第3表の該当するもの）", "Specified Skilled Worker document checklist (the applicable Tables 1 to 3)", "특정기능 제출서류 일람표(제1표~제3표 중 해당분)"), level: "required", procedures: ALL_P },
   { id: "ssw_remuneration", name: t("特定技能外国人の報酬に関する説明書（参考様式第1-4号）", "Explanation of the Specified Skilled Worker's remuneration (Reference Form 1-4)", "특정기능 외국인의 보수에 관한 설명서(참고 양식 제1-4호)"), level: "check", procedures: NEW_P, notes: [OMIT_ACCEPTED] },
   { id: "ssw_wage_rules", name: t("賃金規程の写し", "Copy of the wage rules", "임금 규정 사본"), level: "check", procedures: NEW_P, notes: [WAGE_RULES, OMIT_ACCEPTED] },
@@ -79,7 +80,7 @@ const TABLE1: Row[] = [
   { id: "ssw_conditions", name: t("雇用条件書の写し（参考様式第1-6号）", "Copy of the statement of employment conditions (Reference Form 1-6)", "고용조건서 사본(참고 양식 제1-6호)"), level: "required", procedures: ALL_P, notes: [SIGNED] },
   { id: "ssw_wage_payment", name: t("賃金の支払の写し（参考様式第1-6号別紙）", "Copy of the wage payment sheet (attachment to Reference Form 1-6)", "임금 지급 사본(참고 양식 제1-6호 별지)"), level: "required", procedures: ALL_P, notes: [LANGUAGE] },
   { id: "ssw_calendar", name: t("申請人が十分に理解できる言語を併記した年間カレンダーの写し", "Copy of the annual calendar with a language the applicant fully understands", "신청인이 충분히 이해하는 언어를 병기한 연간 달력 사본"), level: "check", procedures: ALL_P, notes: [VARIABLE_HOURS] },
-  { id: "ssw_variable_hours_agreement", name: t("1年単位の変形労働時間制に関する協定書の写し", "Copy of the agreement on the one-year variable working hours system", "1년 단위 변형근로시간제 협정서 사본"), level: "check", procedures: ALL_P, notes: [VARIABLE_HOURS] },
+  { id: "ssw_variable_hours_agreement", ask: "variableHours", name: t("1年単位の変形労働時間制に関する協定書の写し", "Copy of the agreement on the one-year variable working hours system", "1년 단위 변형근로시간제 협정서 사본"), level: "check", procedures: ALL_P, notes: [VARIABLE_HOURS] },
   { id: "ssw_hiring_history", name: t("雇用の経緯に係る説明書（参考様式第1-16号）", "Explanation of how the employment came about (Reference Form 1-16)", "고용 경위에 관한 설명서(참고 양식 제1-16호)"), level: "check", procedures: NEW_P, notes: [OMIT_ACCEPTED, SIGNED] },
   { id: "ssw_placement_printout", name: t("職業紹介事業者に関する「人材サービス総合サイト」の画面の印刷", "Printout of the employment placement agency's page on the Ministry of Health, Labour and Welfare's HR services site", "직업소개 사업자에 관한 '인재서비스 종합 사이트' 화면 인쇄물"), level: "check", procedures: NEW_P, notes: [MEDIATOR, OMIT_ACCEPTED] },
   { id: "ssw_task_pledge", name: t("2号特定技能外国人の業務内容に関する誓約書（参考様式第1-32号）", "Pledge on the duties of the Specified Skilled Worker (ii) (Reference Form 1-32)", "2호 특정기능 외국인의 업무 내용에 관한 서약서(참고 양식 제1-32호)"), level: "required", procedures: ALL_P, grades: [2], notes: [SIGNED] },
@@ -95,8 +96,8 @@ const TABLE1: Row[] = [
   { id: "ssw_previous_obligations", name: t("前回申請時に履行すべきであった公的義務に係る書類", "Documents on public obligations that should have been fulfilled at the previous application", "지난 신청 때 이행했어야 할 공적 의무에 관한 서류"), level: "check", procedures: STAY_P, notes: [PREVIOUS_PLEDGE] },
   { id: "ssw_obligation_pledge", name: t("公的義務履行に関する誓約書（参考様式第1-26号）", "Pledge to fulfil public obligations (Reference Form 1-26)", "공적 의무 이행에 관한 서약서(참고 양식 제1-26호)"), level: "check", procedures: STAY_P, notes: [ARREARS] },
   { id: "ssw_support_plan", name: t("1号特定技能外国人支援計画書（参考様式第1-17号）", "Support plan for the Specified Skilled Worker (i) (Reference Form 1-17)", "1호 특정기능 외국인 지원계획서(참고 양식 제1-17호)"), level: "required", procedures: NEW_P, grades: [1], notes: [SIGNED] },
-  { id: "ssw_support_entrustment", name: t("登録支援機関との支援委託契約に関する説明書（参考様式第1-25号）", "Explanation of the support entrustment contract with a registered support organization (Reference Form 1-25)", "등록지원기관과의 지원 위탁계약에 관한 설명서(참고 양식 제1-25호)"), level: "check", procedures: NEW_P, grades: [1], notes: [FULL_ENTRUST] },
-  { id: "ssw_skill_transfer", name: t("技能移転に係る申告書（参考様式第1-10号）", "Declaration on skills transfer (Reference Form 1-10)", "기능 이전에 관한 신고서(참고 양식 제1-10호)"), level: "check", procedures: NEW_P, grades: [2], notes: [TRAINEE, SIGNED] },
+  { id: "ssw_support_entrustment", ask: "fullEntrust", name: t("登録支援機関との支援委託契約に関する説明書（参考様式第1-25号）", "Explanation of the support entrustment contract with a registered support organization (Reference Form 1-25)", "등록지원기관과의 지원 위탁계약에 관한 설명서(참고 양식 제1-25호)"), level: "check", procedures: NEW_P, grades: [1], notes: [FULL_ENTRUST] },
+  { id: "ssw_skill_transfer", ask: "formerTrainee", name: t("技能移転に係る申告書（参考様式第1-10号）", "Declaration on skills transfer (Reference Form 1-10)", "기능 이전에 관한 신고서(참고 양식 제1-10호)"), level: "check", procedures: NEW_P, grades: [2], notes: [TRAINEE, SIGNED] },
 ];
 
 // 二国間取決の対象国は、表ごとに記載が違うため、手続と号ごとに持つ
@@ -199,7 +200,9 @@ export function tokuteiginouRules(procedure: CommonProcedure, grade: Tokuteigino
   const onlyNote = (grades?: readonly Grade[]) => (grade === 0 && grades?.length === 1 ? ONLY[grades[0]] : undefined);
   const rules = TABLE1.filter((r) => r.procedures.includes(procedure) && applies(r.grades)).map((r) => {
     const only = onlyNote(r.grades);
-    return rule(r.id, r.name, "applicant", only ? "check" : r.level, [only, ...(r.notes ?? [])]);
+    const built = rule(r.id, r.name, "applicant", only ? "check" : r.level, [only, ...(r.notes ?? [])]);
+    // 号が未指定で片方の号だけの行は、質問の答えだけでは要否が決まらないため結ばない
+    return r.ask && !only ? { ...built, ask: r.ask } : built;
   });
   if (procedure !== "renewal") {
     rules.push(rule("ssw_bilateral", BILATERAL_NAME, "applicant", "check", [BILATERAL[procedure][grade]]));
