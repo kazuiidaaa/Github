@@ -53,7 +53,11 @@ export async function signIn(email: string, password: string): Promise<string | 
   if (!supabase) return "Supabase の接続情報が設定されていません。";
   try {
     const { error } = await supabase.auth.signInWithPassword({ email, password });
-    if (!error) return null;
+    if (!error) {
+      // デモ中のタブから本人がログインした場合は、デモを終える（残っていると、成功しても画面が移らない）
+      if (isDemo()) exitDemo();
+      return null;
+    }
     // 接続不能などの場合は、認証情報の誤りと区別して表示する
     return error.status && error.status < 500
       ? "メールアドレスまたはパスワードが正しくありません。"
