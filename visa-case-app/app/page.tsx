@@ -80,7 +80,7 @@ export default function HomePage() {
         </p>
       ) : (
         <>
-          <section aria-label={t("home.countsAria")} className="mb-8">
+          <section aria-label={t("home.countsAria")} className="home-beat mb-8">
             <p className="flex flex-wrap items-baseline gap-x-5 gap-y-1 px-2 text-sm text-slate-600">
               <span>{t("home.countsTitle", { total: summary.total })}</span>
               {metricsFor(HOME_METRIC_KEYS).map((m) => (
@@ -92,7 +92,7 @@ export default function HomePage() {
             </p>
           </section>
 
-          <section aria-label={t("home.urgentAria")} className="mb-10">
+          <section aria-label={t("home.urgentAria")} className="home-beat home-beat-2 mb-10">
             <SectionHead
               title={t("home.urgentTitle")}
               href={urgentAll.length > 0 ? "/cases?within30=1&sort=expiry" : undefined}
@@ -101,7 +101,7 @@ export default function HomePage() {
             {urgentAll.length === 0 ? (
               <p className="px-2 py-3 text-sm text-slate-600">{t("home.urgentNone")}</p>
             ) : (
-              <ul className="plain-list anim-stagger divide-y divide-slate-200">
+              <ul className="plain-list divide-y divide-slate-200">
                 {urgent.map((row) => (
                   <li key={row.record.id} className={ROW}>
                     <Name row={row} />
@@ -118,12 +118,12 @@ export default function HomePage() {
             )}
           </section>
 
-          <section aria-label={t("home.recentAria")}>
+          <section aria-label={t("home.recentAria")} className="home-beat home-beat-3">
             <SectionHead title={t("home.recentTitle")} href="/cases" link={t("home.seeAll")} />
             {recent.length === 0 ? (
               <p className="px-2 py-3 text-sm text-slate-600">{canEdit ? t("home.emptyEdit") : t("home.emptyView")}</p>
             ) : (
-              <ul className="plain-list anim-stagger divide-y divide-slate-200">
+              <ul className="plain-list divide-y divide-slate-200">
                 {recent.map((row) => (
                   <li key={row.record.id} className={ROW}>
                     <Name row={row} />
