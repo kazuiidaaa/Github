@@ -1,7 +1,7 @@
 import { ChoiceGroup, type ChoiceOption } from "@/components/ChoiceGroup";
 import { useTerm } from "@/lib/i18n/terms";
 import { useT } from "@/lib/i18n/LanguageProvider";
-import { ADVANCED_PROFESSIONAL_GRADE_2, ADVANCED_PROFESSIONAL_GRADES, ADVANCED_PROFESSIONAL_STATUS, baseResidenceStatus, PROCEDURE_TYPES, RESIDENCE_STATUSES } from "@/lib/types";
+import { ADVANCED_PROFESSIONAL_GRADE_2, ADVANCED_PROFESSIONAL_GRADES, ADVANCED_PROFESSIONAL_STATUS, baseResidenceStatus, PROCEDURE_TYPES, RESIDENCE_STATUSES, SPECIFIED_SKILLED_GRADES, SPECIFIED_SKILLED_STATUS } from "@/lib/types";
 
 /** 在留資格の選択肢に添える説明文（日本語）。呼び出し元が props として渡す。表示言語に合わせるときは、useStatusHints() を使う */
 export const STATUS_HINTS = {
@@ -77,6 +77,21 @@ export function gradeOptions(withGrade2: boolean, term: (value: string) => strin
   return grades.map((g) => ({ value: g, label: term(g) }));
 }
 
+/** 号を続けて選ぶ在留資格（高度専門職・特定技能）の、号の欄の内容。それ以外は null */
+export function gradeField(value: string, withGrade2: boolean, term: (value: string) => string = (v) => v) {
+  const base = baseResidenceStatus(value);
+  if (base === ADVANCED_PROFESSIONAL_STATUS) {
+    // 2号が保存済みの案件は、手続を変えても値を失わないよう、選択肢に残す
+    const options = gradeOptions(withGrade2 || value === ADVANCED_PROFESSIONAL_GRADE_2, term);
+    return { base, options, legend: "input.statusSelect_gradeLegend", hint: "input.statusSelect_gradeHint" } as const;
+  }
+  if (base === SPECIFIED_SKILLED_STATUS) {
+    const options: ChoiceOption[] = SPECIFIED_SKILLED_GRADES.map((g) => ({ value: g, label: term(g) }));
+    return { base, options, legend: "input.statusSelect_sswGradeLegend", hint: "input.statusSelect_sswGradeHint" } as const;
+  }
+  return null;
+}
+
 /** 手続種別の選択肢（横並びのボタン）。説明文は、選択後に呼び出し側が ChoiceGroup の hint として出す */
 export const PROCEDURE_OPTIONS: ChoiceOption[] = PROCEDURE_TYPES.map((p) => ({ value: p.value, label: p.label }));
 
@@ -114,8 +129,6 @@ export function StatusSelect({
 }) {
   const t = useT();
   const term = useTerm();
-  // 2号が保存済みの案件は、手続を変えても値を失わないよう、選択肢に残す
-  const withGrade2 = !!allowGrade2 || value === ADVANCED_PROFESSIONAL_GRADE_2;
   const base = withGrade ? baseResidenceStatus(value) : value;
   // 過去に自由入力で保存した値も、選択肢として残して表示する
   const legacy = base && !(RESIDENCE_STATUSES as readonly string[]).includes(base) ? base : undefined;
@@ -138,20 +151,21 @@ export function StatusSelect({
     />
     </div>
   );
-  if (!withGrade || base !== ADVANCED_PROFESSIONAL_STATUS) return main;
+  const grade = withGrade ? gradeField(value, !!allowGrade2, term) : null;
+  if (!grade) return main;
   return (
     <div className="space-y-3">
       {main}
       <ChoiceGroup
-        legend={t("input.statusSelect_gradeLegend")}
-        options={gradeOptions(withGrade2, term)}
-        value={value === ADVANCED_PROFESSIONAL_STATUS ? "" : value}
+        legend={t(grade.legend)}
+        options={grade.options}
+        value={value === grade.base ? "" : value}
         onChange={onChange}
         disabled={disabled}
-        hint={t("input.statusSelect_gradeHint")}
+        hint={t(grade.hint)}
         variant="segment"
-        // 号なしの値（高度専門職）へ戻す。保存される値は、号を選ぶ前と同じ
-        onClear={() => onChange(ADVANCED_PROFESSIONAL_STATUS)}
+        // 号なしの値へ戻す。保存される値は、号を選ぶ前と同じ
+        onClear={() => onChange(grade.base)}
         clearLabel={t("input.statusSelect_gradeClear")}
       />
     </div>

@@ -29,6 +29,7 @@ import type { MessageKey } from "@/lib/i18n/messages";
 import { HSP_ACTIVITIES, isAdvancedProfessional, resolveChangeForm, resolveCoeForm, resolveRenewalForm } from "@/lib/hspForm";
 import { describeHspForm, hspActivityHintKey, hspStatusOf, type HspProcedure } from "@/lib/hspFormGuide";
 import { SCHOOL_TYPE_KEYS } from "@/lib/i18n/caseRequirements";
+import { sswFields } from "@/lib/sswOptions";
 import { logAudit, newId, updateCase } from "@/lib/store";
 import { useAutoSaveForm } from "@/lib/useAutoSaveForm";
 import { FORM_DETAILS_ZENKAKU, RELATIVE_ZENKAKU, WORK_ENTRY_ZENKAKU, zenkakuHandlers, zenkakuModeOf } from "@/lib/zenkaku";
@@ -106,6 +107,8 @@ export function FormDetailsForm({ record, onGoOverview }: { record: CaseRecord; 
   const showRenewalTimesRuleSet = medicalRuleSet?.alsoBasis?.includes("renewalTimes") ?? false;
   // 留学の入学先の種類は、規則集合が入学先の軸を持つとき（留学の認定・変更・更新・取得）だけ尋ねる。9区分から選ぶ
   const showSchoolType = medicalRuleSet?.basis === "schoolType" || (medicalRuleSet?.alsoBasis?.includes("schoolType") ?? false);
+  // 特定技能の所属機関の区分と分野（様式の項目ではなく、必要書類の判定に使う）
+  const ssw = sswFields(record, lang, t);
   const [form, setForm] = useState<FormDetails>(record.formDetails);
   const [saved, setSaved] = useState(false);
   const errors = validateFormDetails(form, layout, t);
@@ -184,7 +187,9 @@ export function FormDetailsForm({ record, onGoOverview }: { record: CaseRecord; 
       | "teijushaType"
       | "schoolType"
       | "eijuuType"
-      | "renewalTimes",
+      | "renewalTimes"
+      | "sswOrgType"
+      | "sswSector",
   >(
     key: K,
     options: [FormDetails[K], string][],
@@ -293,6 +298,8 @@ export function FormDetailsForm({ record, onGoOverview }: { record: CaseRecord; 
         {showSchoolType && select("schoolType", SCHOOL_TYPES.map((v) => [v, t(SCHOOL_TYPE_KEYS[v])]), t("caseRequirements.schoolTypeLabel"))}
         {showRenewalTimesRuleSet && form.teijushaType === "nikkei3" && select("renewalTimes", RENEWAL_TIMES.map((v) => [v, t(`caseRequirements.renewalTimes_${v}`)]), t("caseRequirements.renewalTimesLabel"))}
         {eijuuOptions.length > 0 && select("eijuuType", eijuuOptions.map((v) => [v, t(`caseRequirements.eijuuType_${v}`)]), t("caseRequirements.eijuuTypeLabel"))}
+        {ssw?.orgTypes && select("sswOrgType", ssw.orgTypes, t("caseRequirements.sswOrgTypeLabel"))}
+        {ssw && select("sswSector", ssw.sectors, t("caseRequirements.sswSectorLabel"))}
         {text("stayPurpose", { area: true })}
         {text("periodOfStay", { placeholder: t("caseForm.exPeriod3") })}
         {layout.desiredStatusLabel && (

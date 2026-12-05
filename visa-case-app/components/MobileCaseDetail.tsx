@@ -16,6 +16,7 @@ import { useLabels } from "@/lib/i18n/labels";
 import { useLang, useT } from "@/lib/i18n/LanguageProvider";
 import type { MessageKey } from "@/lib/i18n/messages";
 import { evaluate } from "@/lib/requirements/evaluate";
+import { sswFields } from "@/lib/sswOptions";
 import { sortChecks, unresolvedCount } from "@/lib/checks/definitions";
 import { PROCEDURE_TYPES, type CaseRecord, type CheckStatus } from "@/lib/types";
 
@@ -131,7 +132,7 @@ export function MobileCaseDetail({ record }: { record: CaseRecord }) {
         ))}
       </GroupedList>
 
-      <GroupedList header={t("mobileDetail.requirements")}>
+      <GroupedList header={t("mobileDetail.requirements")} footer={sswFields(record, lang, t) ? t("caseRequirements.sswInputNoticeMobile") : undefined}>
         {ev.ruleSet === null ? (
           <GroupedRow title={t("mobileDetail.requirementsNotApplicable")} />
         ) : (

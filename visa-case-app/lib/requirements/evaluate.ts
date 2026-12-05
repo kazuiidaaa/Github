@@ -1,4 +1,5 @@
 import { APPLICANT_IDENTITIES, EIJUU_TYPES, MEDICAL_APPLICANT_TYPES, RENEWAL_TIMES, SCHOOL_TYPES, TEIJUSHA_TYPES, type FormDetails } from "../formDetails";
+import { tailorTokuteiginouRuleSet } from "./tokuteiginouRules";
 import { PROCEDURE_TYPES, type CaseRecord, type RequirementState } from "../types";
 import { evidenceNumbers, resolveHspPointSheet } from "../hspPoints";
 import { jaT, reasonText, type ReasonCode } from "../i18n/caseRequirements";
@@ -256,7 +257,9 @@ export function evaluate(c: CaseRecord, ruleSets: RuleSet[] = RULE_SETS): Evalua
     requiredCount: 0,
     receivedCount: 0,
   };
-  const ruleSet = findRuleSet(c, ruleSets);
+  const found = findRuleSet(c, ruleSets);
+  // 特定技能は、所属機関の区分・分野の入力に合わせて書類を組み替える（他の規則集合は変わらない）
+  const ruleSet = found && tailorTokuteiginouRuleSet(found, c.formDetails);
   // 特定活動で種別が未選択のとき、要確認の注意を出す（規則集合の有無によらない）
   const status = statusOfCase(c);
   const needsSubtype = isTokuteiKatsudo(status) && tokuteiSubtypeOf(status, c.formDetails.tokuteiKatsudoType) === "";
@@ -391,7 +394,8 @@ function evaluateByAxes(c: CaseRecord, ruleSet: RuleSet): Evaluation {
   const needsIdentity = has("identity") && identity === "";
   const needsTeijushaType = has("teijushaType") && teijushaType === "";
   const needsSchoolType = has("schoolType") && schoolType === "";
-  const needsEijuuType = has("eijuuType") && eijuuType === "";
+  // 区分を持つ規則がない永住の規則集合（定住者・就労関係など）は、区分を尋ねない
+  const needsEijuuType = has("eijuuType") && eijuuType === "" && ruleSet.rules.some((r) => r.eijuuTypes);
   const needsRenewalTimes = renewalTimesAsked && renewalTimes === "";
 
   const items: EvaluatedItem[] = [];

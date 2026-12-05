@@ -1,7 +1,10 @@
+import { EIJUU_OTHER_TEXTS } from "@/lib/requirements/eijuuOtherRules";
+import "@/lib/requirements/rules";
 import { translatedRequirementName } from "@/lib/documents/clientGuideNames";
 import type { Lang } from "@/lib/documents/lang";
 import "@/lib/requirements/rules"; // 特定技能の訳表は、規則集合の組み立て時に登録される
 import { TOKUTEIGINOU_TRANSLATIONS } from "@/lib/requirements/tokuteiginouRules";
+import { BUNKA_KATSUDO_TRANSLATIONS } from "@/lib/requirements/bunkaKatsudoRules";
 import {
   TEIJUSHA_INCOME_TARGETS,
   TEIJUSHA_RESIDENCE_PERSONS,
@@ -80,8 +83,12 @@ for (const person of Object.keys(TEIJUSHA_RESIDENCE_PERSONS) as TeijushaResidenc
 }
 
 export const RULE_TEXT_TRANSLATIONS: Record<string, Translated> = {
+  // 永住許可申請の定住者・就労関係など（仮訳）。同じ原文が下にあれば、下の訳を使う
+  ...EIJUU_OTHER_TEXTS,
   // 特定技能（仮訳）。既存の訳と同じ原文があれば、下の既存の訳を優先する
   ...TOKUTEIGINOU_TRANSLATIONS,
+  // 文化活動（仮訳）
+  ...BUNKA_KATSUDO_TRANSLATIONS,
   ...TEIJUSHA_PROCEDURE_GENERATED,
   // 書類名（clientGuideNames.ts にないもの）
   "在留期間更新許可申請書": ["Application for permission for extension of the period of stay", "체류기간 연장 허가 신청서"],

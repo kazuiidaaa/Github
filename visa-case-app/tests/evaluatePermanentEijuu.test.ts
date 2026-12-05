@@ -46,7 +46,7 @@ describe("永住許可申請の手続（EJ-1）", () => {
   it("現在の在留資格で規則集合が決まる。対象外の在留資格・ほかの手続には影響しない", () => {
     expect(evaluate(make("permanent", "日本人の配偶者等")).ruleSet?.id).toBe("eijuu_nihonjin_haigusha");
     expect(evaluate(make("permanent", "永住者の配偶者等")).ruleSet?.id).toBe("eijuu_eijusha_haigusha");
-    for (const status of ["定住者", "技術・人文知識・国際業務", "家族滞在", "高度専門職", ""]) {
+    for (const status of ["文化活動", "特定技能1号", "技能実習1号イ", "特定活動", ""]) {
       const e = evaluate(make("permanent", status));
       expect(e.ruleSet, status).toBeNull();
       expect(e.notApplicableReason).toContain("永住許可申請");
@@ -226,5 +226,38 @@ describe("提出書類一覧表4点の書類（EJ-3）", () => {
       const all = rs.rules.map((r) => r.id);
       expect(new Set(all).size).toBe(all.length);
     }
+  });
+});
+
+describe("定住者・就労関係・家族滞在・高度専門職の永住（照合表 eijuu-other-2026-12-05.md）", () => {
+  const ids = (status: string) => evaluate(make("permanent", status));
+
+  it("現在の在留資格で規則集合が決まり、区分の選択は求めない", () => {
+    const expected = [
+      ["定住者", "eijuu_teijusha"],
+      ["家族滞在", "eijuu_kazokutaizai"],
+      ["高度専門職1号ロ", "eijuu_koudo"],
+      ["技術・人文知識・国際業務", "eijuu_work_gijinkoku"],
+      ["技能", "eijuu_work_ginou"],
+      ["介護", "eijuu_work_kaigo"],
+    ];
+    for (const [status, id] of expected) {
+      const e = ids(status);
+      expect(e.ruleSet?.id, status).toBe(id);
+      expect(e.needsEijuuType, status).toBe(false);
+      expect(e.items.length, status).toBeGreaterThan(20);
+      expect(new Set(e.items.map((i) => i.rule.id)).size, status).toBe(e.items.length);
+    }
+  });
+
+  it("身分関係の書類は定住者・家族滞在だけ。入力欄の無い区分の書類は要確認", () => {
+    const level = (status: string, id: string) => ids(status).items.find((i) => i.rule.id === id)?.result;
+    expect(level("定住者", "eijuu_identity_proof")).toBe("required");
+    expect(level("家族滞在", "eijuu_identity_proof")).toBe("required");
+    expect(level("技能", "eijuu_identity_proof")).toBeUndefined();
+    expect(level("定住者", "eijuu_jskip_career")).toBe("check");
+    expect(level("家族滞在", "eijuu_jskip_career")).toBeUndefined();
+    expect(level("高度専門職", "eijuu_jskip_certificate")).toBe("check");
+    expect(level("高度専門職", "eijuu_point_sheet_now")).toBe("check");
   });
 });

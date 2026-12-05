@@ -37,6 +37,8 @@ const TERMS: Record<string, readonly [en: string, ko: string]> = {
   興行: ["Entertainer", "흥행"],
   技能: ["Skilled Labor", "기능"],
   特定技能: ["Specified Skilled Worker", "특정기능"],
+  "特定技能（1号）": ["Specified Skilled Worker (i)", "특정기능 1호"],
+  "特定技能（2号）": ["Specified Skilled Worker (ii)", "특정기능 2호"],
   技能実習: ["Technical Intern Training", "기능실습"],
   文化活動: ["Cultural Activities", "문화활동"],
   短期滞在: ["Temporary Visitor", "단기체류"],

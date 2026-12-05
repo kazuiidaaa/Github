@@ -117,8 +117,13 @@ export const ADVANCED_PROFESSIONAL_GRADES = [
  */
 export const ADVANCED_PROFESSIONAL_GRADE_2 = "高度専門職（2号）";
 
-/** 号つきの値（例：「高度専門職（1号ロ）」）から、基本の在留資格（「高度専門職」）を返す。それ以外は、そのまま返す */
+/** 特定技能の号。保存値は、認定（COE）様式の入国目的の選択肢と同じ文字列にする。号が未選択なら「特定技能」のまま */
+export const SPECIFIED_SKILLED_STATUS = "特定技能";
+export const SPECIFIED_SKILLED_GRADES = ["特定技能（1号）", "特定技能（2号）"] as const;
+
+/** 号つきの値（例：「高度専門職（1号ロ）」「特定技能（1号）」）から、基本の在留資格を返す。それ以外は、そのまま返す */
 export function baseResidenceStatus(value: string): string {
+  if ((SPECIFIED_SKILLED_GRADES as readonly string[]).includes(value)) return SPECIFIED_SKILLED_STATUS;
   return (ADVANCED_PROFESSIONAL_GRADES as readonly string[]).includes(value) || value === ADVANCED_PROFESSIONAL_GRADE_2
     ? ADVANCED_PROFESSIONAL_STATUS
     : value;
