@@ -97,7 +97,25 @@ export const RENEWAL_TIMES = ["first", "second"] as const;
 export type RenewalTimes = (typeof RENEWAL_TIMES)[number];
 
 /** 書類の要否を分ける質問。規則の ask がこの値を指す */
-export const CONDITION_KEYS = ["myanmar", "abroadTraining", "broker", "particleBeam", "proxy", "simultaneous", "variableHours", "fullEntrust", "formerTrainee"] as const;
+export const CONDITION_KEYS = [
+  "nhiNow",
+  "nhiPast",
+  "pensionNow",
+  "dispatched",
+  "jobChangeFirstRenewal",
+  "corporation",
+  "proxy",
+  "payerSelf",
+  "payerOther",
+  "myanmar",
+  "abroadTraining",
+  "broker",
+  "particleBeam",
+  "simultaneous",
+  "variableHours",
+  "fullEntrust",
+  "formerTrainee",
+] as const;
 export type ConditionKey = (typeof CONDITION_KEYS)[number];
 
 export interface FormDetails {

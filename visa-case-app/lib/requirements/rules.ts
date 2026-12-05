@@ -750,7 +750,8 @@ export const KEIEI_KANRI_RENEWAL: RuleSet = {
       name: "登記事項証明書",
       party: "organization",
       categories: C34,
-      level: "required",
+      // 原文は「当該事業を法人において行う場合には」の条件付き。法人か個人事業かは「当てはまるかの確認」で尋ねる（未回答は要確認）
+      level: "check",
       note: "事業を法人において行う場合のみ",
     },
     {
