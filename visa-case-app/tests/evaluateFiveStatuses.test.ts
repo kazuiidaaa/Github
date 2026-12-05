@@ -68,9 +68,9 @@ describe("宗教（カテゴリー区分なし）", () => {
     expect(ids("宗教", "change", "", "required")).toEqual([...COMMON.change, "dispatch_letter", "organization_overview"]);
     expect(ids("宗教", "change", "", "check")).toEqual(["religious_status_career"]);
   });
-  it("更新：概要が必須、住民税の証明書は要確認（△）。派遣状は無い", () => {
+  it("更新：概要が必須、住民税の証明書は必須（R-2）。派遣状は無く、派遣の継続の文書は案内ページのみのため要確認", () => {
     expect(ids("宗教", "renewal", "", "required")).toEqual([...COMMON.renewal, "organization_overview", "resident_tax_certificates"]);
-    expect(ids("宗教", "renewal", "", "check")).toEqual([]);
+    expect(ids("宗教", "renewal", "", "check")).toEqual(["dispatch_continuation"]);
     expect(allIds("宗教", "renewal")).not.toContain("dispatch_letter");
   });
 });

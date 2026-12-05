@@ -88,7 +88,7 @@ describe("医療の規則集合", () => {
     const r = IRYO_RENEWAL.rules.find((x) => x.id === "medical_license_other")!;
     expect(r.level).toBe("check");
     expect(r.verify).toBe(true);
-    expect(r.note).toBe("チェックシートで○（医師・歯科医師以外）。案内ページには記載なし");
+    expect(r.note).toBe("医師・歯科医師以外の方が、転職後の初回の更新許可申請を行う場合のみ。チェックシートで○（医師・歯科医師以外）。案内ページには記載なし");
   });
 
   it("認定・変更：機関の概要は両区分に要確認で出し、注記にチェックシートの○の位置を書く", () => {

@@ -88,10 +88,11 @@ describe("留学の認定・変更・更新・取得（ryugaku-procedures-2026-1
     expect(all).not.toContain("ryugaku_confirmation_form");
   });
 
-  it("認定：大学等（クラスⅠ・Ⅱ）は旅券の身分事項ページ（写し）が必須で、共通の任意の旅券の写しは持たない", () => {
+  it("認定：大学等（クラスⅠ・Ⅱ）は旅券の身分事項ページ（写し）が必須で、共通の任意の旅券の写しは持たない。返信用封筒は案内ページのとおり必須", () => {
     expect(find("coe", "univ-approved", "passport")?.effective).toBe("required");
     expect(idsOf("coe", "univ-approved")).not.toContain("passport_copy");
-    expect(idsOf("coe", "univ-approved").slice(0, 4)).toEqual(["application_form", "photo", "ryugaku_checklist", "ryugaku_passport"]);
+    expect(idsOf("coe", "univ-approved").slice(0, 5)).toEqual(["application_form", "photo", "return_envelope", "ryugaku_checklist", "ryugaku_passport"]);
+    for (const proc of ["change", "renewal"] as const) expect(idsOf(proc, "univ-approved")).not.toContain("return_envelope");
   });
 
   it("条件・要否：○は必須、△は要確認（備考がnote）、－の列は書類を作らない", () => {

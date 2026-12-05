@@ -206,6 +206,13 @@ const GIJIN_STATUTORY_REPORT_NAME = "前年分の職員の給与所得の源泉�
 const GIJIN_LANGUAGE_NAME = "業務上使用する言語について、CEFR・B2相当の言語能力を有することを証する資料";
 // ページの【お知らせ】注1（CEFR・B2相当の日本語能力とみなす場合）
 const GIJIN_LANGUAGE_DEEMED_NOTE = "日本語の場合は、JLPT・N2以上、BJTビジネス日本語能力テスト400点以上、日本留学試験（日本語）200点以上、JPT日本語能力試験525点以上、中長期在留者として20年以上の在留、本邦の大学卒業又は高等専門学校・専修学校の専門課程・専攻科の修了、我が国の義務教育修了と高等学校卒業のいずれかに該当すれば、B2相当の日本語能力を有するものとみなす";
+// 学歴・職歴の書類（認定・変更のチェックシート表2 No.8、案内ページ）の注記。「※５の資料…」は原文で IT技術者の資格証書の直後にあるため、同じ位置に書く
+const GIJIN_CAREER_NOTE =
+  "(1)申請に係る技術又は知識を要する職務に従事した機関及び内容並びに期間を明示した履歴書と、(2)学歴又は職歴等を証明する次のいずれか：" +
+  "大学等の卒業証明書又はこれと同等以上の教育を受けたことを証明する文書（DOEACC制度の資格保有者はDOEACC資格の認定証（レベルA・B・C））／" +
+  "在職証明書等で、関連する業務に従事した期間を証明する文書（大学・高等専門学校・高等学校・専修学校の専門課程等で当該技術又は知識に係る科目を専攻した期間の記載された学校の証明書を含む）／" +
+  "IT技術者は、法務大臣が特例告示で定める「情報処理技術」に関する試験又は資格の合格証書又は資格証書（【共通】5（専門士・高度専門士の称号の証明）の資料を提出している場合は不要）。" +
+  "外国の文化に基盤を有する思考又は感受性を必要とする業務に従事する場合（大学を卒業した者が翻訳・通訳又は語学の指導に従事する場合を除く）は、関連する業務について3年以上の実務経験を証明する文書";
 const GIJIN_VOCATIONAL_NAME = "専門士・高度専門士の称号を付与されたことを証明する文書（専攻科修了の場合は修了証明書）";
 const GIJIN_VOCATIONAL_NOTE = "専門学校を卒業した場合のみ。外国人留学生キャリア形成促進プログラムの認定学科修了者は認定学科修了証明書。認定学科修了証明書は、案内ページにあるが、チェックシート（PDF）にはないため要確認";
 const GIJIN_ONLINE_APPROVAL: RequirementRule = {
@@ -416,7 +423,7 @@ export const GIJINKOKU_COE: RuleSet = {
       party: "applicant",
       categories: ["3", "4"],
       level: "required",
-      note: "履歴書と、学歴又は職歴を証明する文書。外国の文化に基盤を有する業務では、3年以上の実務経験を証明する文書など、業務内容により異なる",
+      note: GIJIN_CAREER_NOTE,
     },
     { id: "registry_certificate", name: "登記事項証明書", party: "organization", categories: ["3", "4"], level: "required" },
     {
@@ -524,7 +531,7 @@ export const GIJINKOKU_CHANGE: RuleSet = {
       party: "applicant",
       categories: C34,
       level: "required",
-      note: "履歴書と、卒業証明書・在職証明書等のいずれか。IT技術者は情報処理技術の資格証書、外国の文化に基づく業務は3年以上の実務経験の証明",
+      note: GIJIN_CAREER_NOTE,
     },
     { id: "registry_certificate", name: "登記事項証明書", party: "organization", categories: C34, level: "required" },
     {
@@ -1895,7 +1902,7 @@ export const IRYO_RENEWAL: RuleSet = {
       ...iryoOtherLicense,
       level: "check",
       // 更新の案内ページには、資格を証明する文書の記載がない。チェックシートは、転職後の初回の更新で、医師・歯科医師以外の方に○（照合表 M-2）
-      note: "チェックシートで○（医師・歯科医師以外）。案内ページには記載なし",
+      note: "医師・歯科医師以外の方が、転職後の初回の更新許可申請を行う場合のみ。チェックシートで○（医師・歯科医師以外）。案内ページには記載なし",
       verify: true,
     },
     { ...iryoFacilityOverview, applicantTypes: ["other"], note: "医師・歯科医師以外の方が、転職後の初回の更新許可申請を行う場合のみ" },
@@ -2549,6 +2556,15 @@ export const SHUKYO_RENEWAL: RuleSet = {
   sources: [SHUKYO_PAGE_SOURCE, shukyoPdfSource("在留期間更新許可申請", "001365799")],
   rules: [
     ...procedureCommonRules("renewal"),
+    {
+      id: "dispatch_continuation",
+      name: "外国の宗教団体からの派遣状等の写し等派遣機関からの派遣の継続を証明する文書",
+      party: "organization",
+      categories: ALL,
+      level: "check",
+      note: "案内ページ（shukyo_2026-10-18.txt 111行）には「適宜」とあるが、チェックシート（更新 001365799）には無いため要確認",
+      verify: true,
+    },
     shukyoOrganizationOverview,
     {
       id: "resident_tax_certificates",
@@ -3998,6 +4014,14 @@ export const RYUGAKU_ACQUISITION: RuleSet = {
 
 // 留学の認定・変更・更新。申請書・写真・旅券等の共通の書類（procedureCommonRules）の後ろに、一覧表の書類を並べる。
 // 認定は、一覧表に「旅券の身分事項ページ（写し）」が○であるため、共通の任意の「旅券の写し」の代わりにその書類を置く（RY-2）
+// 認定の返信用封筒は、一覧表には無いが案内ページ（ryugaku_2026-10-24.txt 51行）の提出書類にあるため、共通の書類の後ろに置く
+const RYUGAKU_RETURN_ENVELOPE: RequirementRule = {
+  id: "return_envelope",
+  name: "返信用封筒（定形封筒に宛先を明記し、簡易書留用の切手を貼付したもの）",
+  party: "organization",
+  categories: ALL,
+  level: "required",
+};
 const ryugakuProcedureSet = (procedure: Exclude<RyugakuProcedure, "acquisition">, title: string): RuleSet => ({
   id: `ryugaku_${procedure}`,
   title,
@@ -4006,7 +4030,11 @@ const ryugakuProcedureSet = (procedure: Exclude<RyugakuProcedure, "acquisition">
   basis: "schoolType",
   checkedAt: RYUGAKU_CHECKED_AT,
   sources: [acquisitionStatusPageSource("留学", RYUGAKU_PAGE_URL, RYUGAKU_COMPARED_AT), ryugakuSheetSource(procedure)],
-  rules: [...procedureCommonRules(procedure).filter((r) => !(procedure === "coe" && r.id === "passport_copy")), ...ryugakuSheetRules(procedure)],
+  rules: [
+    ...procedureCommonRules(procedure).filter((r) => !(procedure === "coe" && r.id === "passport_copy")),
+    ...(procedure === "coe" ? [RYUGAKU_RETURN_ENVELOPE] : []),
+    ...ryugakuSheetRules(procedure),
+  ],
 });
 export const RYUGAKU_COE: RuleSet = ryugakuProcedureSet("coe", "留学 在留資格認定証明書交付申請");
 export const RYUGAKU_CHANGE: RuleSet = ryugakuProcedureSet("change", "留学 在留資格変更許可申請");
@@ -4198,7 +4226,7 @@ const NIHONJIN_HAIGUSHA_NEW_RULES: Record<string, RequirementRule> = {
     causes: ALL_CAUSES,
     identities: ["child"],
     level: "check",
-    note: "このページ（日本人の実子・特別養子の取得の節）には記載が無い。提示の要否は、行政書士が確認する",
+    note: "このページ（日本人の実子・特別養子の取得の節）には記載が無い。チェックシート（取得・実子・特別養子 001426551）の末尾には「申請時にパスポートの提示が必要となります」とある。提示の要否は、行政書士が確認する",
     verify: true,
   },
 };

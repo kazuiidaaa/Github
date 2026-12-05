@@ -132,10 +132,6 @@ export const RULE_TEXT_TRANSLATIONS: Record<string, Translated> = {
     "If an employment contract is concluded, a document stating the working conditions. For appointment as an officer or transfer to the Japan branch of a foreign company, the documents given in the official guidance",
     "근로계약을 체결하는 경우에는 근로조건을 명시한 문서. 임원 취임·외국 법인의 일본 지점으로의 전근 등의 경우에는 공식 안내의 문서",
   ],
-  "履歴書と、卒業証明書・在職証明書等のいずれか。IT技術者は情報処理技術の資格証書、外国の文化に基づく業務は3年以上の実務経験の証明": [
-    "A résumé and either a graduation certificate, an employment certificate, etc. For IT engineers, a certificate of an information processing qualification; for work based on foreign culture, proof of 3 or more years of practical experience",
-    "이력서와 졸업증명서·재직증명서 등 중 하나. IT 기술자는 정보처리기술 자격증서, 외국 문화에 기반한 업무는 3년 이상의 실무 경험 증명",
-  ],
   "申請前6か月以内に正面から撮影された無帽・無背景で鮮明なもの。裏面に申請人の氏名を記載し、申請書の写真欄に貼付する": [
     "A clear photo taken from the front within 6 months before the application, without a hat and with a plain background. Write the applicant's name on the back and attach it to the photo field of the application form",
     "신청 전 6개월 이내에 정면에서 촬영한, 모자와 배경이 없는 선명한 것. 뒷면에 신청인의 성명을 기재하고 신청서의 사진란에 붙인다",
@@ -156,9 +152,9 @@ export const RULE_TEXT_TRANSLATIONS: Record<string, Translated> = {
     "For an employment contract, the notice of working conditions, etc. For appointment as an officer or transfer to the Japan branch of a foreign company, submit the materials given in the official guidance",
     "근로계약의 경우에는 근로조건통지서 등. 임원 취임·외국 법인의 일본 지점으로의 전근의 경우에는 공식 안내의 자료를 제출한다",
   ],
-  "履歴書と、学歴又は職歴を証明する文書。外国の文化に基盤を有する業務では、3年以上の実務経験を証明する文書など、業務内容により異なる": [
-    "A résumé and a document proving educational background or work history. For work based on foreign culture, this varies with the work, such as a document proving 3 or more years of practical experience",
-    "이력서와 학력 또는 경력을 증명하는 문서. 외국 문화에 기반을 둔 업무에서는 3년 이상의 실무 경험을 증명하는 문서 등 업무 내용에 따라 다르다",
+  "(1)申請に係る技術又は知識を要する職務に従事した機関及び内容並びに期間を明示した履歴書と、(2)学歴又は職歴等を証明する次のいずれか：大学等の卒業証明書又はこれと同等以上の教育を受けたことを証明する文書（DOEACC制度の資格保有者はDOEACC資格の認定証（レベルA・B・C））／在職証明書等で、関連する業務に従事した期間を証明する文書（大学・高等専門学校・高等学校・専修学校の専門課程等で当該技術又は知識に係る科目を専攻した期間の記載された学校の証明書を含む）／IT技術者は、法務大臣が特例告示で定める「情報処理技術」に関する試験又は資格の合格証書又は資格証書（【共通】5（専門士・高度専門士の称号の証明）の資料を提出している場合は不要）。外国の文化に基盤を有する思考又は感受性を必要とする業務に従事する場合（大学を卒業した者が翻訳・通訳又は語学の指導に従事する場合を除く）は、関連する業務について3年以上の実務経験を証明する文書": [
+    "(1) A résumé stating the organizations where the applicant engaged in work requiring the technology or knowledge applied for, and the content and period of that work, and (2) one of the following documents proving educational background or work history: a graduation certificate from a university, etc., or a document proving equivalent or higher education (for holders of a DOEACC qualification, the DOEACC certificate at level A, B or C) / an employment certificate, etc. proving the period engaged in related work (including a certificate from a university, college of technology, high school or specialized course of a vocational school stating the period of study of subjects related to the technology or knowledge) / for IT engineers, a pass certificate or qualification certificate for an examination or qualification on 'information processing technology' designated by the Minister of Justice by special public notice (not required if the document in [Common] item 5 (proof of the title of Diploma or Advanced Diploma) is submitted). For work requiring thinking or sensitivity based on a foreign culture (except a university graduate engaging in translation, interpretation or language instruction), a document proving 3 or more years of practical experience in related work",
+    "(1) 신청에 관한 기술 또는 지식을 요하는 직무에 종사한 기관 및 내용과 기간을 명시한 이력서와, (2) 학력 또는 경력 등을 증명하는 다음 중 하나: 대학 등의 졸업증명서 또는 이와 동등 이상의 교육을 받았음을 증명하는 문서(DOEACC 제도의 자격 보유자는 DOEACC 자격 인정증(레벨 A·B·C))／재직증명서 등으로 관련 업무에 종사한 기간을 증명하는 문서(대학·고등전문학교·고등학교·전수학교 전문과정 등에서 해당 기술 또는 지식에 관한 과목을 전공한 기간이 기재된 학교의 증명서 포함)／IT 기술자는 법무대신이 특례 고시로 정한 '정보처리기술'에 관한 시험 또는 자격의 합격증서 또는 자격증서(【공통】5(전문사·고도전문사 칭호의 증명)의 자료를 제출한 경우에는 불필요). 외국 문화에 기반을 둔 사고 또는 감수성을 필요로 하는 업무에 종사하는 경우(대학을 졸업한 사람이 번역·통역 또는 어학 지도에 종사하는 경우는 제외)는 관련 업무에 대해 3년 이상의 실무 경험을 증명하는 문서",
   ],
   "沿革、役員、組織、事業内容（主要取引先と取引実績を含む）等が記載されたもの、又はこれに準ずる文書": [
     "A document stating the history, officers, organization, business content (including main business partners and transaction record), etc., or an equivalent document",
@@ -643,9 +639,9 @@ export const RULE_TEXT_TRANSLATIONS: Record<string, Translated> = {
     "Only for applicants other than doctors and dentists (\"Category 2\" in the guidance). One of: pharmacist, public health nurse, midwife, nurse, assistant nurse, dental hygienist, radiological technologist, physical therapist, occupational therapist, orthoptist, clinical engineer, prosthetist/orthotist, dental technician, speech-language-hearing therapist (the last two were added by the ministerial ordinance amendment in force from 16 November 2026)",
     "의사·치과의사 이외의 경우에만(안내의 '카테고리 2'). 약사, 보건사, 조산사, 간호사, 준간호사, 치과위생사, 진료방사선기사, 물리치료사, 작업치료사, 시능훈련사, 임상공학기사, 의지보조기기사, 치과기공사, 언어청각사 중 하나(치과기공사와 언어청각사는 2026년 11월 16일 시행 성령 개정으로 추가)",
   ],
-  "チェックシートで○（医師・歯科医師以外）。案内ページには記載なし": [
-    "Marked ○ on the checklist (for applicants other than doctors and dentists). Not listed on the guidance page",
-    "체크시트에서 ○(의사·치과의사 이외). 안내 페이지에는 기재 없음",
+  "医師・歯科医師以外の方が、転職後の初回の更新許可申請を行う場合のみ。チェックシートで○（医師・歯科医師以外）。案内ページには記載なし": [
+    "Only when an applicant other than a doctor or dentist applies for the first extension after changing jobs. Marked ○ on the checklist (for applicants other than doctors and dentists). Not listed on the guidance page",
+    "의사·치과의사 이외의 분이 이직 후 첫 갱신 허가 신청을 하는 경우에만. 체크시트에서 ○(의사·치과의사 이외). 안내 페이지에는 기재 없음",
   ],
   "医師・歯科医師以外の方が、転職後の初回の更新許可申請を行う場合のみ": [
     "Only if a person other than a doctor or dentist files the first renewal application after changing jobs",
@@ -1745,9 +1741,13 @@ export const RULE_TEXT_TRANSLATIONS: Record<string, Translated> = {
     "To be presented only; not a document to be submitted with a copy. Presentation is required even when someone other than the applicant submits the application documents",
     "제시만 하며, 제출 서류로 사본을 첨부하는 서류가 아니다. 신청인 이외의 사람이 신청 서류를 제출하는 경우에도 제시가 필요하다",
   ],
-  "このページ（日本人の実子・特別養子の取得の節）には記載が無い。提示の要否は、行政書士が確認する": [
-    "Not stated on this page (the acquisition section for a biological child or special adopted child of a Japanese national). The administrative scrivener confirms whether presentation is required",
-    "이 페이지(일본인의 친자·특별양자의 취득 항목)에는 기재가 없다. 제시의 필요 여부는 행정서사가 확인한다",
+  "このページ（日本人の実子・特別養子の取得の節）には記載が無い。チェックシート（取得・実子・特別養子 001426551）の末尾には「申請時にパスポートの提示が必要となります」とある。提示の要否は、行政書士が確認する": [
+    "Not stated on this page (the acquisition section for a biological child or special adopted child of a Japanese national). The checklist (acquisition, biological child or special adopted child, 001426551) ends with 'The passport must be presented at the time of application.' The administrative scrivener confirms whether presentation is required",
+    "이 페이지(일본인의 친자·특별양자의 취득 항목)에는 기재가 없다. 체크시트(취득·친자·특별양자 001426551)의 끝에는 '신청 시 여권 제시가 필요합니다'라고 되어 있다. 제시의 필요 여부는 행정서사가 확인한다",
+  ],
+  "案内ページ（shukyo_2026-10-18.txt 111行）には「適宜」とあるが、チェックシート（更新 001365799）には無いため要確認": [
+    "The guidance page (shukyo_2026-10-18.txt, line 111) lists it as 'as appropriate', but the checklist (extension, 001365799) does not, so it needs checking",
+    "안내 페이지(shukyo_2026-10-18.txt 111행)에는 '적의'로 되어 있으나, 체크시트(갱신 001365799)에는 없으므로 확인 필요",
   ],
   // 永住者の配偶者等・定住者の取得（Issue #420。照合表 acquisition-eijushahaigusha-2026-10-24.md・acquisition-teijusha-2026-10-24.md）。訳文は行政書士の確認前の下書き
   "永住者の配偶者等 在留資格取得許可申請（一部のみ整備）": ["Permanent Resident's Spouse etc. - Application for permission for acquisition of status of residence (partially covered)", "영주자의 배우자 등 체류자격 취득 허가 신청(일부만 정비)"],
