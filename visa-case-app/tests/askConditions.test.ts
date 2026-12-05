@@ -164,3 +164,26 @@ describe("1問で言い切れない組は結ばない", () => {
     expect(target.filter((r) => askOf(r))).toEqual([]);
   });
 });
+
+describe("原文の見出し・注記から足した質問", () => {
+  const ask = (note: string) => askOf({ id: "x", name: "書類", party: "applicant", categories: [], level: "check", note });
+
+  it("条件でない案内文だけが残るときは「当てはまる」で必要にできる", () => {
+    expect(ask("前回の申請時に公的義務の履行を誓約した場合は必要。前回提出すべきだった納税証明書や通知書の写しなども必要")).toEqual({ key: "pledgedBefore", partial: false });
+    expect(ask("特定技能2号の場合のみ。申請人の署名と、申請人が十分に理解できる言語での記載が必要")).toEqual({ key: "sswGrade2", partial: false });
+    expect(ask("在留資格認定証明書交付申請の不交付処分、在留期間更新許可申請又は在留資格変更許可申請の不許可処分を受けたことがある場合")).toEqual({ key: "deniedBefore", partial: false });
+  });
+
+  it("条件がほかに残る文は partial のまま", () => {
+    expect(ask("特定技能2号の場合のみ。過去に技能実習の活動に従事していた場合は必要")?.partial).toBe(true);
+    expect(ask("同一年度内に特定技能外国人を既に受け入れている機関は提出不要")).toEqual({ key: "firstSswThisYear", partial: true });
+    expect(ask("本国法において申請人が未成年である場合。ただし、学生交換計画を策定している場合は不要。")).toEqual({ key: "minorUnderHomeLaw", partial: true });
+  });
+
+  it("職種の書類は、自分の職種の質問にだけ結ぶ", () => {
+    const rules = RULE_SETS.flatMap((s) => s.rules);
+    const keys = new Set(rules.map((r) => askOf(r)?.key));
+    for (const k of ["careerCook", "careerThaiCook", "careerSpecialSkill", "careerPilot", "careerSportsInstructor", "careerSommelier"]) expect(keys).toContain(k);
+    expect(askOf(rules.find((r) => r.name.startsWith("タイ料理人の職歴"))!)?.key).toBe("careerThaiCook");
+  });
+});
