@@ -278,6 +278,14 @@ export function FormDetailsForm({ record, onGoOverview }: { record: CaseRecord; 
         </div>
       )}
 
+      {/* 特定技能は、必要書類が変わる項目なので、先頭の独立した枠に出す */}
+      {ssw && (
+        <Section title={t("caseRequirements.sswCardTitle")} hint={t("caseRequirements.sswCardHint")}>
+          {ssw.orgTypes && select("sswOrgType", ssw.orgTypes, t("caseRequirements.sswOrgTypeLabel"))}
+          {select("sswSector", ssw.sectors, t("caseRequirements.sswSectorLabel"))}
+        </Section>
+      )}
+
       {layout.sectionTitles.applicant1 && (
       <Section title={L(layout.sectionTitles.applicant1)}>
         {text("placeOfBirth")}
@@ -298,8 +306,6 @@ export function FormDetailsForm({ record, onGoOverview }: { record: CaseRecord; 
         {showSchoolType && select("schoolType", SCHOOL_TYPES.map((v) => [v, t(SCHOOL_TYPE_KEYS[v])]), t("caseRequirements.schoolTypeLabel"))}
         {showRenewalTimesRuleSet && form.teijushaType === "nikkei3" && select("renewalTimes", RENEWAL_TIMES.map((v) => [v, t(`caseRequirements.renewalTimes_${v}`)]), t("caseRequirements.renewalTimesLabel"))}
         {eijuuOptions.length > 0 && select("eijuuType", eijuuOptions.map((v) => [v, t(`caseRequirements.eijuuType_${v}`)]), t("caseRequirements.eijuuTypeLabel"))}
-        {ssw?.orgTypes && select("sswOrgType", ssw.orgTypes, t("caseRequirements.sswOrgTypeLabel"))}
-        {ssw && select("sswSector", ssw.sectors, t("caseRequirements.sswSectorLabel"))}
         {text("stayPurpose", { area: true })}
         {text("periodOfStay", { placeholder: t("caseForm.exPeriod3") })}
         {layout.desiredStatusLabel && (

@@ -152,8 +152,8 @@ describe("空・読み込み中・エラー", () => {
     ctx.cases = [];
     const loading = render();
     expect(loading).toContain("読み込み中……");
-    expect(loading).toContain("animate-spin");
-    expect(loading).toContain("motion-reduce:animate-none");
+    // 動きを減らす設定は globals.css の .loader 側で止める
+    expect(loading).toContain('class="loader"');
     expect(loading).not.toContain('role="alert"');
     ctx.error = "読み込みに失敗しました";
     const failed = render();
