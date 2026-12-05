@@ -391,7 +391,8 @@ function evaluateByAxes(c: CaseRecord, ruleSet: RuleSet): Evaluation {
   const needsIdentity = has("identity") && identity === "";
   const needsTeijushaType = has("teijushaType") && teijushaType === "";
   const needsSchoolType = has("schoolType") && schoolType === "";
-  const needsEijuuType = has("eijuuType") && eijuuType === "";
+  // 区分を持つ規則がない永住の規則集合（定住者・就労関係など）は、区分を尋ねない
+  const needsEijuuType = has("eijuuType") && eijuuType === "" && ruleSet.rules.some((r) => r.eijuuTypes);
   const needsRenewalTimes = renewalTimesAsked && renewalTimes === "";
 
   const items: EvaluatedItem[] = [];

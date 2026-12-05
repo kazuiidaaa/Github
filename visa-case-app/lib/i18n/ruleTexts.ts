@@ -1,3 +1,5 @@
+import { EIJUU_OTHER_TEXTS } from "@/lib/requirements/eijuuOtherRules";
+import "@/lib/requirements/rules";
 import { translatedRequirementName } from "@/lib/documents/clientGuideNames";
 import type { Lang } from "@/lib/documents/lang";
 import "@/lib/requirements/rules"; // 特定技能の訳表は、規則集合の組み立て時に登録される
@@ -80,6 +82,8 @@ for (const person of Object.keys(TEIJUSHA_RESIDENCE_PERSONS) as TeijushaResidenc
 }
 
 export const RULE_TEXT_TRANSLATIONS: Record<string, Translated> = {
+  // 永住許可申請の定住者・就労関係など（仮訳）。同じ原文が下にあれば、下の訳を使う
+  ...EIJUU_OTHER_TEXTS,
   // 特定技能（仮訳）。既存の訳と同じ原文があれば、下の既存の訳を優先する
   ...TOKUTEIGINOU_TRANSLATIONS,
   ...TEIJUSHA_PROCEDURE_GENERATED,
