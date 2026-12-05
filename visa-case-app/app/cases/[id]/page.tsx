@@ -215,7 +215,7 @@ export default function CaseDetailPage() {
             <StatusTransition procedureType={record.procedureType} current={currentStatusOf(record)} target={record.targetStatus} />
           </p>
         </div>
-        <div className="flex w-full flex-wrap items-center justify-between gap-2 md:w-auto md:shrink-0 md:flex-nowrap md:justify-start">
+        <div className="case-actions flex w-full flex-wrap items-center justify-between gap-2 md:w-auto md:shrink-0 md:flex-nowrap md:justify-start">
           <Link
             href={`/cases/${record.id}/documents`}
             className="mac-button inline-flex min-h-[44px] items-center rounded-full border border-line-strong bg-white px-4 py-2 text-sm font-bold hover:bg-slate-50 active:bg-slate-100 md:whitespace-nowrap"
@@ -285,7 +285,7 @@ export default function CaseDetailPage() {
         ))}
       </div>
 
-      <div key={tab} id="case-tabpanel" role="tabpanel" aria-labelledby={`case-tab-${tab}`} className={switched ? "anim-page-enter" : undefined}>
+      <div key={tab} id="case-tabpanel" role="tabpanel" aria-labelledby={`case-tab-${tab}`} className={[tab !== "overview" && "tab-flat", switched && "anim-page-enter"].filter(Boolean).join(" ") || undefined}>
       {tab === "overview" && (() => {
         const level = expiryLevel(daysUntil(a.residenceExpiryDate));
         const banner = level === "urgent" || level === "overdue";
