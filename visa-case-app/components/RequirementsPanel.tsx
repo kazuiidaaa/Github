@@ -14,7 +14,8 @@ import { noRuleMessage } from "@/lib/i18n/caseNew";
 import { applicantTypeNotice, identityNotice, reasonText, schoolTypeNotice, requirementName, requirementNote, selectionNotices, teijushaTypeNotice, eijuuTypeNotice, renewalTimesNotice } from "@/lib/i18n/caseRequirements";
 import { useLang, useT } from "@/lib/i18n/LanguageProvider";
 import { useLabels } from "@/lib/i18n/labels";
-import { ruleText } from "@/lib/i18n/ruleTexts";
+import { ruleDocumentName, ruleText } from "@/lib/i18n/ruleTexts";
+import { keptStates } from "@/lib/requirements/carryover";
 import { evaluate, type EvaluatedItem, type Result } from "@/lib/requirements/evaluate";
 import { answerOf } from "@/lib/requirements/conditions";
 import { ruleSetComparedAt } from "@/lib/requirements/rules";
@@ -111,6 +112,7 @@ export function RequirementsPanel({
 }) {
   const t = useT();
   const { lang } = useLang();
+  const labels = useLabels();
   const ev = evaluate(record);
   const ruleSetId = ev.ruleSet?.id ?? "";
   const ssw = sswFields(record, lang, t);
@@ -122,6 +124,9 @@ export function RequirementsPanel({
   const schoolNoticeKey = schoolTypeNotice(ev);
   const today = todayString();
   const progress = progressOf(ev, record.customRequirements, today);
+  // 事務所が作る申請書は、依頼者へ伝える一覧に入れない
+  const checking = ev.toCheck.filter((i) => i.rule.id !== "application_form");
+  const kept = keptStates(record.requirementStates);
   const [copied, setCopied] = useState(false);
   const [adding, setAdding] = useState(false);
   const [removing, setRemoving] = useState<CustomRequirement | null>(null);
@@ -187,8 +192,12 @@ export function RequirementsPanel({
 
   async function copyMissing() {
     const lines = progress.missing.map((i) => `・${nameOf(i)}${i.dueDate ? t("caseRequirements.dueSuffix", { date: i.dueDate }) : ""}`);
+    const text = [
+      ...(lines.length > 0 ? [t("caseRequirements.copyHeader"), ...lines] : []),
+      ...(checking.length > 0 ? [t("caseRequirements.copyCheckingHeader"), ...checking.map((i) => `・${requirementName(t, lang, i.rule)}`)] : []),
+    ];
     try {
-      await navigator.clipboard.writeText(`${t("caseRequirements.copyHeader")}\n${lines.join("\n")}`);
+      await navigator.clipboard.writeText(text.join("\n"));
       setCopied(true);
     } catch {
       setCopied(false);
@@ -323,14 +332,26 @@ export function RequirementsPanel({
                 </li>
               ))}
             </ul>
-            <div className="mt-2 flex flex-wrap items-center gap-2">
-              <Button variant="secondary" onClick={() => void copyMissing()}>
-                {t("caseRequirements.copyMissing")}
-              </Button>
-              <span role="status" className="text-success">
-                {copied ? t("caseRequirements.copied") : ""}
-              </span>
-            </div>
+          </div>
+        )}
+        {checking.length > 0 && (
+          <div className="mt-3">
+            <p className="font-semibold text-yellow-800">{t("caseRequirements.checkingHeading")}</p>
+            <ul className="list-inside list-disc text-slate-700">
+              {checking.map((i) => (
+                <li key={i.rule.id}>{requirementName(t, lang, i.rule)}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {(progress.missing.length > 0 || checking.length > 0) && (
+          <div className="mt-2 flex flex-wrap items-center gap-2">
+            <Button variant="secondary" onClick={() => void copyMissing()}>
+              {t("caseRequirements.copyMissing")}
+            </Button>
+            <span role="status" className="text-success">
+              {copied ? t("caseRequirements.copied") : ""}
+            </span>
           </div>
         )}
       </section>
@@ -365,6 +386,23 @@ export function RequirementsPanel({
             </tbody>
           </table>
         </div>
+      )}
+
+      {kept.length > 0 && (
+        <section className="mac-card rounded-2xl border border-slate-200 bg-white p-4 text-sm">
+          <h3 className="font-semibold">{t("caseRequirements.keptHeading")}</h3>
+          <p className="mt-1 text-xs text-muted">{t("caseRequirements.keptNote")}</p>
+          <ul className="mt-2 list-inside list-disc text-slate-700">
+            {kept.map((k) => (
+              <li key={k.id} className="break-words">
+                {ruleDocumentName(lang, k.name)}：{labels.requirementStatus(k.state.status)}
+                {k.state.dueDate && <span className="ml-1">{t("caseRequirements.dueSuffix", { date: k.state.dueDate })}</span>}
+                {k.state.override && <span className="ml-1">（{t(k.state.override === "required" ? "caseRequirements.resultRequired" : "caseRequirements.resultNotRequired")}）</span>}
+                {k.state.note && <span className="ml-1 text-muted">{k.state.note}</span>}
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
 
       <section className="space-y-3">

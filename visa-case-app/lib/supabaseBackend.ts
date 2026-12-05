@@ -442,9 +442,6 @@ export async function persistCase(c: CaseRecord): Promise<void> {
     requirement_id: string;
   }[];
   const staleStates = existingStates.map((r) => r.requirement_id).filter((rid) => !stateIds.includes(rid));
-  if (staleStates.length > 0) {
-    ok(await db.from("requirement_states").delete().eq("case_id", c.id).in("requirement_id", staleStates));
-  }
   if (stateIds.length > 0) {
     ok(
       await db.from("requirement_states").upsert(
@@ -460,6 +457,11 @@ export async function persistCase(c: CaseRecord): Promise<void> {
         })),
       ),
     );
+  }
+
+  // 手続の変更では行の id を付け替える（carryover.ts）。保存に失敗しても入力が消えないよう、保存の後に削除する
+  if (staleStates.length > 0) {
+    ok(await db.from("requirement_states").delete().eq("case_id", c.id).in("requirement_id", staleStates));
   }
 
   const customIds = c.customRequirements.map((r) => r.id);

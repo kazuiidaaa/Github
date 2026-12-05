@@ -19,6 +19,9 @@ export interface ClientGuideTexts {
   intro: (procedure: string) => string;
   itemsHeading: string;
   noItems: string;
+  /** 要否が確認中の書類の見出しと説明 */
+  checkingHeading: string;
+  checkingNote: string;
   includeReceivedNote: string;
   tableHead: [string, string, string, string, string, string];
   notSet: string;
@@ -62,6 +65,8 @@ export const CLIENT_GUIDE_TEXTS: Record<Lang, ClientGuideTexts> = {
     intro: (p) => `${p}を進めるため、次の書類のご用意をお願いします。期限までに、担当者へお渡しください。`,
     itemsHeading: "お願いする書類",
     noItems: "現在、お願いする書類はありません。",
+    checkingHeading: "確認中の書類",
+    checkingNote: "次の書類は、提出が必要かどうかを確認中です。まだご用意いただく必要はありません。必要と決まりましたら、ご案内します。",
     includeReceivedNote: "受領済みの書類も載せています。受領の状況の欄をご確認ください。",
     tableHead: ["書類", "取得先・取得方法の目安", "提出者", "受領の状況", "期限", "提出時の注意"],
     notSet: "未設定",
@@ -101,6 +106,8 @@ export const CLIENT_GUIDE_TEXTS: Record<Lang, ClientGuideTexts> = {
       `To proceed with ${p}, please prepare the documents listed below. Please hand them to the person in charge by the due date.`,
     itemsHeading: "Documents We Ask You to Prepare",
     noItems: "There are no documents we ask you to prepare at this time.",
+    checkingHeading: "Documents Being Confirmed",
+    checkingNote: "We are still confirming whether the following documents are required. You do not need to prepare them yet. We will let you know if they are needed.",
     includeReceivedNote: "Documents that have already been received are also listed. Please check the \"Status\" column.",
     tableHead: [
       "Document",
@@ -153,6 +160,8 @@ export const CLIENT_GUIDE_TEXTS: Record<Lang, ClientGuideTexts> = {
     intro: (p) => `${p}을(를) 진행하기 위해 다음 서류를 준비해 주시기 바랍니다. 기한까지 담당자에게 전달해 주십시오.`,
     itemsHeading: "준비해 주실 서류",
     noItems: "현재 준비해 주실 서류는 없습니다.",
+    checkingHeading: "확인 중인 서류",
+    checkingNote: "다음 서류는 제출이 필요한지 확인하고 있습니다. 아직 준비하실 필요는 없습니다. 필요하다고 확인되면 안내해 드리겠습니다.",
     includeReceivedNote: "이미 수령한 서류도 함께 기재했습니다. '수령 상태' 열을 확인해 주십시오.",
     tableHead: ["서류", "발급처·준비 방법(안내)", "제출자", "수령 상태", "기한", "제출 시 유의사항"],
     notSet: "미설정",

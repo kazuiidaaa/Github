@@ -125,6 +125,8 @@ export interface ClientGuideContent {
   addressee: string;
   /** 受領済み・確認済みの書類も載せたか */
   includeReceived: boolean;
+  /** 要否が確認中の書類。依頼者に出すのは名称と提出者だけ（注記は内部向けのため持たない）。以前の版にはない */
+  checking?: { id: string; name: string; party: "applicant" | "organization" }[];
   items: {
     id: string;
     name: string;

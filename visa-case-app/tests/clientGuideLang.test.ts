@@ -292,6 +292,8 @@ function legacyBlocks(doc: GeneratedDocument) {
 describe("日本語は、従来の出力と同一", () => {
   it("言語の指定なし・日本語の指定のどちらも、従来の構成と同じ", () => {
     const doc = make();
+    // 従来の構成に「確認中」の欄はない（欄は carryover.test.ts で確かめる）
+    delete doc.content.clientGuide!.checking;
     const legacy = legacyBlocks(doc);
     const now = buildBlocks(doc);
     // 状態の欄（日時は実行環境の時刻で表示される）だけ、別に確認する
