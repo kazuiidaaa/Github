@@ -13,9 +13,14 @@ on:
 permissions:
   contents: read
 
+# 同じ PR に続けて push したときは、古い実行を止める
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   check:
-    name: lint・型検査・ビルド・テスト
+    name: lint・型検査・ビルド
     runs-on: ubuntu-latest
     # 警告のみ。main で全件の成功を確認した後に、削除して必須とする
     continue-on-error: true
@@ -40,5 +45,25 @@ jobs:
         run: npm run build
       - name: 型検査
         run: npx tsc --noEmit
+
+  # 待ち時間を短くするため、テストは別のジョブで同時に実行する
+  test:
+    name: テスト
+    runs-on: ubuntu-latest
+    # 警告のみ。main で全件の成功を確認した後に、削除して必須とする
+    continue-on-error: true
+    defaults:
+      run:
+        working-directory: visa-case-app
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          # @types/node（^22）と、手元で確認済みの 22 系に合わせる
+          node-version: 22
+          cache: npm
+          cache-dependency-path: visa-case-app/package-lock.json
+      - name: 依存関係の導入
+        run: npm ci
       - name: テスト
         run: npm test
