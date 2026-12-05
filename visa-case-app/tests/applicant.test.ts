@@ -46,8 +46,14 @@ describe("validateApplicant（手続ごとの必須）", () => {
     expect(validateApplicant({ ...noResidence, residenceExpiryDate: "2027/06/30" }, undefined, "coe").residenceExpiryDate).toBeTruthy();
   });
 
-  it("更新・変更・永住・その他は、従来どおり必須", () => {
-    for (const p of ["renewal", "change", "permanent", "other"] as const) {
+  it("永住は、案件と申請人のどちらにも在留資格が無い（出生等による取得）ときだけ任意", () => {
+    expect(validateApplicant(noResidence, undefined, "permanent")).toEqual({});
+    expect(Object.keys(validateApplicant(noResidence, undefined, "permanent", "定住者")).sort()).toEqual(["residenceExpiryDate", "residenceStatus"]);
+    expect(Object.keys(validateApplicant({ ...noResidence, residenceStatus: "定住者" }, undefined, "permanent"))).toEqual(["residenceExpiryDate"]);
+  });
+
+  it("更新・変更・永住・その他は、在留資格が分かっていれば従来どおり必須", () => {
+    for (const p of ["renewal", "change", "other"] as const) {
       expect(Object.keys(validateApplicant(noResidence, undefined, p)).sort()).toEqual(["residenceExpiryDate", "residenceStatus"]);
     }
   });

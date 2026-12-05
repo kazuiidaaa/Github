@@ -68,7 +68,7 @@ export function ApplicantForm({ record, onGoDocuments }: { record: CaseRecord; o
   const [message, setMessage] = useState("");
   const confirmed = record.applicant.confirmationStatus === "confirmed";
   const doc = findDocumentOfType(record.documents, "residence_card");
-  const residenceIsRequired = residenceRequired(record.procedureType);
+  const residenceIsRequired = residenceRequired(record.procedureType, record.currentStatus || form.residenceStatus);
   const errorFields = (Object.keys(FIELD_LABEL_KEYS) as ApplicantField[]).filter((k) => errors[k]);
 
   function set<K extends keyof Applicant>(key: K, value: Applicant[K]) {
@@ -137,7 +137,7 @@ export function ApplicantForm({ record, onGoDocuments }: { record: CaseRecord; o
   }
 
   async function confirm() {
-    const next = validateApplicant(form, t, record.procedureType);
+    const next = validateApplicant(form, t, record.procedureType, record.currentStatus);
     showErrors(next);
     if (Object.keys(next).length > 0) {
       setMessage("");
