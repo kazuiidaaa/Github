@@ -14,6 +14,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // unzipper（exceljs の内側）は、使わない S3 用に @aws-sdk/client-s3 を require する。まとめずに実行時に読み込む
+  serverExternalPackages: ["exceljs", "unzipper"],
   // 公式様式（Excel）の差し込み元テンプレートは、実行時に node:fs で読む。本番のファイル追跡に含める
   outputFileTracingIncludes: {
     "/api/documents/official-form": ["./docs/official/**/*.xlsx"],
