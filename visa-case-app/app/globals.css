@@ -164,8 +164,8 @@
   color-scheme: light;
   --background: #f5f5f7;
   --foreground: #1d1d1f;
-  --accent: #5e6ad2;
-  --accent-hover: #4e59c0;
+  --accent: #1f1f1f;
+  --accent-hover: #3d3d3d;
   --accent-text: #ffffff;
   --line-strong: #8a8a93;
   --focus-ring: #007aff;
@@ -175,8 +175,8 @@
   color-scheme: dark;
   --background: #1d1d1f;
   --foreground: #f5f5f7;
-  --accent: #8b93f0;
-  --accent-hover: #a5abf5;
+  --accent: #ededed;
+  --accent-hover: #ffffff;
   --accent-text: #000000;
   --line-strong: #8e8e93;
   --focus-ring: #0a84ff;
@@ -789,19 +789,45 @@ button:not(:disabled):active {
   }
 }
 
-/* 読み込み中の表示（Linear を手本に、小さな輪だけを静かに回す） */
-.loader {
-  display: inline-block; width: 20px; height: 20px; border-radius: 50%;
-  border: 2px solid color-mix(in srgb, var(--accent) 20%, transparent); border-top-color: var(--accent);
-  animation: loader-spin 0.7s linear infinite;
+/* 読み込み中の表示：書類がふわりと浮き、静かに待てる動き（利用者の指示 2026-12-05） */
+.loader { display: inline-flex; flex-direction: column; align-items: center; gap: 18px; }
+.loader-sheets { position: relative; width: 44px; height: 52px; animation: loader-float 3.2s ease-in-out infinite; }
+.loader-sheets > span {
+  position: absolute; inset: 0; border-radius: 7px; background: var(--background);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 10%, transparent);
 }
-@keyframes loader-spin { to { rotate: 360deg; } }
+.loader-sheets > span:nth-child(1) { rotate: -9deg; translate: -7px 2px; }
+.loader-sheets > span:nth-child(2) { rotate: 7deg; translate: 7px 1px; }
+.loader-shadow { width: 40px; height: 5px; border-radius: 50%; background: var(--accent); opacity: 0.12; filter: blur(3px); animation: loader-shadow 3.2s ease-in-out infinite; }
+@keyframes loader-float { 50% { translate: 0 -10px; } }
+@keyframes loader-shadow { 50% { scale: 0.7; opacity: 0.06; } }
+
+/* カードの淡い光（マウス操作の端末だけ）。位置は CardGlow が渡す */
 @media (hover: hover) and (pointer: fine) {
-  .mac-card { transition: border-color 0.15s var(--ease-apple); }
-  .mac-card:hover { border-color: var(--line-strong, var(--color-slate-300)); }
+  .mac-card { position: relative; transition: border-color 0.25s var(--ease-apple); }
+  .mac-card::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 8%, transparent), transparent 70%);
+    transition: opacity 0.3s var(--ease-apple);
+  }
+  .mac-card:hover::after { opacity: 1; }
+  .mac-card:hover { border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
 }
+
+/* スクロール連動：画面に入るカードと表の行が、下からふわりと現れる。未対応のブラウザでは動かさない */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .mac-card, .plain-ui tbody tr {
+      animation: scroll-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+@keyframes scroll-reveal { from { opacity: 0; translate: 0 16px; } }
 @media (prefers-reduced-motion: reduce) {
-  .loader { animation: none !important; }
+  .loader-sheets, .loader-shadow { animation: none !important; }
 }
 
 /* 見た目の手直し：画面に強弱を付ける（impeccable の指摘を反映） */

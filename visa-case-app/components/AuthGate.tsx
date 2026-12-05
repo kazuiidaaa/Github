@@ -11,7 +11,7 @@ import { isMobileLoginPath, isMobilePath, isMobileResetPath, MOBILE_LOGIN } from
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { isMisconfigured, isSupabaseEnabled } from "@/lib/supabase";
 
-const MIN_LOADING_MS = 900;
+const MIN_LOADING_MS = 1400;
 
 /** Supabase 利用時、未ログインの場合はログイン画面へ移動する（データ自体は行単位の保護で守られる） */
 export function AuthGate({ children }: { children: ReactNode }) {
@@ -71,6 +71,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
   }
   if (session === undefined && failed) return <>{children}</>;
   if (session === undefined || !held) return <LoadingNotice />;
-  if (!session && !onLogin && !onReset) return null;
+  // ログイン画面へ移る間も、空白にせず読み込みの表示を続ける
+  if (!session && !onLogin && !onReset) return <LoadingNotice />;
   return <>{children}</>;
 }
