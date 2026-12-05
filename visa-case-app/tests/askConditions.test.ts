@@ -126,6 +126,23 @@ describe("質問に結ぶ書類（注記の文言から）", () => {
   });
 });
 
+describe("注記の文言から結ぶ条件", () => {
+  const ask = (note: string, name = "書類") => askOf({ id: "x", name, party: "applicant", categories: [], level: "check", note });
+
+  it("条件がほかに残るもの、複数の人の分をまとめて尋ねるものは partial", () => {
+    expect(ask("高校に入学する場合")).toEqual({ key: "highSchool", partial: false });
+    expect(ask("高校に入学する場合であって、学生交換計画を策定していない場合")).toEqual({ key: "highSchool", partial: true });
+    expect(ask("日本の役所に届出している場合のみ提出する", "婚姻届出受理証明書")).toEqual({ key: "notifiedMarriage", partial: true });
+    expect(ask("派遣で就労する場合のみ。派遣先の資料の説明")?.key).toBe("dispatched");
+  });
+
+  it("不要になる条件の文や、名前が違う書類には結ばない", () => {
+    expect(ask("高校に入学する場合は「各種確認書」の提出は不要")).toBeUndefined();
+    expect(ask("日本の役所に届出している場合のみ提出する", "養子縁組届出受理証明書")).toBeUndefined();
+    expect(ask("ある場合のみ", "その他の資料")).toBeUndefined();
+  });
+});
+
 describe("画面：当てはまるかの確認", () => {
   it("この案件の書類が尋ねる質問だけを出し、入力から決めたときは理由を添える", async () => {
     const { renderToStaticMarkup } = await import("react-dom/server");
