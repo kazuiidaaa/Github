@@ -21,19 +21,19 @@
     },
     "accent": {
       "$type": "color",
-      "$value": "#0066cc",
+      "$value": "#1f1f1f",
       "$extensions": {
         "app.visa-case": {
-          "dark": "#2997ff"
+          "dark": "#ededed"
         }
       }
     },
     "accent-hover": {
       "$type": "color",
-      "$value": "#0058b0",
+      "$value": "#3d3d3d",
       "$extensions": {
         "app.visa-case": {
-          "dark": "#5cb0ff"
+          "dark": "#ffffff"
         }
       }
     },

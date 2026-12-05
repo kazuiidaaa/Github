@@ -9,8 +9,8 @@ public enum DesignTokens {
   public enum Colors {
     public static let background = Color(light: 0xF5F5F7, dark: 0x1D1D1F)
     public static let foreground = Color(light: 0x1D1D1F, dark: 0xF5F5F7)
-    public static let accent = Color(light: 0x0066CC, dark: 0x2997FF)
-    public static let accentHover = Color(light: 0x0058B0, dark: 0x5CB0FF)
+    public static let accent = Color(light: 0x1F1F1F, dark: 0xEDEDED)
+    public static let accentHover = Color(light: 0x3D3D3D, dark: 0xFFFFFF)
     public static let accentText = Color(light: 0xFFFFFF, dark: 0x000000)
     public static let lineStrong = Color(light: 0x8A8A93, dark: 0x8E8E93)
     public static let white = Color(light: 0xFFFFFF, dark: 0x2C2C2E)

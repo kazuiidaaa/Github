@@ -3,8 +3,8 @@
 :root {
   --background: #f5f5f7;
   --foreground: #1d1d1f;
-  --accent: #0066cc;
-  --accent-hover: #0058b0;
+  --accent: #1f1f1f;
+  --accent-hover: #3d3d3d;
   --accent-text: #ffffff;
   --line-strong: #8a8a93;
   --color-white: #ffffff;
@@ -104,8 +104,8 @@
 :root[data-theme="dark"] {
   --background: #1d1d1f;
   --foreground: #f5f5f7;
-  --accent: #2997ff;
-  --accent-hover: #5cb0ff;
+  --accent: #ededed;
+  --accent-hover: #ffffff;
   --accent-text: #000000;
   --line-strong: #8e8e93;
   --color-white: #2c2c2e;
