@@ -12,6 +12,7 @@ import { ExpiryBadge } from "@/components/ExpiryBadge";
 import { CaseGroupSection } from "@/components/CaseGroupSection";
 import { CaseInfoEditor } from "@/components/CaseInfoEditor";
 import { ChecksPanel } from "@/components/ChecksPanel";
+import { ConsultPanel } from "@/components/ConsultPanel";
 import { EmploymentForm } from "@/components/EmploymentForm";
 import { ExpensesPanel } from "@/components/ExpensesPanel";
 import { FormDetailsForm } from "@/components/FormDetailsForm";
@@ -38,7 +39,7 @@ import { evaluate } from "@/lib/requirements/evaluate";
 import { deleteCase, getDocumentSignedUrl, logAudit, updateCase, useCan, useCase, useStoreLoaded } from "@/lib/store";
 import { PROCEDURE_TYPES, type DocumentRecord } from "@/lib/types";
 
-type Tab = "overview" | "documents" | "applicant" | "employment" | "formDetails" | "requirements" | "checks" | "expenses";
+type Tab = "overview" | "documents" | "applicant" | "employment" | "formDetails" | "requirements" | "consult" | "checks" | "expenses";
 const TABS = [
   { key: "overview", label: "casePage.tab_overview" },
   { key: "documents", label: "casePage.tab_documents" },
@@ -46,6 +47,7 @@ const TABS = [
   { key: "employment", label: "casePage.tab_employment" },
   { key: "formDetails", label: "casePage.tab_formDetails" },
   { key: "requirements", label: "casePage.tab_requirements" },
+  { key: "consult", label: "casePage.tab_consult" },
   { key: "checks", label: "casePage.tab_checks" },
   { key: "expenses", label: "casePage.tab_expenses" },
 ] as const satisfies readonly { key: Tab; label: MessageKey }[];
@@ -405,10 +407,12 @@ export default function CaseDetailPage() {
         </div>
       )}
 
-      {!canEdit && tab !== "overview" && tab !== "documents" && (
+      {!canEdit && tab !== "overview" && tab !== "documents" && tab !== "consult" && (
         <p className="mb-4 mac-notice rounded-xl bg-slate-100 p-3 text-sm text-slate-700">{t("casePage.readOnlyNotice")}</p>
       )}
       {/* 編集権限がない場合は、タブ内のすべての入力・操作を無効にする（最終的な拒否はデータベース側で行う） */}
+      {/* 相談は表示だけなので、閲覧のみの人も使えるように fieldset の外に置く */}
+      {tab === "consult" && <ConsultPanel record={record} />}
       <fieldset disabled={!canEdit} className="m-0 min-w-0 border-0 p-0">
         {tab === "applicant" && <ApplicantForm record={record} onGoDocuments={() => setTab("documents")} />}
 
