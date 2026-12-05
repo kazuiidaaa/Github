@@ -20,6 +20,7 @@ export const AUDIT_LABELS: Record<string, string> = {
   custom_requirement_deleted: "追加した必要書類を削除",
   requirement_overridden: "必要書類の判定を上書き",
   requirement_note: "必要書類の理由を記録",
+  requirement_choice_changed: "必要書類の選択肢を変更",
   check_updated: "申請前チェックを更新",
   check_added: "申請前チェックの手動項目を追加",
   check_removed: "申請前チェックの手動項目を削除",
