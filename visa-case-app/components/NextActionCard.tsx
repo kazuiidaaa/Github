@@ -24,7 +24,7 @@ export function NextActionCard({
   return (
     <section
       aria-label={t("dialog.nextAction_aria")}
-      className="mac-notice rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-900"
+      className="next-action mac-notice rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-900"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="space-y-1">
@@ -44,11 +44,11 @@ export function NextActionCard({
             </Button>
           ))}
       </div>
-      <ol className="mt-3 flex gap-1" aria-hidden="true">
+      <ol className="mt-3 flex gap-1 md:max-w-xs" aria-hidden="true">
         {Array.from({ length: a.total }, (_, i) => (
           <li
             key={i}
-            className={`h-2 flex-1 rounded-full ${i < a.step ? "bg-accent" : "border border-line-strong bg-white"}`}
+            className={`h-2 flex-1 md:h-1 rounded-full ${i < a.step ? "bg-accent" : "border border-line-strong bg-white"}`}
           />
         ))}
       </ol>

@@ -13,7 +13,7 @@ import { ThemeToggle } from "./ThemeToggle";
 
 const plainButton =
   "inline-flex min-h-(--control-height-mac-large) shrink-0 items-center whitespace-nowrap rounded-mac-control border border-line-strong bg-grouped-surface px-3 text-mac-footnote font-bold text-slate-700 hover:bg-slate-100";
-const badge = "min-h-(--control-height-mac-small) min-w-0 truncate rounded-mac-control bg-amber-100 px-2 py-1 text-mac-caption font-bold text-amber-800";
+const badge = "min-w-0 truncate text-mac-caption font-bold text-amber-800";
 // 言語の選択と表示の明暗は、iPhone 版のアカウント画面とも共用の部品。ツールバーの中だけ、コントロールの高さ（標準）をそろえる
 const regularControls = "inline-flex items-center [&_button]:min-h-(--control-height-mac-regular) [&_select]:min-h-(--control-height-mac-regular)";
 
@@ -32,6 +32,7 @@ export function PcToolbar() {
     <div
       role="toolbar"
       aria-label={t("header.toolbarAria")}
+      data-pc-toolbar
       className="sticky top-0 z-30 hidden min-h-12 flex-wrap items-center gap-x-3 gap-y-2 border-b border-separator bg-window px-4 py-2 print:hidden md:flex lg:px-6"
     >
       {canEdit && (

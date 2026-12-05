@@ -42,7 +42,7 @@ export function CaseFilters({
     onReset();
   };
   return (
-    <div className="mb-4 space-y-3">
+    <div className="case-filters mb-4 space-y-3 md:space-y-1">
       <div className="flex flex-wrap gap-3">
         {/* PC 版（md 以上）の検索欄はツールバー（PcToolbar）にある。ここは md 未満のみ */}
         <input

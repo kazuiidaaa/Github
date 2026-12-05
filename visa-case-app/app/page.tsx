@@ -21,17 +21,19 @@ function CaseList({ rows, empty }: { rows: CaseRow[]; empty: string }) {
     return <p className="mac-card rounded-2xl border border-slate-200 bg-white px-4 py-8 text-center text-sm text-slate-500">{empty}</p>;
   }
   return (
-    <ul className="anim-stagger space-y-3">
+    <ul className="plain-list anim-stagger space-y-3">
       {rows.map(({ record: c }) => (
-        <li key={c.id} className="mac-card rounded-2xl border border-slate-200 bg-white p-4 text-sm">
-          <div className="flex flex-wrap items-center justify-between gap-2">
+        <li key={c.id} className="mac-card rounded-2xl border border-slate-200 bg-white p-4 text-sm md:grid md:grid-cols-[minmax(0,2fr)_minmax(0,2fr)_minmax(0,1.5fr)_minmax(0,1.5fr)] md:items-center md:gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 md:contents">
             <Link href={`/cases/${c.id}`} className="font-bold text-blue-700 hover:underline">
               {c.caseName}
             </Link>
-            <WorkflowBadge status={c.workflowStatus} />
+            <span className="md:order-1">
+              <WorkflowBadge status={c.workflowStatus} />
+            </span>
           </div>
-          <p className="mt-1 text-slate-600">{c.applicant.legalName || <span className="text-slate-400">{t("home.unentered")}</span>}</p>
-          <p className="mt-2 text-xs text-slate-500">{t("home.lastUpdated", { date: formatDateTime(c.updatedAt) })}</p>
+          <p className="mt-1 text-slate-600 md:mt-0">{c.applicant.legalName || <span className="text-slate-400">{t("home.unentered")}</span>}</p>
+          <p className="mt-2 text-xs text-slate-500 md:order-2 md:mt-0 md:text-right">{t("home.lastUpdated", { date: formatDateTime(c.updatedAt) })}</p>
         </li>
       ))}
     </ul>
@@ -75,7 +77,7 @@ export default function HomePage() {
         <>
           <section aria-label={t("home.urgentAria")} className="mb-8">
             <div className="mb-3 flex items-baseline justify-between gap-3">
-              <h2 className="text-lg">{t("home.urgentTitle")}</h2>
+              <h2 className="text-lg md:text-mac-title3">{t("home.urgentTitle")}</h2>
               {urgentAll.length > 0 && (
                 <Link href="/cases?within30=1&sort=expiry" className="shrink-0 text-sm font-bold text-blue-700 hover:underline">
                   {t("home.urgentSeeAll", { count: urgentAll.length })}
@@ -85,16 +87,18 @@ export default function HomePage() {
             {urgentAll.length === 0 ? (
               <p className="mac-card rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-600">{t("home.urgentNone")}</p>
             ) : (
-              <ul className="anim-stagger space-y-3">
+              <ul className="plain-list anim-stagger space-y-3">
                 {urgent.map(({ record: c }) => (
                   <li key={c.id} className="rounded-2xl border border-line-strong bg-white p-4 text-sm md:rounded-mac-group">
-                    <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-                      <div>
+                    <div className="grid gap-3 md:grid-cols-[minmax(0,2fr)_minmax(0,2fr)_minmax(0,3fr)]">
+                      <div className="md:contents">
+                       <div>
                         <Link href={`/cases/${c.id}`} className="font-bold text-blue-700 hover:underline">
                           {c.caseName}
                         </Link>
                         <p className="mt-1 text-slate-600">{c.applicant.legalName || <span className="text-slate-400">{t("home.unentered")}</span>}</p>
-                        <div className="mt-2">
+                       </div>
+                        <div className="mt-2 md:mt-0">
                           <ExpiryBadge date={c.applicant.residenceExpiryDate} />
                         </div>
                       </div>
@@ -110,14 +114,14 @@ export default function HomePage() {
           </section>
 
           <section aria-label={t("home.countsAria")} className="mb-8">
-            <h2 className="mb-3 text-sm text-slate-600">{t("home.countsTitle", { total: summary.total })}</h2>
+            <h2 className="mb-3 text-sm text-slate-600 md:mb-1 md:text-mac-title3 md:text-foreground">{t("home.countsTitle", { total: summary.total })}</h2>
             <HomeMetricCards summary={summary} />
           </section>
 
           <div>
             <section aria-label={t("home.recentAria")}>
               <div className="mb-3 flex items-baseline justify-between">
-                <h2 className="text-lg">{t("home.recentTitle")}</h2>
+                <h2 className="text-lg md:text-mac-title3">{t("home.recentTitle")}</h2>
                 <Link href="/cases" className="text-sm font-bold text-blue-700 hover:underline">
                   {t("home.seeAll")}
                 </Link>
