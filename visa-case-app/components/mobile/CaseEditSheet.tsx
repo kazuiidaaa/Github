@@ -23,7 +23,8 @@ import {
 } from "@/lib/caseEditDraft";
 import { focusField } from "@/lib/formFocus";
 import { procedureDescriptionText, targetStatusLegend } from "@/lib/i18n/caseNew";
-import { useT } from "@/lib/i18n/LanguageProvider";
+import { useLang, useT } from "@/lib/i18n/LanguageProvider";
+import { useTerm } from "@/lib/i18n/terms";
 import { logAudit, settleWrites, updateCase, useCan } from "@/lib/store";
 import {
   ADVANCED_PROFESSIONAL_GRADE_2,
@@ -71,6 +72,8 @@ function DiscardConfirm({ onKeep, onDiscard }: { onKeep: () => void; onDiscard: 
  */
 export function CaseEditSheet({ record, onClose }: { record: CaseRecord; onClose: () => void }) {
   const t = useT();
+  const term = useTerm();
+  const { lang } = useLang();
   const toast = useToast();
   const [initial] = useState(() => draftFromRecord(record));
   const [draft, setDraft] = useState<CaseEditDraft>(initial);
@@ -88,18 +91,18 @@ export function CaseEditSheet({ record, onClose }: { record: CaseRecord; onClose
   const targetLegend = targetStatusLegend(t, draft.procedureType);
   const errorList = CASE_EDIT_ERROR_ORDER.filter((k) => errors[k] && (k !== "targetStatus" || needsTarget));
 
-  const optionText = residenceOptionText(t);
+  const optionText = { ...residenceOptionText(t), term };
   const statusOptions = (value: string): ChoiceOption[] => {
     const base = baseResidenceStatus(value);
     const legacy = base && !(RESIDENCE_STATUSES as readonly string[]).includes(base) ? base : undefined;
     return residenceStatusOptions(legacy, optionText);
   };
-  const procedureOptions: PickerOption[] = PROCEDURE_OPTIONS.map((o) => ({ value: o.value, label: o.label }));
+  const procedureOptions: PickerOption[] = PROCEDURE_OPTIONS.map((o) => ({ value: o.value, label: term(o.label) }));
 
   // 高度専門職は、号を続けて選ぶ（新規登録と同じ）
   function gradeRow(id: string, value: string, onChange: (v: string) => void, withGrade2: boolean) {
     if (baseResidenceStatus(value) !== ADVANCED_PROFESSIONAL_STATUS) return null;
-    const opts = [...gradeOptions(withGrade2 || value === ADVANCED_PROFESSIONAL_GRADE_2), { value: ADVANCED_PROFESSIONAL_STATUS, label: t("mobileNew.gradeNone") }];
+    const opts = [...gradeOptions(withGrade2 || value === ADVANCED_PROFESSIONAL_GRADE_2, term), { value: ADVANCED_PROFESSIONAL_STATUS, label: t("mobileNew.gradeNone") }];
     return (
       <SelectRow
         id={id}
@@ -109,6 +112,8 @@ export function CaseEditSheet({ record, onClose }: { record: CaseRecord; onClose
         value={value}
         onChange={(v) => onChange(v || ADVANCED_PROFESSIONAL_STATUS)}
         placeholder={t("mobileNew.gradeNone")}
+        // 訳を併記すると長くなるため、日本語以外では折り返して全文を見せる
+        wrapValue={lang !== "ja"}
       />
     );
   }

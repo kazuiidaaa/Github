@@ -8,6 +8,7 @@ import { DEFAULT_FILTER, SORT_KEYS, type CaseFilter, type SortKey } from "@/lib/
 import { useLabels } from "@/lib/i18n/labels";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import type { MessageKey } from "@/lib/i18n/messages";
+import { useTerm } from "@/lib/i18n/terms";
 import { PROCEDURE_TYPES, WORKFLOW_LABELS, type WorkflowStatus } from "@/lib/types";
 
 /** 並び替えの文言（SortKey に値を足すと、ここの漏れを tsc が検出する） */
@@ -90,6 +91,7 @@ export function CaseFilterSheet({
 }) {
   const t = useT();
   const labels = useLabels();
+  const term = useTerm();
   const selectedConditions: string[] = CONDITIONS.filter((c) => filter[c.value]).map((c) => c.value);
   const statuses = Object.keys(WORKFLOW_LABELS) as WorkflowStatus[];
   return (
@@ -113,7 +115,7 @@ export function CaseFilterSheet({
       <GroupedList header={t("mobile.casesFilterProcedure")}>
         <Option label={t("mobile.casesAll")} on={filter.procedure === "all"} onSelect={() => onChange({ procedure: "all" })} />
         {PROCEDURE_TYPES.map((p) => (
-          <Option key={p.value} label={p.label} on={filter.procedure === p.value} onSelect={() => onChange({ procedure: p.value })} />
+          <Option key={p.value} label={term(p.label)} on={filter.procedure === p.value} onSelect={() => onChange({ procedure: p.value })} />
         ))}
       </GroupedList>
 
