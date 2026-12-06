@@ -1,2 +1,5 @@
 .vscode/
 visa-case-app/.claude/settings.json
+
+# 作業用の一時ファイル（コミットしない）
+visa-case-app/tests/tmp/
