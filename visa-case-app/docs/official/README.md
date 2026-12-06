@@ -169,3 +169,4 @@
 | tokuteiginou2-renewal-table3-3_001459997.xlsx | 特定技能2号・更新・第3表（3番目） | https://www.moj.go.jp/isa/content/001459997.xlsx |
 
 - 家族滞在のチェックシート3点(`kazokutaizai-coe-checksheet_001404137.pdf`:認定、`kazokutaizai-change-checksheet_001367761.pdf`:変更、`kazokutaizai-renewal-checksheet_001395563.pdf`:更新)。2026-12-06に人がブラウザで取得して提供。出典:https://www.moj.go.jp/isa/applications/status/dependent.html
+| designatedactivities-hsp-domestic_2026-12-06.txt | 特定活動(高度専門職・特別高度人材の家事使用人)の案内ページ。ユーザーが2026-12-06に保存 | 出典ページ: https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html |
