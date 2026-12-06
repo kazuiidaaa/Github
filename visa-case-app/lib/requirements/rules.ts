@@ -1090,6 +1090,7 @@ const hspActivityMaterials: RequirementRule = { id: "activity_materials", name: 
 const HSP_RETURN_ENVELOPE: RequirementRule = { id: "return_envelope", name: "返信用封筒（簡易書留用切手を貼付）", party: "applicant", categories: ALL, level: "required" };
 // 2号の変更で、施行規則の別表第三にあり、案内ページの提出書類に無いもの
 const HSP2_LAW_ONLY_NOTE = "案内ページに記載なし（施行規則別表第三にはあり）";
+const HSP2_ACTIVITY_NOTE = "案内ページに記載なし（施行規則別表第三にはあり）。案内ページの要件は、1号又は高度外国人材としての特定活動で3年以上在留していること";
 
 /**
  * ポイント計算表で選んだ項目から導く、疎明資料の番号ごとの必要書類（Issue #186）。規則集合には載せず、evaluate が案件の入力から生成する。
@@ -1159,6 +1160,11 @@ export const HSP_COE: RuleSet = {
  * 点数（70点・80点）と在留期間による省略の分岐は、案件の入力項目にせず、各書類の注記で案内する。
  * 申請人の状況（住民税の特別徴収、年金・医療保険の制度、事業主かどうか）で要否が変わる書類は、推測せず「要確認」（check）とし、
  * 行政書士が判断する。
+ */
+/**
+ * 注意：年数が書類ごとに違うのは、案内ページの原文のとおり（食い違いではない。docs/official/highlyskilledprofessional_2026-10-18.txt の253〜263行）。
+ * 証明書は直近5年分（70点・3年在留で3年、80点・1年在留で1年に短縮）。納付の資料は、特別徴収でない期間があればその期間分、
+ * 直近3年間がすべて特別徴収なら不要。年金・医療保険は直近2年（80点・1年在留で1年）。年数をそろえる直しはしない。
  */
 const HSP2_PERIOD_NOTE = "70点以上を維持して3年以上継続在留している場合は、直近3年分でよい。80点以上を維持して1年以上継続在留している場合は、直近1年分でよい";
 const hsp2Documents: RequirementRule[] = [
@@ -1267,7 +1273,7 @@ export const HSP_CHANGE_2: RuleSet = {
     hspActivityMaterials,
     ...hspPointRules("1号イ・ロ・ハのいずれかのシート。要件：1号又は高度外国人材としての特定活動で3年以上在留し、70点以上であること"),
     ...hsp2Documents,
-    { id: "hsp2_activity_period", name: "高度専門職1号の在留資格をもって在留しながら活動を行った期間が3年（特別高度人材は1年）以上であることを明らかにする資料", party: "applicant", categories: ALL, level: "check", note: HSP2_LAW_ONLY_NOTE, verify: true },
+    { id: "hsp2_activity_period", name: "高度専門職1号の在留資格をもって在留しながら活動を行った期間が3年（特別高度人材は1年）以上であることを明らかにする資料", party: "applicant", categories: ALL, level: "check", note: HSP2_ACTIVITY_NOTE, verify: true },
     { id: "hsp2_good_conduct", name: "素行が善良であることを証する書類", party: "applicant", categories: ALL, level: "check", note: HSP2_LAW_ONLY_NOTE, verify: true },
   ],
 };
