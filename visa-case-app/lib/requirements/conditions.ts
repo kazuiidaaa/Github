@@ -100,6 +100,17 @@ const NOTE_ASKS: { key: ConditionKey; phrase: RegExp; whole?: boolean; partial?:
   { key: "sswGrade2", phrase: /^特定技能2号の場合のみ/ },
 ];
 
+/** 注記に条件が2つ書かれている書類。注記の書き出し（または全体）が一致するものだけを結ぶ */
+const TWO_CONDITIONS: [RegExp, Need[]][] = [
+  // 留学の提出書類一覧表の備考
+  [/^高校に入学する場合であって、学生交換計画又はこれに準ずる国際交流計画を策定していない場合$/, [{ key: "highSchool", is: "yes" }, { key: "exchangePlan", is: "no" }]],
+  [/^本国法において申請人が未成年である場合。ただし、学生交換計画を策定している場合は不要。$/, [{ key: "minorUnderHomeLaw", is: "yes" }, { key: "exchangePlan", is: "no" }]],
+  [/^高校に入学する場合であって、かつ、教育機関において１年以上の日本語学習歴を有している場合$/, [{ key: "highSchool", is: "yes" }, { key: "japaneseStudyYear", is: "yes" }]],
+  // 就労資格の案内の、転職後の初回の更新で出す源泉徴収の書類
+  [/^転職後、初回の更新許可申請の場合のみ。源泉徴収の免除を受ける機関の場合のみ。/, [{ key: "jobChangeFirstRenewal", is: "yes" }, { key: "withholdingExempt", is: "yes" }]],
+  [/^転職後、初回の更新許可申請の場合のみ。納期の特例の承認を受けている場合$/, [{ key: "jobChangeFirstRenewal", is: "yes" }, { key: "paymentSpecialRule", is: "yes" }]],
+];
+
 /** 注記のうち、条件ではないと原文で確かめた文。判定の前に取り除く（残りが空なら「当てはまる」で必要） */
 const NOT_CONDITIONS: RegExp[] = [
   // 永住の案内ページ4・5：対象期間の案内
@@ -128,6 +139,8 @@ export function askOf(rule: RequirementRule): Ask | undefined {
   const note = rule.note ?? "";
   // 身分を証する文書は多くの規則の表にあるため、ここでまとめて質問に結ぶ。注記の条件が「本人以外」でない行は対象にしない
   if (/^(eijuu_)?agent_identity_document$/.test(rule.id) && note.includes("本人以外")) return { key: "proxy", partial: false };
+  const two = TWO_CONDITIONS.find(([re]) => re.test(note));
+  if (two) return { key: two[1][0].key, partial: false, all: two[1] };
   for (const a of NOTE_ASKS) {
     if (a.name && !a.name.test(rule.name)) continue;
     const m = a.phrase.exec(note);

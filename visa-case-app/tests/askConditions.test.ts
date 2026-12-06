@@ -177,7 +177,7 @@ describe("原文の見出し・注記から足した質問", () => {
   it("条件がほかに残る文は partial のまま", () => {
     expect(ask("特定技能2号の場合のみ。過去に技能実習の活動に従事していた場合は必要")?.partial).toBe(true);
     expect(ask("同一年度内に特定技能外国人を既に受け入れている機関は提出不要")).toEqual({ key: "firstSswThisYear", partial: true });
-    expect(ask("本国法において申請人が未成年である場合。ただし、学生交換計画を策定している場合は不要。")).toEqual({ key: "minorUnderHomeLaw", partial: true });
+    expect(ask("本国法において申請人が未成年である場合。ただし、学生交換計画を策定している場合は不要。")).toMatchObject({ partial: false, all: [{ key: "minorUnderHomeLaw", is: "yes" }, { key: "exchangePlan", is: "no" }] });
   });
 
   it("職種の書類は、自分の職種の質問にだけ結ぶ", () => {
@@ -185,5 +185,16 @@ describe("原文の見出し・注記から足した質問", () => {
     const keys = new Set(rules.map((r) => askOf(r)?.key));
     for (const k of ["careerCook", "careerThaiCook", "careerSpecialSkill", "careerPilot", "careerSportsInstructor", "careerSommelier"]) expect(keys).toContain(k);
     expect(askOf(rules.find((r) => r.name.startsWith("タイ料理人の職歴"))!)?.key).toBe("careerThaiCook");
+  });
+});
+
+describe("注記に条件が2つある書類", () => {
+  const rule = (note: string) => ({ id: "x", name: "書類", party: "applicant" as const, categories: [], level: "check" as const, note });
+
+  it("両方を尋ねる。「策定していない」は「当てはまらない」の答えで満たす", () => {
+    expect(askOf(rule("高校に入学する場合であって、学生交換計画又はこれに準ずる国際交流計画を策定していない場合"))).toMatchObject({
+      partial: false,
+      all: [{ key: "highSchool", is: "yes" }, { key: "exchangePlan", is: "no" }],
+    });
   });
 });
