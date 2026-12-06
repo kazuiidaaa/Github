@@ -40,7 +40,7 @@ function textOf(file: string): Promise<string | null> {
       if (file.endsWith(".xlsx")) {
         const zip = await JSZip.loadAsync(readFileSync(file));
         const xml = await zip.file("xl/sharedStrings.xml")?.async("string");
-        return xml ? norm(xml.replace(/<[^>]+>/g, "")) : "";
+        return xml ? norm([...xml.matchAll(/<t[^>]*>([^<]*)<\/t>/g)].map((m) => m[1]).join("")) : "";
       }
       if (file.endsWith(".pdf") && hasPdftotext) {
         return norm(execFileSync("pdftotext", [file, "-"], { encoding: "utf8", maxBuffer: 1 << 28 }));
