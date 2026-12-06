@@ -46,7 +46,6 @@ const NOTE_ASKS: { key: ConditionKey; phrase: RegExp; whole?: boolean; partial?:
   { key: "jskipRoute", phrase: /「特別高度人材」の基準に該当するが確認を受けていない方として申請する場合のみ/ },
   // 永住の一覧表「我が国への貢献に係る資料（※ある場合のみ）」。後ろは資料の例
   { key: "contribution", phrase: /^ある場合のみ/, name: /我が国への貢献/, whole: true },
-  // 永住の住民税・社会保険（事業主）の書類は結ばない。対象期間が1年・2年・3年・5年と分かれ、1問の答えでは「不要」と言い切れない
   // 就労資格の案内「源泉徴収の免除を受ける機関の場合」「事業の管理に従事する場合に添付」「専門学校を卒業し、専門士又は高度専門士の称号を付与された者」
   { key: "withholdingExempt", phrase: /源泉徴収の免除を受ける機関の場合のみ/ },
   { key: "manages", phrase: /^申請人が事業の管理に従事する場合のみ/ },
@@ -180,6 +179,14 @@ export function askOf(rule: RequirementRule): Ask | undefined {
   const note = rule.note ?? "";
   // 身分を証する文書は多くの規則の表にあるため、ここでまとめて質問に結ぶ。注記の条件が「本人以外」でない行は対象にしない
   if (/^(eijuu_)?agent_identity_document$/.test(rule.id) && note.includes("本人以外")) return { key: "proxy", partial: false };
+  // 永住の住民税（特別徴収でない期間）と社会保険（事業主）。対象期間は名称の年数（高度人材は区分で変わる）ごとに別の質問。
+  // 住民税は「ある方は提出・全期間特別徴収なら不要」で言い切れる。事業主の2書類はどちらを出すか決まらないため partial
+  const eijuu = /^eijuu_(resident_tax_timely|social_insurance_)/.exec(rule.id)?.[1];
+  if (eijuu) {
+    const employer = eijuu === "social_insurance_";
+    const period = rule.name.includes("80点以上") ? "Point" : `${/^直近(\d)年/.exec(rule.name)![1]}y`;
+    return { key: `${employer ? "socialEmployer" : "taxNotWithheld"}${period}` as ConditionKey, partial: employer };
+  }
   const exact = EXACT_NOTES.find(([re]) => re.test(note));
   if (exact) return { key: exact[1][0].key, partial: exact[2] ?? false, all: exact[1] };
   for (const a of NOTE_ASKS) {

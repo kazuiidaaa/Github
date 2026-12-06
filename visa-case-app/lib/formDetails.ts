@@ -183,6 +183,14 @@ export const CONDITION_KEYS = [
   "newScholarship",
   "newScholarshipNotGov",
   "universityOrVocational",
+  // 永住の住民税（特別徴収でない期間）と社会保険の事業主の期間。対象期間ごとに別の質問
+  "taxNotWithheld1y",
+  "taxNotWithheld3y",
+  "taxNotWithheld5y",
+  "taxNotWithheldPoint",
+  "socialEmployer1y",
+  "socialEmployer2y",
+  "socialEmployerPoint",
 ] as const;
 export type ConditionKey = (typeof CONDITION_KEYS)[number];
 /** 書類が要るための条件の1つ（質問 key の答えが is のとき満たす） */

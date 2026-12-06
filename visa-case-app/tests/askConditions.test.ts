@@ -1,3 +1,4 @@
+import { CONDITION_KEYS } from "@/lib/formDetails";
 import { describe, expect, it } from "vitest";
 import { EMPTY_FORM_DETAILS, type ConditionKey, type FormDetails } from "@/lib/formDetails";
 import { evaluate } from "@/lib/requirements/evaluate";
@@ -156,12 +157,22 @@ describe("画面：当てはまるかの確認", () => {
   });
 });
 
-describe("1問で言い切れない組は結ばない", () => {
-  it("永住の住民税・社会保険（事業主）の書類には質問を付けない", () => {
-    const rules = RULE_SETS.filter((s) => s.id.startsWith("eijuu_")).flatMap((s) => s.rules);
+describe("永住の住民税・社会保険（事業主）", () => {
+  const rules = RULE_SETS.filter((s) => s.id.startsWith("eijuu_")).flatMap((s) => s.rules);
+
+  it("対象期間が違えば、別の質問になる", () => {
+    const keys = new Set(rules.map((r) => askOf(r)?.key).filter((k) => /^(taxNotWithheld|socialEmployer)/.test(k ?? "")));
+    expect([...keys].sort()).toEqual(["socialEmployer1y", "socialEmployer2y", "socialEmployerPoint", "taxNotWithheld1y", "taxNotWithheld3y", "taxNotWithheld5y", "taxNotWithheldPoint"]);
+  });
+
+  it("対象期間ごとの質問に結ぶ。事業主の2書類は、どちらを出すか決まらないため partial", () => {
     const target = rules.filter((r) => /eijuu_(resident_tax_timely|social_insurance_(receipt|certificate))/.test(r.id));
     expect(target.length).toBeGreaterThan(0);
-    expect(target.filter((r) => askOf(r))).toEqual([]);
+    for (const r of target) {
+      const employer = r.id.includes("social_insurance");
+      expect(askOf(r)?.partial, r.id).toBe(employer);
+      expect(CONDITION_KEYS, r.id).toContain(askOf(r)?.key);
+    }
   });
 });
 
