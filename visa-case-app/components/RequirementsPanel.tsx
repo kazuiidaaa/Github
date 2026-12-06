@@ -363,6 +363,9 @@ export function RequirementsPanel({
         )}
       </section>
 
+      {ev.ruleSet && /acquisition|^eijuu_|permanent/.test(ev.ruleSet.id) && (
+        <p className="mb-2 text-xs text-muted">{t(/acquisition/.test(ev.ruleSet.id) ? "caseRequirements.submitToAcquisition" : "caseRequirements.submitTo")}</p>
+      )}
       {ev.ruleSet && (
         <div className="overflow-hidden mac-card rounded-2xl border border-slate-200 bg-white md:overflow-x-auto">
           <table className={TABLE_CLASS}>
