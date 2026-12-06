@@ -1,12 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { scrollBehavior } from "@/lib/motion";
 import type { Summary } from "@/lib/caseMetrics";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { useMetricText } from "@/lib/i18n/metrics";
-import { HOME_METRIC_KEYS, metricsFor, type CardKey, type MetricDefinition } from "@/lib/dashboardMetrics";
+import { metricsFor, type CardKey, type MetricDefinition } from "@/lib/dashboardMetrics";
 
 export type { CardKey };
 
@@ -155,29 +154,6 @@ export function DashboardCards({
               <button onClick={() => onSelect(m.key)} aria-pressed={active === m.key} aria-describedby={descId} className="block w-full rounded-t-2xl p-3 pb-2 text-left md:p-4 md:pb-3">
                 {body}
               </button>
-            )}
-          </CardShell>
-        );
-      }}
-    />
-  );
-}
-
-/** ホームの指標カード（押すと案件一覧の対応する絞り込みへ移動する）。 */
-export function HomeMetricCards({ summary }: { summary: Summary }) {
-  const uid = useId();
-  return (
-    <MetricRow
-      gridClass="md:grid md:grid-cols-[repeat(auto-fill,minmax(min(100%,9.5rem),1fr))]"
-      metrics={metricsFor(HOME_METRIC_KEYS)}
-      renderCard={(m, info) => {
-        const descId = `${uid}-${m.key}`;
-        return (
-          <CardShell key={m.key} metric={m} summary={summary} descId={descId} infoOpen={info.open} onInfo={info.toggle} className={`${CARD_BASE} border-slate-200 hover:bg-slate-50`}>
-            {(body) => (
-              <Link href={m.href} aria-describedby={descId} className="block rounded-t-2xl p-3 pb-2 md:p-4 md:pb-2">
-                {body}
-              </Link>
             )}
           </CardShell>
         );
