@@ -1731,6 +1731,8 @@ export const HOUMU_KAIKEI_RENEWAL: RuleSet = {
 
 // 在留資格「教授」。所属機関のカテゴリーは、1＝常勤職員・2＝非常勤職員の2区分（会社の1〜4区分とは別。categoryDefinition）。
 // 提出書類は、案内ページと、認定・変更・更新のチェックシート（PDF）の表（○の位置まで）による。2026-10-07 に照合済み（Issue #292）。申請書は様式 I（認定・変更・更新とも）。取得は、教授の取得の規則集合（PROFESSOR_ACQUISITION。照合表は acquisition-kyoju-2026-10-24.md）が扱う。
+// 教授・芸術・教育の案内ページの住民税の注記にある、発行されない場合の案内
+const RESIDENT_TAX_UNISSUED_NOTE = "入国後間もない場合や転居等により、市区町村の役所・役場から発行されない場合は、最寄りの地方出入国在留管理官署に問い合わせる";
 const PROFESSOR = "教授";
 const PROFESSOR_CHECKED_AT = "2026-10-07";
 const PROFESSOR_PAGE_SOURCE: RuleSource = { title: "在留資格「教授」（出入国在留管理庁）", url: "https://www.moj.go.jp/isa/applications/status/professor.html", kind: "page" };
@@ -1806,7 +1808,7 @@ export const PROFESSOR_RENEWAL: RuleSet = {
       party: "applicant",
       categories: PROFESSOR_PART_TIME,
       level: "required",
-      note: "1年間の総所得及び納税状況が記載されたもの。両方が記載されている証明書であれば、いずれか一方でよい（1月1日現在の住所地の市区町村から発行される）",
+      note: `1年間の総所得及び納税状況が記載されたもの。両方が記載されている証明書であれば、いずれか一方でよい（1月1日現在の住所地の市区町村から発行される）。${RESIDENT_TAX_UNISSUED_NOTE}`,
     },
     {
       ...professorActivityProof,
@@ -2188,7 +2190,7 @@ const educationCareerDocuments: RequirementRule = {
   party: "applicant",
   categories: EDUCATION_CAT_2_3,
   level: "required",
-  note: "履歴書は、関連する職務に従事した機関と活動の内容・期間を明示したもの。学歴又は職歴等は、大学等の卒業証明書等（専修学校の専攻科は専攻科の修了証明）、免許証等資格の写し、外国語教育の場合は当該外国語による12年以上の教育の証明、外国語以外の科目の場合は当該科目の5年以上の実務経験の証明のいずれか",
+  note: "履歴書は、関連する職務に従事した機関と活動の内容・期間を明示したもの。学歴又は職歴等は、大学等の卒業証明書等又は専門士若しくは高度専門士の称号を付与されたことを証明する文書（専門学校の専攻科は専攻科の修了証明）、免許証等資格の写し、外国語教育の場合は当該外国語による12年以上の教育の証明、外国語以外の科目の場合は当該科目の5年以上の実務経験の証明のいずれか",
 };
 const educationBusinessDocuments: RequirementRule = {
   id: "business_content_documents",
@@ -2276,7 +2278,7 @@ export const EDUCATION_RENEWAL: RuleSet = {
       party: "applicant",
       categories: EDUCATION_CAT_2_3,
       level: "required",
-      note: "1年間の総所得及び納税状況が記載されたもの。両方が記載されている証明書であれば、いずれか一方でよい（1月1日現在の住所地の市区町村から発行される）",
+      note: `1年間の総所得及び納税状況が記載されたもの。両方が記載されている証明書であれば、いずれか一方でよい（1月1日現在の住所地の市区町村から発行される）。${RESIDENT_TAX_UNISSUED_NOTE}`,
     },
     {
       id: "non_employment_contract_copy",
@@ -2287,8 +2289,8 @@ export const EDUCATION_RENEWAL: RuleSet = {
       verify: true,
       note: "チェックシートに△の凡例がないため要確認。複数の機関との契約に基づいて業務に従事する場合は、そのすべての機関との間の契約書の写し",
     },
-    { ...educationActivityDocuments, level: "check", note: EDUCATION_FIRST_RENEWAL_AFTER_JOB_CHANGE },
-    { ...educationBusinessDocuments, level: "check", note: EDUCATION_FIRST_RENEWAL_AFTER_JOB_CHANGE },
+    { ...educationActivityDocuments, level: "check", note: `${EDUCATION_FIRST_RENEWAL_AFTER_JOB_CHANGE}。${educationActivityDocuments.note}` },
+    { ...educationBusinessDocuments, level: "check", note: `${EDUCATION_FIRST_RENEWAL_AFTER_JOB_CHANGE}。${educationBusinessDocuments.note}` },
     { ...educationFinancialStatements, level: "check", note: `${EDUCATION_FIRST_RENEWAL_AFTER_JOB_CHANGE}（新規事業の場合は事業計画書）` },
   ],
 };
@@ -2414,7 +2416,7 @@ export const HODO_RENEWAL: RuleSet = {
 };
 
 // 在留資格「芸術」。チェックシート（認定 001404121／変更 001365828／更新 001365832）に所属機関のカテゴリー区分はなく、全書類を全カテゴリー共通（ALL）とする。
-// 提出書類はチェックシートの表（○の位置まで）による。照合済み（2026-10-24。照合表は docs/official/reconciliation/coe-change-renewal-artist-2026-10-24.md、Issue #420）。取得は GEIJUTSU_ACQUISITION が扱う。
+// 提出書類はチェックシートの表（○の位置まで）による。照合済み（2026-10-24。照合表は docs/official/reconciliation/coe-change-renewal-five-statuses-2026-10-24.md、Issue #420）。取得は GEIJUTSU_ACQUISITION が扱う。
 // 出典の URL は、PDF の番号から組み立てた（ページ側の掲載は未確認）。
 const ARTIST = "芸術";
 const ARTIST_CHECKED_AT = "2026-10-24";
@@ -2493,12 +2495,12 @@ export const ARTIST_RENEWAL: RuleSet = {
   rules: [
     ...procedureCommonRules("renewal"),
     artistActivityDocuments,
-    { id: "resident_tax_certificates", name: "住民税の課税（又は非課税）証明書及び納税証明書", party: "applicant", categories: ALL, level: "required", note: RESIDENT_TAX_NOTE },
+    { id: "resident_tax_certificates", name: "住民税の課税（又は非課税）証明書及び納税証明書", party: "applicant", categories: ALL, level: "required", note: `${RESIDENT_TAX_NOTE}。${RESIDENT_TAX_UNISSUED_NOTE}` },
   ],
 };
 
 // 在留資格「宗教」。チェックシート（認定 001404122／変更 001365798／更新 001365799）に所属機関のカテゴリー区分はなく、全書類を全カテゴリー共通（ALL）とする。
-// 提出書類はチェックシートの表（○・△の位置まで）による。照合済み（2026-10-24。照合表は docs/official/reconciliation/coe-change-renewal-religiousactivities-2026-10-24.md、Issue #420）。取得は SHUKYO_ACQUISITION が扱う。
+// 提出書類はチェックシートの表（○・△の位置まで）による。照合済み（2026-10-24。照合表は docs/official/reconciliation/coe-change-renewal-five-statuses-2026-10-24.md、Issue #420）。取得は SHUKYO_ACQUISITION が扱う。
 // 出典の URL は、PDF の番号から組み立てた（ページ側の掲載は未確認）。
 const SHUKYO = "宗教";
 const SHUKYO_CHECKED_AT = "2026-10-24";

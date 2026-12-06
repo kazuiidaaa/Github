@@ -754,10 +754,7 @@ export const RULE_TEXT_TRANSLATIONS: Record<string, Translated> = {
     "Documents certifying the applicant's background (a résumé and documents certifying education or work history, etc.)",
     "신청인의 이력을 증명하는 자료(이력서와 학력 또는 경력 등을 증명하는 문서)",
   ],
-  "履歴書は、関連する職務に従事した機関と活動の内容・期間を明示したもの。学歴又は職歴等は、大学等の卒業証明書等（専修学校の専攻科は専攻科の修了証明）、免許証等資格の写し、外国語教育の場合は当該外国語による12年以上の教育の証明、外国語以外の科目の場合は当該科目の5年以上の実務経験の証明のいずれか": [
-    "The résumé must state the institutions where the applicant worked in related duties and the content and period of the activities. For education or work history, any one of: a university graduation certificate, etc. (for a specialized training college, a certificate of completion of the advanced course), a copy of a license or qualification, for foreign language teaching proof of at least 12 years of education in that language, or for other subjects proof of at least 5 years of practical experience in that subject",
-    "이력서는 관련 직무에 종사한 기관과 활동의 내용·기간을 명시한 것. 학력 또는 경력 등은 대학 등의 졸업증명서 등(전수학교는 전공과 수료 증명), 면허증 등 자격의 사본, 외국어 교육의 경우 해당 외국어로 12년 이상 교육을 받았음의 증명, 외국어 이외의 과목의 경우 해당 과목의 5년 이상 실무 경험의 증명 중 하나",
-  ],
+  "履歴書は、関連する職務に従事した機関と活動の内容・期間を明示したもの。学歴又は職歴等は、大学等の卒業証明書等又は専門士若しくは高度専門士の称号を付与されたことを証明する文書（専門学校の専攻科は専攻科の修了証明）、免許証等資格の写し、外国語教育の場合は当該外国語による12年以上の教育の証明、外国語以外の科目の場合は当該科目の5年以上の実務経験の証明のいずれか": ["The résumé must state the institutions where the applicant worked in related duties and the content and period of the activities. For education or work history, any one of: a university graduation certificate, etc., or a document certifying that the title of Diploma or Advanced Diploma was conferred (for the advanced course of a specialized training college (senmon gakko), a certificate of completion of that course), a copy of a license or qualification, for foreign language teaching proof of at least 12 years of education in that language, or for other subjects proof of at least 5 years of practical experience in that subject", "이력서는 관련 직무에 종사한 기관과 활동의 내용·기간을 명시한 것. 학력 또는 경력 등은 대학 등의 졸업증명서 등 또는 전문사·고도전문사의 칭호를 받았음을 증명하는 문서(전문학교의 전공과는 전공과 수료 증명), 면허증 등 자격의 사본, 외국어 교육의 경우 해당 외국어로 12년 이상 교육을 받았음의 증명, 외국어 이외의 과목의 경우 해당 과목의 5년 이상 실무 경험의 증명 중 하나"],
   "事業内容を明らかにする資料（勤務先等の案内書、これに準ずる文書、登記事項証明書）": [
     "Documents clarifying the business (a brochure of the workplace, etc., a document equivalent to it, or a certificate of registered matters)",
     "사업 내용을 밝히는 자료(근무처 등의 안내서, 이에 준하는 문서, 등기사항증명서)",
@@ -774,10 +771,6 @@ export const RULE_TEXT_TRANSLATIONS: Record<string, Translated> = {
   "チェックシートに△の凡例がないため要確認。複数の機関との契約に基づいて業務に従事する場合は、そのすべての機関との間の契約書の写し": [
     "Needs confirmation because the checksheet has no legend for the △ mark. If working under contracts with multiple institutions, copies of the contracts with all of them",
     "체크시트에 △의 범례가 없어 확인이 필요합니다. 여러 기관과의 계약에 따라 업무에 종사하는 경우에는 모든 기관과의 계약서 사본",
-  ],
-  "転職後の初回の更新許可申請の場合のみ": [
-    "Only for the first renewal application after a job change",
-    "이직 후 첫 연장 허가 신청의 경우에만",
   ],
   "転職後の初回の更新許可申請の場合のみ（新規事業の場合は事業計画書）": [
     "Only for the first renewal application after a job change (for a new business, a business plan)",
@@ -2134,6 +2127,9 @@ export const RULE_TEXT_TRANSLATIONS: Record<string, Translated> = {
   "表1の△（省略可）。他の提出資料で確認できる場合は不要。基準省令は「外国人の興行に係る業務」の経験とする": ["△ in table 1 (may be omitted). Not needed if confirmed by other materials. The ministerial ordinance requires experience in business concerning shows by foreign nationals", "표1의 △(생략 가능). 다른 제출 자료로 확인되면 불필요. 기준 성령은 '외국인의 흥행에 관한 업무' 경험으로 한다"],
   "他の提出資料で確認できる場合は不要。基準省令は「外国人の興行に係る業務」の経験とする": ["Not needed if confirmed by other materials. The ministerial ordinance requires experience in business concerning shows by foreign nationals", "다른 제출 자료로 확인되면 불필요. 기준 성령은 '외국인의 흥행에 관한 업무' 경험으로 한다"],
   "興行契約に基づく場合。基準省令は「外国人の興行に係る業務」の経験とする": ["For activities under an entertainment contract. The ministerial ordinance requires experience in business concerning shows by foreign nationals", "흥행 계약에 근거한 경우. 기준 성령은 '외국인의 흥행에 관한 업무' 경험으로 한다"],
+  "1年間の総所得及び納税状況が記載されたもの。両方が記載されている証明書であれば、いずれか一方でよい（1月1日現在の住所地の市区町村から発行される）。入国後間もない場合や転居等により、市区町村の役所・役場から発行されない場合は、最寄りの地方出入国在留管理官署に問い合わせる": ["One stating the total income and tax payment status for one year. If a single certificate states both, either one is sufficient (issued by the municipality of residence as of January 1). If it cannot be issued, for example because you only recently entered Japan or have moved, contact the nearest regional immigration services office.", "1년간의 총소득 및 납세 상황이 기재된 것. 두 가지가 모두 기재된 증명서라면 어느 한쪽이어도 됨(1월 1일 현재 거주지의 시구정촌에서 발급). 입국한 지 얼마 되지 않았거나 이사 등의 사유로 시구정촌 관공서에서 발급되지 않는 경우에는 가까운 지방출입국재류관리관서에 문의한다."],
+  "転職後の初回の更新許可申請の場合のみ。労働基準法第15条第1項・同法施行規則第5条に基づき交付される文書。雇用以外の契約で複数の機関と契約する場合は、すべての機関との間の契約書の写し": ["Only for the first renewal application after a job change. A document issued under Article 15, paragraph 1 of the Labor Standards Act and Article 5 of its Enforcement Regulations. For a non-employment contract with multiple institutions, copies of the contracts with all of them", "이직 후 첫 연장 허가 신청의 경우에만. 근로기준법 제15조 제1항 및 동법 시행규칙 제5조에 따라 교부되는 문서. 고용 이외의 계약으로 여러 기관과 계약하는 경우에는 모든 기관과의 계약서 사본"],
+  "転職後の初回の更新許可申請の場合のみ。案内書は、勤務先等の沿革、役員、組織、事業内容等が詳細に記載されたもの": ["Only for the first renewal application after a job change. The brochure must describe in detail the history, officers, organization and business of the workplace, etc.", "이직 후 첫 연장 허가 신청의 경우에만. 안내서는 근무처 등의 연혁, 임원, 조직, 사업 내용 등이 상세히 기재된 것"],
   "返信用封筒（簡易書留用切手を貼付）": ["Return envelope (with simplified registered mail postage)", "회신용 봉투(간이등기 우표 부착)"],
   "「短期滞在」の在留資格に係る活動を引き続き必要とする理由を明らかにする資料": ["Materials showing why it is necessary to continue the activities of the Temporary Visitor status", "'단기체재' 재류자격 활동을 계속해야 하는 이유를 밝히는 자료"],
   "日本に入国してから現在までの活動を説明する資料（書式自由）": ["Explanation of your activities from entry into Japan to date (free format)", "일본 입국 후 현재까지의 활동을 설명하는 자료(서식 자유)"],
