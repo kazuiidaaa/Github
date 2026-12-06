@@ -1,6 +1,5 @@
 import { APPLICANT_IDENTITIES, EIJUU_TYPES, MEDICAL_APPLICANT_TYPES, RENEWAL_TIMES, SCHOOL_TYPES, TEIJUSHA_TYPES, type FormDetails } from "../formDetails";
 import { answerOf, askOf, type Ask } from "./conditions";
-import { tailorKogyoRuleSet } from "./kogyoRules";
 import { tailorTokuteiginouRuleSet } from "./tokuteiginouRules";
 import { tailorByNationality } from "./nationalityRules";
 import { PROCEDURE_TYPES, type CaseRecord, type RequirementState } from "../types";
@@ -8,6 +7,7 @@ import { evidenceNumbers, resolveHspPointSheet } from "../hspPoints";
 import { jaT, reasonText, type ReasonCode } from "../i18n/caseRequirements";
 import { isCollected } from "./progress";
 import { classifyNationality } from "./ryugakuScreeningCountries";
+import { tailorKogyoRuleSet } from "./kogyoRules";
 import {
   ACQUISITION_CAUSE_LABELS,
   RULE_SETS,
