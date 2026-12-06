@@ -21,7 +21,8 @@
   {
    "where": "チェックシート（認定・共通） No.5",
    "quote": "専門学校を卒業し、専門士又は高度専門士の称号を付",
-   "present": true
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001404131.pdf"
   }
  ],
  "gijinkoku_coe:vocational_school_certificate": [
@@ -40,7 +41,8 @@
   {
    "where": "チェックシート（変更・共通） No.5",
    "quote": "※専門学校の専攻科を修了した者については、専攻科",
-   "present": true
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001367001.pdf"
   },
   {
    "where": "チェックシート（認定・共通） No.5",
@@ -85,7 +87,8 @@
   {
    "where": "チェックシート（更新） No.4",
    "quote": "（JETRO）により対",
-   "present": true
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001460235.pdf"
   }
  ],
  "keiei_kanri_renewal:office_facility_documents": [
@@ -123,7 +126,8 @@
   {
    "where": "チェックシート（認定・共通）（委託の資料の記載なし）",
    "quote": "「経営・管理」に係る提出書類一覧【カテゴリー１・２・３・４共通】",
-   "present": false
+   "present": false,
+   "url": "https://www.moj.go.jp/isa/content/001448297.pdf"
   }
  ],
  "hsp_change_2:hsp2_activity_period": [
@@ -178,23 +182,142 @@
    "url": "https://www.moj.go.jp/isa/applications/status/researcher.html"
   }
  ],
- "kigyonai_acquisition:cause_proof": [],
- "iryo_acquisition:cause_proof": [],
- "gino_acquisition:cause_proof": [],
- "kaigo_acquisition:cause_proof": [],
- "professor_acquisition:cause_proof": [],
- "education_acquisition:cause_proof": [],
- "hodo_acquisition:cause_proof": [],
- "bunka_katsudo_acquisition:cause_proof": [],
- "geijutsu_acquisition:cause_proof": [],
- "shukyo_acquisition:cause_proof": [],
- "houmu_kaikei_acquisition:cause_proof": [],
- "koyo_acquisition:cause_proof": [],
- "ginou_jisshu_acquisition:cause_proof": [],
- "ryugaku_acquisition:cause_proof": [],
- "tokutei_kenkyu_acquisition:cause_proof": [],
- "daigaku_sotsugyo_acquisition:cause_proof": [],
- "tokutei_joho_acquisition:cause_proof": [],
+ "kigyonai_acquisition:cause_proof": [
+  {
+   "where": "案内ページ（取得）（2）（1）以外の者で在留資格の取得を必要とするもの",
+   "quote": "その事由を証する書類",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/intracompanytransfee.html"
+  }
+ ],
+ "iryo_acquisition:cause_proof": [
+  {
+   "where": "案内ページ（取得）（2）（1）以外の者で在留資格の取得を必要とするもの",
+   "quote": "その事由を証する書類",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/medicalservices.html"
+  }
+ ],
+ "gino_acquisition:cause_proof": [
+  {
+   "where": "案内ページ（取得）（2）（1）以外の者で在留資格の取得を必要とするもの",
+   "quote": "その事由を証する書類",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/skilledlabor.html"
+  }
+ ],
+ "kaigo_acquisition:cause_proof": [
+  {
+   "where": "案内ページ（取得）（2）（1）以外の者で在留資格の取得を必要とするもの",
+   "quote": "その事由を証する書類",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/nursingcare.html"
+  }
+ ],
+ "professor_acquisition:cause_proof": [
+  {
+   "where": "案内ページ（取得）（2）（1）以外の者で在留資格の取得を必要とするもの",
+   "quote": "その事由を証する書類",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/professor.html"
+  }
+ ],
+ "education_acquisition:cause_proof": [
+  {
+   "where": "案内ページ（取得）（2）（1）以外の者で在留資格の取得を必要とするもの",
+   "quote": "その事由を証する書類",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/instructor.html"
+  }
+ ],
+ "hodo_acquisition:cause_proof": [
+  {
+   "where": "案内ページ（取得）（2）（1）以外の者で在留資格の取得を必要とするもの",
+   "quote": "その事由を証する書類",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/journalist.html"
+  }
+ ],
+ "bunka_katsudo_acquisition:cause_proof": [
+  {
+   "where": "案内ページ（取得）（2）（1）以外の者で在留資格の取得を必要とするもの",
+   "quote": "その事由を証する書類",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/culturalactivities.html"
+  }
+ ],
+ "geijutsu_acquisition:cause_proof": [
+  {
+   "where": "案内ページ（取得）（2）（1）以外の者で在留資格の取得を必要とするもの",
+   "quote": "その事由を証する書類",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/artist.html"
+  }
+ ],
+ "shukyo_acquisition:cause_proof": [
+  {
+   "where": "案内ページ（取得）（2）（1）以外の者で在留資格の取得を必要とするもの",
+   "quote": "その事由を証する書類",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/religiousactivities.html"
+  }
+ ],
+ "houmu_kaikei_acquisition:cause_proof": [
+  {
+   "where": "案内ページ（取得）（2）（1）以外の者で在留資格の取得を必要とするもの",
+   "quote": "その事由を証する書類",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/legalaccountingservices.html"
+  }
+ ],
+ "koyo_acquisition:cause_proof": [
+  {
+   "where": "案内ページ（取得）（2）（1）以外の者で在留資格の取得を必要とするもの",
+   "quote": "その事由を証する書類",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/official.html"
+  }
+ ],
+ "ginou_jisshu_acquisition:cause_proof": [
+  {
+   "where": "案内ページ（取得）（2）（1）以外の者で在留資格の取得を必要とするもの",
+   "quote": "その事由を証する書類",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/technicalinterntraining.html"
+  }
+ ],
+ "ryugaku_acquisition:cause_proof": [
+  {
+   "where": "案内ページ（取得）（2）（1）以外の者で在留資格の取得を必要とするもの",
+   "quote": "その事由を証する書類",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/student.html"
+  }
+ ],
+ "tokutei_kenkyu_acquisition:cause_proof": [
+  {
+   "where": "案内ページ（取得）（2）（1）以外の者で在留資格の取得を必要とするもの",
+   "quote": "その事由を証する書類",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities07.html"
+  }
+ ],
+ "daigaku_sotsugyo_acquisition:cause_proof": [
+  {
+   "where": "案内ページ（取得）（2）（1）以外の者で在留資格の取得を必要とするもの",
+   "quote": "その事由を証する書類",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities11.html"
+  }
+ ],
+ "tokutei_joho_acquisition:cause_proof": [
+  {
+   "where": "案内ページ（取得）（2）（1）以外の者で在留資格の取得を必要とするもの",
+   "quote": "その事由を証する書類",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities08.html"
+  }
+ ],
  "gijinkoku_acquisition:career_documents": [
   {
    "where": "案内ページ「取得」の学歴・職歴の文書",
@@ -245,12 +368,14 @@
   {
    "where": "チェックシート（認定・カテゴリー3・4） No.9",
    "quote": "直近の年度の決算文書の写し（ただし転勤して研究を行う業務に従事する場合に限る。）",
-   "present": true
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001460239.pdf"
   },
   {
    "where": "チェックシート（変更・カテゴリー3・4） No.9",
    "quote": "直近の年度の決算文書の写し（ただし転勤して研究を行う業務に従事する場合に限る。）",
-   "present": true
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001460240.pdf"
   }
  ],
  "eijusha_haigusha_acquisition:identity_guarantee_birth": [
@@ -269,7 +394,8 @@
   {
    "where": "チェックシート（取得） No.6",
    "quote": "配偶者（永住者）の身元保証書",
-   "present": true
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001426557.pdf"
   }
  ],
  "eijusha_haigusha_acquisition:household_residence_certificate_birth": [
@@ -282,7 +408,8 @@
   {
    "where": "チェックシート（取得） No.7",
    "quote": "配偶者（永住者）の世帯全員の記載のある住民票",
-   "present": true
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001426557.pdf"
   }
  ],
  "eijusha_haigusha_acquisition:questionnaire": [
@@ -301,7 +428,8 @@
   {
    "where": "チェックシート（取得） No.8",
    "quote": "質問書",
-   "present": true
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001426557.pdf"
   }
  ],
  "eijusha_haigusha_acquisition:questionnaire_birth": [
@@ -320,7 +448,8 @@
   {
    "where": "チェックシート（取得） No.8",
    "quote": "質問書",
-   "present": true
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001426557.pdf"
   }
  ],
  "teijusha_acquisition:nationality_proof_adopted_japanese": [
@@ -484,7 +613,8 @@
   {
    "where": "チェックシート（取得・日系3世） No.6",
    "quote": "出生届出受理証明書（申請人のもの）",
-   "present": true
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001426565.pdf"
   }
  ],
  "teijusha_acquisition:teijusha_japanese_family_register": [
@@ -509,7 +639,8 @@
   {
    "where": "チェックシート（取得・日本人が扶養） No.4",
    "quote": "戸籍謄本に養子縁組事実の記載がない場合に提出してください。",
-   "present": true
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001426648.pdf"
   }
  ],
  "teijusha_acquisition:teijusha_birth_notification_child": [
@@ -541,7 +672,8 @@
   {
    "where": "チェックシート（取得・日系3世）No.14",
    "quote": "両親及び申請人の本国（外国）の機関から発行された出生証明書",
-   "present": true
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001426565.pdf"
   }
  ],
  "teijusha_coe:teijusha_questionnaire": [
@@ -574,7 +706,8 @@
   {
    "where": "チェックシート（定住者・変更・日系3世）質問書の記載なし",
    "quote": "（在留資格変更許可申請用）",
-   "present": false
+   "present": false,
+   "url": "https://www.moj.go.jp/isa/content/930002823.pdf"
   }
  ],
  "teijusha_change:teijusha_questionnaire": [
@@ -618,24 +751,28 @@
   {
    "where": "チェックシート（日本人の養子・認定）No.5",
    "quote": "日本人の方の戸籍謄本に養子縁組事実の記載がない場合のみ",
-   "present": true
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001426644.pdf"
   },
   {
    "where": "チェックシート（日本人の養子・変更）No.4",
    "quote": "日本人の方の戸籍謄本に養子縁組事実の記載がない場合のみ",
-   "present": true
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001426645.pdf"
   }
  ],
  "teijusha_change:teijusha_adoption_notification_adopted_japanese": [
   {
    "where": "チェックシート（日本人の養子・認定）No.5",
    "quote": "日本人の方の戸籍謄本に養子縁組事実の記載がない場合のみ",
-   "present": true
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001426644.pdf"
   },
   {
    "where": "チェックシート（日本人の養子・変更）No.4",
    "quote": "日本人の方の戸籍謄本に養子縁組事実の記載がない場合のみ",
-   "present": true
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001426645.pdf"
   }
  ],
  "hodo_acquisition:activity_documents": [
@@ -660,12 +797,14 @@
   {
    "where": "チェックシート（報道・認定）No.5 活動の内容等の資料",
    "quote": "活動の内容等を明らかにする",
-   "present": true
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001404123.pdf"
   },
   {
    "where": "チェックシート（報道・変更）No.5 活動の内容等の資料",
    "quote": "活動の内容等を明らかにする",
-   "present": true
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001365757.pdf"
   }
  ],
  "hodo_change:activity_documents": [
@@ -690,7 +829,8 @@
   {
    "where": "チェックシート（報道・認定）No.5 活動の内容等の資料",
    "quote": "活動の内容等を明らかにする",
-   "present": true
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001404123.pdf"
   },
   {
    "where": "チェックシート（報道・変更）No.5 活動の内容等の資料",
@@ -727,7 +867,8 @@
   {
    "where": "チェックシート（報道・変更）No.5 活動の内容等の資料",
    "quote": "活動の内容等を明らかにする",
-   "present": true
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001365757.pdf"
   }
  ],
  "nihonjin_haigusha_acquisition:nihonjin_spouse_family_register": [
@@ -740,7 +881,8 @@
   {
    "where": "チェックシート（日本人の配偶者・取得）No.4",
    "quote": "配偶者（日本人）の戸籍謄本（全部事項証明書）",
-   "present": true
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001426543.pdf"
   }
  ],
  "nihonjin_haigusha_acquisition:nihonjin_child_birth_or_adoption": [
@@ -765,7 +907,8 @@
   {
    "where": "チェックシート（実子・特別養子・取得）No.5",
    "quote": "身分関係を証する文書",
-   "present": true
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001426551.pdf"
   }
  ],
  "nihonjin_haigusha_acquisition:nihonjin_child_passport_presentation": [
@@ -834,7 +977,8 @@
   {
    "where": "チェックシート（介護・更新）No.7",
    "quote": "派遣契約に基づいて就労する場合（申請人が被派遣者の場合）",
-   "present": true
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001460245.pdf"
   },
   {
    "where": "案内ページ「介護」更新（派遣先の資料の記載なし）",
@@ -847,7 +991,8 @@
   {
    "where": "チェックシート（医療・更新）No.6",
    "quote": "医師・歯科医師以外の方が転職後の初回の更新許可申請を行う場合",
-   "present": true
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001365702.pdf"
   },
   {
    "where": "案内ページ「医療」更新（資格の文書の記載なし）",
@@ -866,7 +1011,8 @@
   {
    "where": "チェックシート（研究・更新）No.9",
    "quote": "直近の年度の決算文書の写し（ただし転勤して研究を行う業務",
-   "present": true
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001460241.pdf"
   }
  ],
  "kenkyu_renewal:financial_statements_transfer": [
@@ -879,7 +1025,8 @@
   {
    "where": "チェックシート（研究・更新）No.9",
    "quote": "直近の年度の決算文書の写し（ただし転勤して研究を行う業務",
-   "present": true
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001460241.pdf"
   }
  ],
  "kenkyu_renewal:representative_declaration": [
@@ -892,12 +1039,14 @@
   {
    "where": "チェックシート（研究・更新）転職後の注",
    "quote": "なお、カテゴリー３の場合は、提出資料１１は不要です。",
-   "present": true
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001460241.pdf"
   },
   {
    "where": "チェックシート（研究・更新）No.10",
    "quote": "所属機関の代表者に関する申告書（参考様式）",
-   "present": true
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001460241.pdf"
   }
  ],
  "kenkyu_change:financial_statements": [
@@ -910,7 +1059,8 @@
   {
    "where": "チェックシート（研究・変更）No.9",
    "quote": "直近の年度の決算文書の写し（ただし転勤して研究を行う業務",
-   "present": true
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001460240.pdf"
   }
  ],
  "kenkyu_coe:financial_statements": [
@@ -923,7 +1073,8 @@
   {
    "where": "チェックシート（研究・認定）No.9",
    "quote": "直近の年度の決算文書の写し（ただし転勤して研究を行う業務",
-   "present": true
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001460239.pdf"
   }
  ],
  "education_renewal:non_employment_contract_copy": [
@@ -1020,8 +1171,36 @@
    "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities11.html"
   }
  ],
- "hsp_coe:hsp_jskip_materials": [],
- "hsp_change:hsp_jskip_materials": [],
- "hsp_change_2:hsp_jskip_materials": [],
- "hsp_renewal:hsp_jskip_materials": []
+ "hsp_coe:hsp_jskip_materials": [
+  {
+   "where": "施行規則 別表第三 高度専門職の項（第1号イ・ロ・ハ）",
+   "quote": "特別高度人材省令第一号に該当することを明らかにする資料",
+   "present": true,
+   "url": "https://laws.e-gov.go.jp/law/356M50000010054"
+  }
+ ],
+ "hsp_change:hsp_jskip_materials": [
+  {
+   "where": "施行規則 別表第三 高度専門職の項（第1号イ・ロ・ハ）",
+   "quote": "特別高度人材省令第一号に該当することを明らかにする資料",
+   "present": true,
+   "url": "https://laws.e-gov.go.jp/law/356M50000010054"
+  }
+ ],
+ "hsp_change_2:hsp_jskip_materials": [
+  {
+   "where": "施行規則 別表第三 高度専門職の項（第1号イ・ロ・ハ）",
+   "quote": "特別高度人材省令第一号に該当することを明らかにする資料",
+   "present": true,
+   "url": "https://laws.e-gov.go.jp/law/356M50000010054"
+  }
+ ],
+ "hsp_renewal:hsp_jskip_materials": [
+  {
+   "where": "施行規則 別表第三 高度専門職の項（第1号イ・ロ・ハ）",
+   "quote": "特別高度人材省令第一号に該当することを明らかにする資料",
+   "present": true,
+   "url": "https://laws.e-gov.go.jp/law/356M50000010054"
+  }
+ ]
 }
