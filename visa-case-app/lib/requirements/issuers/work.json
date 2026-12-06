@@ -1,0 +1,118 @@
+{
+  "gijinkoku_renewal:resident_tax_certificates": {
+    "from": "１月１日現在お住まいの市区町村の区役所・市役所・役場から発行されます。",
+    "src": "gijinkoku_2026-10-18.txt"
+  },
+  "keiei_kanri_renewal:resident_tax_certificates": {
+    "from": "１月１日現在お住まいの市区町村の区役所・市役所・役場から発行されます。",
+    "src": "businessmanager_2026-10-18.txt"
+  },
+  "kaigo_renewal:resident_tax_certificates": {
+    "from": "１月１日現在お住まいの市区町村の区役所・市役所・役場から発行されます。",
+    "src": "nursingcare_2026-10-18.txt"
+  },
+  "professor_renewal:resident_tax_certificates": {
+    "from": "１月１日現在お住まいの市区町村の区役所・市役所・役場から発行されます。",
+    "src": "professor-renewal-checksheet_001368411.pdf"
+  },
+  "iryo_renewal:resident_tax_certificates": {
+    "from": "１月１日現在お住まいの市区町村の区役所・市役所・役場から発行されます。",
+    "src": "medicalservices_2026-10-18.txt"
+  },
+  "kenkyu_renewal:resident_tax_certificates": {
+    "from": "１月１日現在お住まいの市区町村の区役所・市役所・役場から発行されます。",
+    "src": "researcher_2026-10-18.txt"
+  },
+  "education_renewal:resident_tax_certificates": {
+    "from": "１月１日現在お住まいの市区町村の区役所・市役所・役場から発行されます。",
+    "src": "kyoiku_2026-10-24.txt"
+  },
+  "hodo_renewal:resident_tax_certificates": {
+    "from": "１月１日現在お住まいの市区町村の区役所・市役所・役場から発行されます。",
+    "src": "journalist-renewal-checksheet_001365760.pdf"
+  },
+  "artist_renewal:resident_tax_certificates": {
+    "from": "１月１日現在お住まいの市区町村の区役所・市役所・役場から発行されます。",
+    "src": "artist-renewal-checksheet_001365832.pdf"
+  },
+  "shukyo_renewal:resident_tax_certificates": {
+    "from": "１月１日現在お住まいの市区町村の区役所・市役所・役場から発行されます。",
+    "src": "religiousactivities-renewal-checksheet_001365799.pdf"
+  },
+  "gino_renewal:resident_tax_certificates": {
+    "from": "１月１日現在お住まいの市区町村の区役所・市役所・役場から発行されます。",
+    "src": "skilledlabor-other_2026-10-18.txt"
+  },
+  "kigyonai_renewal:resident_tax_certificates": {
+    "from": "１月１日現在お住まいの市区町村の区役所・市役所・役場から発行されます。",
+    "src": "intracompanytransferee-renewal-checksheet_001366562.pdf"
+  },
+  "kogyo_renewal:kogyo_income_tax": {
+    "from": "１月１日現在お住まいの市区町村の区役所・市役所・役場から発行されます。",
+    "src": "kogyo-renewal-checksheet_001399945.pdf"
+  },
+  "hodo_renewal:press_registration_copy": {
+    "from": "外務省報道官が発行した外国記者登録証の写し",
+    "src": "hodo_2026-10-24.txt"
+  },
+  "hodo_renewal:employment_certificate": {
+    "from": "外国の報道機関の作成した在職証明書",
+    "src": "hodo_2026-10-24.txt"
+  },
+  "hodo_acquisition:registered_employer_proof": {
+    "from": "申請人を雇用する外国の報道機関が、外務省報道官から外国記者登録証を発行された社員を雇用していることを証明する文書",
+    "src": "hodo_2026-10-24.txt"
+  },
+  "hodo_renewal:registered_employer_proof": {
+    "from": "申請人を雇用する外国の報道機関が、外務省報道官から外国記者登録証を発行された社員を雇用していることを証明する文書",
+    "src": "hodo_2026-10-24.txt"
+  },
+  "hodo_change:registered_employer_proof": {
+    "from": "申請人を雇用する外国の報道機関が、外務省報道官から外国記者登録証を発行された社員を雇用していることを証明する文書",
+    "src": "hodo_2026-10-24.txt"
+  },
+  "hodo_coe:registered_employer_proof": {
+    "from": "申請人を雇用する外国の報道機関が、外務省報道官から外国記者登録証を発行された社員を雇用していることを証明する文書",
+    "src": "hodo_2026-10-24.txt"
+  },
+  "professor_acquisition:activity_proof_document": {
+    "from": "大学等又は大学等以外の機関が作成する、申請人の大学等における活動の内容、期間、地位及び報酬を証明する文書",
+    "src": "kyoju_2026-10-24.txt"
+  },
+  "professor_renewal:activity_proof_document": {
+    "from": "大学等又は大学等以外の機関が作成する、申請人の大学等における活動の内容、期間、地位及び報酬を証明する文書",
+    "src": "kyoju_2026-10-24.txt"
+  },
+  "professor_change:activity_proof_document": {
+    "from": "大学等又は大学等以外の機関が作成する、申請人の大学等における活動の内容、期間、地位及び報酬を証明する文書",
+    "src": "kyoju_2026-10-24.txt"
+  },
+  "professor_coe:activity_proof_document": {
+    "from": "大学等又は大学等以外の機関が作成する、申請人の大学等における活動の内容、期間、地位及び報酬を証明する文書",
+    "src": "kyoju_2026-10-24.txt"
+  },
+  "kigyonai_acquisition:registry_certificate": {
+    "from": "公的機関から発行された法人登記に関する資料",
+    "src": "intracompanytransferee-acquisition_2026-10-19.txt"
+  },
+  "kigyonai_change:registry_certificate": {
+    "from": "公的機関から発行された法人登記に関する資料",
+    "src": "intracompanytransferee_2026-10-18.txt"
+  },
+  "kigyonai_coe:registry_certificate": {
+    "from": "公的機関から発行された法人登記に関する資料",
+    "src": "intracompanytransferee_2026-10-18.txt"
+  },
+  "hsp_change_2:hsp2_resident_tax_certificates": {
+    "from": "お住まいの市区町村から発行されるものです。",
+    "src": "highlyskilledprofessional_2026-10-18.txt"
+  },
+  "hsp_change_2:hsp2_national_tax_certificates": {
+    "from": "住所地を管轄する税務署から発行されるものです。",
+    "src": "highlyskilledprofessional_2026-10-18.txt"
+  },
+  "hsp_change_2:hsp2_public_pension": {
+    "from": "年金事務所発行の「被保険者記録照会回答票」、「被保険者記録照会（納付Ⅰ）」及び「被保険者記録照会（納付Ⅱ）」",
+    "src": "highlyskilledprofessional_2026-10-18.txt"
+  }
+}

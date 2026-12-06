@@ -5,6 +5,7 @@ import JSZip from "jszip";
 import { describe, expect, it } from "vitest";
 import checkPoints from "../lib/requirements/checkPoints.json";
 import { RULE_SETS } from "../lib/requirements/rules";
+import { tokuteiginouAllSectorRules } from "../lib/requirements/tokuteiginouRules";
 
 const OFFICIAL = join(__dirname, "../docs/official");
 const ISSUERS = join(__dirname, "../lib/requirements/issuers");
@@ -89,6 +90,7 @@ describe("checkPoints.json の引用", () => {
   });
 });
 
+const sectorIds = new Set(tokuteiginouAllSectorRules().map((r) => r.id));
 const issuerFiles = existsSync(ISSUERS) ? readdirSync(ISSUERS).filter((f) => f.endsWith(".json")) : [];
 
 describe.skipIf(issuerFiles.length === 0)("issuers/*.json", () => {
@@ -98,9 +100,9 @@ describe.skipIf(issuerFiles.length === 0)("issuers/*.json", () => {
       const bad: string[] = [];
       for (const [key, { from, src }] of Object.entries(data)) {
         const [setId, docId] = key.split(":");
-        // 特定技能の第3表の書類（ssw_t3_*）は、分野ごとに tokuteiginouRules.ts が組み立てるため、規則集合の側は ID の存在だけ見る
+        // 特定技能の第3表の書類（ssw_t3_*）は分野ごとに組み立てられるため、分野の全規則と照らす
         const set = RULE_SETS.find((s) => s.id === setId);
-        if (!set || !(docId.startsWith("ssw_t3_") || set.rules.some((r) => r.id === docId))) bad.push(`キーが無い: ${key}`);
+        if (!set || !(set.rules.some((r) => r.id === docId) || sectorIds.has(docId))) bad.push(`キーが無い: ${key}`);
         const file = byName.get(src);
         if (!file) {
           bad.push(`原本が無い: ${key} (${src})`);

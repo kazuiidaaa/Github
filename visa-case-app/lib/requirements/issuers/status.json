@@ -1,0 +1,662 @@
+{
+ "daigaku_sotsugyo_acquisition:employment_reason": {
+  "from": "所属機関が作成したものが必要です。",
+  "src": "designatedactivities11_2026-10-18.txt"
+ },
+ "daigaku_sotsugyo_change:employment_reason": {
+  "from": "所属機関が作成したものが必要です。",
+  "src": "designatedactivities11_2026-10-18.txt"
+ },
+ "daigaku_sotsugyo_coe:employment_reason": {
+  "from": "所属機関が作成したものが必要です。",
+  "src": "designatedactivities11_2026-10-18.txt"
+ },
+ "daigaku_sotsugyo_renewal:resident_tax_certificates": {
+  "from": "１月１日現在お住まいの市区町村の区役所・市役所・役場から発行されます。",
+  "src": "designatedactivities11_2026-10-18.txt"
+ },
+ "eijusha_haigusha_acquisition:marriage_certificate": {
+  "from": "配偶者（永住者）及び申請人の国籍国（外国）の機関から発行された結婚証明書　１通",
+  "src": "eijushahaigusha-acquisition_2026-10-24.txt"
+ },
+ "eijuu_eijusha_haigusha:eijuu_application_form": {
+  "from": "出入国在留管理庁ホームページからダウンロードできます。",
+  "src": "eijuu-checklist-eijushahaigusha_001422065.xlsx"
+ },
+ "eijuu_eijusha_haigusha:eijuu_national_tax_certificate_child": {
+  "from": "住所地を管轄する税務署から発行されるものです。",
+  "src": "eijuu-checklist-eijushahaigusha_001422065.xlsx"
+ },
+ "eijuu_eijusha_haigusha:eijuu_national_tax_certificate_spouse": {
+  "from": "住所地を管轄する税務署から発行されるものです。",
+  "src": "eijuu-checklist-eijushahaigusha_001422065.xlsx"
+ },
+ "eijuu_eijusha_haigusha:eijuu_pension_record_child": {
+  "from": "年金事務所発行の「被保険者記録照会回答票」、「被保険者記録照会（納付Ⅰ）」及び「被保険者記録照会（納付Ⅱ）」",
+  "src": "eijuu-checklist-eijushahaigusha_001422065.xlsx"
+ },
+ "eijuu_eijusha_haigusha:eijuu_pension_record_spouse": {
+  "from": "年金事務所発行の「被保険者記録照会回答票」、「被保険者記録照会（納付Ⅰ）」及び「被保険者記録照会（納付Ⅱ）」",
+  "src": "eijuu-checklist-eijushahaigusha_001422065.xlsx"
+ },
+ "eijuu_eijusha_haigusha:eijuu_resident_tax_certificate_child": {
+  "from": "お住まいの市区町村から発行されるものです。",
+  "src": "eijuu-checklist-eijushahaigusha_001422065.xlsx"
+ },
+ "eijuu_eijusha_haigusha:eijuu_resident_tax_certificate_spouse": {
+  "from": "お住まいの市区町村から発行されるものです。",
+  "src": "eijuu-checklist-eijushahaigusha_001422065.xlsx"
+ },
+ "eijuu_eijusha_haigusha:eijuu_written_acknowledgment": {
+  "from": "出入国在留管理庁ホームページからダウンロードできます。",
+  "src": "eijuu-checklist-eijushahaigusha_001422065.xlsx"
+ },
+ "eijuu_kazokutaizai:eijuu_application_form": {
+  "from": "出入国在留管理庁ホームページからダウンロードできます。",
+  "src": "eijuu-checklist-kazokutaizai_001422071.xlsx"
+ },
+ "eijuu_kazokutaizai:eijuu_national_tax_certificate": {
+  "from": "住所地を管轄する税務署から発行されるものです。",
+  "src": "eijuu-checklist-kazokutaizai_001422071.xlsx"
+ },
+ "eijuu_kazokutaizai:eijuu_pension_record": {
+  "from": "年金事務所発行の「被保険者記録照会回答票」、「被保険者記録照会（納付Ⅰ）」及び「被保険者記録照会（納付Ⅱ）」",
+  "src": "eijuu-checklist-kazokutaizai_001422071.xlsx"
+ },
+ "eijuu_kazokutaizai:eijuu_resident_tax_certificate": {
+  "from": "お住まいの市区町村から発行されるものです。",
+  "src": "eijuu-checklist-kazokutaizai_001422071.xlsx"
+ },
+ "eijuu_kazokutaizai:eijuu_written_acknowledgment": {
+  "from": "出入国在留管理庁ホームページからダウンロードできます。",
+  "src": "eijuu-checklist-kazokutaizai_001422071.xlsx"
+ },
+ "eijuu_koudo:eijuu_application_form": {
+  "from": "出入国在留管理庁ホームページからダウンロードできます。",
+  "src": "eijuu-checklist-koudo80_001422072.xlsx"
+ },
+ "eijuu_koudo:eijuu_national_tax_certificate": {
+  "from": "住所地を管轄する税務署から発行されるものです。",
+  "src": "eijuu-checklist-koudo80_001422072.xlsx"
+ },
+ "eijuu_koudo:eijuu_pension_record": {
+  "from": "年金事務所発行の「被保険者記録照会回答票」、「被保険者記録照会（納付Ⅰ）」及び「被保険者記録照会（納付Ⅱ）」",
+  "src": "eijuu-checklist-koudo80_001422072.xlsx"
+ },
+ "eijuu_koudo:eijuu_point_result_notice": {
+  "from": "（別記第２７号の２様式）",
+  "src": "eijuu-checklist-koudo80_001422072.xlsx"
+ },
+ "eijuu_koudo:eijuu_resident_tax_certificate": {
+  "from": "お住まいの市区町村から発行されるものです。",
+  "src": "eijuu-checklist-koudo80_001422072.xlsx"
+ },
+ "eijuu_koudo:eijuu_written_acknowledgment": {
+  "from": "出入国在留管理庁ホームページからダウンロードできます。",
+  "src": "eijuu-checklist-koudo80_001422072.xlsx"
+ },
+ "eijuu_nihonjin_haigusha:eijuu_application_form": {
+  "from": "出入国在留管理庁ホームページからダウンロードできます。",
+  "src": "eijuu-checklist-nihonjinhaigusha_001422063.xlsx"
+ },
+ "eijuu_nihonjin_haigusha:eijuu_national_tax_certificate_child": {
+  "from": "住所地を管轄する税務署から発行されるものです。",
+  "src": "eijuu-checklist-nihonjinhaigusha_001422063.xlsx"
+ },
+ "eijuu_nihonjin_haigusha:eijuu_national_tax_certificate_spouse": {
+  "from": "住所地を管轄する税務署から発行されるものです。",
+  "src": "eijuu-checklist-nihonjinhaigusha_001422063.xlsx"
+ },
+ "eijuu_nihonjin_haigusha:eijuu_pension_record_child": {
+  "from": "年金事務所発行の「被保険者記録照会回答票」、「被保険者記録照会（納付Ⅰ）」及び「被保険者記録照会（納付Ⅱ）」",
+  "src": "eijuu-checklist-nihonjinhaigusha_001422063.xlsx"
+ },
+ "eijuu_nihonjin_haigusha:eijuu_pension_record_spouse": {
+  "from": "年金事務所発行の「被保険者記録照会回答票」、「被保険者記録照会（納付Ⅰ）」及び「被保険者記録照会（納付Ⅱ）」",
+  "src": "eijuu-checklist-nihonjinhaigusha_001422063.xlsx"
+ },
+ "eijuu_nihonjin_haigusha:eijuu_resident_tax_certificate_child": {
+  "from": "お住まいの市区町村から発行されるものです。",
+  "src": "eijuu-checklist-nihonjinhaigusha_001422063.xlsx"
+ },
+ "eijuu_nihonjin_haigusha:eijuu_resident_tax_certificate_spouse": {
+  "from": "お住まいの市区町村から発行されるものです。",
+  "src": "eijuu-checklist-nihonjinhaigusha_001422063.xlsx"
+ },
+ "eijuu_nihonjin_haigusha:eijuu_spouse_marriage_certificate": {
+  "from": "申請人の国籍国の機関から発行された婚姻証明書",
+  "src": "eijuu-checklist-nihonjinhaigusha_001422063.xlsx"
+ },
+ "eijuu_nihonjin_haigusha:eijuu_written_acknowledgment": {
+  "from": "出入国在留管理庁ホームページからダウンロードできます。",
+  "src": "eijuu-checklist-nihonjinhaigusha_001422063.xlsx"
+ },
+ "eijuu_teijusha:eijuu_application_form": {
+  "from": "出入国在留管理庁ホームページからダウンロードできます。",
+  "src": "eijuu-checklist-teijusha_001422067.xlsx"
+ },
+ "eijuu_teijusha:eijuu_national_tax_certificate": {
+  "from": "住所地を管轄する税務署から発行されるものです。",
+  "src": "eijuu-checklist-teijusha_001422067.xlsx"
+ },
+ "eijuu_teijusha:eijuu_pension_record": {
+  "from": "年金事務所発行の「被保険者記録照会回答票」、「被保険者記録照会（納付Ⅰ）」及び「被保険者記録照会（納付Ⅱ）」",
+  "src": "eijuu-checklist-teijusha_001422067.xlsx"
+ },
+ "eijuu_teijusha:eijuu_resident_tax_certificate": {
+  "from": "お住まいの市区町村から発行されるものです。",
+  "src": "eijuu-checklist-teijusha_001422067.xlsx"
+ },
+ "eijuu_teijusha:eijuu_written_acknowledgment": {
+  "from": "出入国在留管理庁ホームページからダウンロードできます。",
+  "src": "eijuu-checklist-teijusha_001422067.xlsx"
+ },
+ "eijuu_work_geijutsu:eijuu_application_form": {
+  "from": "出入国在留管理庁ホームページからダウンロードできます。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_geijutsu:eijuu_national_tax_certificate": {
+  "from": "住所地を管轄する税務署から発行されるものです。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_geijutsu:eijuu_pension_record": {
+  "from": "年金事務所発行の「被保険者記録照会回答票」、「被保険者記録照会（納付Ⅰ）」及び「被保険者記録照会（納付Ⅱ）」",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_geijutsu:eijuu_resident_tax_certificate": {
+  "from": "お住まいの市区町村から発行されるものです。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_geijutsu:eijuu_written_acknowledgment": {
+  "from": "出入国在留管理庁ホームページからダウンロードできます。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_gijinkoku:eijuu_application_form": {
+  "from": "出入国在留管理庁ホームページからダウンロードできます。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_gijinkoku:eijuu_national_tax_certificate": {
+  "from": "住所地を管轄する税務署から発行されるものです。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_gijinkoku:eijuu_pension_record": {
+  "from": "年金事務所発行の「被保険者記録照会回答票」、「被保険者記録照会（納付Ⅰ）」及び「被保険者記録照会（納付Ⅱ）」",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_gijinkoku:eijuu_resident_tax_certificate": {
+  "from": "お住まいの市区町村から発行されるものです。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_gijinkoku:eijuu_written_acknowledgment": {
+  "from": "出入国在留管理庁ホームページからダウンロードできます。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_ginou:eijuu_application_form": {
+  "from": "出入国在留管理庁ホームページからダウンロードできます。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_ginou:eijuu_national_tax_certificate": {
+  "from": "住所地を管轄する税務署から発行されるものです。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_ginou:eijuu_pension_record": {
+  "from": "年金事務所発行の「被保険者記録照会回答票」、「被保険者記録照会（納付Ⅰ）」及び「被保険者記録照会（納付Ⅱ）」",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_ginou:eijuu_resident_tax_certificate": {
+  "from": "お住まいの市区町村から発行されるものです。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_ginou:eijuu_written_acknowledgment": {
+  "from": "出入国在留管理庁ホームページからダウンロードできます。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_hodo:eijuu_application_form": {
+  "from": "出入国在留管理庁ホームページからダウンロードできます。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_hodo:eijuu_national_tax_certificate": {
+  "from": "住所地を管轄する税務署から発行されるものです。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_hodo:eijuu_pension_record": {
+  "from": "年金事務所発行の「被保険者記録照会回答票」、「被保険者記録照会（納付Ⅰ）」及び「被保険者記録照会（納付Ⅱ）」",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_hodo:eijuu_resident_tax_certificate": {
+  "from": "お住まいの市区町村から発行されるものです。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_hodo:eijuu_written_acknowledgment": {
+  "from": "出入国在留管理庁ホームページからダウンロードできます。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_houmu:eijuu_application_form": {
+  "from": "出入国在留管理庁ホームページからダウンロードできます。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_houmu:eijuu_national_tax_certificate": {
+  "from": "住所地を管轄する税務署から発行されるものです。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_houmu:eijuu_pension_record": {
+  "from": "年金事務所発行の「被保険者記録照会回答票」、「被保険者記録照会（納付Ⅰ）」及び「被保険者記録照会（納付Ⅱ）」",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_houmu:eijuu_resident_tax_certificate": {
+  "from": "お住まいの市区町村から発行されるものです。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_houmu:eijuu_written_acknowledgment": {
+  "from": "出入国在留管理庁ホームページからダウンロードできます。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_iryo:eijuu_application_form": {
+  "from": "出入国在留管理庁ホームページからダウンロードできます。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_iryo:eijuu_national_tax_certificate": {
+  "from": "住所地を管轄する税務署から発行されるものです。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_iryo:eijuu_pension_record": {
+  "from": "年金事務所発行の「被保険者記録照会回答票」、「被保険者記録照会（納付Ⅰ）」及び「被保険者記録照会（納付Ⅱ）」",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_iryo:eijuu_resident_tax_certificate": {
+  "from": "お住まいの市区町村から発行されるものです。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_iryo:eijuu_written_acknowledgment": {
+  "from": "出入国在留管理庁ホームページからダウンロードできます。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_kaigo:eijuu_application_form": {
+  "from": "出入国在留管理庁ホームページからダウンロードできます。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_kaigo:eijuu_national_tax_certificate": {
+  "from": "住所地を管轄する税務署から発行されるものです。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_kaigo:eijuu_pension_record": {
+  "from": "年金事務所発行の「被保険者記録照会回答票」、「被保険者記録照会（納付Ⅰ）」及び「被保険者記録照会（納付Ⅱ）」",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_kaigo:eijuu_resident_tax_certificate": {
+  "from": "お住まいの市区町村から発行されるものです。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_kaigo:eijuu_written_acknowledgment": {
+  "from": "出入国在留管理庁ホームページからダウンロードできます。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_keiei:eijuu_application_form": {
+  "from": "出入国在留管理庁ホームページからダウンロードできます。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_keiei:eijuu_national_tax_certificate": {
+  "from": "住所地を管轄する税務署から発行されるものです。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_keiei:eijuu_pension_record": {
+  "from": "年金事務所発行の「被保険者記録照会回答票」、「被保険者記録照会（納付Ⅰ）」及び「被保険者記録照会（納付Ⅱ）」",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_keiei:eijuu_resident_tax_certificate": {
+  "from": "お住まいの市区町村から発行されるものです。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_keiei:eijuu_written_acknowledgment": {
+  "from": "出入国在留管理庁ホームページからダウンロードできます。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_kenkyu:eijuu_application_form": {
+  "from": "出入国在留管理庁ホームページからダウンロードできます。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_kenkyu:eijuu_national_tax_certificate": {
+  "from": "住所地を管轄する税務署から発行されるものです。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_kenkyu:eijuu_pension_record": {
+  "from": "年金事務所発行の「被保険者記録照会回答票」、「被保険者記録照会（納付Ⅰ）」及び「被保険者記録照会（納付Ⅱ）」",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_kenkyu:eijuu_resident_tax_certificate": {
+  "from": "お住まいの市区町村から発行されるものです。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_kenkyu:eijuu_written_acknowledgment": {
+  "from": "出入国在留管理庁ホームページからダウンロードできます。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_kigyonai:eijuu_application_form": {
+  "from": "出入国在留管理庁ホームページからダウンロードできます。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_kigyonai:eijuu_national_tax_certificate": {
+  "from": "住所地を管轄する税務署から発行されるものです。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_kigyonai:eijuu_pension_record": {
+  "from": "年金事務所発行の「被保険者記録照会回答票」、「被保険者記録照会（納付Ⅰ）」及び「被保険者記録照会（納付Ⅱ）」",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_kigyonai:eijuu_resident_tax_certificate": {
+  "from": "お住まいの市区町村から発行されるものです。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_kigyonai:eijuu_written_acknowledgment": {
+  "from": "出入国在留管理庁ホームページからダウンロードできます。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_kogyo:eijuu_application_form": {
+  "from": "出入国在留管理庁ホームページからダウンロードできます。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_kogyo:eijuu_national_tax_certificate": {
+  "from": "住所地を管轄する税務署から発行されるものです。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_kogyo:eijuu_pension_record": {
+  "from": "年金事務所発行の「被保険者記録照会回答票」、「被保険者記録照会（納付Ⅰ）」及び「被保険者記録照会（納付Ⅱ）」",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_kogyo:eijuu_resident_tax_certificate": {
+  "from": "お住まいの市区町村から発行されるものです。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_kogyo:eijuu_written_acknowledgment": {
+  "from": "出入国在留管理庁ホームページからダウンロードできます。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_kyoiku:eijuu_application_form": {
+  "from": "出入国在留管理庁ホームページからダウンロードできます。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_kyoiku:eijuu_national_tax_certificate": {
+  "from": "住所地を管轄する税務署から発行されるものです。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_kyoiku:eijuu_pension_record": {
+  "from": "年金事務所発行の「被保険者記録照会回答票」、「被保険者記録照会（納付Ⅰ）」及び「被保険者記録照会（納付Ⅱ）」",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_kyoiku:eijuu_resident_tax_certificate": {
+  "from": "お住まいの市区町村から発行されるものです。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_kyoiku:eijuu_written_acknowledgment": {
+  "from": "出入国在留管理庁ホームページからダウンロードできます。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_kyoju:eijuu_application_form": {
+  "from": "出入国在留管理庁ホームページからダウンロードできます。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_kyoju:eijuu_national_tax_certificate": {
+  "from": "住所地を管轄する税務署から発行されるものです。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_kyoju:eijuu_pension_record": {
+  "from": "年金事務所発行の「被保険者記録照会回答票」、「被保険者記録照会（納付Ⅰ）」及び「被保険者記録照会（納付Ⅱ）」",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_kyoju:eijuu_resident_tax_certificate": {
+  "from": "お住まいの市区町村から発行されるものです。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_kyoju:eijuu_written_acknowledgment": {
+  "from": "出入国在留管理庁ホームページからダウンロードできます。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_shukyo:eijuu_application_form": {
+  "from": "出入国在留管理庁ホームページからダウンロードできます。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_shukyo:eijuu_national_tax_certificate": {
+  "from": "住所地を管轄する税務署から発行されるものです。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_shukyo:eijuu_pension_record": {
+  "from": "年金事務所発行の「被保険者記録照会回答票」、「被保険者記録照会（納付Ⅰ）」及び「被保険者記録照会（納付Ⅱ）」",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_shukyo:eijuu_resident_tax_certificate": {
+  "from": "お住まいの市区町村から発行されるものです。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "eijuu_work_shukyo:eijuu_written_acknowledgment": {
+  "from": "出入国在留管理庁ホームページからダウンロードできます。",
+  "src": "eijuu-checklist-work_001422070.xlsx"
+ },
+ "ginou_jisshu_acquisition:resident_tax_certificates": {
+  "from": "１月１日現在お住まいの市区町村の区役所・市役所・役場から発行されます。",
+  "src": "ginoujisshu_2026-10-24.txt"
+ },
+ "ginou_jisshu_renewal:resident_tax_certificates": {
+  "from": "１月１日現在お住まいの市区町村の区役所・市役所・役場から発行されます。",
+  "src": "ginoujisshu_2026-10-24.txt"
+ },
+ "kaigo_acquisition:working_conditions_document": {
+  "from": "労働基準法第１５条第１項及び同法施行規則第５条に基づき、労働者に交付される労働条件を明示する文書　１通",
+  "src": "nursingcare_2026-10-18.txt"
+ },
+ "kazokutaizai_coe:supporter_income_proof": {
+  "from": "１月１日現在お住まいの市区町村の区役所・市役所・役場から発行されます。",
+  "src": "kazokutaizai-coe-checksheet_001404137.pdf"
+ },
+ "kigyonai_acquisition:registry_certificate": {
+  "from": "登記事項証明書は、法務局のホームページからオンラインによる交付請求を行うことができます。",
+  "src": "intracompanytransferee_2026-10-18.txt"
+ },
+ "koyo_acquisition:koyo_diplomatic_note": {
+  "from": "口上書その他外国政府又は国際機関が発行した身分及び用務を証する文書　１通",
+  "src": "koyo_2026-10-18.txt"
+ },
+ "koyo_change:koyo_diplomatic_note": {
+  "from": "口上書その他外国政府又は国際機関が発行した身分及び用務を証する文書　１通",
+  "src": "koyo_2026-10-18.txt"
+ },
+ "koyo_coe:koyo_diplomatic_note": {
+  "from": "口上書その他外国政府又は国際機関が発行した身分及び用務を証する文書　１通",
+  "src": "koyo_2026-10-18.txt"
+ },
+ "koyo_renewal:koyo_diplomatic_note": {
+  "from": "口上書その他外国政府又は国際機関が発行した身分及び用務を証する文書　１通",
+  "src": "koyo_2026-10-18.txt"
+ },
+ "nihonjin_haigusha_acquisition:nihonjin_marriage_certificate": {
+  "from": "申請人の国籍国（外国）の機関から発行された結婚証明書 １通",
+  "src": "nihonjinhaigusha-spouse-acquisition_2026-10-24.txt"
+ },
+ "teijusha_acquisition:teijusha_adoption_foreign_certificate": {
+  "from": "(4)　申請人と養子縁組が成立していることを証明する本国（外国）の機関から発行された証明書　１通",
+  "src": "teijusha5-2-youshi-eijusha-acquisition_2026-10-24.txt"
+ },
+ "teijusha_acquisition:teijusha_applicant_marriage_certificate": {
+  "from": "(2) 申請人の本国（外国）の機関から発行された結婚証明書 １通",
+  "src": "teijusha2-nikkei2spouse-acquisition_2026-10-24.txt"
+ },
+ "teijusha_acquisition:teijusha_birth_notification_applicant": {
+  "from": "【市区町村の役所（役場）から発行してもらうもの】",
+  "src": "teijusha1-nikkei3-acquisition_2026-10-24.txt"
+ },
+ "teijusha_acquisition:teijusha_birth_notification_child": {
+  "from": "【市区町村の役所（役場）から発行してもらうもの】",
+  "src": "teijusha4-1-jisshi-eijusha-acquisition_2026-10-24.txt"
+ },
+ "teijusha_acquisition:teijusha_criminal_record": {
+  "from": "(3) 申請人の犯罪経歴証明書（本国の機関から発行されたもの） １通",
+  "src": "teijusha1-nikkei3-acquisition_2026-10-24.txt"
+ },
+ "teijusha_acquisition:teijusha_criminal_record_nikkei_supported": {
+  "from": "(3) 申請人の犯罪経歴証明書（本国の機関から発行されたもの） １通",
+  "src": "teijusha1-nikkei3-acquisition_2026-10-24.txt"
+ },
+ "teijusha_acquisition:teijusha_death_notification": {
+  "from": "【市区町村の役所（役場）から発行してもらうもの】",
+  "src": "teijusha1-nikkei3-acquisition_2026-10-24.txt"
+ },
+ "teijusha_acquisition:teijusha_foreign_birth_certificate": {
+  "from": "(3) 申請人の本国（外国）の機関から発行された出生証明書 １通",
+  "src": "teijusha3-nikkei3spouse-acquisition_2026-10-24.txt"
+ },
+ "teijusha_acquisition:teijusha_foreign_birth_certificates_family": {
+  "from": "(5) 両親及び申請人の本国（外国）の機関から発行された出生証明書 各１通",
+  "src": "teijusha1-nikkei3-acquisition_2026-10-24.txt"
+ },
+ "teijusha_acquisition:teijusha_foreign_marriage_certificates": {
+  "from": "(4) 祖父母及び両親の本国（外国）の機関から発行された結婚証明書 各１通",
+  "src": "teijusha1-nikkei3-acquisition_2026-10-24.txt"
+ },
+ "teijusha_acquisition:teijusha_grandparent_family_register": {
+  "from": "【市区町村の役所（役場）から発行してもらうもの】",
+  "src": "teijusha1-nikkei3-acquisition_2026-10-24.txt"
+ },
+ "teijusha_acquisition:teijusha_identity_guarantee": {
+  "from": "申請書・身元保証書は、本ページからダウンロードいただけるほか、地方出入国在留管理局でも用紙を用意しています。",
+  "src": "teijusha1-nikkei3-acquisition_2026-10-24.txt"
+ },
+ "teijusha_acquisition:teijusha_japanese_family_register": {
+  "from": "【市区町村の役所（役場）から発行してもらうもの】",
+  "src": "teijusha4-2-jisshi-nihonjinhaigusha-acquisition_2026-10-24.txt"
+ },
+ "teijusha_acquisition:teijusha_marriage_notification": {
+  "from": "【市区町村の役所（役場）から発行してもらうもの】",
+  "src": "teijusha1-nikkei3-acquisition_2026-10-24.txt"
+ },
+ "teijusha_acquisition:teijusha_marriage_notification_grandparents": {
+  "from": "【市区町村の役所（役場）から発行してもらうもの】",
+  "src": "teijusha1-nikkei3-acquisition_2026-10-24.txt"
+ },
+ "teijusha_acquisition:teijusha_recognition_certificate": {
+  "from": "(6) 申請人の本国（外国）の機関から発行された認知に係る証明書 １通",
+  "src": "teijusha1-nikkei3-acquisition_2026-10-24.txt"
+ },
+ "teijusha_acquisition:teijusha_residence_certificate": {
+  "from": "【市区町村の役所（役場）から発行してもらうもの】",
+  "src": "teijusha1-nikkei3-acquisition_2026-10-24.txt"
+ },
+ "teijusha_acquisition:teijusha_residence_certificate_adopted_permanent": {
+  "from": "【市区町村の役所（役場）から発行してもらうもの】",
+  "src": "teijusha1-nikkei3-acquisition_2026-10-24.txt"
+ },
+ "teijusha_acquisition:teijusha_residence_certificate_japanese": {
+  "from": "【市区町村の役所（役場）から発行してもらうもの】",
+  "src": "teijusha4-2-jisshi-nihonjinhaigusha-acquisition_2026-10-24.txt"
+ },
+ "teijusha_acquisition:teijusha_residence_certificate_permanent": {
+  "from": "【市区町村の役所（役場）から発行してもらうもの】",
+  "src": "teijusha4-3-jisshi-eijushahaigusha-acquisition_2026-10-24.txt"
+ },
+ "teijusha_acquisition:teijusha_tax_certificates": {
+  "from": "１月１日現在お住まいの市区町村の区役所・市役所・役場から発行されます。",
+  "src": "teijusha1-nikkei3-acquisition_2026-10-24.txt"
+ },
+ "teijusha_acquisition:teijusha_tax_certificates_adopted_permanent": {
+  "from": "１月１日現在お住まいの市区町村の区役所・市役所・役場から発行されます。",
+  "src": "teijusha1-nikkei3-acquisition_2026-10-24.txt"
+ },
+ "teijusha_change:teijusha_recognition_certificate": {
+  "from": "申請人の本国（外国）の機関から発行された認知に係る証明書",
+  "src": "teijusha-change-checksheet-child-japanesespouse_001426635.pdf"
+ },
+ "teijusha_coe:teijusha_adoption_foreign_certificate": {
+  "from": "申請人と養子縁組が成立していることを証明する本国（外国）の機関から発行された",
+  "src": "teijusha-coe-checksheet-adopted-permanent_001426649.pdf"
+ },
+ "teijusha_coe:teijusha_criminal_record": {
+  "from": "申請人の犯罪経歴証明書（本国の機関から発行されたもの）",
+  "src": "teijusha-coe-checksheet-child-permanent_001426620.pdf"
+ },
+ "teijusha_coe:teijusha_criminal_record_nikkei_supported": {
+  "from": "申請人の犯罪経歴証明書（本国の機関から発行されたもの）",
+  "src": "teijusha-coe-checksheet-child-permanent_001426620.pdf"
+ },
+ "teijusha_coe:teijusha_recognition_certificate": {
+  "from": "申請人の本国（外国）の機関から発行された認知に係る証明書",
+  "src": "teijusha-coe-checksheet-child-japanesespouse_001426633.pdf"
+ },
+ "teijusha_renewal:teijusha_criminal_record_nikkei_supported_renewal": {
+  "from": "申請人の犯罪経歴証明書（本国の機関から発行されたもの）",
+  "src": "teijusha-renewal-checksheet-nikkei3spouse_001426606.pdf"
+ },
+ "teijusha_renewal:teijusha_criminal_record_renewal": {
+  "from": "申請人の犯罪経歴証明書（本国の機関から発行されたもの）",
+  "src": "teijusha-renewal-checksheet-nikkei3spouse_001426606.pdf"
+ },
+ "teijusha_renewal:teijusha_recognition_certificate": {
+  "from": "申請人の本国（外国）の機関から発行された認知に係る証明書",
+  "src": "teijusha-renewal-checksheet-nikkei3-first_001426567.pdf"
+ },
+ "tokutei_joho_acquisition:consent_form": {
+  "from": "(5) 同意書　１通　※ 地方出入国在留管理官署において、用紙を用意しています。",
+  "src": "designatedactivities08_2026-10-18.txt"
+ },
+ "tokutei_joho_acquisition:registry_certificate": {
+  "from": "登記事項証明書は、法務局のホームページからオンラインによる交付請求を行うことができます。",
+  "src": "designatedactivities08_2026-10-18.txt"
+ },
+ "tokutei_joho_acquisition:resident_tax_certificates": {
+  "from": "１月１日現在お住まいの市区町村の区役所・市役所・役場から発行されます。",
+  "src": "designatedactivities08_2026-10-18.txt"
+ },
+ "tokutei_joho_acquisition:resignation_certificate": {
+  "from": "(1) 前契約機関が作成した退職証明書（退職日を明記したもの） １通",
+  "src": "designatedactivities08_2026-10-18.txt"
+ },
+ "tokutei_joho_change:consent_form": {
+  "from": "(5) 同意書　１通　※ 地方出入国在留管理官署において、用紙を用意しています。",
+  "src": "designatedactivities08_2026-10-18.txt"
+ },
+ "tokutei_joho_change:resident_tax_certificates": {
+  "from": "１月１日現在お住まいの市区町村の区役所・市役所・役場から発行されます。",
+  "src": "designatedactivities08_2026-10-18.txt"
+ },
+ "tokutei_joho_coe:consent_form": {
+  "from": "(5) 同意書　１通　※ 地方出入国在留管理官署において、用紙を用意しています。",
+  "src": "designatedactivities08_2026-10-18.txt"
+ },
+ "tokutei_joho_renewal:resident_tax_certificates": {
+  "from": "１月１日現在お住まいの市区町村の区役所・市役所・役場から発行されます。",
+  "src": "designatedactivities08_2026-10-18.txt"
+ },
+ "tokutei_kenkyu_acquisition:consent_form": {
+  "from": "(5) 同意書 １通 ※ 地方出入国在留管理官署において、用紙を用意しています。",
+  "src": "designatedactivities07_2026-10-18.txt"
+ },
+ "tokutei_kenkyu_acquisition:registry_certificate": {
+  "from": "登記事項証明書は、法務局のホームページからオンラインによる交付請求を行うことができます。",
+  "src": "designatedactivities07_2026-10-18.txt"
+ },
+ "tokutei_kenkyu_acquisition:resident_tax_certificates": {
+  "from": "１月１日現在お住まいの市区町村の区役所・市役所・役場から発行されます。",
+  "src": "designatedactivities07_2026-10-18.txt"
+ },
+ "tokutei_kenkyu_acquisition:resignation_certificate": {
+  "from": "(1) 前雇用先機関が作成した退職証明書（退職日を明記したもの） １通",
+  "src": "designatedactivities07_2026-10-18.txt"
+ },
+ "tokutei_kenkyu_change:consent_form": {
+  "from": "(5) 同意書 １通 ※ 地方出入国在留管理官署において、用紙を用意しています。",
+  "src": "designatedactivities07_2026-10-18.txt"
+ },
+ "tokutei_kenkyu_change:resident_tax_certificates": {
+  "from": "１月１日現在お住まいの市区町村の区役所・市役所・役場から発行されます。",
+  "src": "designatedactivities07_2026-10-18.txt"
+ },
+ "tokutei_kenkyu_change:resignation_certificate": {
+  "from": "(1) 前雇用先機関が作成した退職証明書（退職日を明記したもの） １通",
+  "src": "designatedactivities07_2026-10-18.txt"
+ },
+ "tokutei_kenkyu_coe:consent_form": {
+  "from": "(5) 同意書 １通 ※ 地方出入国在留管理官署において、用紙を用意しています。",
+  "src": "designatedactivities07_2026-10-18.txt"
+ },
+ "tokutei_kenkyu_renewal:resident_tax_certificates": {
+  "from": "１月１日現在お住まいの市区町村の区役所・市役所・役場から発行されます。",
+  "src": "designatedactivities07_2026-10-18.txt"
+ }
+}
