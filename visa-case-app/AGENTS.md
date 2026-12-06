@@ -1,9 +1,5 @@
-<!-- BEGIN:nextjs-agent-rules -->
-
 # This is NOT the Next.js you know
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Before writing code that uses a Next.js API, check the documentation for the version in `package.json` with Context7 (library `/vercel/next.js`), or the official docs at https://nextjs.org/docs if Context7 is unavailable. Do not read `node_modules/` (denied by the permission settings). Heed deprecation notices.
 
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-<!-- END:nextjs-agent-rules -->
+`agentRules: false` in `next.config.ts` keeps `next dev` from adding the generated block back.

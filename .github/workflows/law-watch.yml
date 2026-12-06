@@ -1,0 +1,26 @@
+# アプリが根拠にしている法令の版が、控え（visa-case-app/scripts/law-versions.json）から変わっていないかを、週 1 回確かめる。
+# 違いがあれば実行を失敗にし、差分を実行の概要（summary）に出す。控えは自動で書き換えない。秘密情報は使わない。
+name: 法令の版の確認
+
+on:
+  schedule:
+    # 毎週月曜 09:17（日本時間）。毎時 0 分は混むため、ずらす
+    - cron: "17 0 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: 法令の版の確認
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      # 依存関係は使わないため、npm ci はしない
+      - name: 法令の版を確認
+        run: node visa-case-app/scripts/law-watch.mjs
