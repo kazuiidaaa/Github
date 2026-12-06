@@ -1,4 +1,4 @@
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { askOf } from "@/lib/requirements/conditions";
 import { RULE_SETS } from "@/lib/requirements/rules";
@@ -75,5 +75,23 @@ describe("要確認の件数", () => {
       writeFileSync(out, [...head, ...lists, "\n## 結んだ規則", ...[...joined].sort().map(([row, n]) => `${n} ${row}`)].join("\n"));
     }
     expect(asked).toBeLessThanOrEqual(all);
+  });
+});
+
+// 条件のある行（要確認の行と、注記に条件の語がある行）は、質問に結ぶか、結ばない理由の一覧に載せる。
+// 一覧の作り直し: UPDATE_CONDITION_LIST=1 npx vitest run tests/conditionCoverage.test.ts（増えた行は、結べないかを確かめてから残す）
+// 理由は上の REASONS による文言の機械分類で、1件ずつ原文を確かめた分類ではない
+const LIST = "docs/official/reconciliation/conditions-unasked.json";
+
+describe("条件のある行の扱い", () => {
+  it("質問に結んでいない行は、理由の一覧と一致する", () => {
+    const now: Record<string, string[]> = {};
+    const rows = RULE_SETS.flatMap((s) => s.rules).filter((r) => !askOf(r) && (r.level === "check" || /場合|とき|方は|者は/.test(r.note ?? "")));
+    for (const text of [...new Set(rows.map((r) => `${r.name} | ${r.note ?? ""}`))].sort()) {
+      const reason = REASONS.find(([, re]) => re.test(text.slice(text.indexOf(" | "))))?.[0] ?? OTHER;
+      (now[reason] ??= []).push(text);
+    }
+    if (process.env.UPDATE_CONDITION_LIST) writeFileSync(LIST, `${JSON.stringify(now, null, 1)}\n`);
+    expect(now).toEqual(JSON.parse(readFileSync(LIST, "utf8")));
   });
 });
