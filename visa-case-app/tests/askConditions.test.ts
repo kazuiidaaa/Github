@@ -98,9 +98,9 @@ describe("質問に結ぶ書類（注記の文言から）", () => {
     expect(rule && askOf(rule)).toEqual({ key: "pensionNow", partial: true });
   });
 
-  it("留学の滞在費は、区切り行の条件のほかに備考の条件があるため partial", () => {
+  it("留学の滞在費の送金証明書は、区切り行と備考の両方の条件を尋ねる", () => {
     const rule = RULE_SETS.flatMap((r) => r.rules).find((r) => r.id === "ryugaku_remit");
-    expect(rule && askOf(rule)).toEqual({ key: "payerOther", partial: true });
+    expect(rule && askOf(rule)).toMatchObject({ key: "payerOther", partial: false, all: [{ key: "payerOther", is: "yes" }, { key: "guidedOnWork", is: "yes" }] });
   });
 
   it("範囲の条件を持つ書類は、質問に結ぶか、原文で意味を確かめられないため結ばない一覧にある", () => {
@@ -163,4 +163,57 @@ describe("1問で言い切れない組は結ばない", () => {
     expect(target.length).toBeGreaterThan(0);
     expect(target.filter((r) => askOf(r))).toEqual([]);
   });
+});
+
+describe("原文の見出し・注記から足した質問", () => {
+  const ask = (note: string) => askOf({ id: "x", name: "書類", party: "applicant", categories: [], level: "check", note });
+
+  it("条件でない案内文だけが残るときは「当てはまる」で必要にできる", () => {
+    expect(ask("前回の申請時に公的義務の履行を誓約した場合は必要。前回提出すべきだった納税証明書や通知書の写しなども必要")).toEqual({ key: "pledgedBefore", partial: false });
+    expect(ask("特定技能2号の場合のみ。申請人の署名と、申請人が十分に理解できる言語での記載が必要")).toEqual({ key: "sswGrade2", partial: false });
+    expect(ask("在留資格認定証明書交付申請の不交付処分、在留期間更新許可申請又は在留資格変更許可申請の不許可処分を受けたことがある場合")).toEqual({ key: "deniedBefore", partial: false });
+  });
+
+  it("条件がほかに残る文は partial のまま", () => {
+    expect(ask("特定技能2号の場合のみ。過去に技能実習の活動に従事していた場合は必要")?.partial).toBe(true);
+    expect(ask("同一年度内に特定技能外国人を既に受け入れている機関は提出不要")).toEqual({ key: "firstSswThisYear", partial: true });
+    expect(ask("本国法において申請人が未成年である場合。ただし、学生交換計画を策定している場合は不要。")).toMatchObject({ partial: false, all: [{ key: "minorUnderHomeLaw", is: "yes" }, { key: "exchangePlan", is: "no" }] });
+  });
+
+  it("職種の書類は、自分の職種の質問にだけ結ぶ", () => {
+    const rules = RULE_SETS.flatMap((s) => s.rules);
+    const keys = new Set(rules.map((r) => askOf(r)?.key));
+    for (const k of ["careerCook", "careerThaiCook", "careerSpecialSkill", "careerPilot", "careerSportsInstructor", "careerSommelier"]) expect(keys).toContain(k);
+    expect(askOf(rules.find((r) => r.name.startsWith("タイ料理人の職歴"))!)?.key).toBe("careerThaiCook");
+  });
+});
+
+describe("注記に条件が2つある書類", () => {
+  const rule = (note: string) => ({ id: "x", name: "書類", party: "applicant" as const, categories: [], level: "check" as const, note });
+
+  it("両方を尋ねる。「策定していない」は「当てはまらない」の答えで満たす", () => {
+    expect(askOf(rule("高校に入学する場合であって、学生交換計画又はこれに準ずる国際交流計画を策定していない場合"))).toMatchObject({
+      partial: false,
+      all: [{ key: "highSchool", is: "yes" }, { key: "exchangePlan", is: "no" }],
+    });
+  });
+});
+
+describe("健康保険の被保険者証", () => {
+  it("現在の健康保険の加入を尋ねる。国民健康保険の質問とは別", () => {
+    const rule = (note: string) => ({ id: "x", name: "健康保険被保険者証", party: "applicant" as const, categories: [], level: "check" as const, note });
+    expect(askOf(rule("現在、健康保険に加入している方は提出する"))).toMatchObject({ key: "healthInsuranceNow", partial: false });
+    expect(askOf(rule("現在、国民健康保険に加入している方は提出する"))).toMatchObject({ key: "nhiNow" });
+  });
+});
+
+describe("注記の文言どおりに結んだ条件", () => {
+  const ask = (note: string, name = "書類") => askOf({ id: "x", name, note } as never);
+
+  it("条件が足されている注記には結ばない", () => {
+    expect(ask("旅券を提示できない場合のみ")).toMatchObject({ key: "noPassport", partial: false });
+    expect(ask("医師・歯科医師以外の方が、転職後の初回の更新許可申請を行う場合のみ。チェックシートで○")?.all).toBeUndefined();
+    expect(ask("滞在費を本人支弁とする場合。直近の在留期間更新許可申請時において、資格外活動許可に係る指導を受けている場合")).toMatchObject({ partial: false, all: [{ key: "payerSelf", is: "yes" }, { key: "guidedOnWork", is: "yes" }] });
+  });
+
 });

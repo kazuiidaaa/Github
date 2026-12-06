@@ -1,5 +1,5 @@
 import { APPLICANT_IDENTITIES, EIJUU_TYPES, MEDICAL_APPLICANT_TYPES, RENEWAL_TIMES, SCHOOL_TYPES, TEIJUSHA_TYPES, type FormDetails } from "../formDetails";
-import { answerOf, askOf, type Ask } from "./conditions";
+import { answerOf, askOf, needsOf, type Ask } from "./conditions";
 import { tailorTokuteiginouRuleSet } from "./tokuteiginouRules";
 import { tailorByNationality } from "./nationalityRules";
 import { PROCEDURE_TYPES, type CaseRecord, type RequirementState } from "../types";
@@ -170,14 +170,18 @@ function hspEvidenceItems(c: CaseRecord, ruleSet: RuleSet): EvaluatedItem[] {
 function applyAnswer(c: CaseRecord, item: EvaluatedItem, source: RequirementRule): EvaluatedItem {
   const ask = askOf(source);
   if (!ask) return item;
-  const found = answerOf(c, ask.key);
   const withAsk = { ...item, ask };
-  if (!found) return withAsk;
+  const answers = needsOf(ask).map((need) => ({ need, found: answerOf(c, need.key) }));
+  // 満たさない条件が1つでもあれば不要。全部に答えがそろうまでは「当てはまる」と言わない
+  const unmet = answers.find((a) => a.found && a.found.answer !== a.need.is);
+  if (!unmet && answers.some((a) => !a.found)) return withAsk;
+  const answer = unmet ? "no" : "yes";
+  const from = (unmet ?? answers[0]).found?.from;
   let result: Result = item.result;
-  if (found.answer === "no" && (item.result === "check" || item.result === "required")) result = "not_required";
-  else if (found.answer === "yes" && item.result === "check" && !ask.partial) result = "required";
-  else if (!(found.answer === "yes" && item.result === "check")) return withAsk;
-  const reasonCode: ReasonCode = { kind: "answered", answer: found.answer, partial: result === "check", ...(found.from ? { from: found.from } : {}) };
+  if (answer === "no" && (item.result === "check" || item.result === "required")) result = "not_required";
+  else if (answer === "yes" && item.result === "check" && !ask.partial) result = "required";
+  else if (!(answer === "yes" && item.result === "check")) return withAsk;
+  const reasonCode: ReasonCode = { kind: "answered", answer, partial: result === "check", ...(ask.all ? { combined: true } : {}), ...(from ? { from } : {}) };
   return { ...withAsk, result, effective: item.state.override ?? result, reason: reasonText(jaT, reasonCode), reasonCode };
 }
 

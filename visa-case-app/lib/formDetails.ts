@@ -136,8 +136,60 @@ export const CONDITION_KEYS = [
   "highSchool",
   "elementaryJunior",
   "exchangePlan",
+  "firstSswThisYear",
+  "onlineAsCategory2",
+  "careerCook",
+  "careerThaiCook",
+  "careerSpecialSkill",
+  "careerPilot",
+  "careerSportsInstructor",
+  "careerSommelier",
+  "expertGuidance",
+  "specialScholarshipStudent",
+  "minorUnderHomeLaw",
+  "minorLivingAlone",
+  "deniedBefore",
+  "recognitionCertificate",
+  "wantsFiveYears",
+  "cohabitant",
+  "adoptionNotInRegister",
+  "sswGrade2",
+  // 特定技能の第2表（支援体制①②③、労働保険・社会保険の適用事業所、業務執行に関与しない役員）
+  "sswSupportTrackRecord",
+  "sswSupportConsultation",
+  "sswSupportEquivalent",
+  "sswLaborInsured",
+  "sswSocialInsured",
+  "sswUninvolvedOfficer",
+  "japaneseStudyYear",
+  "paymentSpecialRule",
+  "healthInsuranceNow",
+  // 注記の文言どおりの条件（conditions.ts の EXACT_NOTES・NOTE_ASKS）
+  "researchTransfer",
+  "noPassport",
+  "agentSubmits",
+  "adoptedInJapan",
+  "criminalRecordNeverSubmitted",
+  "professorNowPartTime",
+  "notDoctorDentist",
+  "careerInDispatchLetter",
+  "cannotProveTaxPayment",
+  "omitAs80Points",
+  "employerNow",
+  "jskipConfirmedYear",
+  "guidedOnWork",
+  "workIncomeForCosts",
+  "payerInJapan",
+  "newScholarship",
+  "newScholarshipNotGov",
+  "universityOrVocational",
 ] as const;
 export type ConditionKey = (typeof CONDITION_KEYS)[number];
+/** 書類が要るための条件の1つ（質問 key の答えが is のとき満たす） */
+export interface Need {
+  key: ConditionKey;
+  is: "yes" | "no";
+}
 
 export interface FormDetails {
   // 申請人等作成用1

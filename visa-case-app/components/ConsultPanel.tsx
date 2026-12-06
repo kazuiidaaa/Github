@@ -9,7 +9,7 @@ import { reasonText, requirementName, requirementNote } from "@/lib/i18n/caseReq
 import { useLang, useT } from "@/lib/i18n/LanguageProvider";
 import { ruleText } from "@/lib/i18n/ruleTexts";
 import { evaluate } from "@/lib/requirements/evaluate";
-import { answerOf } from "@/lib/requirements/conditions";
+import { answerOf, needsOf } from "@/lib/requirements/conditions";
 import { ruleSetComparedAt } from "@/lib/requirements/rules";
 import type { CaseRecord } from "@/lib/types";
 
@@ -68,7 +68,7 @@ export function ConsultPanel({ record, initialId = "" }: { record: CaseRecord; i
               {override && `${t("caseRequirements.consultRuleResult", { result: t(RESULT_KEY[doc.item!.result]) })} `}
               {doc.item ? reasonText(t, doc.item.reasonCode, (n) => requirementNote(lang, n)) : unknown}
             </dd>
-            {ask && !answerOf(record, ask.key) && <dd>{t("caseRequirements.consultAsk", { question: t(`caseRequirements.condition_${ask.key}`) })}</dd>}
+            {ask && needsOf(ask).filter((n) => !answerOf(record, n.key)).map((n) => <dd key={n.key}>{t("caseRequirements.consultAsk", { question: t(`caseRequirements.condition_${n.key}`) })}</dd>)}
             {note && <dd className="mt-1 text-slate-600">{t("caseRequirements.consultNote", { note: requirementNote(lang, note) })}</dd>}
           </div>
           <div>

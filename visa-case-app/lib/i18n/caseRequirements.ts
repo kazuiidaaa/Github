@@ -23,7 +23,7 @@ export type ReasonCode =
   | { kind: "categoryNotRequired"; category: Category }
   | { kind: "conditionNotMet"; note?: string }
   /** 当てはまるかの回答による判定。partial は「当てはまる」でもほかの条件が残る（要確認のまま）。from は、未回答のとき回答の代わりにした入力 */
-  | { kind: "answered"; answer: "yes" | "no"; partial?: boolean; from?: "agentName" | "companyName" | "nhiNow" }
+  | { kind: "answered"; answer: "yes" | "no"; partial?: boolean; combined?: boolean; from?: "agentName" | "companyName" | "nhiNow" }
   | { kind: "categoryCommon" }
   | { kind: "categoryLevel"; category: Category; level: RequirementRule["level"] }
   | { kind: "applicantTypeNotRequired"; type: MedicalApplicantType }
@@ -135,7 +135,10 @@ export function reasonText(t: T, code: ReasonCode, noteText: (note: string) => s
         ? t("caseRequirements.reasonConditionNotMetNote", { note: noteText(code.note) })
         : t("caseRequirements.reasonConditionNotMet");
     case "answered": {
-      const text = t(code.answer === "no" ? "caseRequirements.reasonAnsweredNo" : code.partial ? "caseRequirements.reasonAnsweredPartial" : "caseRequirements.reasonAnsweredYes");
+      // 複数の条件の書類は、回答そのものではなく「条件を満たすか」を書く（「当てはまる」で不要になる質問があるため）
+      const text = t(code.combined
+        ? code.answer === "no" ? "caseRequirements.reasonCombinedUnmet" : code.partial ? "caseRequirements.reasonCombinedPartial" : "caseRequirements.reasonCombinedMet"
+        : code.answer === "no" ? "caseRequirements.reasonAnsweredNo" : code.partial ? "caseRequirements.reasonAnsweredPartial" : "caseRequirements.reasonAnsweredYes");
       return code.from ? `${text}（${t(`caseRequirements.answerFrom_${code.from}`)}）` : text;
     }
     case "categoryCommon":
