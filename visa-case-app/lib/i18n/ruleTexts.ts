@@ -257,9 +257,9 @@ export const RULE_TEXT_TRANSLATIONS: Record<string, Translated> = {
     "Material proving the income and tax payment status for the most recent 5 years. If the person has maintained 70 points or more and resided continuously for 3 or more years, the most recent 3 years suffice. If the person has maintained 80 points or more and resided continuously for 1 or more years, the most recent year suffices. Issued within 3 months",
     "최근 5년분의 소득 및 납세 상황을 증명하는 자료. 70점 이상을 유지하며 3년 이상 계속 체류한 경우에는 최근 3년분이면 된다. 80점 이상을 유지하며 1년 이상 계속 체류한 경우에는 최근 1년분이면 된다. 발급일로부터 3개월 이내의 것",
   ],
-  "直近3年間すべて特別徴収の場合は不要。提出が困難な場合は、その理由書を提出する": [
-    "Not required if resident tax was collected by special collection (withholding) for all of the most recent 3 years. If submission is difficult, submit a written explanation",
-    "최근 3년간 모두 특별징수인 경우에는 불필요. 제출이 어려운 경우에는 그 이유서를 제출한다",
+  "直近3年間すべて特別徴収の場合は不要。提出が困難な場合は、その理由書を提出する。70点以上を維持して3年以上継続在留している場合は、直近3年分でよい。80点以上を維持して1年以上継続在留している場合は、直近1年分でよい": [
+    "Not required if resident tax was collected by special collection (withholding) for all of the most recent 3 years. If submission is difficult, submit a written explanation. If the person has maintained 70 points or more and resided continuously for 3 or more years, the most recent 3 years suffice. If the person has maintained 80 points or more and resided continuously for 1 or more years, the most recent year suffices",
+    "최근 3년간 모두 특별징수인 경우에는 불필요. 제출이 어려운 경우에는 그 이유서를 제출한다. 70점 이상을 유지하며 3년 이상 계속 체류한 경우에는 최근 3년분이면 된다. 80점 이상을 유지하며 1년 이상 계속 체류한 경우에는 최근 1년분이면 된다",
   ],
   "住民税の納付を証明する資料を提出できない場合のみ": [
     "Only if the materials proving payment of resident tax cannot be submitted",

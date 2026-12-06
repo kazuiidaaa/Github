@@ -1175,7 +1175,7 @@ const hsp2Documents: RequirementRule[] = [
     party: "applicant",
     categories: ALL,
     level: "check",
-    note: "直近3年間すべて特別徴収の場合は不要。提出が困難な場合は、その理由書を提出する",
+    note: `直近3年間すべて特別徴収の場合は不要。提出が困難な場合は、その理由書を提出する。${HSP2_PERIOD_NOTE}`,
     verify: true,
   },
   {
