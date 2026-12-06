@@ -1,9 +1,10 @@
 import { formatDate } from "../format";
+import { ruleDocumentName } from "../i18n/ruleTexts";
 import { evaluate } from "../requirements/evaluate";
 import { isCollected } from "../requirements/progress";
 import type { CaseRecord } from "../types";
 import { legacyRequirementNameTranslation } from "./clientGuideLegacyNames";
-import { isRuleItemId, translatedRequirementName } from "./clientGuideNames";
+import { isRuleItemId } from "./clientGuideNames";
 import {
   CLIENT_GUIDE_TEXTS,
   noticeText,
@@ -100,10 +101,11 @@ export function buildClientGuide(c: CaseRecord, includeReceived = false): Client
  */
 export function requirementNameCell(id: string, name: string, lang: Lang): { text: string; untranslated: boolean } {
   if (lang === "ja") return { text: name, untranslated: false };
-  const t = translatedRequirementName(name, lang);
+  // ご案内の訳表に無ければ、画面と同じ規則の訳表を引く（訳が無ければ原文が返る）
+  const t = ruleDocumentName(lang, name);
   // 古い名称の訳がある書類は、規則の id が今は無くても（例：3つに分けた書類の元の id）、規則の書類として扱う
   if (!isRuleItemId(id) && !legacyRequirementNameTranslation(name, lang)) return { text: name, untranslated: false };
-  if (t) return { text: `${t}（${name}）`, untranslated: false };
+  if (t !== name) return { text: `${t}（${name}）`, untranslated: false };
   return { text: `${name}（${CLIENT_GUIDE_TEXTS[lang].untranslatedMark}）`, untranslated: true };
 }
 
