@@ -4,6 +4,7 @@ import type { ApplicantIdentity, ConditionKey, Need, EijuuType, FormDetails, Med
 import { ryugakuSheetRules } from "./ryugakuSheets";
 import { tokuteiginouRuleSet, type TokuteiginouGrade } from "./tokuteiginouRules";
 import { bunkaKatsudoRuleSet } from "./bunkaKatsudoRules";
+import { HSP_KATSUDO_DEFS } from "./hspKatsudoRules";
 import { EIJUU_TYPES } from "../formDetails";
 import { HSP_EVIDENCE } from "../hspPoints";
 import type { EmploymentInfo, OrgCategory, ProcedureType } from "../types";
@@ -3860,6 +3861,22 @@ export const TOKUTEI_JOHO_ACQUISITION: RuleSet = {
     asAcquisitionRule(changeRuleOf(TOKUTEI_JOHO_CHANGE, "resident_tax_certificates")),
   ],
 };
+// 特定活動（高度専門職外国人の親・家事使用人。原文 docs/official/designatedactivities-hsp-*_2026-12-06.txt）。データは hspKatsudoRules.ts。取得は事由別の共通書類に重ねる
+const hspKatsudoRuleSets = (acquisition: boolean): RuleSet[] =>
+  HSP_KATSUDO_DEFS.filter((d) => (d.procedureType === "acquisition") === acquisition).map((d) => ({
+    id: d.id,
+    title: d.title,
+    procedureType: d.procedureType,
+    residenceStatus: "特定活動",
+    subtype: d.subtype,
+    ...(d.procedureType === "acquisition" ? { basis: "acquisitionCause" as const } : {}),
+    checkedAt: "2026-12-06",
+    sources: d.sources,
+    rules:
+      d.procedureType === "acquisition"
+        ? [...acquisitionSet3BaseRules(), ...d.rules.map((r) => asAcquisitionRule(r))]
+        : [...procedureCommonRules(d.procedureType), ...d.rules],
+  }));
 // ===== ここまで（取得：芸術・宗教・法律・会計業務・短期滞在・特定活動〔07・08・11〕） =====
 
 /**
@@ -5887,6 +5904,8 @@ export const RULE_SETS: RuleSet[] = [
   ...(["renewal", "change", "coe"] as const).map(kogyoProcedureSet),
   // 文化活動の認定・変更・更新（データは bunkaKatsudoRules.ts）
   ...(["renewal", "change", "coe"] as const).map((procedure) => bunkaKatsudoRuleSet(procedure, procedureCommonRules(procedure))),
+  // 特定活動（高度専門職外国人の親・家事使用人）の認定・変更・更新（取得は末尾）
+  ...hspKatsudoRuleSets(false),
   // 特定活動（特定研究等活動。Issue #299）
   TOKUTEI_KENKYU_RENEWAL,
   TOKUTEI_KENKYU_CHANGE,
@@ -5903,4 +5922,6 @@ export const RULE_SETS: RuleSet[] = [
   TOKUTEI_KENKYU_ACQUISITION,
   DAIGAKU_SOTSUGYO_ACQUISITION,
   TOKUTEI_JOHO_ACQUISITION,
+  // 特定活動（高度専門職外国人の親・家事使用人）の取得
+  ...hspKatsudoRuleSets(true),
 ];

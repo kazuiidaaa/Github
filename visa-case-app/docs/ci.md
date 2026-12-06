@@ -24,3 +24,7 @@
 ## 法令の版の確認
 
 `.github/workflows/law-watch.yml` が、週 1 回と手動実行で、`scripts/law-watch.mjs` を実行する。e-Gov 法令API v2 の版が `scripts/law-versions.json` の控えと違うか、取得できないと、実行は失敗し、実行の概要に差分が出る。控えは、内容を確認した人が書き換える。
+
+## 期待値の作り直し
+
+規則を足したあとは `node scripts/refresh-fixtures.mjs` を実行する。`tests/fixtures/ruleSetResults.json` は変更のあった規則集合だけを取り込み、`docs/official/reconciliation/conditions-unasked.json` は作り直し、最後に通常の `vitest` と `tsc` を実行する。`--dry-run` を付けると、差分の一覧だけを出して、ファイルは元へ戻す。元のファイルは `os.tmpdir()` に控える。

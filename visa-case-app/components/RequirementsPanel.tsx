@@ -26,6 +26,9 @@ import { CONDITION_KEYS, type ConditionKey } from "@/lib/formDetails";
 import { logAudit, newId, updateCase } from "@/lib/store";
 import { useAutoSave } from "@/lib/useAutoSave";
 import checkPoints from "@/lib/requirements/checkPoints.json";
+import issuerSsw from "@/lib/requirements/issuers/ssw.json";
+import issuerStatus from "@/lib/requirements/issuers/status.json";
+import issuerWork from "@/lib/requirements/issuers/work.json";
 import {
   REQUIREMENT_STATUSES,
   type CaseRecord,
@@ -360,6 +363,9 @@ export function RequirementsPanel({
         )}
       </section>
 
+      {ev.ruleSet && /acquisition|^eijuu_|permanent/.test(ev.ruleSet.id) && (
+        <p className="mb-2 text-xs text-muted">{t(/acquisition/.test(ev.ruleSet.id) ? "caseRequirements.submitToAcquisition" : "caseRequirements.submitTo")}</p>
+      )}
       {ev.ruleSet && (
         <div className="overflow-hidden mac-card rounded-2xl border border-slate-200 bg-white md:overflow-x-auto">
           <table className={TABLE_CLASS}>
@@ -382,6 +388,7 @@ export function RequirementsPanel({
                   onPatch={patch}
                   choice={choiceOf(ruleSetId, i.rule.id)}
                   refs={CHECK_POINTS[`${ruleSetId}:${i.rule.id}`]}
+                  issuer={ISSUERS[`${ruleSetId}:${i.rule.id}`]?.from}
                   extra={i.rule.id === "activity_materials" && record.formDetails.hspActivity ? t("caseRequirements.hspActivityChosen", { activity: record.formDetails.hspActivity }) : undefined}
                   selected={selectedOptions(record.requirementStates, i.rule.id)}
                   onChoose={choose}
@@ -510,6 +517,8 @@ export function RequirementsPanel({
 type CheckPoint = { where: string; quote: string; present: boolean; url?: string };
 /** 要否が原文だけでは決まらない行の確認先（「規則集合:規則」）。空の配列は未特定 */
 const CHECK_POINTS: Record<string, CheckPoint[]> = checkPoints;
+/** 入管庁の案内ページに書かれた書類の発行元（「規則集合:規則」→原文の記載） */
+const ISSUERS: Record<string, { from: string }> = { ...issuerSsw, ...issuerWork, ...issuerStatus };
 
 export function Row({
   item,
@@ -517,6 +526,7 @@ export function Row({
   onPatch,
   choice,
   refs,
+  issuer,
   extra,
   selected = [],
   onChoose,
@@ -527,6 +537,8 @@ export function Row({
   today: string;
   onPatch: (id: string, change: Partial<RequirementState>, action: string) => void;
   refs?: CheckPoint[];
+  /** 発行元（入管庁の案内ページの記載） */
+  issuer?: string;
   /** 案件の入力から足す、この行の補足 */
   extra?: string;
   /** 原文の選択肢（lib/requirements/choices.ts）。あれば、条件・必要数・選択肢を分けて出し、注記の全文は畳む */
@@ -561,6 +573,7 @@ export function Row({
               })
             : reasonText(t, item.reasonCode, (n) => requirementNote(lang, n))}
         </p>
+        {issuer && <p className="mt-1 text-xs text-muted">{t("caseRequirements.issuer", { from: issuer })}</p>}
         {extra && <p className="mt-1 text-xs font-bold">{extra}</p>}
         {choice && onChoose && (
           <>

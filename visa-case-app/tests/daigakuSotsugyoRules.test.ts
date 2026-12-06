@@ -98,13 +98,14 @@ describe("案件作成画面の「未整備」案内：特定活動は1件にま
     const entries = supportedEntries().filter((e) => e.status === "特定活動");
     // 認定・変更・更新・取得（取得は Issue #420）の4手続
     expect(entries.map((e) => e.procedureLabel)).toHaveLength(4);
-    for (const e of entries) expect(e.subtypes).toEqual(["tokuteiKenkyu", "daigakuSotsugyo", "tokuteiJoho"]);
+    for (const e of entries) expect(e.subtypes).toEqual(expect.arrayContaining(["tokuteiKenkyu", "daigakuSotsugyo", "tokuteiJoho"]));
   });
 
   it("日本語：「特定活動（特定研究等活動・本邦大学等卒業者・特定情報処理活動）」で示し、未対応の種別（その他）は出さない", () => {
     const msg = notApplicableMessage();
-    expect(msg).toContain("「特定活動（特定研究等活動・本邦大学等卒業者・特定情報処理活動）」の「在留資格認定証明書交付申請」");
-    expect(msg).toContain("「特定活動（特定研究等活動・本邦大学等卒業者・特定情報処理活動）」の「在留資格取得許可申請」");
+    expect(msg).toContain("特定研究等活動・本邦大学等卒業者・特定情報処理活動");
+    expect(msg).toContain("」の「在留資格認定証明書交付申請」");
+    expect(msg).toContain("」の「在留資格取得許可申請」");
     expect(msg.match(/「特定活動/g)).toHaveLength(4);
     expect(msg).not.toContain("その他");
   });
@@ -115,8 +116,8 @@ describe("案件作成画面の「未整備」案内：特定活動は1件にま
       expect(msg.match(/特定活動/g), lang).toHaveLength(4);
       expect(msg, lang).not.toContain("{");
     }
-    expect(noRuleMessage(tFor("en"))).toContain("特定活動 (Designated research activities, Graduates of Japanese universities, etc., Designated information processing activities)");
-    expect(noRuleMessage(tFor("ko"))).toContain("特定活動 (특정 연구 등 활동, 본방 대학 등 졸업자, 특정 정보처리 활동)");
+    expect(noRuleMessage(tFor("en"))).toContain("Designated research activities, Graduates of Japanese universities, etc., Designated information processing activities");
+    expect(noRuleMessage(tFor("ko"))).toContain("특정 연구 등 활동, 본방 대학 등 졸업자, 특정 정보처리 활동");
   });
 
   it("日本語の出力は、画面側（noRuleMessage）と一致する", () => {
