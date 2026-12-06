@@ -36,7 +36,10 @@ const WHO: Record<Kind, Tr> = {
 
 const join = (...parts: Tr[]): Tr => [parts.map((p) => p[0]).join(""), parts.map((p) => p[1]).join(""), parts.map((p) => p[2]).join("")];
 
-/** 年数の言い方。tax は住民税、ins は年金・医療保険 */
+/**
+ * 年数の言い方。tax は住民税、ins は年金・医療保険。
+ * 住民税と年金・保険で年数が違うのは、案内ページの原文のとおり（食い違いではない）。書類ごとの年数をそろえる直しはしない
+ */
 interface Period {
   tax: Tr;
   ins: Tr;
