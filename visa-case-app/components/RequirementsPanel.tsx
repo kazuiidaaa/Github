@@ -44,9 +44,12 @@ const RESULT_KEY = {
 const RESULT_TONE: Record<Result, "red" | "gray" | "yellow"> = { required: "red", not_required: "gray", check: "yellow", optional: "gray" };
 /**
  * 判定の表示の文言。check（条件付き）は、条件の注記（note）があれば「該当する場合のみ」、なければ「状況により必要」。
+ * どれか1つを出す選択肢の書類は「いずれか」。質問が残っていないのに原文だけでは決まらない行は「担当者判断」。
  * 表示のみで、判定（evaluate）の結果は変えない。
  */
-export function resultLabelKey(result: Result, note?: string): MessageKey {
+export function resultLabelKey(result: Result, note?: string, row: { either?: boolean; judge?: boolean } = {}): MessageKey {
+  if (row.either && (result === "required" || result === "check")) return "caseRequirements.resultEither";
+  if (row.judge && result === "check") return "caseRequirements.resultJudge";
   if (result === "check") return note ? "caseRequirements.resultCheckConditional" : "caseRequirements.resultCheckSituational";
   return RESULT_KEY[result];
 }
@@ -531,6 +534,11 @@ export function Row({
   onGoDocuments: () => void;
 }) {
   const { rule, state } = item;
+  // 質問に答える前（ask があるのに回答の理由でない）は、担当者判断にしない
+  const shown = {
+    either: choice?.kind === "document" && choice.mode === "one",
+    judge: !!refs && (!item.ask || item.reasonCode.kind === "answered"),
+  };
   const t = useT();
   const { lang } = useLang();
   const ruleName = requirementName(t, lang, rule);
@@ -594,7 +602,7 @@ export function Row({
       </td>
       <td className={TD_HALF_CLASS}>
         <CellLabel>{t("caseRequirements.colResult")}</CellLabel>
-        <Badge tone={RESULT_TONE[item.result]}>{t(resultLabelKey(item.result, rule.note))}</Badge>
+        <Badge tone={RESULT_TONE[item.result]}>{t(resultLabelKey(item.result, rule.note, shown))}</Badge>
         {state.override && (
           <p className="mt-1 text-xs text-muted">{t("caseRequirements.overrideNote", { result: t(resultLabelKey(item.effective, rule.note)) })}</p>
         )}
