@@ -341,8 +341,8 @@
  ],
  "kazokutaizai_acquisition:parents_questionnaire": [
   {
-   "where": "チェックシート（取得） No.6",
-   "quote": "出生した者の申請である場合",
+   "where": "案内ページ「取得」の事由を証する書類",
+   "quote": "（２）出生した者：出生したことを証する書類",
    "present": true,
    "url": "https://www.moj.go.jp/isa/applications/status/dependent.html"
   },
