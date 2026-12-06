@@ -57,12 +57,12 @@ describe("evaluate: 技術・人文知識・国際業務／家族滞在の在留
     }
   });
 
-  it("R-2：出生の3書類を外し、出生は「その事由を証する書類」として扱う（必須）。注記は実務の扱いを推測せず「行政書士が確認」", () => {
+  it("R-2：出生の3書類を外し、出生は「その事由を証する書類」として扱う（必須）。注記は実務の扱いを推測せず「本人が決める」", () => {
     for (const id of BIRTH_THREE) expect(gij.rules.some((r) => r.id === id), id).toBe(false);
     const cause = gij.rules.find((r) => r.id === "cause_proof")!;
     expect(cause.causes).toEqual(["birth", "other"]);
     expect(cause.level).toBe("required");
-    expect(cause.note).toContain("行政書士が確認");
+    expect(cause.note).toContain("本人が決める");
     const e = gijEval("birth");
     // 写真は出生にも出す（R-3）
     expect(ids(e, "required")).toEqual(["application_form", "photo", "passport_presentation", "cause_proof"]);

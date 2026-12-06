@@ -582,7 +582,7 @@ export function ryugakuSheetRules(procedure: RyugakuProcedure): RequirementRule[
     party: "applicant",
     schoolTypes: missing,
     level: "check",
-    note: "入管庁の留学のページには、この入学先の種類の提出書類一覧表が掲載されているが、この一覧表（PDF）は未入手のため、書類の名前は出していない。入管庁のページで一覧表を確認すること（行政書士が確認）",
+    note: "入管庁の留学のページには、この入学先の種類の提出書類一覧表が掲載されているが、この一覧表（PDF）は未入手のため、書類の名前は出していない。入管庁のページで一覧表を確認すること",
     verify: true,
   });
   return rules;

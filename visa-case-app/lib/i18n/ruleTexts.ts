@@ -293,9 +293,9 @@ export const RULE_TEXT_TRANSLATIONS: Record<string, Translated> = {
     "Apply within 30 days from the date on which the cause arose (no fee)",
     "사유가 발생한 날로부터 30일 이내에 신청한다(수수료 무료)",
   ],
-  "行政書士提供の一覧で、出生には写真の記載がない（出生では必要書類に含めていない。実務での扱いは要確認）": [
-    "In the list provided by the administrative scrivener, no photo is listed for birth (it is not included in the required documents for birth; confirm the practice)",
-    "행정서사가 제공한 목록에서 출생에는 사진의 기재가 없다(출생에서는 필요 서류에 포함하지 않았다. 실무상의 취급은 확인 필요)",
+  "行政書士提供の一覧で、出生には写真の記載がない（出生では必要書類に含めていない。写真を出すかは原文に定めがないため、本人が決める）": [
+    "In the list provided by the administrative scrivener, no photo is listed for birth (it is not included in the required documents for birth; the originals do not say whether to submit a photo; you decide)",
+    "행정서사가 제공한 목록에서 출생에는 사진의 기재가 없다(출생에서는 필요 서류에 포함하지 않았다. 사진을 낼지는 원문에 정함이 없으므로 본인이 정한다)",
   ],
   "提示のみで、提出書類としてコピーを付ける書類ではない": [
     "To be presented only; not a document for which a copy is attached as a submitted document",
@@ -434,9 +434,9 @@ export const RULE_TEXT_TRANSLATIONS: Record<string, Translated> = {
     "Status of residence \"Dependent\": application for permission for acquisition of status of residence (Immigration Services Agency of Japan)",
     "체류자격 '가족체재' 체류자격 취득 허가 신청(출입국재류관리청)",
   ],
-  "出生の場合も、この「その事由を証する書類」として扱う（出生の乳児が取得する場合の実務の扱いは、案内ページに記載がないため、行政書士が確認する）": [
-    "Birth is also treated as this \"document proving the reason\" (the practical handling when an infant acquires status by birth is not stated on the guidance page, so the administrative scrivener confirms it)",
-    "출생의 경우에도 이 '사유를 증명하는 서류'로 취급한다(출생한 영아가 취득하는 경우의 실무 취급은 안내 페이지에 기재가 없으므로 행정서사가 확인한다)",
+  "出生の場合も、この「その事由を証する書類」として扱う（出生の乳児が取得する場合の実務の扱いは、案内ページに記載がないため、本人が決める）": [
+    "Birth is also treated as this \"document proving the reason\" (the practical handling when an infant acquires status by birth is not stated on the guidance page, so you decide)",
+    "출생의 경우에도 이 '사유를 증명하는 서류'로 취급한다(출생한 영아가 취득하는 경우의 실무 취급은 안내 페이지에 기재가 없으므로 본인이 정한다)",
   ],
   "次のいずれか。(1)戸籍謄本 1通 (2)婚姻届受理証明書 1通 (3)結婚証明書（写し）1通 (4)出生証明書（写し）1通 (5)(1)〜(4)に準ずる文書（適宜）": [
     "Any one of the following: (1) family register transcript (1 copy) (2) certificate of acceptance of marriage notification (1 copy) (3) marriage certificate (copy, 1 copy) (4) birth certificate (copy, 1 copy) (5) a document equivalent to (1) to (4) (as appropriate)",
@@ -1314,9 +1314,9 @@ export const RULE_TEXT_TRANSLATIONS: Record<string, Translated> = {
     "Only if graduated from a specialized training college. Persons who completed a department certified under the Career Formation Promotion Program for International Students must submit the certificate of completion of the certified department",
     "전수학교를 졸업한 경우에만. 외국인 유학생 커리어 형성 촉진 프로그램으로 인정받은 학과 수료자는 인정학과 수료증명서",
   ],
-  "履歴書と、学歴又は職歴を証明する文書。外国の文化に基盤を有する業務では、3年以上の実務経験を証明する文書など、業務内容により異なる。IT技術者の資格証書は、案内ページに「【共通】６の資料を提出している場合は不要」とあるが、【共通】６が指す書類は未確認（行政書士が確認する）": [
-    "A résumé and a document proving educational background or work history. Requirements differ by the type of work, such as a document proving 3 or more years of practical experience for work based on a foreign culture. For IT engineers' qualification certificates, the guidance page says they are \"not required if the materials in [Common] 6 have been submitted\", but which document [Common] 6 refers to has not been confirmed (to be confirmed by the scrivener)",
-    "이력서와 학력 또는 경력을 증명하는 문서. 외국 문화에 기반을 둔 업무에서는 3년 이상의 실무 경험을 증명하는 문서 등 업무 내용에 따라 다르다. IT 기술자의 자격증서는 안내 페이지에 '[공통] 6의 자료를 제출한 경우에는 불필요'라고 되어 있으나, [공통] 6이 가리키는 서류는 미확인(행정서사가 확인한다)",
+  "履歴書と、学歴又は職歴を証明する文書。外国の文化に基盤を有する業務では、3年以上の実務経験を証明する文書など、業務内容により異なる。IT技術者の資格証書は、案内ページに「【共通】６の資料を提出している場合は不要」とあるが、【共通】６が指す書類は未確認（どの書類が当たるかは本人が決める）": [
+    "A résumé and a document proving educational background or work history. Requirements differ by the type of work, such as a document proving 3 or more years of practical experience for work based on a foreign culture. For IT engineers' qualification certificates, the guidance page says they are \"not required if the materials in [Common] 6 have been submitted\", but which document [Common] 6 refers to has not been confirmed (you decide which document applies)",
+    "이력서와 학력 또는 경력을 증명하는 문서. 외국 문화에 기반을 둔 업무에서는 3년 이상의 실무 경험을 증명하는 문서 등 업무 내용에 따라 다르다. IT 기술자의 자격증서는 안내 페이지에 '[공통] 6의 자료를 제출한 경우에는 불필요'라고 되어 있으나, [공통] 6이 가리키는 서류는 미확인(어느 서류가 해당하는지는 본인이 정한다)",
   ],
   "申請人が被派遣者の場合のみ": [
     "Only if the applicant is a dispatched worker",
@@ -1497,9 +1497,9 @@ export const RULE_TEXT_TRANSLATIONS: Record<string, Translated> = {
     "To be presented only; not a document to be submitted with a copy. The original text on the guidance page reads \"Passport and Residence Card: to be presented\"",
     "제시만 하며, 제출 서류로 사본을 첨부하는 서류가 아니다. 안내 페이지의 원문은 '여권 및 재류카드 제시'",
   ],
-  "提示のみで、提出書類としてコピーを付ける書類ではない。在留カードを持たない場合の扱いは、案内ページに記載がないため行政書士が確認する": [
-    "To be presented only; not a document to be submitted with a copy. The handling when the applicant has no residence card is not stated on the guidance page, so the administrative scrivener confirms it",
-    "제시만 하며, 제출 서류로 사본을 첨부하는 서류가 아니다. 재류카드를 가지고 있지 않은 경우의 취급은 안내 페이지에 기재가 없으므로 행정서사가 확인한다",
+  "提示のみで、提出書類としてコピーを付ける書類ではない。在留カードを持たない場合の扱いは、案内ページに記載がないため本人が決める": [
+    "To be presented only; not a document to be submitted with a copy. The handling when the applicant has no residence card is not stated on the guidance page, so you decide",
+    "제시만 하며, 제출 서류로 사본을 첨부하는 서류가 아니다. 재류카드를 가지고 있지 않은 경우의 취급은 안내 페이지에 기재가 없으므로 본인이 정한다",
   ],
   "次のいずれか。(1)公私の機関又は個人との契約に基づいて活動を行う場合：活動の内容、期間、地位及び報酬を証明する文書 1通 (2)公私の機関又は個人との契約に基づかないで活動を行う場合：申請人が作成する具体的な活動の内容、期間及び行おうとする活動から生じる収入の見込額を記載した文書（適宜の様式） 適宜": [
     "Any one of the following. (1) If the activities are based on a contract with a public or private organization or an individual: a document certifying the content, period, position, and remuneration of the activities (1 copy) (2) If the activities are not based on such a contract: a document prepared by the applicant stating the specific content and period of the activities and the expected income from them (any format) (as appropriate)",
@@ -1615,9 +1615,9 @@ export const RULE_TEXT_TRANSLATIONS: Record<string, Translated> = {
     "Document certifying birth or special adoption (for each case of birth in Japan / birth abroad / special adoption, any one of the following)",
     "출생 또는 특별양자결연을 증명하는 문서(일본에서 출생／해외에서 출생／특별양자의 경우마다 다음 중 하나)",
   ],
-  "該当する場合ごとに、次のいずれか1通。日本で出生した場合：(1)出生届受理証明書 (2)認知届受理証明書（発行日から3か月以内のもの。(2)は日本の役所に届出をしている場合のみ）。海外で出生した場合：(1)出生国の機関から発行された出生証明書 (2)出生国の機関から発行された申請人の認知に係る証明書（認知に係る証明書がある方のみ）。特別養子の場合：(1)特別養子縁組届出受理証明書 (2)日本の家庭裁判所発行の養子縁組に係る審判書謄本及び確定証明書。出生の事由の「出生したことを証する書類」と同じ文書で足りるかは、案内ページに記載がないため、行政書士が確認する": [
-    "For each applicable case, any one of the following (1 copy). Born in Japan: (1) certificate of acceptance of the birth notification (2) certificate of acceptance of the acknowledgment notification (issued within the past 3 months; (2) only if the notification was filed with a Japanese government office). Born abroad: (1) birth certificate issued by an authority of the country of birth (2) certificate of acknowledgment of the applicant issued by an authority of the country of birth (only if such a certificate exists). Special adoption: (1) certificate of acceptance of the special adoption notification (2) a transcript of the adjudication on the adoption and a certificate of finality issued by a Japanese family court. Whether the same document as the \"document certifying the birth\" for the cause of birth is sufficient is not stated on the guidance page, so the administrative scrivener confirms it",
-    "해당하는 경우마다 다음 중 하나 1통. 일본에서 출생한 경우: (1) 출생신고 수리 증명서 (2) 인지신고 수리 증명서(발행일로부터 3개월 이내의 것. (2)는 일본 관공서에 신고한 경우에만). 해외에서 출생한 경우: (1) 출생국 기관에서 발급한 출생 증명서 (2) 출생국 기관에서 발급한 신청인의 인지에 관한 증명서(인지에 관한 증명서가 있는 사람만). 특별양자의 경우: (1) 특별양자결연 신고 수리 증명서 (2) 일본 가정법원 발급의 양자결연에 관한 심판서 등본 및 확정 증명서. 출생 사유의 '출생했음을 증명하는 서류'와 같은 문서로 충분한지는 안내 페이지에 기재가 없으므로 행정서사가 확인한다",
+  "該当する場合ごとに、次のいずれか1通。日本で出生した場合：(1)出生届受理証明書 (2)認知届受理証明書（発行日から3か月以内のもの。(2)は日本の役所に届出をしている場合のみ）。海外で出生した場合：(1)出生国の機関から発行された出生証明書 (2)出生国の機関から発行された申請人の認知に係る証明書（認知に係る証明書がある方のみ）。特別養子の場合：(1)特別養子縁組届出受理証明書 (2)日本の家庭裁判所発行の養子縁組に係る審判書謄本及び確定証明書。出生の事由の「出生したことを証する書類」と同じ文書で足りるかは、案内ページに記載がないため、本人が決める": [
+    "For each applicable case, any one of the following (1 copy). Born in Japan: (1) certificate of acceptance of the birth notification (2) certificate of acceptance of the acknowledgment notification (issued within the past 3 months; (2) only if the notification was filed with a Japanese government office). Born abroad: (1) birth certificate issued by an authority of the country of birth (2) certificate of acknowledgment of the applicant issued by an authority of the country of birth (only if such a certificate exists). Special adoption: (1) certificate of acceptance of the special adoption notification (2) a transcript of the adjudication on the adoption and a certificate of finality issued by a Japanese family court. Whether the same document as the \"document certifying the birth\" for the cause of birth is sufficient is not stated on the guidance page, so you decide",
+    "해당하는 경우마다 다음 중 하나 1통. 일본에서 출생한 경우: (1) 출생신고 수리 증명서 (2) 인지신고 수리 증명서(발행일로부터 3개월 이내의 것. (2)는 일본 관공서에 신고한 경우에만). 해외에서 출생한 경우: (1) 출생국 기관에서 발급한 출생 증명서 (2) 출생국 기관에서 발급한 신청인의 인지에 관한 증명서(인지에 관한 증명서가 있는 사람만). 특별양자의 경우: (1) 특별양자결연 신고 수리 증명서 (2) 일본 가정법원 발급의 양자결연에 관한 심판서 등본 및 확정 증명서. 출생 사유의 '출생했음을 증명하는 서류'와 같은 문서로 충분한지는 안내 페이지에 기재가 없으므로 본인이 정한다",
   ],
   "日本での滞在費用を証明する資料": [
     "Materials certifying the cost of staying in Japan",
@@ -1711,9 +1711,9 @@ export const RULE_TEXT_TRANSLATIONS: Record<string, Translated> = {
     "To be presented only; not a document to be submitted with a copy. Presentation is required even when someone other than the applicant submits the application documents",
     "제시만 하며, 제출 서류로 사본을 첨부하는 서류가 아니다. 신청인 이외의 사람이 신청 서류를 제출하는 경우에도 제시가 필요하다",
   ],
-  "このページ（日本人の実子・特別養子の取得の節）には記載が無い。チェックシート（取得・実子・特別養子 001426551）の末尾には「申請時にパスポートの提示が必要となります」とある。提示の要否は、行政書士が確認する": [
-    "Not stated on this page (the acquisition section for a biological child or special adopted child of a Japanese national). The checklist (acquisition, biological child or special adopted child, 001426551) ends with 'The passport must be presented at the time of application.' The administrative scrivener confirms whether presentation is required",
-    "이 페이지(일본인의 친자·특별양자의 취득 항목)에는 기재가 없다. 체크시트(취득·친자·특별양자 001426551)의 끝에는 '신청 시 여권 제시가 필요합니다'라고 되어 있다. 제시의 필요 여부는 행정서사가 확인한다",
+  "このページ（日本人の実子・特別養子の取得の節）には記載が無い。チェックシート（取得・実子・特別養子 001426551）の末尾には「申請時にパスポートの提示が必要となります」とある。このページとチェックシートで記載が異なるため、提示するかは本人が決める": [
+    "Not stated on this page (the acquisition section for a biological child or special adopted child of a Japanese national). The checklist (acquisition, biological child or special adopted child, 001426551) ends with 'The passport must be presented at the time of application.' The page and the checklist differ; you decide whether to present it",
+    "이 페이지(일본인의 친자·특별양자의 취득 항목)에는 기재가 없다. 체크시트(취득·친자·특별양자 001426551)의 끝에는 '신청 시 여권 제시가 필요합니다'라고 되어 있다. 페이지와 체크시트의 기재가 다르므로 제시할지는 본인이 정한다",
   ],
   "案内ページ（shukyo_2026-10-18.txt 111行）には「適宜」とあるが、チェックシート（更新 001365799）には無いため要確認": [
     "The guidance page (shukyo_2026-10-18.txt, line 111) lists it as 'as appropriate', but the checklist (extension, 001365799) does not, so it needs checking",
@@ -1726,18 +1726,18 @@ export const RULE_TEXT_TRANSLATIONS: Record<string, Translated> = {
   "(1)滞在費用を支弁する方の直近1年分の住民税の課税（又は非課税）証明書及び納税証明書 各1通（1年間の総所得及び納税状況の両方が記載されていれば一方でよい。発行日から3か月以内）。入国後間もない場合や転居等で(1)で証明できない場合は、(2)預貯金通帳の写し（Web通帳の画面の写し等も可。加工できない状態で印刷したもの）、雇用予定証明書又は採用内定通知書（日本の会社発行）、これらに準ずるもの（各適宜）": ["(1) Certificate of taxation (or non-taxation) and tax payment certificate of resident tax for the most recent year of the person bearing the living costs, 1 each (if one shows both the total income for the year and the tax payment status, one is enough; issued within 3 months). If (1) cannot prove the costs, e.g. soon after entry or after moving, (2) a copy of a bank passbook (a copy of a web passbook screen is acceptable if printed in a non-editable state), a certificate of planned employment or a notice of informal job offer (issued by a Japanese company), or equivalent documents (as appropriate for each)", "(1) 체류 비용을 지불하는 사람의 최근 1년분 주민세 과세(또는 비과세) 증명서 및 납세증명서 각 1통(1년간의 총소득과 납세 상황이 모두 기재되어 있으면 한쪽이어도 된다. 발급일로부터 3개월 이내). 입국 직후나 이사 등으로 (1)로 증명할 수 없는 경우에는 (2) 예금통장 사본(웹 통장 화면 사본 등도 가능하며 가공할 수 없는 상태로 인쇄한 것), 고용 예정 증명서 또는 채용 내정 통지서(일본 회사 발행), 이에 준하는 것(각 적절히)"],
   "配偶者（永住者）の身元保証書": ["Identity guarantee letter of the spouse (Permanent Resident)", "배우자(영주자)의 신원보증서"],
   "1通。身元保証人は、日本に居住する配偶者（永住者）。様式は日本語版・英語版がある。配偶者の場合の書類（国籍離脱・その他の場合）": ["1 copy. The guarantor is the spouse (Permanent Resident) residing in Japan. Forms are available in Japanese and English. Document for the spouse case (for loss of nationality or other causes)", "1통. 신원보증인은 일본에 거주하는 배우자(영주자). 양식은 일본어판·영어판이 있다. 배우자의 경우의 서류(국적 이탈·기타의 경우)"],
-  "1通。身元保証人は、日本に居住する配偶者（永住者）。このページには、出生で取得する子の場合の記載が無い（取得の節の書類は配偶者向け）。出生の場合の扱いは、行政書士が確認する": ["1 copy. The guarantor is the spouse (Permanent Resident) residing in Japan. The page contains no description for a child acquiring status by birth (the documents in the acquisition section are for spouses). A licensed administrative scrivener (gyoseishoshi) confirms how this is handled for birth", "1통. 신원보증인은 일본에 거주하는 배우자(영주자). 이 페이지에는 출생으로 취득하는 자녀의 경우에 관한 기재가 없다(취득 절의 서류는 배우자용). 출생의 경우의 취급은 행정서사가 확인한다"],
+  "1通。身元保証人は、日本に居住する配偶者（永住者）。このページには、出生で取得する子の場合の記載が無い（取得の節の書類は配偶者向け）。出生の場合に何を出すかは原文に定めがないため、本人が決める": ["1 copy. The guarantor is the spouse (Permanent Resident) residing in Japan. The page contains no description for a child acquiring status by birth (the documents in the acquisition section are for spouses). The originals do not say what to submit for birth; you decide", "1통. 신원보증인은 일본에 거주하는 배우자(영주자). 이 페이지에는 출생으로 취득하는 자녀의 경우에 관한 기재가 없다(취득 절의 서류는 배우자용). 출생의 경우에 무엇을 낼지는 원문에 정함이 없으므로 본인이 정한다"],
   "配偶者（永住者）の世帯全員の記載のある住民票": ["Certificate of residence (juminhyo) of the spouse (Permanent Resident) listing all household members", "배우자(영주자)의 세대 전원이 기재된 주민표"],
   "1通。個人番号（マイナンバー）は省略し、他の事項は省略のないもの。配偶者の場合の書類（国籍離脱・その他の場合）": ["1 copy. The individual number (My Number) omitted and all other items not omitted. Document for the spouse case (for loss of nationality or other causes)", "1통. 개인번호(마이넘버)는 생략하고 다른 사항은 생략이 없는 것. 배우자의 경우의 서류(국적 이탈·기타의 경우)"],
-  "1通。個人番号（マイナンバー）は省略し、他の事項は省略のないもの。このページには、出生で取得する子の場合の記載が無い（取得の節の書類は配偶者向け）。出生の場合の扱いは、行政書士が確認する": ["1 copy. The individual number (My Number) omitted and all other items not omitted. The page contains no description for a child acquiring status by birth (the documents in the acquisition section are for spouses). A licensed administrative scrivener (gyoseishoshi) confirms how this is handled for birth", "1통. 개인번호(마이넘버)는 생략하고 다른 사항은 생략이 없는 것. 이 페이지에는 출생으로 취득하는 자녀의 경우에 관한 기재가 없다(취득 절의 서류는 배우자용). 출생의 경우의 취급은 행정서사가 확인한다"],
+  "1通。個人番号（マイナンバー）は省略し、他の事項は省略のないもの。このページには、出生で取得する子の場合の記載が無い（取得の節の書類は配偶者向け）。出生の場合に何を出すかは原文に定めがないため、本人が決める": ["1 copy. The individual number (My Number) omitted and all other items not omitted. The page contains no description for a child acquiring status by birth (the documents in the acquisition section are for spouses). The originals do not say what to submit for birth; you decide", "1통. 개인번호(마이넘버)는 생략하고 다른 사항은 생략이 없는 것. 이 페이지에는 출생으로 취득하는 자녀의 경우에 관한 기재가 없다(취득 절의 서류는 배우자용). 출생의 경우에 무엇을 낼지는 원문에 정함이 없으므로 본인이 정한다"],
   "1通。平成29年6月6日改訂の新様式で提出する。日本語のほか、英語・中国語・韓国語などの版がある。様式の記載内容は未確認。配偶者の場合の書類（国籍離脱・その他の場合）": ["1 copy. Submit on the new form revised on June 6, 2017 (Heisei 29). Versions are available in Japanese, English, Chinese, Korean, etc. The contents of the form have not been confirmed. Document for the spouse case (for loss of nationality or other causes)", "1통. 2017년(헤이세이 29년) 6월 6일 개정된 신양식으로 제출한다. 일본어 외에 영어·중국어·한국어 등의 판이 있다. 양식의 기재 내용은 미확인. 배우자의 경우의 서류(국적 이탈·기타의 경우)"],
-  "1通。平成29年6月6日改訂の新様式で提出する。様式の記載内容は未確認。このページには、出生で取得する子の場合の記載が無い（取得の節の書類は配偶者向け）。出生の場合の扱いは、行政書士が確認する": ["1 copy. Submit on the new form revised on June 6, 2017 (Heisei 29). The contents of the form have not been confirmed. The page contains no description for a child acquiring status by birth (the documents in the acquisition section are for spouses). A licensed administrative scrivener (gyoseishoshi) confirms how this is handled for birth", "1통. 2017년(헤이세이 29년) 6월 6일 개정된 신양식으로 제출한다. 양식의 기재 내용은 미확인. 이 페이지에는 출생으로 취득하는 자녀의 경우에 관한 기재가 없다(취득 절의 서류는 배우자용). 출생의 경우의 취급은 행정서사가 확인한다"],
+  "1通。平成29年6月6日改訂の新様式で提出する。様式の記載内容は未確認。このページには、出生で取得する子の場合の記載が無い（取得の節の書類は配偶者向け）。出生の場合に何を出すかは原文に定めがないため、本人が決める": ["1 copy. Submit on the new form revised on June 6, 2017 (Heisei 29). The contents of the form have not been confirmed. The page contains no description for a child acquiring status by birth (the documents in the acquisition section are for spouses). The originals do not say what to submit for birth; you decide", "1통. 2017년(헤이세이 29년) 6월 6일 개정된 신양식으로 제출한다. 양식의 기재 내용은 미확인. 이 페이지에는 출생으로 취득하는 자녀의 경우에 관한 기재가 없다(취득 절의 서류는 배우자용). 출생의 경우에 무엇을 낼지는 원문에 정함이 없으므로 본인이 정한다"],
   "スナップ写真（お二人で写っており、容姿がはっきりと確認できるもの。アプリ加工したものは不可）2〜3葉。その他、提出できるもの（SNS記録・通話記録）": ["2 to 3 snapshots showing the two of you with faces clearly visible (app-edited photos not accepted). Other materials that can be submitted (SNS records, call records)", "두 사람이 함께 찍혀 있고 모습이 뚜렷이 확인되는 스냅사진(앱으로 가공한 것은 불가) 2~3장. 그 밖에 제출할 수 있는 것(SNS 기록·통화 기록)"],
   "定住者 在留資格取得許可申請（一部のみ整備）": ["Long-Term Resident - Application for permission for acquisition of status of residence (partially covered)", "정주자 체류자격 취득 허가 신청(일부만 정비)"],
-  "この区分（日本人が扶養する6歳未満の養子）の取得の案内には、事由の区分ごとの書類の記載がない。このページには記載が無い（他の定住者の区分・認定・変更にはある）。行政書士が確認する": ["The acquisition guidance for this category (adopted child under 6 supported by a Japanese national) has no description of documents by cause category. The page contains no description of this (it exists for other Long-Term Resident categories, and for authorization and change). A licensed administrative scrivener (gyoseishoshi) confirms", "이 구분(일본인이 부양하는 6세 미만의 양자)의 취득 안내에는 사유 구분별 서류에 관한 기재가 없다. 이 페이지에는 기재가 없다(다른 정주자 구분·인정·변경에는 있다). 행정서사가 확인한다"],
+  "この区分（日本人が扶養する6歳未満の養子）の取得の案内には、事由の区分ごとの書類の記載がない。このページには記載が無い（他の定住者の区分・認定・変更にはある）。この区分で提出するかは原文に定めがないため、本人が決める": ["The acquisition guidance for this category (adopted child under 6 supported by a Japanese national) has no description of documents by cause category. The page contains no description of this (it exists for other Long-Term Resident categories, and for authorization and change). The originals do not say whether to submit it for this category; you decide", "이 구분(일본인이 부양하는 6세 미만의 양자)의 취득 안내에는 사유 구분별 서류에 관한 기재가 없다. 이 페이지에는 기재가 없다(다른 정주자 구분·인정·변경에는 있다). 이 구분에서 제출할지는 원문에 정함이 없으므로 본인이 정한다"],
   "1通。身元保証人は区分による。通常、日系3世は日本に居住している日本人又は永住者／日系2世の配偶者は2世の方／日系3世の配偶者は3世の方／実子（永住者・定住者・特別永住者が扶養）は扶養者／実子（日本人の配偶者が扶養）・養子（日本人が扶養）は日本人（申請人の扶養者）／実子（永住者の配偶者が扶養）は永住者の方（申請人の扶養者）／養子（永住者・定住者・特別永住者が扶養）は申請人の扶養者": ["1 copy. The guarantor depends on the category. Normally: third-generation Nikkei - a Japanese national or Permanent Resident residing in Japan / spouse of a second-generation Nikkei - the second-generation person / spouse of a third-generation Nikkei - the third-generation person / biological child (supported by a Permanent Resident, Long-Term Resident or Special Permanent Resident) - the supporter / biological child (supported by the spouse of a Japanese national) or adopted child (supported by a Japanese national) - the Japanese national (the applicant's supporter) / biological child (supported by the spouse of a Permanent Resident) - the Permanent Resident (the applicant's supporter) / adopted child (supported by a Permanent Resident, Long-Term Resident or Special Permanent Resident) - the applicant's supporter", "1통. 신원보증인은 구분에 따른다. 통상, 일계 3세는 일본에 거주하는 일본인 또는 영주자 / 일계 2세의 배우자는 2세 본인 / 일계 3세의 배우자는 3세 본인 / 친자(영주자·정주자·특별영주자가 부양)는 부양자 / 친자(일본인의 배우자가 부양)·양자(일본인이 부양)는 일본인(신청인의 부양자) / 친자(영주자의 배우자가 부양)는 영주자(신청인의 부양자) / 양자(영주자·정주자·특별영주자가 부양)는 신청인의 부양자"],
   "1通。日系2世の配偶者・日系3世の配偶者は、平成29年6月6日改訂の新様式で提出する。様式の記載内容は未確認": ["1 copy. For the spouse of a second-generation or third-generation Nikkei, submit on the new form revised on June 6, 2017 (Heisei 29). The contents of the form have not been confirmed", "1통. 일계 2세의 배우자·일계 3세의 배우자는 2017년(헤이세이 29년) 6월 6일 개정된 신양식으로 제출한다. 양식의 기재 내용은 미확인"],
-  "このページには記載が無い（他の定住者の区分・認定・変更にはある）。行政書士が確認する": ["The page contains no description of this (it exists for other Long-Term Resident categories, and for authorization and change). A licensed administrative scrivener (gyoseishoshi) confirms", "이 페이지에는 기재가 없다(다른 정주자 구분·인정·변경에는 있다). 행정서사가 확인한다"],
+  "このページには記載が無い（他の定住者の区分・認定・変更にはある）。この区分で提出するかは原文に定めがないため、本人が決める": ["The page contains no description of this (it exists for other Long-Term Resident categories, and for authorization and change). The originals do not say whether to submit it for this category; you decide", "이 페이지에는 기재가 없다(다른 정주자 구분·인정·변경에는 있다). 이 구분에서 제출할지는 원문에 정함이 없으므로 본인이 정한다"],
   "申請人の住民票（世帯全員の記載があるもの）": ["Certificate of residence (juminhyo) of the applicant listing all household members", "신청인의 세대 전원이 기재된 주민표"],
   "1通。個人番号（マイナンバー）は省略し、他の事項は省略のないもの": ["1 copy. The individual number (My Number) omitted and all other items not omitted", "1통. 개인번호(마이넘버)는 생략하고 다른 사항은 생략이 없는 것"],
   "日本人の方の住民票（世帯全員の記載があるもの）": ["Certificate of residence (juminhyo) of the Japanese national listing all household members", "일본인의 세대 전원이 기재된 주민표"],
@@ -1754,7 +1754,7 @@ export const RULE_TEXT_TRANSLATIONS: Record<string, Translated> = {
   "婚姻届出受理証明書（祖父母と両親のもの）": ["Certificate of acceptance of marriage notification (of the grandparents and parents)", "혼인신고 수리증명서(조부모와 부모의 것)"],
   "各1通。日本の役所に届出をしている場合のみ": ["1 each. Only if notified to a Japanese municipal office", "각 1통. 일본의 관공서에 신고한 경우에만"],
   "出生届出受理証明書（申請人のもの）": ["Certificate of acceptance of birth notification (of the applicant)", "출생신고 수리증명서(신청인의 것)"],
-  "1通。日本の役所に届出をしている場合のみ。出生の事由の「出生したことを証する書類」と同じ文書で足りるかは、行政書士が確認する": ["1 copy. Only if notified to a Japanese municipal office. A licensed administrative scrivener (gyoseishoshi) confirms whether this can be the same document as the \"document proving the birth\" for the cause of birth", "1통. 일본의 관공서에 신고한 경우에만. 출생 사유의 '출생을 증명하는 서류'와 같은 문서로 충분한지는 행정서사가 확인한다"],
+  "1通。日本の役所に届出をしている場合のみ。出生の事由の「出生したことを証する書類」と同じ文書で足りるかは原文に定めがないため、本人が決める": ["1 copy. Only if notified to a Japanese municipal office. The originals do not say whether this can be the same document as the \"document proving the birth\" for the cause of birth; you decide", "1통. 일본의 관공서에 신고한 경우에만. 출생 사유의 '출생을 증명하는 서류'와 같은 문서로 충분한지는 원문에 정함이 없으므로 본인이 정한다"],
   "死亡届出受理証明書（祖父母と両親のもの）": ["Certificate of acceptance of death notification (of the grandparents and parents)", "사망신고 수리증명서(조부모와 부모의 것)"],
   "祖父母及び両親の本国（外国）の機関から発行された結婚証明書": ["Marriage certificates of the grandparents and parents issued by the authority of the home country (abroad)", "조부모 및 부모의 본국(외국) 기관에서 발급한 결혼증명서"],
   "各1通": ["1 each", "각 1통"],
@@ -1780,15 +1780,15 @@ export const RULE_TEXT_TRANSLATIONS: Record<string, Translated> = {
   "1通。発行日から3か月以内のもの。養子（日本人が扶養）で養子縁組事実の記載がない場合は、戸籍謄本に加え養子縁組届出受理証明書も提出する": ["1 copy. Issued within 3 months. For an adopted child (supported by a Japanese national) whose family register does not record the adoption, also submit the certificate of acceptance of the adoption notification in addition to the transcript", "1통. 발급일로부터 3개월 이내의 것. 양자(일본인이 부양)로 호적에 입양 사실의 기재가 없는 경우에는 호적등본에 더해 입양신고 수리증명서도 제출한다"],
   "申請人の出生届出受理証明書": ["Certificate of acceptance of birth notification of the applicant", "신청인의 출생신고 수리증명서"],
   "申請人の本国（外国）の機関から発行された出生証明書": ["Birth certificate of the applicant issued by the authority of the home country (abroad)", "신청인의 본국(외국) 기관에서 발급한 출생증명서"],
-  "1通。出生の事由の「出生したことを証する書類」とは別の行。同じ文書で足りるかは、行政書士が確認する": ["1 copy. A separate item from the \"document proving the birth\" for the cause of birth. A licensed administrative scrivener (gyoseishoshi) confirms whether it can be the same document", "1통. 출생 사유의 '출생을 증명하는 서류'와는 별도의 행. 같은 문서로 충분한지는 행정서사가 확인한다"],
+  "1通。出生の事由の「出生したことを証する書類」とは別の行。同じ文書で足りるかは原文に定めがないため、本人が決める": ["1 copy. A separate item from the \"document proving the birth\" for the cause of birth. The originals do not say whether it can be the same document; you decide", "1통. 출생 사유의 '출생을 증명하는 서류'와는 별도의 행. 같은 문서로 충분한지는 원문에 정함이 없으므로 본인이 정한다"],
   "養子縁組に係る家庭裁判所の許可書謄本": ["Transcript of the family court's permission for the adoption", "입양에 관한 가정법원의 허가서 등본"],
   "1通。日本において養子縁組を成立させた場合のみ": ["1 copy. Only if the adoption was established in Japan", "1통. 일본에서 입양을 성립시킨 경우에만"],
   "申請人と養子縁組が成立していることを証明する本国（外国）の機関から発行された証明書": ["Certificate issued by the authority of the home country (abroad) proving that the adoption of the applicant has been established", "신청인과의 입양이 성립했음을 증명하는 본국(외국) 기관에서 발급한 증명서"],
   // 永住者の配偶者等の認定・変更・更新（チェックシートによる。仮訳）
   "申請人に係る婚姻が継続していることを証明する文書": ["Document proving that the applicant's marriage is continuing", "신청인의 혼인이 계속되고 있음을 증명하는 문서"],
-  "シートに、文書の具体例の記載は無い。提出する文書は、行政書士が確認する": [
-    "The sheet gives no concrete example of the document. The administrative scrivener confirms which document to submit",
-    "시트에는 문서의 구체적인 예가 기재되어 있지 않다. 제출할 문서는 행정서사가 확인한다",
+  "シートに、文書の具体例の記載は無い。どの文書を提出するかは、本人が決める": [
+    "The sheet gives no concrete example of the document. You decide which document to submit",
+    "시트에는 문서의 구체적인 예가 기재되어 있지 않다. 어느 문서를 제출할지는 본인이 정한다",
   ],
   "(1)申請人の滞在費用を支弁する方の直近1年分の住民税の課税（又は非課税）証明書及び納税証明書（1年間の総所得及び納税状況が記載されたもの）を提出する。入国後間もない場合や転居等で(1)の資料では滞在費用を証明できない場合は、(2)その他の資料などを提出する：預貯金通帳の写し（Web通帳の画面の写し等〔取引履歴が分かるもの〕でもよい）／雇用予定証明書又は採用内定通知書（日本の会社発行のもの）／これらに準ずるもの": [
     "Submit (1) a residence tax (taxable or non-taxable) certificate and a tax payment certificate (stating total income and tax payment status for one year) for the most recent year of the person bearing the applicant's cost of staying. If (1) cannot prove the cost of staying, for example because the applicant has only recently entered Japan or has moved, submit materials such as (2) others: a copy of a bank passbook (a copy of a web passbook screen showing the transaction history is also acceptable) / a certificate of planned employment or a notice of informal job offer (issued by a Japanese company) / documents equivalent to these",
@@ -2033,9 +2033,9 @@ export const RULE_TEXT_TRANSLATIONS: Record<string, Translated> = {
   "申請人及び申請人を扶養する方（同一世帯の方）の分。申請時の直近1年間において社会保険適用事業所の事業主である期間がある方は、前の行の領収証書（写し）か、この資料のいずれかを提出する": ["For the applicant and the person supporting the applicant (a member of the same household). If the applicant was the business owner of an establishment covered by social insurance at any time during the most recent 1 year(s) before the application, submit either the receipts (copies) in the previous item or this material", "신청인 및 신청인을 부양하는 사람(동일 세대 구성원)의 서류. 신청 시점 최근 1년간 사회보험 적용 사업소의 사업주였던 기간이 있는 사람은 앞 항목의 영수증서(사본) 또는 이 자료 중 하나를 제출한다"],
   "親族一覧表": ["List of relatives", "친족 일람표"],
   "案内ページでは、申請人が「日本人の配偶者等」又は「永住者の配偶者等」（実子又は特別養子を除く。）の在留資格である場合に提出する": ["According to the guidance page, submit if the applicant holds the status of Spouse or Child of Japanese National or Spouse or Child of Permanent Resident (excluding biological and special adopted children)", "안내 페이지에 따르면 신청인이 '일본인의 배우자 등' 또는 '영주자의 배우자 등'(친자 또는 특별양자 제외)의 체류자격인 경우에 제출한다"],
-  "身元保証人には、通常、日本に居住する日本人、永住者又は特別永住者の方になっていただく。保証人の目安：配偶者の区分は配偶者、実子の区分は申請人を扶養する方（親など）。目安の記載は行政書士が確認する": [
-    "The guarantor is usually a Japanese national, Permanent Resident or Special Permanent Resident living in Japan. Guide to the guarantor: for the spouse categories, the spouse; for the child categories, the person supporting the applicant (a parent, etc.). The administrative scrivener confirms this guide",
-    "신원보증인은 통상 일본에 거주하는 일본인, 영주자 또는 특별영주자가 된다. 보증인의 기준: 배우자 구분은 배우자, 친자 구분은 신청인을 부양하는 사람(부모 등). 기준의 기재는 행정서사가 확인한다",
+  "身元保証人には、通常、日本に居住する日本人、永住者又は特別永住者の方になっていただく。保証人の目安：配偶者の区分は配偶者、実子の区分は申請人を扶養する方（親など）。この目安は原文で確認できていないため、誰を保証人にするかは本人が決める": [
+    "The guarantor is usually a Japanese national, Permanent Resident or Special Permanent Resident living in Japan. Guide to the guarantor: for the spouse categories, the spouse; for the child categories, the person supporting the applicant (a parent, etc.). This guide has not been checked against the originals; you decide who the guarantor is",
+    "신원보증인은 통상 일본에 거주하는 일본인, 영주자 또는 특별영주자가 된다. 보증인의 기준: 배우자 구분은 배우자, 친자 구분은 신청인을 부양하는 사람(부모 등). 이 기준은 원문에서 확인하지 못했으므로 누구를 보증인으로 할지는 본인이 정한다",
   ],
   "身元保証書に係る資料": ["Materials related to the letter of guarantee", "신원보증서 관련 자료"],
   "身元保証人の身分事項を明らかにする書類（運転免許証、在留カードの写し等）": ["Documents clarifying the guarantor's personal status (a copy of a driver's license, residence card, etc.)", "신원보증인의 신분 사항을 밝히는 서류(운전면허증, 재류카드 사본 등)"],
@@ -2213,7 +2213,7 @@ export const RULE_TEXT_TRANSLATIONS: Record<string, Translated> = {
   "具体的に記載する": ["Describe specifically", "구체적으로 기재한다"],
   "1通。例：預金残高証明書、帰国用航空券": ["1 copy. e.g. bank balance certificate, return air ticket", "1통. 예: 예금잔고증명서, 귀국 항공권"],
   "短期滞在 在留資格変更許可申請（一部のみ整備）": ["Temporary Visitor: Application for change of status of residence (partially prepared)", "단기체재 재류자격 변경 허가 신청(일부만 정비)"],
-  "施行規則の別表第三にあるが、案内ページの提出書類には無い。提出するかは行政書士が確認する": ["Listed in Appended Table 3 of the Ordinance but not in the guidance page. An administrative scrivener confirms whether to submit it", "시행규칙 별표 제3에 있으나 안내 페이지 제출서류에는 없다. 제출 여부는 행정서사가 확인한다"],
+  "施行規則の別表第三にあるが、案内ページの提出書類には無い。別表第三と案内ページのどちらに従うかは原文に定めがないため、提出するかは本人が決める": ["Listed in Appended Table 3 of the Ordinance but not in the guidance page. The originals do not settle which of the two governs; you decide whether to submit it", "시행규칙 별표 제3에 있으나 안내 페이지 제출서류에는 없다. 어느 쪽을 따를지는 원문에 정함이 없으므로 제출 여부는 본인이 정한다"],
   "興行 在留期間更新許可申請（一部のみ整備）": ["Entertainer: Application for extension of period of stay (partially prepared)", "흥행 재류기간 갱신 허가 신청(일부만 정비)"],
   "興行 在留資格変更許可申請（一部のみ整備）": ["Entertainer: Application for change of status of residence (partially prepared)", "흥행 재류자격 변경 허가 신청(일부만 정비)"],
   "興行 在留資格認定証明書交付申請（一部のみ整備）": ["Entertainer: Certificate of Eligibility application (partially prepared)", "흥행 재류자격인정증명서 교부 신청(일부만 정비)"],
