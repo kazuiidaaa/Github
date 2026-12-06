@@ -20,7 +20,7 @@
 | coe-application-form_930004030.xlsx | 在留資格認定証明書交付申請書(別記第六号の三様式・Excel・差し込み元テンプレート) | https://www.moj.go.jp/isa/content/930004030.xlsx |
 | coe-application-form-I_930004028.xlsx | 認定申請書 様式 I(教授。高度専門職1号イで教授の活動を行う場合)。第1表のみ差し込み元（`lib/documents/excelFill/coe.ts`） | https://www.moj.go.jp/isa/content/930004028.xlsx |
 | coe-application-form-L_930004032.xlsx | 認定申請書 様式 L(企業内転勤。高度専門職1号ロ)。同上 | https://www.moj.go.jp/isa/content/930004032.xlsx |
-| coe-application-form-U_930004059.xlsx | 認定申請書 様式 U(法律・会計、医療。高度専門職1号ロ・ハ)。同上 | https://www.moj.go.jp/isa/content/930004059.xlsx |
+| coe-application-form-U_930004059.xlsx | 認定申請書 様式 U(法律・会計、医療。高度専門職1号ロ・ハ)。同上。2026-12-06にブラウザで取得した版へ差し替え(医療の職種に歯科技工士・言語聴覚士を追加) | https://www.moj.go.jp/isa/content/930004059.xlsx |
 | points-calculation-table_930001673.xlsx | 高度専門職のポイント計算表(令和5年4月1日以降の参考書式。シート:A 第1号イ・B 第1号ロ・C 第1号ハ・疎明資料(基本例)・中小企業者の参考表。第2号と共用)。公式のxlsを、Excelで.xlsxに保存し直したもの(Issue #186)。初版は出力時に見切れていた可能性があるため、保存し直した版へ差し替え済み。**差し込み元テンプレート**（`lib/documents/excelFill/hspPoint.ts`） | 出典ページ: https://www.moj.go.jp/isa/applications/status/designatedactivities02_00004.html(ファイル番号 930001673) |
 | hsp-point-calculation-sheet_930001673.xls | 高度専門職ポイント計算表（令和5年4月1日以降の参考書式。1号イ・ロ・ハの各シートと疎明資料。第2号と共用）。**参照用**（実行時のコードからは読み込まない。`.xls`のため）。疎明資料の対応は `docs/hsp-point-evidence.md`（Issue #186） | https://www.moj.go.jp/isa/content/930001673.xls |
 | acquisition-application-form_930004121.xlsx | 在留資格取得許可申請書(別記第三十六号様式・Excel・差し込み元テンプレート) | https://www.moj.go.jp/isa/content/930004121.xlsx |
@@ -167,3 +167,5 @@
 | tokuteiginou2-renewal-table3-1_001468675.xlsx | 特定技能2号・更新・第3表（1番目） | https://www.moj.go.jp/isa/content/001468675.xlsx |
 | tokuteiginou2-renewal-table3-2_001460055.xlsx | 特定技能2号・更新・第3表（2番目） | https://www.moj.go.jp/isa/content/001460055.xlsx |
 | tokuteiginou2-renewal-table3-3_001459997.xlsx | 特定技能2号・更新・第3表（3番目） | https://www.moj.go.jp/isa/content/001459997.xlsx |
+
+- 家族滞在のチェックシート3点(`kazokutaizai-coe-checksheet_001404137.pdf`:認定、`kazokutaizai-change-checksheet_001367761.pdf`:変更、`kazokutaizai-renewal-checksheet_001395563.pdf`:更新)。2026-12-06に人がブラウザで取得して提供。出典:https://www.moj.go.jp/isa/applications/status/dependent.html

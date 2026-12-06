@@ -1,5 +1,5 @@
 import { APPLICANT_IDENTITIES, EIJUU_TYPES, MEDICAL_APPLICANT_TYPES, RENEWAL_TIMES, SCHOOL_TYPES, TEIJUSHA_TYPES, type FormDetails } from "../formDetails";
-import { answerOf, askOf, type Ask } from "./conditions";
+import { answerOf, askOf, needsOf, type Ask } from "./conditions";
 import { tailorTokuteiginouRuleSet } from "./tokuteiginouRules";
 import { tailorByNationality } from "./nationalityRules";
 import { PROCEDURE_TYPES, type CaseRecord, type RequirementState } from "../types";
@@ -7,6 +7,7 @@ import { evidenceNumbers, resolveHspPointSheet } from "../hspPoints";
 import { jaT, reasonText, type ReasonCode } from "../i18n/caseRequirements";
 import { isCollected } from "./progress";
 import { classifyNationality } from "./ryugakuScreeningCountries";
+import { tailorKogyoRuleSet } from "./kogyoRules";
 import {
   ACQUISITION_CAUSE_LABELS,
   RULE_SETS,
@@ -150,7 +151,7 @@ function findRuleSet(c: CaseRecord, ruleSets: RuleSet[]): RuleSet | null {
  * 使うシートが決まらない間、または項目を選んでいない間は、出さない（親の「疎明資料」1件のみ）。
  */
 function hspEvidenceItems(c: CaseRecord, ruleSet: RuleSet): EvaluatedItem[] {
-  if (!ruleSet.id.startsWith("hsp_")) return [];
+  if (!ruleSet.id.startsWith("hsp_") || c.formDetails.conditions.hspJskip === "yes") return [];
   const resolution = resolveHspPointSheet(statusOfCase(c), c.formDetails.hspPointSheet);
   if (resolution.kind !== "resolved") return [];
   return evidenceNumbers(resolution.sheet, c.formDetails.hspPointChecks).map((mark) => {
@@ -169,19 +170,25 @@ function hspEvidenceItems(c: CaseRecord, ruleSet: RuleSet): EvaluatedItem[] {
 function applyAnswer(c: CaseRecord, item: EvaluatedItem, source: RequirementRule): EvaluatedItem {
   const ask = askOf(source);
   if (!ask) return item;
-  const found = answerOf(c, ask.key);
   const withAsk = { ...item, ask };
-  if (!found) return withAsk;
+  const answers = needsOf(ask).map((need) => ({ need, found: answerOf(c, need.key) }));
+  // 満たさない条件が1つでもあれば不要。全部に答えがそろうまでは「当てはまる」と言わない
+  const unmet = answers.find((a) => a.found && a.found.answer !== a.need.is);
+  if (!unmet && answers.some((a) => !a.found)) return withAsk;
+  const answer = unmet ? "no" : "yes";
+  const from = (unmet ?? answers[0]).found?.from;
   let result: Result = item.result;
-  if (found.answer === "no" && (item.result === "check" || item.result === "required")) result = "not_required";
-  else if (found.answer === "yes" && item.result === "check" && !ask.partial) result = "required";
-  else if (!(found.answer === "yes" && item.result === "check")) return withAsk;
-  const reasonCode: ReasonCode = { kind: "answered", answer: found.answer, partial: result === "check", ...(found.from ? { from: found.from } : {}) };
+  if (answer === "no" && (item.result === "check" || item.result === "required")) result = "not_required";
+  else if (answer === "yes" && item.result === "check" && !ask.partial) result = "required";
+  else if (!(answer === "yes" && item.result === "check")) return withAsk;
+  const reasonCode: ReasonCode = { kind: "answered", answer, partial: result === "check", ...(ask.all ? { combined: true } : {}), ...(from ? { from } : {}) };
   return { ...withAsk, result, effective: item.state.override ?? result, reason: reasonText(jaT, reasonCode), reasonCode };
 }
 
 /** 規則の1件を、判定結果に足す。疎明資料の親は、番号ごとの項目が出ているとき、入力済みの状態がなければ隠す（重複するため） */
 function pushItem(items: EvaluatedItem[], c: CaseRecord, ruleSet: RuleSet, evaluated: EvaluatedItem, source: RequirementRule = evaluated.rule): void {
+  // J-Skip の代わりの資料は、J-Skip で申請すると答えたときだけ出す
+  if (evaluated.rule.id === "hsp_jskip_materials" && c.formDetails.conditions.hspJskip !== "yes") return;
   const item = applyAnswer(c, evaluated, source);
   const evidence = item.rule.id === "hsp_point_evidence" ? hspEvidenceItems(c, ruleSet) : [];
   const { state } = item;
@@ -284,7 +291,7 @@ export function evaluate(c: CaseRecord, ruleSets: RuleSet[] = RULE_SETS): Evalua
   const found = findRuleSet(c, ruleSets);
   // 特定技能は、所属機関の区分・分野の入力に合わせて書類を組み替える（他の規則集合は変わらない）
   // 国籍で要否が変わる書類（結核非発病証明書・二国間取決）も、国籍の入力に合わせて足す・絞る
-  const ruleSet = found && tailorByNationality(tailorTokuteiginouRuleSet(found, c.formDetails), c);
+  const ruleSet = found && tailorByNationality(tailorKogyoRuleSet(tailorTokuteiginouRuleSet(found, c.formDetails), c.formDetails), c);
   // 特定活動で種別が未選択のとき、要確認の注意を出す（規則集合の有無によらない）
   const status = statusOfCase(c);
   const needsSubtype = isTokuteiKatsudo(status) && tokuteiSubtypeOf(status, c.formDetails.tokuteiKatsudoType) === "";

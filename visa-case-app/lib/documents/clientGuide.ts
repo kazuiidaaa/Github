@@ -1,9 +1,10 @@
 import { formatDate } from "../format";
+import { ruleDocumentName } from "../i18n/ruleTexts";
 import { evaluate } from "../requirements/evaluate";
 import { isCollected } from "../requirements/progress";
 import type { CaseRecord } from "../types";
 import { legacyRequirementNameTranslation } from "./clientGuideLegacyNames";
-import { isRuleItemId, translatedRequirementName } from "./clientGuideNames";
+import { isRuleItemId } from "./clientGuideNames";
 import {
   CLIENT_GUIDE_TEXTS,
   noticeText,
@@ -57,6 +58,7 @@ export function cautionsOf(name: string, note?: string, lang: Lang = "ja"): stri
  * 案件から、ご案内書類の内容を作る。
  * 対象は、「必要」と判定された書類のうち、未受領・依頼済みのもの。
  * includeReceived が true の場合は、受領済み・確認済みの書類も載せる。不要とされた書類は載せない。
+ * 「要確認」の未収集の書類は、お願いする書類に混ぜず、checking（確認中）に分ける。
  */
 export function buildClientGuide(c: CaseRecord, includeReceived = false): ClientGuideContent {
   const ev = evaluate(c);
@@ -84,7 +86,10 @@ export function buildClientGuide(c: CaseRecord, includeReceived = false): Client
         cautions: cautionsOf(r.name),
       })),
   ].filter((i) => includeReceived || !isCollected(i.status));
-  return { addressee: c.applicant.legalName || c.caseName, includeReceived, items };
+  const checking = ev.items
+    .filter((i) => i.effective === "check" && !OFFICE_PREPARED_IDS.has(i.rule.id) && !isCollected(i.state.status))
+    .map((i) => ({ id: i.rule.id, name: i.rule.name, party: i.rule.party }));
+  return { addressee: c.applicant.legalName || c.caseName, includeReceived, items, checking };
 }
 
 /**
@@ -96,10 +101,11 @@ export function buildClientGuide(c: CaseRecord, includeReceived = false): Client
  */
 export function requirementNameCell(id: string, name: string, lang: Lang): { text: string; untranslated: boolean } {
   if (lang === "ja") return { text: name, untranslated: false };
-  const t = translatedRequirementName(name, lang);
+  // ご案内の訳表に無ければ、画面と同じ規則の訳表を引く（訳が無ければ原文が返る）
+  const t = ruleDocumentName(lang, name);
   // 古い名称の訳がある書類は、規則の id が今は無くても（例：3つに分けた書類の元の id）、規則の書類として扱う
   if (!isRuleItemId(id) && !legacyRequirementNameTranslation(name, lang)) return { text: name, untranslated: false };
-  if (t) return { text: `${t}（${name}）`, untranslated: false };
+  if (t !== name) return { text: `${t}（${name}）`, untranslated: false };
   return { text: `${name}（${CLIENT_GUIDE_TEXTS[lang].untranslatedMark}）`, untranslated: true };
 }
 
@@ -143,6 +149,13 @@ export function buildClientGuideBlocks(doc: GeneratedDocument, eyebrow: string, 
       ]),
     });
     if (names.some((n) => n.untranslated)) out.push({ kind: "note", text: t.untranslatedNote });
+  }
+  if (g?.checking?.length) {
+    const names = g.checking.map((i) => requirementNameCell(i.id, i.name, lang));
+    out.push({ kind: "heading", text: t.checkingHeading });
+    out.push({ kind: "note", text: t.checkingNote });
+    out.push({ kind: "table", widths: [75, 25], head: [t.tableHead[0], t.tableHead[2]], rows: g.checking.map((i, n) => [names[n].text, t.party[i.party]]) });
+    if (names.some((n) => n.untranslated) && !out.some((b) => b.kind === "note" && b.text === t.untranslatedNote)) out.push({ kind: "note", text: t.untranslatedNote });
   }
   out.push({ kind: "heading", text: t.cautionsHeading });
   out.push({ kind: "paragraph", text: t.cautionsBody });

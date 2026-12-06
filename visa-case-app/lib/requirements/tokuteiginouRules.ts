@@ -3,6 +3,7 @@
 // 第1表の○は required、△は check。第2表は、所属機関の区分が未選択なら すべて check、選ぶとその表の書類だけにする。
 // 第3表は、分野が未選択なら「確認する」の1行、選ぶとその分野の書類にする（組み替えは tailorTokuteiginouRuleSet。中身は tokuteiginouSectors.ts）。
 // 日本語・英語・韓国語を1か所に並べて持つ（英語・韓国語は仮訳。lib/i18n/ruleTexts.ts が TOKUTEIGINOU_TRANSLATIONS を取り込む）。
+import type { ConditionKey, Need } from "../formDetails";
 import type { RequirementRule, RuleSet, RuleSource, CommonProcedure } from "./rules";
 import { SSW_GRADE2_SECTORS, SSW_SECTOR_ROWS, SSW_SECTOR_TEXTS, SSW_SECTORS, type SswEmployment, type SswSector } from "./tokuteiginouSectors";
 
@@ -26,6 +27,8 @@ function join(parts: (Text | undefined)[]): string | undefined {
 const t = (ja: string, en: string, ko: string): Text => [ja, en, ko];
 
 // ---- 注記の部品 ----
+const yes = (key: ConditionKey): Need => ({ key, is: "yes" });
+const no = (key: ConditionKey): Need => ({ key, is: "no" });
 const SIGNED = t("申請人の署名と、申請人が十分に理解できる言語での記載が必要", "Requires the applicant's signature and text in a language the applicant fully understands", "신청인의 서명과 신청인이 충분히 이해할 수 있는 언어로의 기재가 필요");
 const LANGUAGE = t("申請人が十分に理解できる言語での記載が必要", "Must be written in a language the applicant fully understands", "신청인이 충분히 이해할 수 있는 언어로 기재해야 함");
 const OMIT_ACCEPTED = t("同一年度内に特定技能外国人を既に受け入れている機関、又は一定の実績があり適正な受入れが見込まれる機関は省略可", "May be omitted by organizations that have already accepted Specified Skilled Workers in the same fiscal year, or that have a track record and are expected to accept them properly", "같은 연도 안에 특정기능 외국인을 이미 받아들인 기관, 또는 일정한 실적이 있어 적정한 수용이 예상되는 기관은 생략 가능");
@@ -200,6 +203,24 @@ function rule(id: string, name: Text, party: RequirementRule["party"], level: "r
   return { id, name: name[0], party, categories: ALL_CATEGORIES, level, ...(note ? { note } : {}) };
 }
 
+const FILED: Record<string, ConditionKey> = {
+  ssw_resident_tax_payment: "sswFiledTaxPayment",
+  ssw_resident_tax_assessment: "sswFiledTaxAssessment",
+  ssw_withholding_slip: "sswFiledSlip",
+  ssw_health_insurance: "sswFiledHealthInsurance",
+  ssw_nhi_payment: "sswFiledNhiPayment",
+  ssw_pension_record: "sswFiledPensionRecord",
+  ssw_pension_payment: "sswFiledPensionPayment",
+};
+/** 「省略可」がある書類は、前提の条件に当てはまり、省略を選ばなければ必要。省略するかは事務所が選ぶ */
+function omissionNeeds({ id, notes = [] }: Row): Need[] | undefined {
+  const has = (t: Text) => notes.includes(t);
+  if (!has(OMIT_ACCEPTED) && !has(OMIT_PAST_YEAR)) return undefined;
+  const premise = ([[WAGE_RULES, "wageRules"], [MEDIATOR, "broker"], [NHI, "nhiNow"], [PENSION, "pensionNow"]] as const).filter(([t]) => has(t)).map(([, key]) => yes(key));
+  const omit: ConditionKey[] = [...(has(OMIT_ACCEPTED) ? ["sswOmitAccepted" as const] : []), ...(has(OMIT_PAST_YEAR) ? [FILED[id]] : []), ...(has(PENSION_OMIT) ? ["sswPensionByReceipts" as const] : [])];
+  return [...premise, ...omit.map(no)];
+}
+
 /** 共通書類（申請書・写真・旅券）を除く、特定技能の規則 */
 export function tokuteiginouRules(procedure: CommonProcedure, grade: TokuteiginouGrade): RequirementRule[] {
   const applies = (grades?: readonly Grade[]) => !grades || grade === 0 || grades.includes(grade);
@@ -208,7 +229,9 @@ export function tokuteiginouRules(procedure: CommonProcedure, grade: Tokuteigino
     const only = onlyNote(r.grades);
     const built = rule(r.id, r.name, "applicant", only ? "check" : r.level, [only, ...(r.notes ?? [])]);
     // 号が未指定で片方の号だけの行は、質問の答えだけでは要否が決まらないため結ばない
-    return r.ask && !only ? { ...built, ask: r.ask } : built;
+    if (only) return built;
+    const asks = omissionNeeds(r);
+    return asks ? { ...built, asks } : r.ask ? { ...built, ask: r.ask } : built;
   });
   if (procedure !== "renewal") {
     rules.push(rule("ssw_bilateral", BILATERAL_NAME, "applicant", "check", [BILATERAL[procedure][grade]]));
@@ -330,6 +353,45 @@ const ORG_TABLE: Record<SswOrgType, Record<string, boolean>> = {
   },
 };
 
+// 支援体制の書類（第2表の注記: 支援体制①②③の場合で、全部を委託しない場合）。③でなければ①か②
+const SUPPORT_NEEDS: Record<string, Need[]> = {
+  ssw_org_accepted_list: [yes("sswSupportTrackRecord"), no("fullEntrust")],
+  ssw_org_consultation_list: [yes("sswSupportConsultation"), no("fullEntrust")],
+  ssw_org_support_manager_cv: [no("sswSupportEquivalent"), no("fullEntrust")],
+  ssw_org_support_staff_cv: [no("sswSupportEquivalent"), no("fullEntrust")],
+  ssw_org_support_explanation: [yes("sswSupportEquivalent"), no("fullEntrust")],
+  ssw_org_support_evidence: [yes("sswSupportEquivalent"), no("fullEntrust")],
+};
+type OrgNeed = { needs: Need[]; partial?: boolean };
+const entries = (needs: Record<string, Need[]>) => Object.fromEntries(Object.entries(needs).map(([id, n]): [string, OrgNeed] => [id, { needs: n }]));
+const firstOnly = (...names: string[]) => Object.fromEntries(names.map((name): [string, OrgNeed] => [`ssw_org_${name}`, { needs: [] }]));
+/** 区分を選んだ後に、書類ごとに残る条件。partial は、答えがそろっても必要と決めない（どちらか一方・省略できる場合がある） */
+const ORG_NEEDS: Record<SswOrgType, Record<string, OrgNeed>> = {
+  trackRecord: firstOnly("omission_pledge"),
+  corporation: {
+    ...entries(SUPPORT_NEEDS),
+    ...firstOnly("overview", "registry", "officer_residence", "labor_insurance", "social_insurance", "tax_corporation", "resident_tax_corporation"),
+    ssw_org_officer_pledge: { needs: [yes("sswUninvolvedOfficer")] },
+  },
+  soleProprietor: {
+    ...entries(SUPPORT_NEEDS),
+    ...firstOnly("overview", "owner_residence", "tax_owner", "resident_tax_owner"),
+    ssw_org_labor_insurance: { needs: [yes("sswLaborInsured")] },
+    ssw_org_private_insurance: { needs: [no("sswLaborInsured")] },
+    ssw_org_social_insurance: { needs: [yes("sswSocialInsured")] },
+    ssw_org_owner_health_insurance: { needs: [no("sswSocialInsured")] },
+    ssw_org_owner_nhi: { needs: [no("sswSocialInsured")], partial: true },
+    ssw_org_owner_pension_record: { needs: [no("sswSocialInsured")], partial: true },
+    ssw_org_owner_pension_payment: { needs: [no("sswSocialInsured")], partial: true },
+  },
+};
+/** 第2表の書類は「同一年度内に既に受け入れている機関は提出不要」が前提。号が未指定の支援体制の書類（1号だけ）は結ばない */
+function withNeeds(r: RequirementRule, orgType: SswOrgType, grade: TokuteiginouGrade): RequirementRule {
+  const own = ORG_NEEDS[orgType][r.id];
+  if (!own || (grade === 0 && r.id in SUPPORT_NEEDS)) return r;
+  return { ...r, asks: [yes("firstSswThisYear"), ...own.needs], ...(own.partial ? { asksPartial: true } : {}) };
+}
+
 const SECTOR_NOTE = t("条件や省略できる場合は、第3表の留意事項を確認", "See the remarks in Table 3 for conditions and omissions", "조건과 생략 가능한 경우는 제3표의 유의사항을 확인");
 const FARM_NOTE = t("雇用形態（直接雇用・派遣）で要否が変わる", "Requirement depends on the employment type (direct or dispatch)", "고용 형태(직접고용·파견)에 따라 필요 여부가 달라짐");
 const EMPLOYMENT_NOTE: Record<Exclude<SswEmployment, "">, Text> = {
@@ -394,7 +456,8 @@ export function tailorTokuteiginouRuleSet(ruleSet: RuleSet, input: { sswOrgType?
     if (r.id === "ssw_sector_table3") return sector ?? [r];
     if (!org || !r.id.startsWith("ssw_org_")) return [r];
     if (!(r.id in org)) return [];
-    return [org[r.id] ? { ...r, level: "required" } : r];
+    const built: RequirementRule = org[r.id] ? { ...r, level: "required" } : r;
+    return [withNeeds(built, input.sswOrgType as SswOrgType, grade)];
   });
   return { ...ruleSet, rules };
 }

@@ -14,9 +14,10 @@ import { noRuleMessage } from "@/lib/i18n/caseNew";
 import { applicantTypeNotice, identityNotice, reasonText, schoolTypeNotice, requirementName, requirementNote, selectionNotices, teijushaTypeNotice, eijuuTypeNotice, renewalTimesNotice } from "@/lib/i18n/caseRequirements";
 import { useLang, useT } from "@/lib/i18n/LanguageProvider";
 import { useLabels } from "@/lib/i18n/labels";
-import { ruleText } from "@/lib/i18n/ruleTexts";
+import { ruleDocumentName, ruleText } from "@/lib/i18n/ruleTexts";
+import { keptStates } from "@/lib/requirements/carryover";
 import { evaluate, type EvaluatedItem, type Result } from "@/lib/requirements/evaluate";
-import { answerOf } from "@/lib/requirements/conditions";
+import { answerOf, needsOf } from "@/lib/requirements/conditions";
 import { ruleSetComparedAt } from "@/lib/requirements/rules";
 import { choiceOf, selectedOptions, withSelection, type RequirementChoice } from "@/lib/requirements/choices";
 import { isOverdue, progressOf } from "@/lib/requirements/progress";
@@ -24,6 +25,7 @@ import { sswFields } from "@/lib/sswOptions";
 import { CONDITION_KEYS, type ConditionKey } from "@/lib/formDetails";
 import { logAudit, newId, updateCase } from "@/lib/store";
 import { useAutoSave } from "@/lib/useAutoSave";
+import checkPoints from "@/lib/requirements/checkPoints.json";
 import {
   REQUIREMENT_STATUSES,
   type CaseRecord,
@@ -42,9 +44,12 @@ const RESULT_KEY = {
 const RESULT_TONE: Record<Result, "red" | "gray" | "yellow"> = { required: "red", not_required: "gray", check: "yellow", optional: "gray" };
 /**
  * 判定の表示の文言。check（条件付き）は、条件の注記（note）があれば「該当する場合のみ」、なければ「状況により必要」。
+ * どれか1つを出す選択肢の書類は「いずれか」。質問が残っていないのに原文だけでは決まらない行は「担当者判断」。
  * 表示のみで、判定（evaluate）の結果は変えない。
  */
-export function resultLabelKey(result: Result, note?: string): MessageKey {
+export function resultLabelKey(result: Result, note?: string, row: { either?: boolean; judge?: boolean } = {}): MessageKey {
+  if (row.either && (result === "required" || result === "check")) return "caseRequirements.resultEither";
+  if (row.judge && result === "check") return "caseRequirements.resultJudge";
   if (result === "check") return note ? "caseRequirements.resultCheckConditional" : "caseRequirements.resultCheckSituational";
   return RESULT_KEY[result];
 }
@@ -111,6 +116,7 @@ export function RequirementsPanel({
 }) {
   const t = useT();
   const { lang } = useLang();
+  const labels = useLabels();
   const ev = evaluate(record);
   const ruleSetId = ev.ruleSet?.id ?? "";
   const ssw = sswFields(record, lang, t);
@@ -122,13 +128,16 @@ export function RequirementsPanel({
   const schoolNoticeKey = schoolTypeNotice(ev);
   const today = todayString();
   const progress = progressOf(ev, record.customRequirements, today);
+  // 事務所が作る申請書は、依頼者へ伝える一覧に入れない
+  const checking = ev.toCheck.filter((i) => i.rule.id !== "application_form");
+  const kept = keptStates(record.requirementStates);
   const [copied, setCopied] = useState(false);
   const [adding, setAdding] = useState(false);
   const [removing, setRemoving] = useState<CustomRequirement | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
 
   // この案件の書類が尋ねる条件だけを出す
-  const asked = CONDITION_KEYS.filter((k) => ev.items.some((i) => i.ask?.key === k));
+  const asked = CONDITION_KEYS.filter((k) => ev.items.some((i) => i.ask && needsOf(i.ask).some((n) => n.key === k)));
 
   function answer(key: ConditionKey, value: "" | "yes" | "no") {
     updateCase(record.id, (c) => {
@@ -187,8 +196,12 @@ export function RequirementsPanel({
 
   async function copyMissing() {
     const lines = progress.missing.map((i) => `・${nameOf(i)}${i.dueDate ? t("caseRequirements.dueSuffix", { date: i.dueDate }) : ""}`);
+    const text = [
+      ...(lines.length > 0 ? [t("caseRequirements.copyHeader"), ...lines] : []),
+      ...(checking.length > 0 ? [t("caseRequirements.copyCheckingHeader"), ...checking.map((i) => `・${requirementName(t, lang, i.rule)}`)] : []),
+    ];
     try {
-      await navigator.clipboard.writeText(`${t("caseRequirements.copyHeader")}\n${lines.join("\n")}`);
+      await navigator.clipboard.writeText(text.join("\n"));
       setCopied(true);
     } catch {
       setCopied(false);
@@ -323,14 +336,26 @@ export function RequirementsPanel({
                 </li>
               ))}
             </ul>
-            <div className="mt-2 flex flex-wrap items-center gap-2">
-              <Button variant="secondary" onClick={() => void copyMissing()}>
-                {t("caseRequirements.copyMissing")}
-              </Button>
-              <span role="status" className="text-success">
-                {copied ? t("caseRequirements.copied") : ""}
-              </span>
-            </div>
+          </div>
+        )}
+        {checking.length > 0 && (
+          <div className="mt-3">
+            <p className="font-semibold text-yellow-800">{t("caseRequirements.checkingHeading")}</p>
+            <ul className="list-inside list-disc text-slate-700">
+              {checking.map((i) => (
+                <li key={i.rule.id}>{requirementName(t, lang, i.rule)}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {(progress.missing.length > 0 || checking.length > 0) && (
+          <div className="mt-2 flex flex-wrap items-center gap-2">
+            <Button variant="secondary" onClick={() => void copyMissing()}>
+              {t("caseRequirements.copyMissing")}
+            </Button>
+            <span role="status" className="text-success">
+              {copied ? t("caseRequirements.copied") : ""}
+            </span>
           </div>
         )}
       </section>
@@ -356,6 +381,8 @@ export function RequirementsPanel({
                   today={today}
                   onPatch={patch}
                   choice={choiceOf(ruleSetId, i.rule.id)}
+                  refs={CHECK_POINTS[`${ruleSetId}:${i.rule.id}`]}
+                  extra={i.rule.id === "activity_materials" && record.formDetails.hspActivity ? t("caseRequirements.hspActivityChosen", { activity: record.formDetails.hspActivity }) : undefined}
                   selected={selectedOptions(record.requirementStates, i.rule.id)}
                   onChoose={choose}
                   photo={i.rule.id === "photo" ? findDocumentOfType(record.documents, "photo") : undefined}
@@ -365,6 +392,23 @@ export function RequirementsPanel({
             </tbody>
           </table>
         </div>
+      )}
+
+      {kept.length > 0 && (
+        <section className="mac-card rounded-2xl border border-slate-200 bg-white p-4 text-sm">
+          <h3 className="font-semibold">{t("caseRequirements.keptHeading")}</h3>
+          <p className="mt-1 text-xs text-muted">{t("caseRequirements.keptNote")}</p>
+          <ul className="mt-2 list-inside list-disc text-slate-700">
+            {kept.map((k) => (
+              <li key={k.id} className="break-words">
+                {ruleDocumentName(lang, k.name)}：{labels.requirementStatus(k.state.status)}
+                {k.state.dueDate && <span className="ml-1">{t("caseRequirements.dueSuffix", { date: k.state.dueDate })}</span>}
+                {k.state.override && <span className="ml-1">（{t(k.state.override === "required" ? "caseRequirements.resultRequired" : "caseRequirements.resultNotRequired")}）</span>}
+                {k.state.note && <span className="ml-1 text-muted">{k.state.note}</span>}
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
 
       <section className="space-y-3">
@@ -463,11 +507,17 @@ export function RequirementsPanel({
   );
 }
 
+type CheckPoint = { where: string; quote: string; present: boolean; url?: string };
+/** 要否が原文だけでは決まらない行の確認先（「規則集合:規則」）。空の配列は未特定 */
+const CHECK_POINTS: Record<string, CheckPoint[]> = checkPoints;
+
 export function Row({
   item,
   today,
   onPatch,
   choice,
+  refs,
+  extra,
   selected = [],
   onChoose,
   photo,
@@ -476,6 +526,9 @@ export function Row({
   item: EvaluatedItem;
   today: string;
   onPatch: (id: string, change: Partial<RequirementState>, action: string) => void;
+  refs?: CheckPoint[];
+  /** 案件の入力から足す、この行の補足 */
+  extra?: string;
   /** 原文の選択肢（lib/requirements/choices.ts）。あれば、条件・必要数・選択肢を分けて出し、注記の全文は畳む */
   choice?: RequirementChoice;
   selected?: string[];
@@ -485,6 +538,12 @@ export function Row({
   onGoDocuments: () => void;
 }) {
   const { rule, state } = item;
+  // 質問に答える前（ask があるのに回答の理由でない）は、担当者判断にしない
+  const shown = {
+    // 条件の質問に答える前は、「いずれか」で条件を隠さない
+    either: choice?.kind === "document" && choice.mode === "one" && (item.result === "required" || !item.ask),
+    judge: !!refs && (!item.ask || item.reasonCode.kind === "answered"),
+  };
   const t = useT();
   const { lang } = useLang();
   const ruleName = requirementName(t, lang, rule);
@@ -502,6 +561,7 @@ export function Row({
               })
             : reasonText(t, item.reasonCode, (n) => requirementNote(lang, n))}
         </p>
+        {extra && <p className="mt-1 text-xs font-bold">{extra}</p>}
         {choice && onChoose && (
           <>
             <RequirementChoices choice={choice} label={ruleName} selected={selected} onChange={(v) => onChoose(rule.id, v)} />
@@ -512,6 +572,19 @@ export function Row({
               </details>
             )}
           </>
+        )}
+        {refs && (
+          <details className="mt-1 text-xs text-muted">
+            <summary className="min-h-[44px] cursor-pointer py-3">{t(refs.length ? "caseRequirements.checkPoints" : "caseRequirements.checkPointsNone")}</summary>
+            <ul className="list-disc pl-4">
+              {refs.map((r) => (
+                <li key={r.where + r.quote}>
+                  {r.url ? <a href={r.url} target="_blank" rel="noreferrer" className="underline">{r.where}</a> : r.where}
+                  {" "}({t(r.present ? "caseRequirements.checkPointPresent" : "caseRequirements.checkPointAbsent")}) 「{r.quote}」
+                </li>
+              ))}
+            </ul>
+          </details>
         )}
         {rule.verify && <Badge tone="blue">{t("caseRequirements.verifyBadge")}</Badge>}
         {rule.id === "photo" && (
@@ -535,7 +608,7 @@ export function Row({
       </td>
       <td className={TD_HALF_CLASS}>
         <CellLabel>{t("caseRequirements.colResult")}</CellLabel>
-        <Badge tone={RESULT_TONE[item.result]}>{t(resultLabelKey(item.result, rule.note))}</Badge>
+        <Badge tone={RESULT_TONE[item.result]}>{t(resultLabelKey(item.result, rule.note, shown))}</Badge>
         {state.override && (
           <p className="mt-1 text-xs text-muted">{t("caseRequirements.overrideNote", { result: t(resultLabelKey(item.effective, rule.note)) })}</p>
         )}

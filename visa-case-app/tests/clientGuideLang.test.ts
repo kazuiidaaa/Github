@@ -5,6 +5,7 @@ import { PDFArray, PDFDict, PDFDocument, PDFName, PDFNumber, PDFRawStream, decod
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { NO_SOURCE, SOURCE_HINTS, buildClientGuide, cautionsOf, requirementNameCell } from "../lib/documents/clientGuide";
 import { REQUIREMENT_NAME_TRANSLATIONS } from "../lib/documents/clientGuideNames";
+import { ruleDocumentName } from "../lib/i18n/ruleTexts";
 import {
   CLIENT_GUIDE_TEXTS,
   NOTICE_TRANSLATIONS,
@@ -169,7 +170,7 @@ describe("規則の書類名の訳", () => {
     return [...names.entries()].map(([k, name]) => ({ id: k.split("\n")[0], name }));
   })();
 
-  const untranslated = ruleNames.filter((r) => !REQUIREMENT_NAME_TRANSLATIONS[r.name]);
+  const untranslated = ruleNames.filter((r) => ruleDocumentName("en", r.name) === r.name);
 
   it("訳がない書類名の一覧（案内書に載り得るもの）を出す", () => {
     // 一覧は、行政書士が訳文を確認・追加する際の手がかり。docs/client-guide-languages.md に、確認の手順を書いている
@@ -186,6 +187,11 @@ describe("規則の書類名の訳", () => {
       }
       expect(requirementNameCell(r.id, r.name, "ja")).toEqual({ text: r.name, untranslated: false });
     }
+  });
+
+  it("規則集合の書類名は、ご案内でもすべて英語・韓国語に訳される", () => {
+    const missing = RULE_SETS.flatMap((s) => s.rules).filter((r) => OTHER_LANGS.some((lang) => requirementNameCell(r.id, r.name, lang).untranslated));
+    expect(missing.map((r) => r.name)).toEqual([]);
   });
 
   it("訳がある書類名は「訳文（原文）」、訳がない書類名は「原文（目印）」。目印の文言は言語ごと", () => {
@@ -224,7 +230,8 @@ describe("規則の書類名の訳", () => {
   });
 
   it("訳表の書類名は、現在の規則に実在する（規則の書類名を変えたときの、訳の取り残しを防ぐ）", () => {
-    const current = new Set(ruleNames.map((r) => r.name));
+    // 台帳は申請書も持つため、申請書を除く ruleNames ではなく全規則と照らす
+    const current = new Set([...ruleNames, ...RULE_SETS.flatMap((s) => s.rules)].map((r) => r.name));
     for (const name of Object.keys(REQUIREMENT_NAME_TRANSLATIONS)) expect(current.has(name), name).toBe(true);
   });
 
@@ -292,6 +299,8 @@ function legacyBlocks(doc: GeneratedDocument) {
 describe("日本語は、従来の出力と同一", () => {
   it("言語の指定なし・日本語の指定のどちらも、従来の構成と同じ", () => {
     const doc = make();
+    // 従来の構成に「確認中」の欄はない（欄は carryover.test.ts で確かめる）
+    delete doc.content.clientGuide!.checking;
     const legacy = legacyBlocks(doc);
     const now = buildBlocks(doc);
     // 状態の欄（日時は実行環境の時刻で表示される）だけ、別に確認する

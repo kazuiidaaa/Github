@@ -1,24 +1,24 @@
 # 必要書類の選択肢（「いずれか」）の分類
 
-規則 2284 件（規則集合 130）のうち、書類名か注記に「いずれか」を含む **247 件** を、docs/official の原文で1件ずつ分類した一覧です（2026-12-06）。
+規則 2340 件（規則集合 138）のうち、書類名か注記に「いずれか」を含む **258 件** を、docs/official の原文で1件ずつ分類した一覧です（2026-12-06）。
 画面の選択肢のデータは `lib/requirements/choices.json`（規則集合 id と規則 id で引く。規則の本文 `rules.ts` は変えない）。
 
-- 原文で必要数と選択肢を確かめられた: **234 / 247 件**
-- 確かめられなかった: **13 件**（画面は「必要な数は原文で未確認」と出す。理由は表のメモ）
+- 原文で必要数と選択肢を確かめられた: **241 / 258 件**
+- 確かめられなかった: **17 件**（画面は「必要な数は原文で未確認」と出す。理由は表のメモ）
 - 原文が「両方の記載がある証明書であれば、いずれか一方でかまいません」の住民税の証明書は、1つを選ぶ形にせず「原則は両方」とした
 - 「選択ではない」は、「いずれか」が条件の言い回しで、選ぶものが無い行（画面に選択欄を出さない）
 - 分類は、技術・人文知識・国際業務と経営・管理は人の手で、ほかは原文を読む作業を分担して行い、引用が原文の文字と一致することを機械で確かめた。訳（en・ko）は行政書士の確認前の下書き
 
 ## 内訳
 
-- 書類を選ぶ・1つ（ラジオ）: 110件
-- 該当する場合を選ぶ・1つ（ラジオ）: 71件
+- 書類を選ぶ・1つ（ラジオ）: 114件
+- 該当する場合を選ぶ・1つ（ラジオ）: 74件
 - 書類を選ぶ・原則両方・1通に両方の記載があれば一方（チェック）: 43件
 - 選択ではない（条件のみ）・—: 10件
 - 書類を選ぶ・必要な数は原文で未確認（チェック）: 9件
-- 該当する場合を選ぶ・必要な数は原文で未確認（チェック）: 4件
+- 該当する場合を選ぶ・必要な数は原文で未確認（チェック）: 8件
 
-## 一覧（247 件）
+## 一覧（267 件）
 
 | 規則集合 | 規則 | 分類 | 必要数 | 選択肢 | 原文 | 原文確認 | メモ |
 |---|---|---|---|---|---|---|---|
@@ -36,6 +36,10 @@
 | keiei_kanri_coe | japanese_ability | 書類を選ぶ | 1つ（ラジオ） | 2 | docs/official/businessmanager_2026-10-18.txt:123 | 済 |  |
 | hsp_change_2 | hsp_point_table | 書類を選ぶ | 1つ（ラジオ） | 3 | docs/official/highlyskilledprofessional_2026-10-18.txt | 済 | 要件（3年以上・70点以上・年収300万円）は選択の条件ではない |
 | hsp_acquisition | activity_materials | 該当する場合を選ぶ | 必要な数は原文で未確認（チェック） | 2 | docs/official/highlyskilledprofessional_2026-10-18.txt | 未 | 原文は個々の在留資格を列挙せず2つの範囲で示すだけ。ラジオの選択肢は在留資格単位にする必要があるが、原文のこの行からは作れない |
+| hsp_coe | activity_materials | 該当する場合を選ぶ | 必要な数は原文で未確認（チェック） | 2 | docs/official/highlyskilledprofessional_2026-10-18.txt | 未 | 原文は個々の在留資格を列挙せず2つの範囲で示すだけ。ラジオの選択肢は在留資格単位にする必要があるが、原文のこの行からは作れない |
+| hsp_change | activity_materials | 該当する場合を選ぶ | 必要な数は原文で未確認（チェック） | 2 | docs/official/highlyskilledprofessional_2026-10-18.txt | 未 | 原文は個々の在留資格を列挙せず2つの範囲で示すだけ。ラジオの選択肢は在留資格単位にする必要があるが、原文のこの行からは作れない |
+| hsp_change_2 | activity_materials | 該当する場合を選ぶ | 必要な数は原文で未確認（チェック） | 2 | docs/official/highlyskilledprofessional_2026-10-18.txt | 未 | 原文は個々の在留資格を列挙せず2つの範囲で示すだけ。ラジオの選択肢は在留資格単位にする必要があるが、原文のこの行からは作れない |
+| hsp_renewal | activity_materials | 該当する場合を選ぶ | 必要な数は原文で未確認（チェック） | 2 | docs/official/highlyskilledprofessional_2026-10-18.txt | 未 | 原文は個々の在留資格を列挙せず2つの範囲で示すだけ。ラジオの選択肢は在留資格単位にする必要があるが、原文のこの行からは作れない |
 | hsp_acquisition | hsp_point_table | 書類を選ぶ | 1つ（ラジオ） | 3 | docs/official/highlyskilledprofessional_2026-10-18.txt | 済 |  |
 | gijinkoku_acquisition | language_ability | 該当する場合を選ぶ | 1つ（ラジオ） | 7 | docs/official/gijinkoku_2026-10-18.txt:45 | 済 |  |
 | gijinkoku_acquisition | withholding_tax_receipts | 書類を選ぶ | 1つ（ラジオ） | 2 | docs/official/gijinkoku_2026-10-18.txt:162 | 済 |  |
@@ -299,3 +303,10 @@
 | keiei_kanri_change | business_scale_documents | 書類を選ぶ | 必要な数は原文で未確認（チェック） | 4 | docs/official/businessmanager_2026-10-18.txt:114 | 済 | 原文は(1)〜(3)を並べるだけで「いずれか」「すべて」等の数の言葉が無い |
 | keiei_kanri_acquisition | business_scale_documents | 書類を選ぶ | 必要な数は原文で未確認（チェック） | 4 | docs/official/businessmanager_2026-10-18.txt:114 | 済 | 原文は(1)〜(3)を並べるだけで「いずれか」「すべて」等の数の言葉が無い |
 | keiei_kanri_renewal | public_dues_documents | 書類を選ぶ | 該当するものすべて（チェック） | 9 | docs/official/businessmanager_2026-10-18.txt:302 | 済 |  |
+| kazokutaizai_coe | family_relationship_proof | 書類を選ぶ | 1つ（ラジオ） | 5 | docs/official/kazokutaizai_2026-10-18.txt | 済 |  |
+| kazokutaizai_coe | supporter_income_proof | 該当する場合を選ぶ | 1つ（ラジオ） | 2 | docs/official/kazokutaizai_2026-10-18.txt | 済 | 取得と同じ場合分け。 |
+| kazokutaizai_change | family_relationship_proof | 書類を選ぶ | 1つ（ラジオ） | 5 | docs/official/kazokutaizai_2026-10-18.txt | 済 |  |
+| kazokutaizai_change | supporter_income_proof | 該当する場合を選ぶ | 1つ（ラジオ） | 2 | docs/official/kazokutaizai_2026-10-18.txt | 済 | 取得と同じ場合分け。 |
+| kazokutaizai_renewal | family_relationship_proof | 書類を選ぶ | 1つ（ラジオ） | 5 | docs/official/kazokutaizai_2026-10-18.txt | 済 |  |
+| kazokutaizai_renewal | supporter_income_proof | 該当する場合を選ぶ | 1つ（ラジオ） | 2 | docs/official/kazokutaizai_2026-10-18.txt | 済 | 取得と同じ場合分け。 |
+| kogyo_renewal | kogyo_activity_period | 書類を選ぶ | 1つ（ラジオ） | 3 | docs/official/kogyo-renewal-checksheet_001399945.pdf | 済 | 在職証明書・雇用契約書の写し・準ずる文書のいずれか。画面の選択欄は未追加（注記の表示のみ）。 |

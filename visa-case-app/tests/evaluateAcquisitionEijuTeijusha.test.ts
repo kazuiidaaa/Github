@@ -74,13 +74,13 @@ describe("永住者の配偶者等の取得（acquisition-eijushahaigusha-2026-1
     expect(base.rules.find((r) => r.id === "photo")!.name).toBe("写真（縦4cm×横3cm）");
   });
 
-  it("EH-1：出生では、結婚証明書と夫婦間の交流の資料を出さない。身元保証書・住民票・質問書は要確認で、注記に「行政書士が確認」と書く", () => {
+  it("EH-1：出生では、結婚証明書と夫婦間の交流の資料を出さない。身元保証書・住民票・質問書は要確認で、注記に「本人が決める」と書く", () => {
     const e = evaluate(make("永住者の配偶者等", "birth"));
     expect(ids(e, "required")).toEqual(["application_form", "photo", "passport_presentation", "birth_certificate", "stay_cost_documents"]);
     expect(ids(e, "check")).toEqual(["agent_identity_document", "identity_guarantee_birth", "household_residence_certificate_birth", "questionnaire_birth"]);
     expect(e.items.some((i) => ["marriage_certificate", "marital_exchange_materials"].includes(i.rule.id) && i.effective !== "not_required")).toBe(false);
     for (const id of ["identity_guarantee_birth", "household_residence_certificate_birth", "questionnaire_birth"]) {
-      expect(eh.rules.find((r) => r.id === id)!.note, id).toContain("行政書士が確認");
+      expect(eh.rules.find((r) => r.id === id)!.note, id).toContain("記載なし");
     }
   });
 
@@ -251,7 +251,7 @@ describe("定住者の取得（acquisition-teijusha-2026-10-24.md TJ-1〜TJ-32�
     }
   });
 
-  it("TJ-4：養子（日本人が扶養）では、事由別の3書類は要確認にし、注記に「このページには記載が無い」と書く", () => {
+  it("TJ-4：養子（日本人が扶養）では、事由別の3書類は要確認にし、注記に「案内ページに記載なし」と書く", () => {
     for (const [cause, id] of [
       ["nationalityLoss", "nationality_proof_adopted_japanese"],
       ["birth", "birth_certificate_adopted_japanese"],
@@ -259,7 +259,7 @@ describe("定住者の取得（acquisition-teijusha-2026-10-24.md TJ-1〜TJ-32�
     ] as const) {
       const e = evaluate(make("定住者", cause, "adoptedJapanese"));
       expect(ids(e, "check"), id).toContain(id);
-      expect(tj.rules.find((r) => r.id === id)!.note, id).toContain("このページには記載が無い");
+      expect(tj.rules.find((r) => r.id === id)!.note, id).toContain("案内ページに記載なし");
       expect(e.items.find((i) => i.rule.id === id.replace("_adopted_japanese", ""))?.effective).toBe("not_required");
     }
     // 他の区分では、原文どおりの必須
@@ -267,11 +267,11 @@ describe("定住者の取得（acquisition-teijusha-2026-10-24.md TJ-1〜TJ-32�
     expect(ids(evaluate(make("定住者", "nationalityLoss", "childJapaneseSpouse")), "required")).toContain("nationality_proof");
   });
 
-  it("TJ-29：養子（永住者・定住者・特別永住者が扶養）では、住民税の証明書・住民票・質問書は要確認で「このページには記載が無い」。ほかの書類は原文のとおり", () => {
+  it("TJ-29：養子（永住者・定住者・特別永住者が扶養）では、住民税の証明書・住民票・質問書は要確認で「案内ページに記載なし」。ほかの書類は原文のとおり", () => {
     const e = evaluate(make("定住者", "other", "adoptedPermanent"));
     for (const id of ["teijusha_tax_certificates_adopted_permanent", "teijusha_residence_certificate_adopted_permanent", "teijusha_questionnaire_adopted_permanent"]) {
       expect(ids(e, "check"), id).toContain(id);
-      expect(tj.rules.find((r) => r.id === id)!.note, id).toContain("このページには記載が無い");
+      expect(tj.rules.find((r) => r.id === id)!.note, id).toContain("案内ページに記載なし");
     }
     expect(ids(e, "required")).toEqual([
       "application_form",

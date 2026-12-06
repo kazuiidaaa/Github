@@ -856,7 +856,10 @@
  {
   "ruleId": "family_relationship_proof",
   "sets": [
-   "kazokutaizai_acquisition"
+   "kazokutaizai_acquisition",
+   "kazokutaizai_coe",
+   "kazokutaizai_change",
+   "kazokutaizai_renewal"
   ],
   "kind": "document",
   "mode": "one",
@@ -897,7 +900,10 @@
  {
   "ruleId": "supporter_income_proof",
   "sets": [
-   "kazokutaizai_acquisition"
+   "kazokutaizai_acquisition",
+   "kazokutaizai_coe",
+   "kazokutaizai_change",
+   "kazokutaizai_renewal"
   ],
   "kind": "criteria",
   "mode": "one",
@@ -2115,7 +2121,11 @@
  {
   "ruleId": "activity_materials",
   "sets": [
-   "hsp_acquisition"
+   "hsp_acquisition",
+   "hsp_coe",
+   "hsp_change",
+   "hsp_change_2",
+   "hsp_renewal"
   ],
   "kind": "criteria",
   "mode": "unknown",

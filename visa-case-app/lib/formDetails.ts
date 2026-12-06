@@ -1,3 +1,4 @@
+import { KOGYO_TYPES, type KogyoType } from "./requirements/kogyoRules";
 import { normalizeExpenses, type ExpenseItem } from "./caseExpenses";
 import { sanitizePointChecks } from "./hspPoints";
 import { isValidDate } from "./format";
@@ -117,6 +118,7 @@ export const CONDITION_KEYS = [
   "formerTrainee",
   "pointRoute",
   "jskipRoute",
+  "hspJskip",
   "contribution",
   "withholdingExempt",
   "manages",
@@ -135,8 +137,82 @@ export const CONDITION_KEYS = [
   "highSchool",
   "elementaryJunior",
   "exchangePlan",
+  "firstSswThisYear",
+  "onlineAsCategory2",
+  "careerCook",
+  "careerThaiCook",
+  "careerSpecialSkill",
+  "careerPilot",
+  "careerSportsInstructor",
+  "careerSommelier",
+  "expertGuidance",
+  "specialScholarshipStudent",
+  "minorUnderHomeLaw",
+  "minorLivingAlone",
+  "deniedBefore",
+  "recognitionCertificate",
+  "wantsFiveYears",
+  "cohabitant",
+  "adoptionNotInRegister",
+  "sswGrade2",
+  "socialByCertificate",
+  "sswOmitAccepted",
+  "sswPensionByReceipts",
+  "sswFiledTaxPayment",
+  "sswFiledTaxAssessment",
+  "sswFiledSlip",
+  "sswFiledHealthInsurance",
+  "sswFiledNhiPayment",
+  "sswFiledPensionRecord",
+  "sswFiledPensionPayment",
+  "supportArrangementChanged",
+  "partTimeOverYear",
+  "notifiedMarriageAncestors",
+  "notifiedDeathAncestors",
+  "notifiedBirthSelf",
+  // 特定技能の第2表（支援体制①②③、労働保険・社会保険の適用事業所、業務執行に関与しない役員）
+  "sswSupportTrackRecord",
+  "sswSupportConsultation",
+  "sswSupportEquivalent",
+  "sswLaborInsured",
+  "sswSocialInsured",
+  "sswUninvolvedOfficer",
+  "japaneseStudyYear",
+  "paymentSpecialRule",
+  "healthInsuranceNow",
+  // 注記の文言どおりの条件（conditions.ts の EXACT_NOTES・NOTE_ASKS）
+  "researchTransfer",
+  "noPassport",
+  "agentSubmits",
+  "adoptedInJapan",
+  "criminalRecordNeverSubmitted",
+  "professorNowPartTime",
+  "notDoctorDentist",
+  "careerInDispatchLetter",
+  "cannotProveTaxPayment",
+  "cannotProveInsurancePayment",
+  "omitAs80Points",
+  "employerNow",
+  "jskipConfirmedYear",
+  "guidedOnWork",
+  "workIncomeForCosts",
+  "payerInJapan",
+  "newScholarship",
+  "newScholarshipNotGov",
+  "universityOrVocational",
+  // 永住の住民税（特別徴収でない期間）と社会保険の事業主の期間。対象期間ごとに別の質問
+  "taxNotWithheld1y",
+  "taxNotWithheld3y",
+  "taxNotWithheld5y",
+  "socialEmployer1y",
+  "socialEmployer2y",
 ] as const;
 export type ConditionKey = (typeof CONDITION_KEYS)[number];
+/** 書類が要るための条件の1つ（質問 key の答えが is のとき満たす） */
+export interface Need {
+  key: ConditionKey;
+  is: "yes" | "no";
+}
 
 export interface FormDetails {
   // 申請人等作成用1
@@ -214,6 +290,8 @@ export interface FormDetails {
   /** 特定技能の所属機関の区分（第2表の1・2・3）と分野（第3表）。在留資格が特定技能のときだけ使う */
   sswOrgType: "" | SswOrgType;
   sswSector: "" | SswSector;
+  /** 興行の活動の区分（チェックシートの表。認定・変更だけ使う） */
+  kogyoType: "" | KogyoType;
   // 在留資格取得許可申請（別記第三十六号様式）固有の項目。根拠：docs/official-forms-research.md（取得編）
   /** 11 在留資格取得の事由 */
   acquisitionCause: "" | "birth" | "nationalityLoss" | "other";
@@ -332,6 +410,7 @@ export const EMPTY_FORM_DETAILS: FormDetails = {
   renewalTimes: "",
   sswOrgType: "",
   sswSector: "",
+  kogyoType: "",
   acquisitionCause: "",
   acquisitionCauseOther: "",
   hspActivity: "",
@@ -399,6 +478,7 @@ export function normalizeFormDetails(raw: unknown): FormDetails {
     renewalTimes: (RENEWAL_TIMES as readonly unknown[]).includes(r.renewalTimes) ? (r.renewalTimes as RenewalTimes) : "",
     sswOrgType: (SSW_ORG_TYPES as readonly unknown[]).includes(r.sswOrgType) ? (r.sswOrgType as SswOrgType) : "",
     sswSector: (SSW_SECTORS as readonly unknown[]).includes(r.sswSector) ? (r.sswSector as SswSector) : "",
+    kogyoType: (KOGYO_TYPES as readonly unknown[]).includes(r.kogyoType) ? (r.kogyoType as KogyoType) : "",
     expenses: normalizeExpenses(r.expenses),
     expenseBudget: typeof r.expenseBudget === "string" ? r.expenseBudget : "",
   };

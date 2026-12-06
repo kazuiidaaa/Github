@@ -5,6 +5,7 @@ import { HSP_EVIDENCE } from "@/lib/hspPoints";
 import { CHECK_DEFINITIONS } from "@/lib/checks/definitions";
 import { CHECK_NAME_KEYS, checkDisplayName } from "@/lib/i18n/caseChecks";
 import { jaT, reasonText, requirementName } from "@/lib/i18n/caseRequirements";
+import { kogyoAllRules } from "@/lib/requirements/kogyoRules";
 import { tokuteiginouAllSectorRules } from "@/lib/requirements/tokuteiginouRules";
 import { TB_SOURCES, allNationalityRuleNotes } from "@/lib/requirements/nationalityRules";
 import { RULE_TEXT_TRANSLATIONS, ruleDocumentName, ruleText } from "@/lib/i18n/ruleTexts";
@@ -26,7 +27,7 @@ function makeCase(over: Partial<CaseRecord> = {}): CaseRecord {
 function ruleStrings() {
   const names = new Set<string>();
   const others = new Set<string>();
-  const rules = [...RULE_SETS.flatMap((s) => s.rules), ...Object.keys(HSP_EVIDENCE).map(hspEvidenceRule), ...tokuteiginouAllSectorRules()];
+  const rules = [...RULE_SETS.flatMap((s) => s.rules), ...Object.keys(HSP_EVIDENCE).map(hspEvidenceRule), ...tokuteiginouAllSectorRules(), ...kogyoAllRules()];
   for (const s of RULE_SETS) {
     others.add(s.title);
     s.sources.forEach((x) => others.add(x.title));

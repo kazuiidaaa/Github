@@ -44,3 +44,12 @@ describe("check と verify の表示（担当者向け必要書類）", () => {
     expect(m?.[0].match(/class="([^"]*)"/)?.[1]).not.toBe(c?.[0].match(/class="([^"]*)"/)?.[1]);
   });
 });
+
+describe("回答後の表示", () => {
+  it("いずれか・担当者判断。必要と不要は変えない", () => {
+    expect(resultLabelKey("required", "", { either: true })).toBe("caseRequirements.resultEither");
+    expect(resultLabelKey("check", "注記", { judge: true })).toBe("caseRequirements.resultJudge");
+    expect(resultLabelKey("not_required", "", { either: true, judge: true })).toBe("caseRequirements.resultNotRequired");
+    expect(resultLabelKey("required", "", { judge: true })).toBe("caseRequirements.resultRequired");
+  });
+});

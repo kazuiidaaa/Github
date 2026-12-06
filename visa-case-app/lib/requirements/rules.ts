@@ -1,5 +1,6 @@
+import { KOGYO_RENEWAL_RULES, KOGYO_UNSELECTED_RULE, kogyoSources } from "./kogyoRules";
 import { eijuuOtherRuleSets } from "./eijuuOtherRules";
-import type { ApplicantIdentity, ConditionKey, EijuuType, FormDetails, MedicalApplicantType, RenewalTimes, SchoolType, TeijushaType, TokuteiKatsudoType } from "../formDetails";
+import type { ApplicantIdentity, ConditionKey, Need, EijuuType, FormDetails, MedicalApplicantType, RenewalTimes, SchoolType, TeijushaType, TokuteiKatsudoType } from "../formDetails";
 import { ryugakuSheetRules } from "./ryugakuSheets";
 import { tokuteiginouRuleSet, type TokuteiginouGrade } from "./tokuteiginouRules";
 import { bunkaKatsudoRuleSet } from "./bunkaKatsudoRules";
@@ -52,6 +53,9 @@ export interface RequirementRule {
   level: "required" | "check" | "optional";
   /** 当てはまるかを案件で尋ねる条件（level が check の書類）。「はい」で必要、「いいえ」で不要、未回答は check のまま */
   ask?: ConditionKey;
+  /** 条件が複数の書類。全部満たせば必要（asksPartial なら、ほかにも条件が残る） */
+  asks?: readonly Need[];
+  asksPartial?: boolean;
   /** 入力された雇用・会社情報が真の場合のみ適用する条件 */
   when?: keyof Pick<EmploymentInfo, "withholdingSpecial">;
   note?: string;
@@ -166,8 +170,8 @@ const COMMON_APPLICATION_FORM_NAMES: Record<CommonProcedure, string> = {
   coe: "在留資格認定証明書交付申請書",
 };
 const COMMON_PHOTO_NOTES: Record<CommonProcedure, string> = {
-  renewal: "規格を満たした、申請前6か月以内に正面から撮影された無帽・無背景で鮮明なもの。令和8年6月14日以降に交付される在留カードからは、1歳以上の方について写真の提出が必要。中長期在留者でない方の更新、3月以下の在留期間の更新も不要",
-  change: "規格を満たした、申請前6か月以内に正面から撮影された無帽・無背景で鮮明なもの。令和8年6月14日以降に交付される在留カードからは、1歳以上の方について写真の提出が必要。中長期在留者とならない在留資格への変更を希望される場合は不要",
+  renewal: "規格を満たした、申請前6か月以内に正面から撮影された無帽・無背景で鮮明なもの。令和8年6月14日以降に交付される在留カードからは、1歳以上の方について写真の提出が必要。中長期在留者でない方の更新、3月以下の在留期間の更新も不要。写真を貼付する場合は、裏面に申請人の氏名を記載して、申請書の写真欄に貼付する（指定の規格を満たせば、写真欄に直接印刷したものでもよい）",
+  change: "規格を満たした、申請前6か月以内に正面から撮影された無帽・無背景で鮮明なもの。令和8年6月14日以降に交付される在留カードからは、1歳以上の方について写真の提出が必要。中長期在留者とならない在留資格への変更を希望される場合は不要。写真を貼付する場合は、裏面に申請人の氏名を記載して、申請書の写真欄に貼付する（指定の規格を満たせば、写真欄に直接印刷したものでもよい）",
   coe: "申請前6か月以内に正面から撮影された無帽・無背景で鮮明なもの。裏面に申請人の氏名を記載し、申請書の写真欄に貼付する",
 };
 
@@ -325,7 +329,7 @@ export const GIJINKOKU_RENEWAL: RuleSet = {
       note: "直近1年分の総所得及び納税状況が記載されたもの",
     },
     {
-      id: "employment_contract",
+      id: "employment_contract", ask: "jobChangeFirstRenewal",
       name: "活動内容等を明らかにするいずれかの資料（労働条件を明示する文書、役員報酬を定める定款の写し等）",
       party: "organization",
       categories: ["3", "4"],
@@ -346,6 +350,7 @@ export const GIJINKOKU_RENEWAL: RuleSet = {
       name: "直近年度の決算文書の写し",
       party: "organization",
       categories: ["3", "4"],
+      ask: "jobChangeFirstRenewal",
       level: "check",
       note: `${GIJIN_FIRST_RENEWAL_NOTE}。新規事業の場合は事業計画書`,
     },
@@ -603,7 +608,7 @@ export const ACQUISITION_BY_CAUSE: RuleSet = {
       party: "applicant",
       causes: ["nationalityLoss", "other"],
       level: "required",
-      note: "行政書士提供の一覧で、出生には写真の記載がない（出生では必要書類に含めていない。実務での扱いは要確認）",
+      note: "出生では必要書類に含めていない。施行規則第24条・第25条は写真1葉を定め、1歳に満たない者は提出を要しない（地方出入国在留管理局長が提出を要するとした場合を除く）",
       verify: true,
     },
     {
@@ -1061,16 +1066,30 @@ export const KEIEI_KANRI_CHANGE: RuleSet = {
 };
 
 // 在留資格「高度専門職」。現時点で規則に載せているのは、手続共通の書類と、ポイント計算表・その疎明資料（Issue #186）。
-// 申請書・写真・パスポート・在留カードは、手続共通の書類（procedureCommonRules。Issue #291）。それ以外の提出書類は、一覧の提供後に追加する（それまでは、一覧が全部ではないことを title に示す）。
+// 申請書・写真・パスポート・在留カードは、手続共通の書類（procedureCommonRules。Issue #291）。活動に応じた資料は在留資格ごとに展開せず1件で案内する（活動の在留資格を選ぶ入力が無いため。title に「一部のみ整備」を示す）。
 // 手続ごとの提出の要否は、出入国在留管理庁の案内ページ（高度専門職）による。取得許可申請（Issue #212）は、取得の事由で判定する
 // ACQUISITION_BY_CAUSE の書類に、ポイント計算表・疎明資料を足した HSP_ACQUISITION を、号の有無・種類を問わず適用する。
-const HSP = "高度専門職";
-const HSP_SOURCE: RuleSource = {
-  title: "在留資格「高度専門職」ポイント計算表（出入国在留管理庁）",
-  url: "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00004.html",
+const THREE_STATUS_COMPARED_AT = "2026-12-06";
+const IMMIGRATION_REGULATION_SOURCE: RuleSource = {
+  title: "出入国管理及び難民認定法施行規則（第6条の2・第20条・第21条、別表第三・第三の七。e-Gov法令検索）",
+  url: "https://laws.e-gov.go.jp/law/356M50000010054",
   kind: "page",
+  comparedAt: THREE_STATUS_COMPARED_AT,
 };
-const HSP_PARTIAL = "（共通書類・ポイント計算表・疎明資料のみ整備。他の書類は未整備）";
+const HSP = "高度専門職";
+const HSP_PAGE_URL = "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00004.html";
+// 認定・変更・更新の出典（案内ページの各手続の節と、施行規則の別表第三・第三の七。照合表 coe-change-renewal-highlyskilled-2026-12-06.md）
+const HSP_PROCEDURE_SOURCES: RuleSource[] = [
+  { title: "在留資格「高度専門職」（高度人材ポイント制）（出入国在留管理庁）", url: HSP_PAGE_URL, kind: "page", comparedAt: "2026-10-18" },
+  IMMIGRATION_REGULATION_SOURCE,
+];
+const HSP_ACTIVITY_NAME = "本邦において行おうとする活動に応じた資料";
+const HSP_ACTIVITY_NOTE =
+  "入管法施行規則別表第３の「教授」から「報道」まで又は「経営・管理」から「技能」までのいずれかの在留資格の項の下欄に掲げる資料（各在留資格の案内ページから提出書類を確認する）。その資料がカテゴリーにより分かれている場合は、当該カテゴリーに応じた資料";
+const hspActivityMaterials: RequirementRule = { id: "activity_materials", name: HSP_ACTIVITY_NAME, party: "applicant", categories: ALL, level: "required", note: HSP_ACTIVITY_NOTE };
+const HSP_RETURN_ENVELOPE: RequirementRule = { id: "return_envelope", name: "返信用封筒（簡易書留用切手を貼付）", party: "applicant", categories: ALL, level: "required" };
+// 2号の変更で、施行規則の別表第三にあり、案内ページの提出書類に無いもの
+const HSP2_LAW_ONLY_NOTE = "案内ページに記載なし（施行規則別表第三にはあり）";
 
 /**
  * ポイント計算表で選んだ項目から導く、疎明資料の番号ごとの必要書類（Issue #186）。規則集合には載せず、evaluate が案件の入力から生成する。
@@ -1117,6 +1136,7 @@ const hspPointRules = (tableNote: string): RequirementRule[] => [
     note: "該当する全項目の資料は不要。審査の過程で、追加の資料を求められる場合がある。ポイント計算表の項目を選ぶと、その疎明資料の番号（①〜㉑）ごとの項目が、この下に出る（docs/hsp-point-evidence.md）",
     verify: true,
   },
+  { id: "hsp_jskip_materials", name: "特別高度人材の基準に当たることを証する資料", party: "applicant", categories: ALL, level: "check", note: "特別高度人材として申請する場合。ポイント計算表に代わる資料（施行規則別表第三）。基準は、1号イ・ロが年収2000万円以上かつ修士・専門職学位以上か実務経験10年以上、1号ハが年収4000万円以上かつ経営・管理の経験5年以上（特別高度人材の基準を定める省令）。2号の所得・納税などの書類で、特別高度人材の対象期間は未確認", verify: true },
 ];
 
 /** 高度専門職2号には認定・更新の手続がないため、それらの規則（1号）には2号の表記を一致させない（Issue #212） */
@@ -1124,13 +1144,13 @@ const HSP_GRADE_2 = "高度専門職（2号）";
 
 export const HSP_COE: RuleSet = {
   id: "hsp_coe",
-  title: `高度専門職 在留資格認定証明書交付申請${HSP_PARTIAL}`,
+  title: "高度専門職 在留資格認定証明書交付申請（一部のみ整備）",
   procedureType: "coe",
   residenceStatus: HSP,
   excludeStatuses: [HSP_GRADE_2],
   checkedAt: "2026-10-06",
-  sources: [HSP_SOURCE],
-  rules: [...procedureCommonRules("coe"), ...hspPointRules("1号イ・ロ・ハのうち、活動の区分に応じた1通")],
+  sources: HSP_PROCEDURE_SOURCES,
+  rules: [...procedureCommonRules("coe"), HSP_RETURN_ENVELOPE, hspActivityMaterials, ...hspPointRules("1号イ・ロ・ハのうち、活動の区分に応じた1通")],
 };
 
 /**
@@ -1157,7 +1177,7 @@ const hsp2Documents: RequirementRule[] = [
     party: "applicant",
     categories: ALL,
     level: "check",
-    note: "直近3年間すべて特別徴収の場合は不要。提出が困難な場合は、その理由書を提出する",
+    note: `直近3年間すべて特別徴収の場合は不要。提出が困難な場合は、その理由書を提出する。${HSP2_PERIOD_NOTE}`,
     verify: true,
   },
   {
@@ -1175,7 +1195,7 @@ const hsp2Documents: RequirementRule[] = [
     party: "applicant",
     categories: ALL,
     level: "required",
-    note: "直近5年分の所得及び納税状況を証明する資料。発行日から3か月以内のもの",
+    note: "納税証明書（その3）は未納がないことを証明するもので、対象期間の指定は不要。5税目すべて。発行日から3か月以内のもの",
     verify: true,
   },
   {
@@ -1206,6 +1226,15 @@ const hsp2Documents: RequirementRule[] = [
     verify: true,
   },
   {
+    id: "hsp2_insurance_reason",
+    name: "公的年金・公的医療保険の資料の提出が困難な理由書",
+    party: "applicant",
+    categories: ALL,
+    level: "check",
+    note: "公的年金又は国民健康保険の納付状況を証明する資料を提出できない場合のみ",
+    verify: true,
+  },
+  {
     id: "hsp2_employer_insurance",
     name: "事業所の保険料に関する資料（領収証書、社会保険料納入証明書等）",
     party: "applicant",
@@ -1228,38 +1257,41 @@ const hsp2Documents: RequirementRule[] = [
 /** 2号の変更は、HSP_CHANGE より先に照合する（RULE_SETS の並び順） */
 export const HSP_CHANGE_2: RuleSet = {
   id: "hsp_change_2",
-  title: `高度専門職2号への在留資格変更許可申請（共通書類・ポイント計算表・疎明資料・所得納税社会保険の書類のみ整備。他の書類は未整備）`,
+  title: "高度専門職2号への在留資格変更許可申請（一部のみ整備）",
   procedureType: "change",
   residenceStatus: "高度専門職（2号）",
   checkedAt: "2026-10-06",
-  sources: [HSP_SOURCE],
+  sources: HSP_PROCEDURE_SOURCES,
   rules: [
     ...procedureCommonRules("change"),
+    hspActivityMaterials,
     ...hspPointRules("1号イ・ロ・ハのいずれかのシート。要件：1号又は高度外国人材としての特定活動で3年以上在留し、70点以上であること"),
     ...hsp2Documents,
+    { id: "hsp2_activity_period", name: "高度専門職1号の在留資格をもって在留しながら活動を行った期間が3年（特別高度人材は1年）以上であることを明らかにする資料", party: "applicant", categories: ALL, level: "check", note: HSP2_LAW_ONLY_NOTE, verify: true },
+    { id: "hsp2_good_conduct", name: "素行が善良であることを証する書類", party: "applicant", categories: ALL, level: "check", note: HSP2_LAW_ONLY_NOTE, verify: true },
   ],
 };
 
 export const HSP_CHANGE: RuleSet = {
   id: "hsp_change",
-  title: `高度専門職（1号）への在留資格変更許可申請${HSP_PARTIAL}`,
+  title: "高度専門職（1号）への在留資格変更許可申請（一部のみ整備）",
   procedureType: "change",
   residenceStatus: HSP,
   checkedAt: "2026-10-06",
-  sources: [HSP_SOURCE],
-  rules: [...procedureCommonRules("change"), ...hspPointRules("1号イ・ロ・ハのうち、活動の区分に応じた1通")],
+  sources: HSP_PROCEDURE_SOURCES,
+  rules: [...procedureCommonRules("change"), hspActivityMaterials, ...hspPointRules("1号イ・ロ・ハのうち、活動の区分に応じた1通")],
 };
 
 /** 高度専門職2号は在留期限が無期限のため、更新の手続はない。更新は1号が対象 */
 export const HSP_RENEWAL: RuleSet = {
   id: "hsp_renewal",
-  title: `高度専門職（1号）の在留期間更新許可申請${HSP_PARTIAL}`,
+  title: "高度専門職（1号）の在留期間更新許可申請（一部のみ整備）",
   procedureType: "renewal",
   residenceStatus: HSP,
   excludeStatuses: [HSP_GRADE_2],
   checkedAt: "2026-10-06",
-  sources: [HSP_SOURCE],
-  rules: [...procedureCommonRules("renewal"), ...hspPointRules("1号イ・ロ・ハのうち、活動の区分に応じた1通")],
+  sources: HSP_PROCEDURE_SOURCES,
+  rules: [...procedureCommonRules("renewal"), hspActivityMaterials, ...hspPointRules("1号イ・ロ・ハのうち、活動の区分に応じた1通")],
 };
 
 /**
@@ -1290,16 +1322,15 @@ const HSP_ACQUISITION_OVERRIDES: Record<string, Partial<RequirementRule>> = {
   // R-3：事由を問わず、活動に応じた資料
   activity_materials: {
     causes: ALL_CAUSES,
-    name: "本邦において行おうとする活動に応じた資料",
-    note: "入管法施行規則別表第３の「教授」から「報道」まで又は「経営・管理」から「技能」までのいずれかの在留資格の項の下欄に掲げる資料（各在留資格の案内ページから提出書類を確認する）。その資料がカテゴリーにより分かれている場合は、当該カテゴリーに応じた資料",
+    name: HSP_ACTIVITY_NAME,
+    note: HSP_ACTIVITY_NOTE,
   },
 };
 const HSP_ACQUISITION_POINT_TABLE_NOTE = "参考書式。活動の区分（高度専門職1号イ・ロ・ハ）に応じ、いずれかの分野のものを1通";
 const HSP_ACQUISITION_EVIDENCE_NOTE = "ポイント計算表の各項目に関する疎明資料。ポイントの合計が70点以上あることを確認できる資料を提出すれば足り、該当する項目全ての疎明資料を提出する必要はない。ポイント計算表の項目を選ぶと、その疎明資料の番号（①〜㉑）ごとの項目が、この下に出る（docs/hsp-point-evidence.md）";
 // 出典：高度専門職ページ（取得の節）と、取得許可申請の手続案内。どちらも 2026-10-18 に原文と照合済み。申請書の様式は記載事項を照合していないため、日付を入れない。
-// HSP_SOURCE（ポイント計算表の題名）は、高度専門職の認定・変更・更新と共有し、それらは照合していないため、触らない
 const HSP_ACQUISITION_SOURCES: RuleSource[] = [
-  { title: "在留資格「高度専門職」在留資格取得許可申請（高度専門職１号）（出入国在留管理庁）", url: HSP_SOURCE.url, kind: "page", comparedAt: "2026-10-18" },
+  { title: "在留資格「高度専門職」在留資格取得許可申請（高度専門職１号）（出入国在留管理庁）", url: HSP_PAGE_URL, kind: "page", comparedAt: "2026-10-18" },
   { title: "在留資格取得許可申請の手続案内（出入国在留管理庁）", url: "https://www.moj.go.jp/isa/applications/procedures/16-10.html", kind: "page", comparedAt: "2026-10-18" },
   ...ACQUISITION_BY_CAUSE.sources,
 ];
@@ -1334,6 +1365,7 @@ export const HSP_ACQUISITION: RuleSet = {
       note: HSP_ACQUISITION_EVIDENCE_NOTE,
       verify: true,
     },
+    { id: "hsp_jskip_materials", name: "特別高度人材の基準に当たることを証する資料", party: "applicant", causes: ALL_CAUSES, level: "check", note: "特別高度人材として申請する場合。ポイント計算表に代わる資料（施行規則別表第三）。基準は、1号イ・ロが年収2000万円以上かつ修士・専門職学位以上か実務経験10年以上、1号ハが年収4000万円以上かつ経営・管理の経験5年以上（特別高度人材の基準を定める省令）。2号の所得・納税などの書類で、特別高度人材の対象期間は未確認", verify: true },
   ],
 };
 
@@ -1360,7 +1392,7 @@ const ACQUISITION_PROCEDURE_GUIDE_SOURCE: RuleSource = {
 // 高度専門職の取得（acquisition-2026-10-18.md の R-6）と同じく外す方を採った（照合表の推奨が、その扱いと同じとする）
 const GIJINKOKU_ACQUISITION_REMOVED_IDS = ["birth_certificate", "parents_questionnaire", "household_residence_certificate", "activity_materials", "passport_reason_statement"];
 // R-4：ACQUISITION_BY_CAUSE の注記の例（日米地位協定による在留者など）は、原文（gijinkoku_2026-10-18.txt 374〜376行。「（２）（１）以外の者で在留資格の取得を必要とするもの：その事由を証する書類」）に無いため外し、R-2 の注記だけにする
-const GIJINKOKU_ACQUISITION_CAUSE_PROOF_NOTE = "出生の場合も、この「その事由を証する書類」として扱う（出生の乳児が取得する場合の実務の扱いは、案内ページに記載がないため、行政書士が確認する）";
+const GIJINKOKU_ACQUISITION_CAUSE_PROOF_NOTE = "出生の場合も、この「その事由を証する書類」として扱う（乳児の扱いは担当者判断）";
 // R-3：写真は事由の別なく1葉（出生も含む）。注記は原文（gijinkoku_2026-10-18.txt 371〜373行）の年齢の注記（高度専門職の取得と同じ文言）。
 // 原文 373行の「中長期在留者とならない在留資格の取得では不要」は、技人国は中長期在留者となるため、人の判断（2026-10-18）で注記に書かない。
 // 名称の大きさは、人の判断（2026-10-18）で申請書のとおりにする。申請書（docs/official/acquisition-application-form_930004121.xlsx の写真欄の図形。xl/drawings/drawing1.xml）の表記は「40mm×30mm」。
@@ -1403,7 +1435,7 @@ const GIJINKOKU_ACQUISITION_CATEGORY_OVERRIDES: Record<string, Partial<Requireme
     verify: undefined,
   },
   career_documents: {
-    note: "履歴書と、学歴又は職歴を証明する文書。外国の文化に基盤を有する業務では、3年以上の実務経験を証明する文書など、業務内容により異なる。IT技術者の資格証書は、案内ページに「【共通】６の資料を提出している場合は不要」とあるが、【共通】６が指す書類は未確認（行政書士が確認する）",
+    note: "履歴書と、学歴又は職歴を証明する文書。外国の文化に基盤を有する業務では、3年以上の実務経験を証明する文書など、業務内容により異なる。IT技術者の資格証書は、案内ページに「【共通】６の資料を提出している場合は不要」とあるが、【共通】６が指す書類は未確認",
     verify: true,
   },
 };
@@ -1714,6 +1746,8 @@ export const HOUMU_KAIKEI_RENEWAL: RuleSet = {
 
 // 在留資格「教授」。所属機関のカテゴリーは、1＝常勤職員・2＝非常勤職員の2区分（会社の1〜4区分とは別。categoryDefinition）。
 // 提出書類は、案内ページと、認定・変更・更新のチェックシート（PDF）の表（○の位置まで）による。2026-10-07 に照合済み（Issue #292）。申請書は様式 I（認定・変更・更新とも）。取得は、教授の取得の規則集合（PROFESSOR_ACQUISITION。照合表は acquisition-kyoju-2026-10-24.md）が扱う。
+// 教授・芸術・教育の案内ページの住民税の注記にある、発行されない場合の案内
+const RESIDENT_TAX_UNISSUED_NOTE = "入国後間もない場合や転居等により、市区町村の役所・役場から発行されない場合は、最寄りの地方出入国在留管理官署に問い合わせる";
 const PROFESSOR = "教授";
 const PROFESSOR_CHECKED_AT = "2026-10-07";
 const PROFESSOR_PAGE_SOURCE: RuleSource = { title: "在留資格「教授」（出入国在留管理庁）", url: "https://www.moj.go.jp/isa/applications/status/professor.html", kind: "page" };
@@ -1789,7 +1823,7 @@ export const PROFESSOR_RENEWAL: RuleSet = {
       party: "applicant",
       categories: PROFESSOR_PART_TIME,
       level: "required",
-      note: "1年間の総所得及び納税状況が記載されたもの。両方が記載されている証明書であれば、いずれか一方でよい（1月1日現在の住所地の市区町村から発行される）",
+      note: `1年間の総所得及び納税状況が記載されたもの。両方が記載されている証明書であれば、いずれか一方でよい（1月1日現在の住所地の市区町村から発行される）。${RESIDENT_TAX_UNISSUED_NOTE}`,
     },
     {
       ...professorActivityProof,
@@ -2171,7 +2205,7 @@ const educationCareerDocuments: RequirementRule = {
   party: "applicant",
   categories: EDUCATION_CAT_2_3,
   level: "required",
-  note: "履歴書は、関連する職務に従事した機関と活動の内容・期間を明示したもの。学歴又は職歴等は、大学等の卒業証明書等（専修学校の専攻科は専攻科の修了証明）、免許証等資格の写し、外国語教育の場合は当該外国語による12年以上の教育の証明、外国語以外の科目の場合は当該科目の5年以上の実務経験の証明のいずれか",
+  note: "履歴書は、関連する職務に従事した機関と活動の内容・期間を明示したもの。学歴又は職歴等は、大学等の卒業証明書等又は専門士若しくは高度専門士の称号を付与されたことを証明する文書（専門学校の専攻科は専攻科の修了証明）、免許証等資格の写し、外国語教育の場合は当該外国語による12年以上の教育の証明、外国語以外の科目の場合は当該科目の5年以上の実務経験の証明のいずれか",
 };
 const educationBusinessDocuments: RequirementRule = {
   id: "business_content_documents",
@@ -2259,7 +2293,7 @@ export const EDUCATION_RENEWAL: RuleSet = {
       party: "applicant",
       categories: EDUCATION_CAT_2_3,
       level: "required",
-      note: "1年間の総所得及び納税状況が記載されたもの。両方が記載されている証明書であれば、いずれか一方でよい（1月1日現在の住所地の市区町村から発行される）",
+      note: `1年間の総所得及び納税状況が記載されたもの。両方が記載されている証明書であれば、いずれか一方でよい（1月1日現在の住所地の市区町村から発行される）。${RESIDENT_TAX_UNISSUED_NOTE}`,
     },
     {
       id: "non_employment_contract_copy",
@@ -2270,9 +2304,9 @@ export const EDUCATION_RENEWAL: RuleSet = {
       verify: true,
       note: "チェックシートに△の凡例がないため要確認。複数の機関との契約に基づいて業務に従事する場合は、そのすべての機関との間の契約書の写し",
     },
-    { ...educationActivityDocuments, level: "check", note: EDUCATION_FIRST_RENEWAL_AFTER_JOB_CHANGE },
-    { ...educationBusinessDocuments, level: "check", note: EDUCATION_FIRST_RENEWAL_AFTER_JOB_CHANGE },
-    { ...educationFinancialStatements, level: "check", note: `${EDUCATION_FIRST_RENEWAL_AFTER_JOB_CHANGE}（新規事業の場合は事業計画書）` },
+    { ...educationActivityDocuments, level: "check", ask: "jobChangeFirstRenewal", note: `${EDUCATION_FIRST_RENEWAL_AFTER_JOB_CHANGE}。${educationActivityDocuments.note}` },
+    { ...educationBusinessDocuments, level: "check", ask: "jobChangeFirstRenewal", note: `${EDUCATION_FIRST_RENEWAL_AFTER_JOB_CHANGE}。${educationBusinessDocuments.note}` },
+    { ...educationFinancialStatements, level: "check", ask: "jobChangeFirstRenewal", note: `${EDUCATION_FIRST_RENEWAL_AFTER_JOB_CHANGE}（新規事業の場合は事業計画書）` },
   ],
 };
 
@@ -2386,7 +2420,7 @@ export const HODO_RENEWAL: RuleSet = {
       note: "1年間の総所得及び納税状況が記載されたもの。両方が記載されている証明書であれば、いずれか一方でよい（1月1日現在の住所地の市区町村から発行される）。入国後間もない場合や転居等で発行されないときは、最寄りの出入国在留管理官署に問い合わせる",
     },
     { ...hodoRegisteredEmployerProof, level: "check", note: HODO_FIRST_RENEWAL_NOTE },
-    { ...hodoActivityDocuments, level: "check", note: `${HODO_FIRST_RENEWAL_NOTE}。${hodoActivityDocuments.note}` },
+    { ...hodoActivityDocuments, level: "check", ask: "jobChangeFirstRenewal", note: `${HODO_FIRST_RENEWAL_NOTE}。${hodoActivityDocuments.note}` },
     {
       ...hodoOrganizationOverview,
       level: "check",
@@ -2397,7 +2431,7 @@ export const HODO_RENEWAL: RuleSet = {
 };
 
 // 在留資格「芸術」。チェックシート（認定 001404121／変更 001365828／更新 001365832）に所属機関のカテゴリー区分はなく、全書類を全カテゴリー共通（ALL）とする。
-// 提出書類はチェックシートの表（○の位置まで）による。照合済み（2026-10-24。照合表は docs/official/reconciliation/coe-change-renewal-artist-2026-10-24.md、Issue #420）。取得は GEIJUTSU_ACQUISITION が扱う。
+// 提出書類はチェックシートの表（○の位置まで）による。照合済み（2026-10-24。照合表は docs/official/reconciliation/coe-change-renewal-five-statuses-2026-10-24.md、Issue #420）。取得は GEIJUTSU_ACQUISITION が扱う。
 // 出典の URL は、PDF の番号から組み立てた（ページ側の掲載は未確認）。
 const ARTIST = "芸術";
 const ARTIST_CHECKED_AT = "2026-10-24";
@@ -2476,12 +2510,12 @@ export const ARTIST_RENEWAL: RuleSet = {
   rules: [
     ...procedureCommonRules("renewal"),
     artistActivityDocuments,
-    { id: "resident_tax_certificates", name: "住民税の課税（又は非課税）証明書及び納税証明書", party: "applicant", categories: ALL, level: "required", note: RESIDENT_TAX_NOTE },
+    { id: "resident_tax_certificates", name: "住民税の課税（又は非課税）証明書及び納税証明書", party: "applicant", categories: ALL, level: "required", note: `${RESIDENT_TAX_NOTE}。${RESIDENT_TAX_UNISSUED_NOTE}` },
   ],
 };
 
 // 在留資格「宗教」。チェックシート（認定 001404122／変更 001365798／更新 001365799）に所属機関のカテゴリー区分はなく、全書類を全カテゴリー共通（ALL）とする。
-// 提出書類はチェックシートの表（○・△の位置まで）による。照合済み（2026-10-24。照合表は docs/official/reconciliation/coe-change-renewal-religiousactivities-2026-10-24.md、Issue #420）。取得は SHUKYO_ACQUISITION が扱う。
+// 提出書類はチェックシートの表（○・△の位置まで）による。照合済み（2026-10-24。照合表は docs/official/reconciliation/coe-change-renewal-five-statuses-2026-10-24.md、Issue #420）。取得は SHUKYO_ACQUISITION が扱う。
 // 出典の URL は、PDF の番号から組み立てた（ページ側の掲載は未確認）。
 const SHUKYO = "宗教";
 const SHUKYO_CHECKED_AT = "2026-10-24";
@@ -2563,7 +2597,7 @@ export const SHUKYO_RENEWAL: RuleSet = {
       party: "organization",
       categories: ALL,
       level: "check",
-      note: "案内ページ（shukyo_2026-10-18.txt 111行）には「適宜」とあるが、チェックシート（更新 001365799）には無いため要確認",
+      note: "案内ページには「適宜」とあるが、チェックシート（更新 001365799）には無いため要確認",
       verify: true,
     },
     shukyoOrganizationOverview,
@@ -2766,7 +2800,7 @@ export const GINO_RENEWAL: RuleSet = {
     },
     { ...ginoActivityDocuments, level: "check", note: GINO_FIRST_RENEWAL_NOTE },
     { ...kenkyuBusinessMaterials, level: "check", note: GINO_FIRST_RENEWAL_NOTE },
-    { ...ginoFinancialStatements, level: "check", note: `${GINO_FIRST_RENEWAL_NOTE}。新規事業の場合は事業計画書` },
+    { ...ginoFinancialStatements, level: "check", ask: "jobChangeFirstRenewal", note: `${GINO_FIRST_RENEWAL_NOTE}。新規事業の場合は事業計画書` },
     ...ginoWithholdingRules.map((r) => ({
       ...r,
       level: "check" as const,
@@ -3780,7 +3814,7 @@ export const TOKUTEI_KENKYU_ACQUISITION: RuleSet = {
 // R-8：この資格の取得の節は「パスポート及び在留カード 提示」（234行）のため、名称を原文のとおりにする
 const DAIGAKU_SOTSUGYO_ACQUISITION_PASSPORT: Partial<RequirementRule> = {
   name: "パスポート及び在留カード（提示）",
-  note: "提示のみで、提出書類としてコピーを付ける書類ではない。在留カードを持たない場合の扱いは、案内ページに記載がないため行政書士が確認する",
+  note: "提示のみで、提出書類としてコピーを付ける書類ではない。在留カードが無い場合は担当者判断",
 };
 export const DAIGAKU_SOTSUGYO_ACQUISITION: RuleSet = {
   id: "daigaku_sotsugyo_acquisition",
@@ -4182,7 +4216,7 @@ const NIHONJIN_HAIGUSHA_NEW_RULES: Record<string, RequirementRule> = {
       "該当する場合ごとに、次のいずれか1通。日本で出生した場合：(1)出生届受理証明書 (2)認知届受理証明書（発行日から3か月以内のもの。(2)は日本の役所に届出をしている場合のみ）。" +
       "海外で出生した場合：(1)出生国の機関から発行された出生証明書 (2)出生国の機関から発行された申請人の認知に係る証明書（認知に係る証明書がある方のみ）。" +
       "特別養子の場合：(1)特別養子縁組届出受理証明書 (2)日本の家庭裁判所発行の養子縁組に係る審判書謄本及び確定証明書。" +
-      "出生の事由の「出生したことを証する書類」と同じ文書で足りるかは、案内ページに記載がないため、行政書士が確認する",
+      "「出生したことを証する書類」との兼用の可否は担当者判断",
     verify: true,
   },
   // NH-14：(1)(2)のどちらか。必須の1行にまとめる（家族滞在 R-19 案A と同じ形）
@@ -4227,7 +4261,7 @@ const NIHONJIN_HAIGUSHA_NEW_RULES: Record<string, RequirementRule> = {
     causes: ALL_CAUSES,
     identities: ["child"],
     level: "check",
-    note: "このページ（日本人の実子・特別養子の取得の節）には記載が無い。チェックシート（取得・実子・特別養子 001426551）の末尾には「申請時にパスポートの提示が必要となります」とある。提示の要否は、行政書士が確認する",
+    note: "案内ページに記載なし（チェックシート001426551は提示必要と記載）",
     verify: true,
   },
 };
@@ -4417,7 +4451,7 @@ const EIJUSHA_HAIGUSHA_ACQUISITION_OVERRIDES: Record<string, Partial<Requirement
   agent_identity_document: GIJINKOKU_ACQUISITION_OVERRIDES.agent_identity_document,
   cause_proof: { note: undefined },
 };
-const EIJUSHA_HAIGUSHA_BIRTH_NOTE = "このページには、出生で取得する子の場合の記載が無い（取得の節の書類は配偶者向け）。出生の場合の扱いは、行政書士が確認する";
+const EIJUSHA_HAIGUSHA_BIRTH_NOTE = "出生の子の場合はこのページに記載なし";
 const EIJUSHA_HAIGUSHA_SPOUSE_NOTE = "配偶者の場合の書類（国籍離脱・その他の場合）";
 export const EIJUSHA_HAIGUSHA_ACQUISITION: RuleSet = {
   id: "eijusha_haigusha_acquisition",
@@ -4540,7 +4574,7 @@ const EIJUSHA_MARRIAGE_CONTINUATION = eijushaDoc({
   id: "marriage_continuation_proof",
   name: "申請人に係る婚姻が継続していることを証明する文書",
   level: "required",
-  note: "シートに、文書の具体例の記載は無い。提出する文書は、行政書士が確認する",
+  note: "文書の例はチェックシートに記載なし",
   verify: true,
 });
 const EIJUSHA_STAY_COST = eijushaDoc({ id: "stay_cost_documents", name: "日本での滞在費用を証明する資料", level: "required", note: EIJUSHA_STAY_COST_NOTE });
@@ -4604,7 +4638,7 @@ const TJ_C2: TeijushaType = "childJapaneseSpouse";
 const TJ_C3: TeijushaType = "childPermanentSpouse";
 const TJ_A1: TeijushaType = "adoptedJapanese";
 const TJ_A2: TeijushaType = "adoptedPermanent";
-const TEIJUSHA_NOT_LISTED_NOTE = "このページには記載が無い（他の定住者の区分・認定・変更にはある）。行政書士が確認する";
+const TEIJUSHA_NOT_LISTED_NOTE = "案内ページに記載なし（他の区分にはあり）";
 const TEIJUSHA_BANK_BOOK_NOTE = "預貯金通帳の写し 適宜（Web通帳の画面の写し等も可。加工できない状態で印刷したもの。Excel等は不可）";
 const TEIJUSHA_TAX_FOOTNOTE = "1月1日現在の住所の市区町村が発行する。総所得と納税状況の両方が記載されていれば一方でよい。発行されない場合は地方出入国在留管理官署に問い合わせる";
 const TEIJUSHA_TAX_NOTE = `各1通。${TEIJUSHA_TAX_FOOTNOTE}`;
@@ -4630,7 +4664,7 @@ const teijushaCauseRules: RequirementRule[] = ACQUISITION_BY_CAUSE.rules
         id: `${r.id}_adopted_japanese`,
         teijushaTypes: [TJ_A1],
         level: "check" as const,
-        note: `この区分（日本人が扶養する6歳未満の養子）の取得の案内には、事由の区分ごとの書類の記載がない。${TEIJUSHA_NOT_LISTED_NOTE}`,
+        note: `${TEIJUSHA_NOT_LISTED_NOTE}`,
       },
     ];
   });
@@ -4788,7 +4822,7 @@ export const TEIJUSHA_ACQUISITION: RuleSet = {
       causes: ALL_CAUSES,
       teijushaTypes: [TJ_N3],
       level: "check",
-      note: "1通。日本の役所に届出をしている場合のみ。出生の事由の「出生したことを証する書類」と同じ文書で足りるかは、行政書士が確認する",
+      note: "1通。日本の役所に届出をしている場合のみ。「出生したことを証する書類」との兼用の可否は担当者判断",
       verify: true,
     },
     {
@@ -4964,7 +4998,7 @@ export const TEIJUSHA_ACQUISITION: RuleSet = {
       causes: ALL_CAUSES,
       teijushaTypes: [TJ_C1, TJ_C3],
       level: "check",
-      note: "1通。日本の役所に届出をしている場合のみ。出生の事由の「出生したことを証する書類」と同じ文書で足りるかは、行政書士が確認する",
+      note: "1通。日本の役所に届出をしている場合のみ。「出生したことを証する書類」との兼用の可否は担当者判断",
       verify: true,
     },
     {
@@ -4974,7 +5008,7 @@ export const TEIJUSHA_ACQUISITION: RuleSet = {
       causes: ALL_CAUSES,
       teijushaTypes: [TJ_N3S, TJ_C1, TJ_C2, TJ_C3, TJ_A1, TJ_A2],
       level: "required",
-      note: "1通。出生の事由の「出生したことを証する書類」とは別の行。同じ文書で足りるかは、行政書士が確認する",
+      note: "1通。「出生したことを証する書類」とは別の行。兼用の可否は担当者判断",
       verify: true,
     },
     // TJ-28：養子（永住者・定住者・特別永住者が扶養）の書類
@@ -5437,7 +5471,7 @@ function eijuuRulesOf(family: EijuuFamily): RequirementRule[] {
     // 親族一覧表：一覧表では配偶者の区分だけにある（案内ページ：「実子又は特別養子を除く」）
     rule("eijuu_relatives_list", "親族一覧表", "required", "案内ページでは、申請人が「日本人の配偶者等」又は「永住者の配偶者等」（実子又は特別養子を除く。）の在留資格である場合に提出する", [spouseType]),
     // EJ-9（人の判断 2026-10-26）：一覧表の文言に、区分ごとの保証人の目安を注記する（目安の記載は行政書士が確認）
-    rule("eijuu_identity_guarantee", "身元保証書", "required", "身元保証人には、通常、日本に居住する日本人、永住者又は特別永住者の方になっていただく。保証人の目安：配偶者の区分は配偶者、実子の区分は申請人を扶養する方（親など）。目安の記載は行政書士が確認する"),
+    rule("eijuu_identity_guarantee", "身元保証書", "required", "身元保証人には、通常、日本に居住する日本人、永住者又は特別永住者の方になっていただく。配偶者の区分は、通常、配偶者（永住許可申請１の案内）。実子の場合は担当者判断"),
     rule("eijuu_identity_guarantee_documents", "身元保証書に係る資料", "required", "身元保証人の身分事項を明らかにする書類（運転免許証、在留カードの写し等）"),
     rule("eijuu_written_acknowledgment", "了解書", "required", "出入国在留管理庁のホームページからダウンロードできる"),
     // EJ-4（人の判断 2026-10-26）：ページのみの提示書類を必須の2行で足す（取得の passport_presentation に倣う）
@@ -5642,6 +5676,86 @@ export const KOYO_RENEWAL: RuleSet = {
   ],
 };
 
+// ===== 家族滞在・短期滞在・興行の認定・変更・更新 =====
+// 家族滞在は案内ページ（kazokutaizai_2026-10-18.txt）と施行規則の別表第三・第三の七、短期滞在は案内ページ（tanki-taizai_2026-10-18.txt）と別表第三、
+// 興行は別表第三・第三の七（版は 356M50000010054_20261116_508M60000010052）による。家族滞在はチェックシート3点と照合済み（興行はチェックシート11点と照合済み、短期滞在は未照合）。照合表は docs/official/reconciliation/coe-change-renewal-kazoku-tanki-kogyo-2026-12-06.md
+const THREE_PROCEDURE_TITLES: Record<CommonProcedure, string> = {
+  coe: "在留資格認定証明書交付申請",
+  change: "在留資格変更許可申請",
+  renewal: "在留期間更新許可申請",
+};
+const threeStatusSet = (idPrefix: string, residenceStatus: string, procedure: CommonProcedure, sources: RuleSource[], rules: RequirementRule[]): RuleSet => ({
+  id: `${idPrefix}_${procedure}`,
+  title: `${residenceStatus} ${THREE_PROCEDURE_TITLES[procedure]}（一部のみ整備）`,
+  procedureType: procedure,
+  residenceStatus,
+  checkedAt: THREE_STATUS_COMPARED_AT,
+  sources,
+  rules,
+});
+const statusDoc = (id: string, name: string, rest: Partial<RequirementRule> = {}): RequirementRule => ({ id, name, party: "applicant", categories: ALL, level: "required", ...rest });
+
+const KAZOKU_PROCEDURE_INCOME_NOTE = KAZOKU_INCOME_NOTE.replace("（チェックシート No.8 は○）", "");
+const KAZOKU_CHECKSHEET_IDS: Record<CommonProcedure, string> = { coe: "001404137", change: "001367761", renewal: "001395563" };
+const kazokuProcedureSet = (procedure: CommonProcedure): RuleSet =>
+  threeStatusSet(
+    "kazokutaizai",
+    "家族滞在",
+    procedure,
+    [
+      { title: "在留資格「家族滞在」（出入国在留管理庁）", url: "https://www.moj.go.jp/isa/applications/status/dependent.html", kind: "page", comparedAt: ACQUISITION_PAGE_COMPARED_AT },
+      {
+        title: `「家族滞在」提出書類チェックシート（${THREE_PROCEDURE_TITLES[procedure]}用。出入国在留管理庁）`,
+        url: `https://www.moj.go.jp/isa/content/${KAZOKU_CHECKSHEET_IDS[procedure]}.pdf`,
+        kind: "pdf",
+        comparedAt: THREE_STATUS_COMPARED_AT,
+      },
+      IMMIGRATION_REGULATION_SOURCE,
+    ],
+    [
+      ...procedureCommonRules(procedure),
+      ...(procedure === "coe" ? [statusDoc("return_envelope", "返信用封筒（簡易書留用切手を貼付）")] : []),
+      statusDoc("family_relationship_proof", KAZOKU_RELATIONSHIP_NAME, { note: "次のいずれか。(1)戸籍謄本 1通 (2)婚姻届受理証明書 1通 (3)結婚証明書（写し）1通 (4)出生証明書（写し）1通 (5)(1)〜(4)に準ずる文書（適宜）" }),
+      statusDoc("supporter_card_or_passport_copy", KAZOKU_SUPPORTER_CARD_NAME, { note: "1通" }),
+      statusDoc("supporter_income_proof", KAZOKU_INCOME_NAME, { note: KAZOKU_PROCEDURE_INCOME_NOTE }),
+    ],
+  );
+
+// 短期滞在：認定証明書の対象外。変更は写真が不要（施行規則第20条第3項第3号）。更新の案内の提示は旅券だけ
+const TANKI_LAW_ONLY_NOTE = "案内ページに記載なし（施行規則別表第三にはあり）";
+// 案内ページは URL が控えに無いため出典に URL を入れない（推測で書かない。acquisition-tanki-taizai の R-7 と同じ）
+const TANKI_SOURCE: RuleSource = { ...IMMIGRATION_REGULATION_SOURCE, title: "出入国管理及び難民認定法施行規則（e-Gov法令検索）。提出書類は入管庁の短期滞在の案内の控え（URL 未確認）による" };
+const TANKI_TAIZAI_RULES: Record<"change" | "renewal", RequirementRule[]> = {
+  change: [
+    statusDoc("application_form", COMMON_APPLICATION_FORM_NAMES.change),
+    statusDoc("passport_card", "パスポート及び在留カード（提示）"),
+    statusDoc("tanki_reason_statement", "「短期滞在」への変更を必要とする理由書（書式自由）", { note: "1通" }),
+    statusDoc("tanki_departure_transport", "出国するために必要な交通手段を確保していることを明らかにする資料（航空券等）", { level: "check", note: "適宜。提示" }),
+    statusDoc("tanki_onward_passport", "本邦以外の国に入国することができる有効な旅券", { level: "check", note: TANKI_LAW_ONLY_NOTE, verify: true }),
+    statusDoc("tanki_stay_expenses", "在留中の一切の経費の支弁能力を明らかにする資料", { level: "check", note: TANKI_LAW_ONLY_NOTE, verify: true }),
+  ],
+  renewal: [
+    statusDoc("application_form", COMMON_APPLICATION_FORM_NAMES.renewal),
+    statusDoc("passport_presentation", "旅券（提示）"),
+    statusDoc("tanki_continuation_reason", "「短期滞在」の在留資格に係る活動を引き続き必要とする理由を明らかにする資料", {
+      note: "1通。更新は、原則として、人道上の真にやむをえない事情又はこれに相当する特別な事情がある場合に認められる。病気治療が理由なら診断書",
+    }),
+    statusDoc("tanki_activity_explanation", "日本に入国してから現在までの活動を説明する資料（書式自由）", { note: "具体的に記載する" }),
+    statusDoc("tanki_expenses_departure", "滞在中の経費を支弁できることを証する資料及び出国のための手段又は経費を支弁できることを証する資料", { note: "1通。例：預金残高証明書、帰国用航空券" }),
+  ],
+};
+const tankiProcedureSet = (procedure: "change" | "renewal"): RuleSet =>
+  threeStatusSet("tanki_taizai", "短期滞在", procedure, [TANKI_SOURCE], TANKI_TAIZAI_RULES[procedure]);
+
+// 興行：チェックシートの表による。認定・変更の区分ごとの書類は kogyoRules.ts（案件の入力で組み替える）
+const kogyoProcedureSet = (procedure: CommonProcedure): RuleSet =>
+  threeStatusSet("kogyo", "興行", procedure, [...kogyoSources(procedure), IMMIGRATION_REGULATION_SOURCE], [
+    ...procedureCommonRules(procedure),
+    ...(procedure === "coe" ? [statusDoc("return_envelope", "返信用封筒（簡易書留用切手を貼付）")] : []),
+    ...(procedure === "renewal" ? KOGYO_RENEWAL_RULES : [KOGYO_UNSELECTED_RULE]),
+  ]);
+// ===== ここまで（家族滞在・短期滞在・興行） =====
+
 export const RULE_SETS: RuleSet[] = [
   GIJINKOKU_RENEWAL,
   GIJINKOKU_CHANGE,
@@ -5761,6 +5875,10 @@ export const RULE_SETS: RuleSet[] = [
   KOYO_COE,
   KOYO_CHANGE,
   KOYO_RENEWAL,
+  // 家族滞在・短期滞在・興行の認定・変更・更新
+  ...(["renewal", "change", "coe"] as const).map(kazokuProcedureSet),
+  ...(["renewal", "change"] as const).map(tankiProcedureSet),
+  ...(["renewal", "change", "coe"] as const).map(kogyoProcedureSet),
   // 文化活動の認定・変更・更新（データは bunkaKatsudoRules.ts）
   ...(["renewal", "change", "coe"] as const).map((procedure) => bunkaKatsudoRuleSet(procedure, procedureCommonRules(procedure))),
   // 特定活動（特定研究等活動。Issue #299）

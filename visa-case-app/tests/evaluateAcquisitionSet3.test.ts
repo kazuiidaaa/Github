@@ -214,12 +214,12 @@ describe("特定活動（#432）", () => {
     expect(rs.rules.find((r) => r.id === "activity_documents")?.note).toContain("採用通知書");
   });
 
-  it("11 R-8：旅券の提示の名称は「パスポート及び在留カード（提示）」。在留カードを持たない場合は行政書士が確認。R-9：家族の列の書類は入れない", () => {
+  it("11 R-8：旅券の提示の名称は「パスポート及び在留カード（提示）」。在留カードを持たない場合は本人が決める。R-9：家族の列の書類は入れない", () => {
     const rs = set("daigaku_sotsugyo_acquisition");
     const p = rs.rules.find((r) => r.id === "passport_presentation")!;
     expect(p.name).toBe("パスポート及び在留カード（提示）");
     expect(p.level).toBe("required");
-    expect(p.note).toContain("行政書士が確認");
+    expect(p.note).toContain("担当者判断");
     expect(rs.rules.find((r) => r.id === "employment_reason")?.level).toBe("check");
     expect(rs.rules.some((r) => r.name.includes("扶養者"))).toBe(false);
   });

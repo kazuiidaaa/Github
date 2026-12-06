@@ -1,7 +1,11 @@
+import { CONDITION_KEYS } from "@/lib/formDetails";
 import { describe, expect, it } from "vitest";
 import { EMPTY_FORM_DETAILS, type ConditionKey, type FormDetails } from "@/lib/formDetails";
 import { evaluate } from "@/lib/requirements/evaluate";
+import ASKS from "@/lib/requirements/asks.json";
 import { askOf } from "@/lib/requirements/conditions";
+import { tailorTokuteiginouRuleSet } from "@/lib/requirements/tokuteiginouRules";
+import { SSW_SECTORS } from "@/lib/requirements/tokuteiginouSectors";
 import { RULE_SETS } from "@/lib/requirements/rules";
 import { EMPTY_APPLICANT, EMPTY_EMPLOYMENT, type CaseRecord, type EmploymentInfo, type OrgCategory, type RequirementState } from "@/lib/types";
 
@@ -23,6 +27,14 @@ function make(
 
 const item = (c: CaseRecord, id: string) => evaluate(c).items.find((i) => i.rule.id === id);
 const effective = (c: CaseRecord, id: string) => item(c, id)?.effective;
+
+// 台帳は規則 ID で引くため、実際の規則を取り出して確かめる。注記の確認は、どの文の規則を見ているかを固定する
+const real = (setId: string, id: string, note?: RegExp) => {
+  const r = RULE_SETS.find((s) => s.id === setId)?.rules.find((x) => x.id === id);
+  if (!r) throw new Error(`${setId}:${id} がない`);
+  if (note) expect(r.note, id).toMatch(note);
+  return r;
+};
 
 describe("経営・管理の更新：登記事項証明書は、法人で行う場合だけ", () => {
   const keiei = (over: Parameters<typeof make>[2] = {}) => make("renewal", "経営・管理", { category: "3", ...over });
@@ -93,14 +105,17 @@ describe("永住（定住者の方）：国民健康保険の加入", () => {
 });
 
 describe("質問に結ぶ書類（注記の文言から）", () => {
-  it("特定技能の国民健康保険・国民年金は、省略できる場合があるため「当てはまる」だけでは必要にしない", () => {
+  it("特定技能の国民健康保険・国民年金は、加入していて省略を選ばなければ必要", () => {
     const rule = RULE_SETS.flatMap((r) => r.rules).find((r) => r.id === "ssw_pension_record");
-    expect(rule && askOf(rule)).toEqual({ key: "pensionNow", partial: true });
+    expect(rule && askOf(rule)).toMatchObject({
+      partial: false,
+      all: [{ key: "pensionNow", is: "yes" }, { key: "sswFiledPensionRecord", is: "no" }, { key: "sswPensionByReceipts", is: "no" }],
+    });
   });
 
-  it("留学の滞在費は、区切り行の条件のほかに備考の条件があるため partial", () => {
+  it("留学の滞在費の送金証明書は、区切り行と備考の両方の条件を尋ねる", () => {
     const rule = RULE_SETS.flatMap((r) => r.rules).find((r) => r.id === "ryugaku_remit");
-    expect(rule && askOf(rule)).toEqual({ key: "payerOther", partial: true });
+    expect(rule && askOf(rule)).toMatchObject({ key: "payerOther", partial: false, all: [{ key: "payerOther", is: "yes" }, { key: "guidedOnWork", is: "yes" }] });
   });
 
   it("範囲の条件を持つ書類は、質問に結ぶか、原文で意味を確かめられないため結ばない一覧にある", () => {
@@ -126,20 +141,28 @@ describe("質問に結ぶ書類（注記の文言から）", () => {
   });
 });
 
-describe("注記の文言から結ぶ条件", () => {
-  const ask = (note: string, name = "書類") => askOf({ id: "x", name, party: "applicant", categories: [], level: "check", note });
-
+describe("台帳で結ぶ条件", () => {
   it("条件がほかに残るもの、複数の人の分をまとめて尋ねるものは partial", () => {
-    expect(ask("高校に入学する場合")).toEqual({ key: "highSchool", partial: false });
-    expect(ask("高校に入学する場合であって、学生交換計画を策定していない場合")).toEqual({ key: "highSchool", partial: true });
-    expect(ask("日本の役所に届出している場合のみ提出する", "婚姻届出受理証明書")).toEqual({ key: "notifiedMarriage", partial: true });
-    expect(ask("派遣で就労する場合のみ。派遣先の資料の説明")?.key).toBe("dispatched");
+    expect(askOf(real("ryugaku_acquisition", "ryugaku_lastSchool_2", /^高校に入学する場合$/))).toEqual({ key: "highSchool", partial: false });
+    expect(askOf(real("tokuteiginou_change", "ssw_skill_transfer", /技能実習/))).toEqual({ key: "formerTrainee", partial: true });
+    expect(askOf(real("teijusha_coe", "teijusha_marriage_notification", /届出している場合のみ/))).toEqual({ key: "notifiedMarriage", partial: true });
+    expect(askOf(real("gijinkoku_change", "dispatch_contract_documents", /^派遣形態で就労する場合のみ。/))?.key).toBe("dispatched");
   });
 
   it("不要になる条件の文や、名前が違う書類には結ばない", () => {
-    expect(ask("高校に入学する場合は「各種確認書」の提出は不要")).toBeUndefined();
-    expect(ask("日本の役所に届出している場合のみ提出する", "養子縁組届出受理証明書")).toBeUndefined();
-    expect(ask("ある場合のみ", "その他の資料")).toBeUndefined();
+    expect(askOf(real("ryugaku_acquisition", "ryugaku_checklist_5", /提出は不要/))).toBeUndefined();
+    const rules = RULE_SETS.flatMap((s) => s.rules);
+    for (const r of rules.filter((x) => x.name.startsWith("養子縁組届出受理証明書"))) expect(askOf(r)?.key ?? "", r.id).not.toMatch(/^notified/);
+    for (const r of rules.filter((x) => askOf(x)?.key === "contribution")) expect(r.name, r.id).toMatch(/我が国への貢献|高度専門職ポイント|ポイント/);
+  });
+
+  it("台帳の鍵は実在の規則を指し、値は定義済みの質問だけ", () => {
+    const sets = [...RULE_SETS, ...RULE_SETS.flatMap((s) => SSW_SECTORS.map((sswSector) => tailorTokuteiginouRuleSet(s, { sswSector })))];
+    const known = new Set(sets.flatMap((s) => s.rules.flatMap((r) => [r.id, `${s.id}:${r.id}`])));
+    for (const [key, spec] of Object.entries(ASKS)) {
+      expect(known, key).toContain(key);
+      for (const q of spec.replace(/\?$/, "").split("&").filter(Boolean)) expect(CONDITION_KEYS, key).toContain(q.replace(/^!/, ""));
+    }
   });
 });
 
@@ -156,11 +179,98 @@ describe("画面：当てはまるかの確認", () => {
   });
 });
 
-describe("1問で言い切れない組は結ばない", () => {
-  it("永住の住民税・社会保険（事業主）の書類には質問を付けない", () => {
-    const rules = RULE_SETS.filter((s) => s.id.startsWith("eijuu_")).flatMap((s) => s.rules);
+describe("永住の住民税・社会保険（事業主）", () => {
+  const rules = RULE_SETS.filter((s) => s.id.startsWith("eijuu_")).flatMap((s) => s.rules);
+
+  it("対象期間が違えば、別の質問になる", () => {
+    const keys = new Set(rules.map((r) => askOf(r)?.key).filter((k) => /^(taxNotWithheld|socialEmployer)/.test(k ?? "")));
+    expect([...keys].sort()).toEqual(["socialEmployer1y", "socialEmployer2y", "taxNotWithheld1y", "taxNotWithheld3y", "taxNotWithheld5y"]);
+  });
+
+  it("対象期間ごとの質問に結ぶ。事業主の2書類は、出す方を尋ねて片方だけ必要", () => {
     const target = rules.filter((r) => /eijuu_(resident_tax_timely|social_insurance_(receipt|certificate))/.test(r.id));
     expect(target.length).toBeGreaterThan(0);
-    expect(target.filter((r) => askOf(r))).toEqual([]);
+    for (const r of target) {
+      const employer = r.id.includes("social_insurance");
+      // 高度人材（点数で期間が違う）は、長い方で尋ねるため partial
+      expect(askOf(r)?.partial, r.id).toBe(r.name.includes("80点以上"));
+      if (employer) {
+        expect(r.note, r.id).toMatch(/いずれか/);
+        expect(askOf(r)?.all?.[1], r.id).toEqual({ key: "socialByCertificate", is: r.id.includes("certificate") ? "yes" : "no" });
+      }
+      expect(CONDITION_KEYS, r.id).toContain(askOf(r)?.key);
+    }
+  });
+});
+
+describe("原文の見出し・注記から足した質問", () => {
+  it("条件でない案内文だけが残るときは「当てはまる」で必要にできる", () => {
+    expect(askOf(real("tokuteiginou1_renewal", "ssw_previous_obligations", /なども必要/))).toEqual({ key: "pledgedBefore", partial: false });
+    expect(askOf(real("tokuteiginou_renewal", "ssw_task_pledge", /^特定技能2号の場合のみ。申請人の署名/))).toEqual({ key: "sswGrade2", partial: false });
+    expect(askOf(real("ryugaku_acquisition", "ryugaku_denial", /不許可処分を受けたことがある場合$/))).toEqual({ key: "deniedBefore", partial: false });
+  });
+
+  it("条件がほかに残る文は partial のまま", () => {
+    expect(askOf(real("tokuteiginou_change", "ssw_skill_transfer", /^特定技能2号の場合のみ。過去に技能実習/))?.partial).toBe(true);
+    expect(askOf(real("tokuteiginou1_change", "ssw_org_listed", /同一年度内に特定技能外国人を既に受け入れている機関は提出不要/))).toEqual({ key: "firstSswThisYear", partial: true });
+    expect(askOf(real("ryugaku_acquisition", "ryugaku_parentConsent", /^本国法において/))).toMatchObject({ partial: false, all: [{ key: "minorUnderHomeLaw", is: "yes" }, { key: "exchangePlan", is: "no" }] });
+  });
+
+  it("職種の書類は、自分の職種の質問にだけ結ぶ", () => {
+    const rules = RULE_SETS.flatMap((s) => s.rules);
+    const keys = new Set(rules.map((r) => askOf(r)?.key));
+    for (const k of ["careerCook", "careerThaiCook", "careerSpecialSkill", "careerPilot", "careerSportsInstructor", "careerSommelier"]) expect(keys).toContain(k);
+    expect(askOf(rules.find((r) => r.name.startsWith("タイ料理人の職歴"))!)?.key).toBe("careerThaiCook");
+  });
+});
+
+describe("注記に条件が2つある書類", () => {
+  it("両方を尋ねる。「策定していない」は「当てはまらない」の答えで満たす", () => {
+    expect(askOf(real("ryugaku_acquisition", "ryugaku_deposit_3", /策定していない場合$/))).toMatchObject({
+      partial: false,
+      all: [{ key: "highSchool", is: "yes" }, { key: "exchangePlan", is: "no" }],
+    });
+  });
+});
+
+describe("健康保険の被保険者証", () => {
+  it("現在の健康保険の加入を尋ねる。国民健康保険の質問とは別", () => {
+    expect(askOf(real("eijuu_teijusha", "eijuu_health_insurance_card", /健康保険に加入している/))).toMatchObject({ key: "healthInsuranceNow", partial: false });
+    expect(askOf(real("eijuu_teijusha", "eijuu_national_health_insurance_card", /国民健康保険に加入している/))).toMatchObject({ key: "nhiNow" });
+  });
+});
+
+describe("注記の文言どおりに結んだ条件", () => {
+  it("条件が足されている注記には結ばない", () => {
+    expect(askOf(real("acquisition_by_cause", "passport_reason_statement", /^旅券を提示できない場合のみ$/))).toMatchObject({ key: "noPassport", partial: false });
+    expect(askOf(real("iryo_renewal", "medical_license_other", /チェックシートで○/))?.all).toBeUndefined();
+    expect(askOf(real("ryugaku_renewal", "ryugaku_homeIncome", /^滞在費を本人支弁とする場合。/))).toMatchObject({ partial: false, all: [{ key: "payerSelf", is: "yes" }, { key: "guidedOnWork", is: "yes" }] });
+  });
+});
+
+describe("答えれば要否が決まるように足した質問", () => {
+  const all = RULE_SETS.flatMap((s) => s.rules);
+  const needs = (id: string) => askOf(all.find((r) => r.id === id)!);
+  const keys = (id: string) => needs(id)?.all?.map((n) => `${n.key}=${n.is}`);
+
+  it("特定技能の省略可の書類は、省略を選ばなければ必要", () => {
+    expect(keys("ssw_wage_rules")).toEqual(["wageRules=yes", "sswOmitAccepted=no"]);
+    expect(keys("ssw_resident_tax_payment")).toEqual(["sswFiledTaxPayment=no"]);
+  });
+
+  it("届出は誰のものかで別の質問にし、アルバイトの期間は書類の名前で分ける", () => {
+    expect(needs("teijusha_marriage_notification_grandparents")).toMatchObject({ key: "notifiedMarriageAncestors", partial: false });
+    expect(needs("teijusha_birth_notification_applicant")).toMatchObject({ key: "notifiedBirthSelf", partial: false });
+    expect(keys("ryugaku_selfTax")).toContain("partTimeOverYear=yes");
+    expect(keys("ryugaku_selfPayslip")).toContain("partTimeOverYear=no");
+  });
+});
+
+describe("高度専門職の J-Skip", () => {
+  it("ポイント計算表は「当てはまらない」で必要のまま、代わりの資料は「当てはまる」で必要。取得も同じ", () => {
+    const of = (set: string, id: string) => askOf(RULE_SETS.find((s) => s.id === set)!.rules.find((r) => r.id === id)!);
+    expect(of("hsp_coe", "hsp_point_table")?.all).toEqual([{ key: "hspJskip", is: "no" }]);
+    expect(of("hsp_renewal", "hsp_jskip_materials")).toMatchObject({ key: "hspJskip", partial: false });
+    expect(of("hsp_acquisition", "hsp_point_table")?.all).toEqual([{ key: "hspJskip", is: "no" }]);
   });
 });

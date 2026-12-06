@@ -140,8 +140,10 @@
       "application_form",
       "photo",
       "passport_card",
+      "activity_materials",
       "hsp_point_table",
       "hsp_point_evidence",
+      "hsp_jskip_materials",
       "hsp2_resident_tax_certificates",
       "hsp2_resident_tax_payment",
       "hsp2_resident_tax_reason",
@@ -149,40 +151,50 @@
       "hsp2_income_proof",
       "hsp2_public_pension",
       "hsp2_public_health_insurance",
+      "hsp2_insurance_reason",
       "hsp2_employer_insurance",
-      "hsp2_80points_evidence"
+      "hsp2_80points_evidence",
+      "hsp2_activity_period",
+      "hsp2_good_conduct"
     ],
-    "digest": "0cbe082658ad2215a7774de501d9962e037f7a59ef64ec9d9690abdb661ca458"
+    "digest": "3ffd296081e66746e373ed1f0db7b63243160ae9612740070d9585d99048b2a1"
   },
   "hsp_change": {
     "ruleIds": [
       "application_form",
       "photo",
       "passport_card",
+      "activity_materials",
       "hsp_point_table",
-      "hsp_point_evidence"
+      "hsp_point_evidence",
+      "hsp_jskip_materials"
     ],
-    "digest": "3cb6fa4150170fa6e38bcda678aa92533f942b8fbd9bb9bdb9a431f28adf336f"
+    "digest": "219b0582ac14571fd897f53addfa03f75459a202ec1f8e905ec7bcb3110a7555"
   },
   "hsp_coe": {
     "ruleIds": [
       "application_form",
       "photo",
       "passport_copy",
+      "return_envelope",
+      "activity_materials",
       "hsp_point_table",
-      "hsp_point_evidence"
+      "hsp_point_evidence",
+      "hsp_jskip_materials"
     ],
-    "digest": "e225d40b233af6bc8d4afb5c229b926789fa57c6f0b3140ab649794e6085eeb7"
+    "digest": "2fe24d15741ebd7ece25f8bdb8670a16766c1d9bd57f0a3c20775a1df0b4a4fe"
   },
   "hsp_renewal": {
     "ruleIds": [
       "application_form",
       "photo",
       "passport_card",
+      "activity_materials",
       "hsp_point_table",
-      "hsp_point_evidence"
+      "hsp_point_evidence",
+      "hsp_jskip_materials"
     ],
-    "digest": "cee0d5ea88b730ad6353304b8c385c48628f7b16b2bd37de96dc93cd8601b3d1"
+    "digest": "64167e275fc745e997a1ac2c8f5bfbf4c48b89c02ac95e5cdb09f3a65a600df5"
   },
   "hsp_acquisition": {
     "ruleIds": [
@@ -195,7 +207,8 @@
       "birth_certificate",
       "activity_materials",
       "hsp_point_table",
-      "hsp_point_evidence"
+      "hsp_point_evidence",
+      "hsp_jskip_materials"
     ],
     "digest": "27a989dbd913823c9ab6d42d67155ea4491e74b2769c9dbcbee977299d062dae"
   },
@@ -2618,5 +2631,92 @@
       "agent_identity_document"
     ],
     "digest": "6e6a1fc8eeefdbed047d67b646db778b5bd513db332ce05fbc63511d5dcd5e2b"
+  },
+  "kazokutaizai_renewal": {
+    "ruleIds": [
+      "application_form",
+      "photo",
+      "passport_card",
+      "family_relationship_proof",
+      "supporter_card_or_passport_copy",
+      "supporter_income_proof"
+    ],
+    "digest": "d053e6a358a47e393f204ba34bfcbc83e0e83d141fd41cce1b787812dd34311c"
+  },
+  "kazokutaizai_change": {
+    "ruleIds": [
+      "application_form",
+      "photo",
+      "passport_card",
+      "family_relationship_proof",
+      "supporter_card_or_passport_copy",
+      "supporter_income_proof"
+    ],
+    "digest": "383bfd546c1a9d4ee9a473e3229d46face5708e1a8075eb8c271037dca6a6fbd"
+  },
+  "kazokutaizai_coe": {
+    "ruleIds": [
+      "application_form",
+      "photo",
+      "passport_copy",
+      "return_envelope",
+      "family_relationship_proof",
+      "supporter_card_or_passport_copy",
+      "supporter_income_proof"
+    ],
+    "digest": "b7c196e5b6fcd4e0d07a89d365749be2b88c50961dd7dc665e704631b5a6bacf"
+  },
+  "tanki_taizai_renewal": {
+    "ruleIds": [
+      "application_form",
+      "passport_presentation",
+      "tanki_continuation_reason",
+      "tanki_activity_explanation",
+      "tanki_expenses_departure"
+    ],
+    "digest": "4635b9eb5dd07b2e4b9005f4d968333f727d9201eff92e101d180565872bf068"
+  },
+  "tanki_taizai_change": {
+    "ruleIds": [
+      "application_form",
+      "passport_card",
+      "tanki_reason_statement",
+      "tanki_departure_transport",
+      "tanki_onward_passport",
+      "tanki_stay_expenses"
+    ],
+    "digest": "e7fd2be33847baf6c9ff3a7d39e8d4369984a4c7a57c28b4255f66fc8c15a154"
+  },
+  "kogyo_renewal": {
+    "ruleIds": [
+      "application_form",
+      "photo",
+      "passport_card",
+      "kogyo_activity_period",
+      "kogyo_contract",
+      "kogyo_income_tax",
+      "kogyo_venue_change",
+      "kogyo_schedule"
+    ],
+    "digest": "cecc66b9c71c12791bfff222f2b2554cd7be14255279a12fd9ac2a8543388bbe"
+  },
+  "kogyo_change": {
+    "ruleIds": [
+      "application_form",
+      "photo",
+      "passport_card",
+      "kogyo_type_select"
+    ],
+    "digest": "f645ab85fd4c06953ff45dd329dbc9fe6482581aa1dceaba3980391febded965"
+  },
+  "kogyo_coe": {
+    "ruleIds": [
+      "application_form",
+      "photo",
+      "passport_copy",
+      "return_envelope",
+      "kogyo_type_select"
+    ],
+    "digest": "21fc2e13416248256410920cfeddd10658867e440e707e598a32d90b5bff80bb"
   }
 }

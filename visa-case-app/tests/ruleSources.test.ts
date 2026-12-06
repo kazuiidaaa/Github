@@ -80,8 +80,8 @@ describe("照合表がある資格の出典", () => {
     }
   });
 
-  it("照合していない出典（技能の認定・更新、高度専門職の認定・変更・更新）は日付を入れない（推測しない）", () => {
-    for (const id of ["gino_coe", "gino_renewal", "hsp_coe", "hsp_change", "hsp_change_2", "hsp_renewal"]) {
+  it("照合していない出典（技能の認定・更新）は日付を入れない（推測しない）", () => {
+    for (const id of ["gino_coe", "gino_renewal"]) {
       const rs = RULE_SETS.find((r) => r.id === id);
       expect(rs, id).toBeDefined();
       expect(ruleSetComparedAt(rs!), id).toBeUndefined();

@@ -30,7 +30,8 @@ const WHO: Record<Kind, Tr> = {
   teijusha: ["申請人及び申請人を扶養する方の分。", "For the applicant and the person supporting the applicant. ", "신청인 및 신청인을 부양하는 사람의 서류. "],
   kazoku: ["申請人及び申請人を扶養する方の分。", "For the applicant and the person supporting the applicant. ", "신청인 및 신청인을 부양하는 사람의 서류. "],
   work: ["申請人の分。", "For the applicant. ", "신청인의 서류. "],
-  koudo: ["申請人の分。", "For the applicant. ", "신청인의 서류. "],
+  // 案内ページ（eijuu4-1a・4-1i-2a-2i・5）は所得・納税と年金・保険に扶養する方を含む。チェックシート(xlsx)には記載が無い
+  koudo: ["申請人の分。扶養を受けている場合は、扶養する方の分も。", "For the applicant, and also for the person supporting the applicant, if any. ", "신청인의 서류. 부양을 받고 있는 경우에는 부양하는 사람의 서류도. "],
 };
 
 const join = (...parts: Tr[]): Tr => [parts.map((p) => p[0]).join(""), parts.map((p) => p[1]).join(""), parts.map((p) => p[2]).join("")];
@@ -65,9 +66,9 @@ const REASON_IF_UNABLE: Tr = [
 
 /** 高度人材のポイントで申請する場合の案内（在留資格が高度専門職でない区分に足す） */
 const POINT_ROUTE: Tr = [
-  "ポイント計算で70点以上又は80点以上を有する「高度人材外国人」として申請する場合のみ。このときは、住民税・年金等の対象期間が短くなる（80点以上：1年、70点以上：住民税3年・年金等2年）ため、案内ページの4の一覧表を確認する",
-  "Only when applying as a highly skilled professional with 70 or 80 points or more. In that case the periods for resident tax and pension etc. are shorter (80 points or more: 1 year; 70 points or more: 3 years for resident tax and 2 years for pension etc.), so check the list for category 4 on the official page",
-  "포인트 계산에서 70점 이상 또는 80점 이상인 '고도인재 외국인'으로 신청하는 경우에만. 이 경우 주민세·연금 등의 대상 기간이 짧아지므로(80점 이상: 1년, 70점 이상: 주민세 3년·연금 등 2년), 안내 페이지 4의 일람표를 확인한다",
+  "ポイント計算で70点以上又は80点以上を有する「高度人材外国人」として申請する場合のみ。このときは、住民税・年金等の対象期間が短くなる（80点以上：1年、70点以上：住民税3年・年金等2年）ため、案内ページの4の一覧表を確認する。所得・納税と年金・医療保険の資料は、扶養する方の分も（案内ページ）",
+  "Only when applying as a highly skilled professional with 70 or 80 points or more. In that case the periods for resident tax and pension etc. are shorter (80 points or more: 1 year; 70 points or more: 3 years for resident tax and 2 years for pension etc.), so check the list for category 4 on the official page. Income, tax, pension and health insurance documents are also needed for the person supporting the applicant (official page)",
+  "포인트 계산에서 70점 이상 또는 80점 이상인 '고도인재 외국인'으로 신청하는 경우에만. 이 경우 주민세·연금 등의 대상 기간이 짧아지므로(80점 이상: 1년, 70점 이상: 주민세 3년·연금 등 2년), 안내 페이지 4의 일람표를 확인한다. 소득·납세 및 연금·의료보험 자료는 부양하는 사람의 것도 필요(안내 페이지)",
 ];
 
 function body(kind: Kind): RequirementRule[] {
@@ -257,9 +258,9 @@ const CONTRIBUTION = rule(
 );
 
 const JSKIP_ROUTE: Tr = [
-  "「特別高度人材」の基準に該当するが確認を受けていない方として申請する場合のみ。住民税・年金等の対象期間は1年になるため、案内ページの5の一覧表を確認する",
-  "Only when applying as a person who meets the J-Skip criteria but has not had it confirmed. The periods for resident tax and pension etc. become 1 year, so check the list for category 5 on the official page",
-  "'특별고도인재' 기준에 해당하지만 확인을 받지 않은 사람으로 신청하는 경우에만. 주민세·연금 등의 대상 기간이 1년이 되므로 안내 페이지 5의 일람표를 확인한다",
+  "「特別高度人材」の基準に該当するが確認を受けていない方として申請する場合のみ。住民税・年金等の対象期間は1年になるため、案内ページの5の一覧表を確認する。所得・納税と年金・医療保険の資料は、扶養する方の分も（案内ページ）",
+  "Only when applying as a person who meets the J-Skip criteria but has not had it confirmed. The periods for resident tax and pension etc. become 1 year, so check the list for category 5 on the official page. Income, tax, pension and health insurance documents are also needed for the person supporting the applicant (official page)",
+  "'특별고도인재' 기준에 해당하지만 확인을 받지 않은 사람으로 신청하는 경우에만. 주민세·연금 등의 대상 기간이 1년이 되므로 안내 페이지 5의 일람표를 확인한다. 소득·납세 및 연금·의료보험 자료는 부양하는 사람의 것도 필요(안내 페이지)",
 ];
 
 const annualIncome = (note: Tr): RequirementRule =>
@@ -286,7 +287,7 @@ function koudoRules(): RequirementRule[] {
   const confirmed: Tr = ["「特別高度人材」の確認を受けて1年以上継続して在留している場合", "When you have resided continuously for 1 year or more after J-Skip confirmation", "'특별고도인재' 확인을 받고 1년 이상 계속 체류한 경우"];
   const over80: Tr = ["80点以上で申請する場合。", "When applying with 80 points or more. ", "80점 이상으로 신청하는 경우. "];
   return [
-    rule("eijuu_point_sheet_now", "check", ["高度専門職ポイント計算表（永住許可申請の時点のもの）", "Highly skilled professional point calculation sheet (as of the application)", "고도전문직 포인트 계산표(영주 허가 신청 시점)"], points),
+    { ...rule("eijuu_point_sheet_now", "check", ["高度専門職ポイント計算表（永住許可申請の時点のもの）", "Highly skilled professional point calculation sheet (as of the application)", "고도전문직 포인트 계산표(영주 허가 신청 시점)"], points), ask: "pointRoute" },
     rule("eijuu_point_result_notice", "check", ["高度専門職ポイント計算結果通知書の写し（別記第27号の2様式）", "Copy of the notice of the point calculation result (Form 27-2)", "고도전문직 포인트 계산 결과 통지서 사본(별기 제27호의2 양식)"], join(over80, ["80点以上の通知を受け、高度人材外国人として1年以上継続して在留している場合。通知を受けていない場合は、1年前の時点の計算表を提出する", "If notified of 80 points or more and resident for 1 year or more as a highly skilled professional. Otherwise submit the sheet as of 1 year before", "80점 이상의 통지를 받고 고도인재 외국인으로 1년 이상 계속 체류한 경우. 통지를 받지 않았다면 1년 전 시점의 계산표를 제출한다"])),
     rule("eijuu_point_sheet_past", "check", ["高度専門職ポイント計算表（過去の時点のもの）", "Highly skilled professional point calculation sheet (as of the past date)", "고도전문직 포인트 계산표(과거 시점)"], join(over80, ["結果通知書を受けていない場合に、1年前の時点のもの", "As of 1 year before, if you have not received the result notice", "결과 통지서를 받지 않은 경우 1년 전 시점의 것"])),
     rule("eijuu_point_evidence", "check", ["ポイント計算の各項目に関する疎明資料", "Supporting materials for each item of the point calculation", "포인트 계산 각 항목의 소명 자료"], ["ポイントで申請する場合。合計が80点以上又は70点以上であることを確認できる資料（該当項目全ては不要）", "When applying on points. Materials confirming a total of 80 or 70 points or more (not needed for every applicable item)", "포인트로 신청하는 경우. 합계 80점 이상 또는 70점 이상을 확인할 수 있는 자료(해당 항목 전부는 불필요)"]),

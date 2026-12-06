@@ -37,20 +37,20 @@ describe("evaluate", () => {
     expect(evaluate(make({ procedureType: "other" })).ruleSet).toBeNull();
     // 変更の必要書類の判定基準は currentStatus から targetStatus へ移り得るため、両方に設定する
     expect(
-      evaluate(make({ procedureType: "change", currentStatus: "家族滞在", targetStatus: "家族滞在" })).ruleSet,
+      evaluate(make({ procedureType: "change", currentStatus: "外交", targetStatus: "外交" })).ruleSet,
     ).toBeNull();
-    expect(evaluate(make({ currentStatus: "家族滞在" })).notApplicableReason).toBeTruthy();
+    expect(evaluate(make({ currentStatus: "外交" })).notApplicableReason).toBeTruthy();
   });
 
   it("確認済みの申請人情報の在留資格を、案件の入力より優先する", () => {
-    const c = make({ currentStatus: "家族滞在" });
+    const c = make({ currentStatus: "外交" });
     c.applicant.residenceStatus = "技術・人文知識・国際業務";
     c.applicant.confirmationStatus = "confirmed";
     expect(evaluate(c).ruleSet).not.toBeNull();
   });
 
   it("下書きの申請人情報は、判定に使わない", () => {
-    const c = make({ currentStatus: "家族滞在" });
+    const c = make({ currentStatus: "外交" });
     c.applicant.residenceStatus = "技術・人文知識・国際業務";
     expect(evaluate(c).ruleSet).toBeNull();
   });
@@ -305,12 +305,12 @@ describe("案件作成画面向けの規則判定", () => {
   it("未整備の組み合わせでは false（規則が増えない other を使う）", () => {
     expect(hasRuleSetFor("other", "技術・人文知識・国際業務")).toBe(false);
     expect(hasRuleSetFor("other", "")).toBe(false);
-    expect(hasRuleSetFor("renewal", "家族滞在")).toBe(false);
+    expect(hasRuleSetFor("renewal", "外交")).toBe(false);
     expect(hasRuleSetFor("renewal", "")).toBe(false);
   });
 
   it("案内文は必要書類タブの未整備の案内と同一で、対応する組み合わせを示す", () => {
-    const reason = evaluate(make({ procedureType: "other", currentStatus: "家族滞在" })).notApplicableReason;
+    const reason = evaluate(make({ procedureType: "other", currentStatus: "外交" })).notApplicableReason;
     expect(reason).toBe(notApplicableMessage());
     expect(reason).toContain("「技術・人文知識・国際業務」の「在留期間更新許可申請」");
   });
@@ -330,7 +330,7 @@ describe("案件作成画面向けの規則判定", () => {
 
 describe("規則を引く在留資格の決め方", () => {
   it("変更では、現在=留学・変更後=技人国の案件が一致する", () => {
-    const c = make({ procedureType: "change", currentStatus: "家族滞在", targetStatus: "技術・人文知識・国際業務" });
+    const c = make({ procedureType: "change", currentStatus: "外交", targetStatus: "技術・人文知識・国際業務" });
     expect(evaluate(c, TEST_SETS).ruleSet?.id).toBe("test-change");
   });
 
@@ -341,24 +341,24 @@ describe("規則を引く在留資格の決め方", () => {
 
   it("変更では、確認済みの申請人情報の在留資格（現在）でも引かない", () => {
     const applicant = { ...EMPTY_APPLICANT, confirmationStatus: "confirmed" as const, residenceStatus: "技術・人文知識・国際業務" };
-    const c = make({ procedureType: "change", currentStatus: "家族滞在", targetStatus: "", applicant });
+    const c = make({ procedureType: "change", currentStatus: "外交", targetStatus: "", applicant });
     expect(evaluate(c, TEST_SETS).ruleSet).toBeNull();
   });
 
   it("更新では、確認済みの申請人情報があればそれを、なければ現在の在留資格を使う", () => {
     const applicant = { ...EMPTY_APPLICANT, confirmationStatus: "confirmed" as const, residenceStatus: "技術・人文知識・国際業務" };
-    expect(evaluate(make({ currentStatus: "家族滞在", applicant })).ruleSet).not.toBeNull();
-    expect(evaluate(make({ currentStatus: "家族滞在" })).ruleSet).toBeNull();
+    expect(evaluate(make({ currentStatus: "外交", applicant })).ruleSet).not.toBeNull();
+    expect(evaluate(make({ currentStatus: "外交" })).ruleSet).toBeNull();
   });
 
   it("statusForRules は手続種別ごとに基準を切り替える", () => {
-    const i = { currentStatus: "家族滞在", targetStatus: "教授", confirmedResidenceStatus: "芸術" };
+    const i = { currentStatus: "外交", targetStatus: "教授", confirmedResidenceStatus: "芸術" };
     expect(statusForRules("change", i)).toBe("教授");
     expect(statusForRules("coe", i)).toBe("教授");
     expect(statusForRules("acquisition", i)).toBe("教授");
     expect(statusForRules("renewal", i)).toBe("芸術");
     expect(statusForRules("other", i)).toBe("芸術");
-    expect(statusForRules("other", { ...i, confirmedResidenceStatus: "" })).toBe("家族滞在");
+    expect(statusForRules("other", { ...i, confirmedResidenceStatus: "" })).toBe("外交");
     expect(statusForRules("change", { ...i, targetStatus: "" })).toBe("");
   });
 
@@ -366,13 +366,13 @@ describe("規則を引く在留資格の決め方", () => {
   const table: [string, string, string, boolean][] = [
     // 手続種別, 現在, 変更後, 規則が一致するか
     ["renewal", T, "", true],
-    ["renewal", "家族滞在", "", false],
+    ["renewal", "外交", "", false],
     ["renewal", "", "", false],
     ["other", T, "", false],
     ["other", "", T, false],
-    ["change", "家族滞在", T, true],
+    ["change", "外交", T, true],
     ["change", T, "", false],
-    ["change", T, "家族滞在", false],
+    ["change", T, "外交", false],
     ["coe", "", T, false],
   ];
   it.each(table)("案内と evaluate が一致する: %s / 現在=%s / 変更後=%s", (procedureType, currentStatus, targetStatus, matched) => {
@@ -385,7 +385,7 @@ describe("規則を引く在留資格の決め方", () => {
   });
 
   it("手続種別が未選択のときは案内を出さない", () => {
-    expect(shouldShowNoRuleGuide("", "家族滞在", "", TEST_SETS)).toBe(false);
+    expect(shouldShowNoRuleGuide("", "外交", "", TEST_SETS)).toBe(false);
   });
 });
 
@@ -408,9 +408,10 @@ describe("高度専門職の規則（Issue #186）", () => {
       // 手続共通の書類（申請書・写真、更新・変更は在留カードの提示）が先頭に付く（Issue #291）
       const common = procedureType === "coe" ? ["application_form", "photo", "passport_copy"] : ["application_form", "photo", "passport_card"];
       expect(ids.slice(0, common.length), `${procedureType}:${status}`).toEqual(common);
-      expect(ids.slice(common.length, common.length + 2)).toEqual(["hsp_point_table", "hsp_point_evidence"]);
-      expect(ev.items.slice(0, common.length + 2).every((i) => i.effective === (i.rule.id === "passport_copy" ? "optional" : "required"))).toBe(true);
-      expect(ev.ruleSet?.title).toContain("ポイント計算表・疎明資料");
+      const added = [...(procedureType === "coe" ? ["return_envelope"] : []), "activity_materials", "hsp_point_table", "hsp_point_evidence"];
+      expect(ids.slice(common.length, common.length + added.length)).toEqual(added);
+      expect(ev.items.slice(0, common.length + added.length).every((i) => i.effective === (i.rule.id === "passport_copy" ? "optional" : "required"))).toBe(true);
+      expect(ev.ruleSet?.title).toContain("一部のみ整備");
       // 2号の変更だけ、所得・納税・社会保険の書類（hsp2_）が加わる
       expect(ids.some((id) => id.startsWith("hsp2_")), `${procedureType}:${status}`).toBe(status === "高度専門職（2号）");
     }
@@ -473,19 +474,19 @@ describe("高度専門職：選んだ項目から導く疎明資料の番号ご�
 
   it("項目を選んでいない間は、親の疎明資料1件のみ（従来と同じ）", () => {
     const ids = withChecks(change1, {}).items.map((i) => i.rule.id);
-    expect(ids).toEqual([...COMMON, "hsp_point_table", "hsp_point_evidence"]);
+    expect(ids).toEqual([...COMMON, "activity_materials", "hsp_point_table", "hsp_point_evidence"]);
   });
 
   it("資格（⑧）・投資運用業等（㉑）を選ぶと、番号ごとの疎明資料を「必要」で出す。必要書類の件数に数える", () => {
     // B：修士(①)・資格 複数(⑧)・投資運用業等(㉑)
     const ev = withChecks(change1, { hspPointChecks: ["B:15", "B:48", "B:95"] });
-    expect(ev.items.map((i) => i.rule.id)).toEqual([...COMMON, "hsp_point_table", "hsp_point_evidence_①", "hsp_point_evidence_⑧", "hsp_point_evidence_㉑"]);
+    expect(ev.items.map((i) => i.rule.id)).toEqual([...COMMON, "activity_materials", "hsp_point_table", "hsp_point_evidence_①", "hsp_point_evidence_⑧", "hsp_point_evidence_㉑"]);
     const by = (id: string) => ev.items.find((i) => i.rule.id === id)!;
     expect(by("hsp_point_evidence_①").effective).toBe("check");
     expect(by("hsp_point_evidence_⑧").effective).toBe("required");
     expect(by("hsp_point_evidence_㉑").effective).toBe("required");
-    expect(ev.requiredCount).toBe(6); // 共通書類3件 + ポイント計算表 + ⑧ + ㉑
-    expect(ev.missing.map((i) => i.rule.id)).toEqual([...COMMON, "hsp_point_table", "hsp_point_evidence_⑧", "hsp_point_evidence_㉑"]);
+    expect(ev.requiredCount).toBe(7); // 共通書類3件 + 活動に応じた資料 + ポイント計算表 + ⑧ + ㉑
+    expect(ev.missing.map((i) => i.rule.id)).toEqual([...COMMON, "activity_materials", "hsp_point_table", "hsp_point_evidence_⑧", "hsp_point_evidence_㉑"]);
     // 選ばなければ、出さない
     expect(withChecks(change1, { hspPointChecks: ["B:15"] }).items.some((i) => i.rule.id === "hsp_point_evidence_⑧")).toBe(false);
   });
@@ -495,16 +496,17 @@ describe("高度専門職：選んだ項目から導く疎明資料の番号ご�
     const ev = withChecks(change1, { hspPointChecks: ["B:15", "B:20", "B:27", "B:72"] });
     expect(ev.items.map((i) => i.rule.id)).toEqual([
       ...COMMON,
+      "activity_materials",
       "hsp_point_table",
       "hsp_point_evidence_①",
       "hsp_point_evidence_②",
       "hsp_point_evidence_③",
       "hsp_point_evidence_⑮",
     ]);
-    const children = ev.items.slice(COMMON.length + 1);
+    const children = ev.items.slice(COMMON.length + 2);
     expect(children.every((i) => i.effective === "check" && i.rule.level === "check")).toBe(true);
     expect(children[3].rule.name).toContain("日本語能力");
-    expect(ev.requiredCount).toBe(COMMON.length + 1);
+    expect(ev.requiredCount).toBe(COMMON.length + 2);
     // 未受領の「要確認」は、確認が必要な書類に出る
     expect(ev.toCheck.map((i) => i.rule.id)).toEqual(["hsp_point_evidence_①", "hsp_point_evidence_②", "hsp_point_evidence_③", "hsp_point_evidence_⑮"]);
   });
@@ -518,9 +520,9 @@ describe("高度専門職：選んだ項目から導く疎明資料の番号ご�
     const three = ev.items.find((i) => i.rule.id === "hsp_point_evidence_③")!;
     expect(one.state.status).toBe("received");
     expect(three.effective).toBe("required");
-    expect(ev.requiredCount).toBe(COMMON.length + 2);
+    expect(ev.requiredCount).toBe(COMMON.length + 3);
     // 未受領の必要書類：共通書類と計算表と、必要に切り替えた③（受領済みの①は含まない）
-    expect(ev.missing.map((i) => i.rule.id)).toEqual([...COMMON, "hsp_point_table", "hsp_point_evidence_③"]);
+    expect(ev.missing.map((i) => i.rule.id)).toEqual([...COMMON, "activity_materials", "hsp_point_table", "hsp_point_evidence_③"]);
     expect(ev.toCheck).toEqual([]);
   });
 
@@ -529,7 +531,7 @@ describe("高度専門職：選んだ項目から導く疎明資料の番号ご�
       { ...change1, requirementStates: { hsp_point_evidence: { status: "requested" } } },
       { hspPointChecks: ["B:15"] },
     );
-    expect(ev.items.map((i) => i.rule.id).slice(COMMON.length, COMMON.length + 3)).toEqual(["hsp_point_table", "hsp_point_evidence", "hsp_point_evidence_①"]);
+    expect(ev.items.map((i) => i.rule.id).slice(COMMON.length, COMMON.length + 4)).toEqual(["activity_materials", "hsp_point_table", "hsp_point_evidence", "hsp_point_evidence_①"]);
   });
 
   it("使うシートが決まらない間（2号・号未選択）は出さない。シートを選ぶと出る", () => {
@@ -563,7 +565,7 @@ describe("高度専門職2号の変更の所得・納税・社会保険の書類
   });
 
   it("申請人の状況で要否が変わる書類は、推測せず「要確認」にする", () => {
-    for (const id of ["hsp2_resident_tax_payment", "hsp2_resident_tax_reason", "hsp2_employer_insurance", "hsp2_80points_evidence"]) {
+    for (const id of ["hsp2_resident_tax_payment", "hsp2_resident_tax_reason", "hsp2_insurance_reason", "hsp2_employer_insurance", "hsp2_80points_evidence"]) {
       expect(level(id), id).toBe("check");
     }
   });
@@ -578,9 +580,9 @@ describe("高度専門職2号の変更の所得・納税・社会保険の書類
     expect(note("hsp2_resident_tax_payment")).toContain("特別徴収");
   });
 
-  it("書類は、共通書類3件・ポイント計算表と合わせて14件。要確認の4件は、必要書類の件数に数えない", () => {
-    expect(ev.items).toHaveLength(14);
-    expect(ev.requiredCount).toBe(10);
+  it("書類は、共通書類3件・活動に応じた資料・ポイント計算表と合わせて18件。要確認の7件は、必要書類の件数に数えない", () => {
+    expect(ev.items).toHaveLength(18);
+    expect(ev.requiredCount).toBe(11);
   });
 
   it("高度専門職（1号）の変更・認定・更新には、所得・納税・社会保険の書類を出さない", () => {
@@ -597,5 +599,19 @@ describe("号つきの高度専門職（Issue #181）", () => {
         expect(hasRuleSetFor(procedureType, grade), `${procedureType}:${grade}`).toBe(hasHspRules);
       }
     }
+  });
+});
+
+describe("高度専門職の J-Skip の回答", () => {
+  const run = (hspJskip?: "yes" | "no") =>
+    evaluate(make({ procedureType: "change", targetStatus: "高度専門職（1号ロ）", formDetails: { ...EMPTY_FORM_DETAILS, conditions: hspJskip ? { hspJskip } : {} } }));
+  const result = (ev: ReturnType<typeof run>, id: string) => ev.items.find((i) => i.rule.id === id)?.result;
+
+  it("未回答はポイント計算表が必要のまま。「当てはまる」で不要になり、代わりの資料が必要で出る", () => {
+    expect(result(run(), "hsp_point_table")).toBe("required");
+    expect(result(run(), "hsp_jskip_materials")).toBeUndefined();
+    expect(result(run("yes"), "hsp_point_table")).toBe("not_required");
+    expect(result(run("yes"), "hsp_jskip_materials")).toBe("required");
+    expect(result(run("no"), "hsp_point_table")).toBe("required");
   });
 });

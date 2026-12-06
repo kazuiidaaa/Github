@@ -1,89 +1,52 @@
-import type { ConditionKey } from "../formDetails";
+import type { ConditionKey, Need } from "../formDetails";
 import type { CaseRecord } from "../types";
-import type { RequirementRule } from "./rules";
+import ASKS from "./asks.json";
+import { RULE_SETS, type RequirementRule } from "./rules";
+import { tailorTokuteiginouRuleSet } from "./tokuteiginouRules";
+import { SSW_SECTORS } from "./tokuteiginouSectors";
 
 /** 書類が尋ねる条件。partial は、条件がほかにも残る（「当てはまらない」なら不要だが、「当てはまる」だけでは必要と決まらない） */
 export interface Ask {
   key: ConditionKey;
   partial: boolean;
+  /** 条件が複数のとき、その全部（key は先頭）。1つでも満たさなければ不要、全部満たせば（partial でなければ）必要 */
+  all?: readonly Need[];
 }
 
-/**
- * 注記の文言から、書類を質問に結ぶ表。文言は docs/official の原文で確かめたものだけを置く（原文で意味が確かめられない条件は置かない）。
- * phrase が注記にあり、その条件が満たされないなら書類は要らない、という関係のものに限る。
- * 注記が phrase だけ（後ろに「。」だけ）のときは「当てはまる」で必要。後ろに別の文があるときは、別の条件や例外がありうるため partial。
- * whole が true のものは、後ろの文が条件ではない（出典の注記だけ）ことを確かめてある。
- * partial が true のものは、1つの質問が複数の人の分をまとめて尋ねるため、「当てはまる」でも必要と決めない。
- */
-const NOTE_ASKS: { key: ConditionKey; phrase: RegExp; whole?: boolean; partial?: boolean; name?: RegExp }[] = [
-  // 永住の一覧表「現在、国民健康保険に加入している方は提出してください」。ほかの文は対象者・黒塗り・理由書の案内で、条件ではない
-  { key: "nhiNow", phrase: /現在、国民健康保険に加入している(場合|方)は?に?提出する/, whole: true },
-  // 永住の一覧表「直近２年間において国民健康保険に加入していた期間がある方は、提出してください」（同上）
-  { key: "nhiPast", phrase: /(この期間|直近[12]年間)(に|において)国民健康保険に加入していた期間がある(場合|方)は?/, whole: true },
-  { key: "nhiPast", phrase: /この期間に加入していた期間がある場合/, name: /国民健康保険/, whole: true },
-  // 特定技能の第1表「申請時点で申請人が国民健康保険（国民年金）の被保険者である場合は必要」。省略できる場合があるため partial
-  { key: "nhiNow", phrase: /申請時点で国民健康保険の被保険者の場合は必要/ },
-  { key: "pensionNow", phrase: /申請時点で国民年金の被保険者の場合は必要/ },
-  // 就労資格の案内「派遣契約に基づいて就労する場合（申請人が被派遣者の場合）」
-  { key: "dispatched", phrase: /^派遣(契約に基づいて|形態で|で)就労する場合(（申請人が被派遣者の場合）)?のみ/, whole: true },
-  // 就労資格の案内「転職後の初回の更新許可申請の場合」
-  { key: "jobChangeFirstRenewal", phrase: /転職後、?の?初回の更新許可申請(の場合|を行う場合|で、)/ },
-  // 経営・管理の案内「当該事業を法人において行う場合には、当該法人の登記事項証明書の写し」
-  { key: "corporation", phrase: /^事業を法人において行う場合のみ/ },
-  // 留学の提出書類一覧表の区切り行「滞在費を本人支弁とする場合」「滞在費を他人支弁とする場合」（行の備考にも別の条件がある）
-  { key: "payerSelf", phrase: /滞在費を本人支弁とする場合/ },
-  { key: "payerOther", phrase: /滞在費を他人支弁とする場合/ },
-  { key: "dispatched", phrase: /^申請人が被派遣者の場合のみ/, name: /派遣/ },
-  // 永住の案内ページ「永住許可申請４」「５」（ポイント・特別高度人材で申請する場合の区分）
-  { key: "pointRoute", phrase: /ポイント計算で70点以上又は80点以上を有する「高度人材外国人」として申請する場合のみ/ },
-  { key: "jskipRoute", phrase: /「特別高度人材」の基準に該当するが確認を受けていない方として申請する場合のみ/ },
-  // 永住の一覧表「我が国への貢献に係る資料（※ある場合のみ）」。後ろは資料の例
-  { key: "contribution", phrase: /^ある場合のみ/, name: /我が国への貢献/, whole: true },
-  // 永住の住民税・社会保険（事業主）の書類は結ばない。対象期間が1年・2年・3年・5年と分かれ、1問の答えでは「不要」と言い切れない
-  // 就労資格の案内「源泉徴収の免除を受ける機関の場合」「事業の管理に従事する場合に添付」「専門学校を卒業し、専門士又は高度専門士の称号を付与された者」
-  { key: "withholdingExempt", phrase: /源泉徴収の免除を受ける機関の場合のみ/ },
-  { key: "manages", phrase: /^申請人が事業の管理に従事する場合のみ/ },
-  { key: "vocationalGraduate", phrase: /^専門学校を卒業した場合のみ/ },
-  // 特定技能の第1表の備考
-  { key: "pledgedBefore", phrase: /^前回の申請時に公的義務の履行を誓約した場合は必要/ },
-  { key: "arrears", phrase: /^住民税・源泉徴収票に関する税・国民健康保険料・国民年金保険料のいずれかに滞納がある場合は必要/ },
-  { key: "wageRules", phrase: /^賃金規程に基づき報酬を決定した場合は必要/ },
-  { key: "broker", phrase: /^雇用契約の成立をあっせんする者がいる場合は必要/ },
-  { key: "variableHours", phrase: /^1年単位の変形労働時間制を採用している場合は必要/ },
-  // 特定技能の第1表・技能の案内「技能実習」で在留していたことがある場合
-  { key: "formerTrainee", phrase: /過去に技能実習の活動に従事していた場合は必要|^「技能実習」の在留資格で在留していたことがある場合のみ/ },
-  // 定住者の案内「日本の役所に届出をしている場合にのみ提出」。届出の種類は書類の名前で分ける
-  { key: "notifiedMarriage", phrase: /日本の役所に届出を?し?ている場合のみ/, name: /婚姻届出/, partial: true },
-  { key: "notifiedBirth", phrase: /日本の役所に届出を?し?ている場合のみ/, name: /出生届出/, partial: true },
-  { key: "notifiedDeath", phrase: /日本の役所に届出を?し?ている場合のみ/, name: /死亡届出/, partial: true },
-  // 定住者の案内「申請人が「定住者」の方の扶養を受ける日系人である場合のみ必要」
-  { key: "nikkeiDependent", phrase: /申請人が「定住者」の方の扶養を受ける日系人(の|である)場合/ },
-  // 留学の提出書類一覧表の備考
-  { key: "researchStudent", phrase: /^大学等において、専ら聴講によらない研究生として受け入れられる場合/ },
-  { key: "auditStudent", phrase: /^大学等において、聴講生、科目等履修生、専ら聴講による研究生として受け入れられることが申請時に決定している場合/ },
-  { key: "nightGraduate", phrase: /^大学の夜間において授業を行う大学院の研究科において、専ら夜間通学して教育を受ける場合/ },
-  { key: "scholarship", phrase: /^奨学金の給付を受ける場合（詳細は奨学金の給付に関する証明書一覧のとおり）/ },
-  // 「高校に入学する場合は『各種確認書』の提出は不要」のような、不要の条件には結ばない
-  { key: "highSchool", phrase: /^高校に入学する場合(?=であって|$)/ },
-  { key: "elementaryJunior", phrase: /^中学校又は小学校に入学する場合$/ },
-  { key: "exchangePlan", phrase: /^学生交換計画又はこれに準ずる国際交流計画を策定している場合$/ },
-];
+/** 書類が尋ねる質問と、満たす答え */
+export const needsOf = (ask: Ask): readonly Need[] => ask.all ?? [{ key: ask.key, is: "yes" }];
 
-/** 規則が尋ねる条件。規則に ask があればそれ（「当てはまる」で必要）、なければ注記の文言から引く */
-export function askOf(rule: RequirementRule): Ask | undefined {
-  if (rule.ask) return { key: rule.ask, partial: false };
-  const note = rule.note ?? "";
-  // 身分を証する文書は多くの規則の表にあるため、ここでまとめて質問に結ぶ。注記の条件が「本人以外」でない行は対象にしない
-  if (/^(eijuu_)?agent_identity_document$/.test(rule.id) && note.includes("本人以外")) return { key: "proxy", partial: false };
-  for (const a of NOTE_ASKS) {
-    if (a.name && !a.name.test(rule.name)) continue;
-    const m = a.phrase.exec(note);
-    if (!m) continue;
-    const rest = note.slice(0, m.index) + note.slice(m.index + m[0].length);
-    const whole = !a.partial && (a.whole || /^。?$/.test(rest.replace(/^のみ/, "")));
-    return { key: a.key, partial: !whole };
+/**
+ * 書類と質問を結ぶ台帳（asks.json）。注記の文言には依らないため、結ぶ条件を変えるときは台帳を直す。
+ * 条件は docs/official の原文で確かめたものだけを置く（根拠は docs/official/reconciliation/conditions-2026-12-06.md）。
+ * 鍵は規則 ID。同じ ID で結果が違う規則は「規則集合 ID:規則 ID」。
+ * 値は質問の ID（「当てはまる」で必要）。条件の組は「&質問&!質問」（! は「当てはまらない」で満たす）。末尾の ? は partial
+ */
+const LEDGER: Partial<Record<string, string>> = ASKS;
+
+let setIds: Map<RequirementRule, string[]> | undefined;
+/** 規則が属する規則集合の ID。分野ごとの書類は、組み替えた後の集合にだけある */
+function setIdsOf(rule: RequirementRule): string[] {
+  if (!setIds) {
+    setIds = new Map();
+    for (const set of [...RULE_SETS, ...RULE_SETS.flatMap((s) => SSW_SECTORS.map((sswSector) => tailorTokuteiginouRuleSet(s, { sswSector })))]) {
+      for (const r of set.rules) setIds.set(r, [...(setIds.get(r) ?? []), set.id]);
+    }
   }
-  return undefined;
+  return setIds.get(rule) ?? [];
+}
+
+/** 規則が尋ねる条件。規則に ask があればそれ（「当てはまる」で必要）、なければ台帳から引く */
+export function askOf(rule: RequirementRule): Ask | undefined {
+  if (rule.asks) return { key: rule.asks[0].key, partial: rule.asksPartial ?? false, all: rule.asks };
+  if (rule.ask) return { key: rule.ask, partial: false };
+  const spec = setIdsOf(rule).map((id) => LEDGER[`${id}:${rule.id}`]).find(Boolean) ?? LEDGER[rule.id];
+  if (!spec) return undefined;
+  const partial = spec.endsWith("?");
+  const body = partial ? spec.slice(0, -1) : spec;
+  if (!body.startsWith("&")) return { key: body as ConditionKey, partial };
+  const all = body.slice(1).split("&").map((c): Need => (c.startsWith("!") ? { key: c.slice(1) as ConditionKey, is: "no" } : { key: c as ConditionKey, is: "yes" }));
+  return { key: all[0].key, partial, all };
 }
 
 /** 回答。未回答なら、入力済みの項目から言えるときだけ「当てはまる」とする（入力から「当てはまらない」とは決めない） */
