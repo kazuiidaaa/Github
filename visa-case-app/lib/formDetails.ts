@@ -36,7 +36,7 @@ export interface WorkEntry {
 }
 
 /** 特定活動の種別（在留資格が特定活動のときだけ使う。種別ごとの必要書類は #299・#300） */
-export const TOKUTEI_KATSUDO_TYPES = ["tokuteiKenkyu", "tokuteiJoho", "daigakuSotsugyo", "other"] as const;
+export const TOKUTEI_KATSUDO_TYPES = ["tokuteiKenkyu", "tokuteiJoho", "daigakuSotsugyo", "hspParent", "hspDomesticAccompany", "hspDomesticFamily", "hspDomesticFinance", "hspDomesticSpecial", "other"] as const;
 export type TokuteiKatsudoType = (typeof TOKUTEI_KATSUDO_TYPES)[number];
 
 /** 在留資格「医療」の申請人の区分（所属機関のカテゴリーとは別。doctor＝医師・歯科医師＝入管庁の案内の「カテゴリー1」、other＝それ以外＝「カテゴリー2」。在留資格が医療のときだけ使う） */
@@ -206,6 +206,10 @@ export const CONDITION_KEYS = [
   "taxNotWithheld5y",
   "socialEmployer1y",
   "socialEmployer2y",
+  // 特定活動（高度専門職外国人の親・家事使用人）
+  "hspChildUnder7",
+  "hspPregnant",
+  "hspRelativeEmployer",
 ] as const;
 export type ConditionKey = (typeof CONDITION_KEYS)[number];
 /** 書類が要るための条件の1つ（質問 key の答えが is のとき満たす） */
