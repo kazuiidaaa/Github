@@ -5,6 +5,7 @@ import type { Lang } from "@/lib/documents/lang";
 import "@/lib/requirements/rules"; // 特定技能の訳表は、規則集合の組み立て時に登録される
 import { TOKUTEIGINOU_TRANSLATIONS } from "@/lib/requirements/tokuteiginouRules";
 import { BUNKA_KATSUDO_TRANSLATIONS } from "@/lib/requirements/bunkaKatsudoRules";
+import { HSP_KATSUDO_TRANSLATIONS } from "@/lib/requirements/hspKatsudoRules";
 import { NATIONALITY_TRANSLATIONS } from "@/lib/requirements/nationalityRules";
 import {
   TEIJUSHA_INCOME_TARGETS,
@@ -90,6 +91,8 @@ export const RULE_TEXT_TRANSLATIONS: Record<string, Translated> = {
   ...TOKUTEIGINOU_TRANSLATIONS,
   // 文化活動（仮訳）
   ...BUNKA_KATSUDO_TRANSLATIONS,
+  // 特定活動（高度専門職外国人の親・家事使用人。仮訳）
+  ...HSP_KATSUDO_TRANSLATIONS,
   // 国籍で要否が変わる書類（仮訳）
   ...NATIONALITY_TRANSLATIONS,
   ...TEIJUSHA_PROCEDURE_GENERATED,

@@ -1350,5 +1350,1181 @@
    "present": true,
    "url": "https://laws.e-gov.go.jp/law/356M50000010054"
   }
+ ],
+ "hsp_parent_renewal:application_form": [
+  {
+   "where": "案内ページ（更新）提出書類",
+   "quote": "在留期間更新許可申請書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00002.html"
+  }
+ ],
+ "hsp_parent_renewal:photo": [
+  {
+   "where": "案内ページ（更新）提出書類",
+   "quote": "写真　１葉",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00002.html"
+  }
+ ],
+ "hsp_parent_renewal:passport_card": [
+  {
+   "where": "案内ページ（更新）提出書類",
+   "quote": "パスポート及び在留カード",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00002.html"
+  }
+ ],
+ "hsp_parent_renewal:hsp_parent_income": [
+  {
+   "where": "案内ページ（更新）提出書類",
+   "quote": "高度専門職外国人の世帯年収（予定）を証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00002.html"
+  }
+ ],
+ "hsp_parent_renewal:hsp_parent_cohabitation": [
+  {
+   "where": "案内ページ（更新）提出書類",
+   "quote": "高度専門職外国人と同居することを明らかにする資料",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00002.html"
+  }
+ ],
+ "hsp_parent_renewal:hsp_parent_cards_child": [
+  {
+   "where": "案内ページ（更新）提出書類",
+   "quote": "高度専門職外国人、高度専門職外国人の配偶者及びその７歳未満の子の在留カードの写し",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00002.html"
+  }
+ ],
+ "hsp_parent_renewal:hsp_parent_pregnancy_proof": [
+  {
+   "where": "案内ページ（更新）提出書類",
+   "quote": "その配偶者が妊娠中であることを証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00002.html"
+  }
+ ],
+ "hsp_parent_renewal:agent_identity_document": [
+  {
+   "where": "案内ページ（更新）提出書類",
+   "quote": "提出する方の身分を証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00002.html"
+  }
+ ],
+ "hsp_parent_change:application_form": [
+  {
+   "where": "案内ページ（変更）提出書類",
+   "quote": "在留資格変更許可申請書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00002.html"
+  }
+ ],
+ "hsp_parent_change:photo": [
+  {
+   "where": "案内ページ（変更）提出書類",
+   "quote": "写真　１葉",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00002.html"
+  }
+ ],
+ "hsp_parent_change:passport_card": [
+  {
+   "where": "案内ページ（変更）提出書類",
+   "quote": "パスポート及び在留カード",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00002.html"
+  }
+ ],
+ "hsp_parent_change:hsp_parent_income": [
+  {
+   "where": "案内ページ（変更）提出書類",
+   "quote": "高度専門職外国人の世帯年収（予定）を証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00002.html"
+  }
+ ],
+ "hsp_parent_change:hsp_parent_cohabitation": [
+  {
+   "where": "案内ページ（変更）提出書類",
+   "quote": "高度専門職外国人と同居することを明らかにする資料",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00002.html"
+  }
+ ],
+ "hsp_parent_change:hsp_parent_relationship_child": [
+  {
+   "where": "案内ページ（変更）提出書類",
+   "quote": "申請人と高度専門職外国人又はその配偶者と身分関係、及び養育しようとする者が高度専門職外国人又はその配偶者の７歳未満の子であることを証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00002.html"
+  }
+ ],
+ "hsp_parent_change:hsp_parent_cards_child": [
+  {
+   "where": "案内ページ（変更）提出書類",
+   "quote": "高度専門職外国人、高度専門職外国人の配偶者及びその７歳未満の子の在留カード又はパスポートの写し",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00002.html"
+  }
+ ],
+ "hsp_parent_change:hsp_parent_relationship_pregnancy": [
+  {
+   "where": "案内ページ（変更）提出書類",
+   "quote": "申請人と高度専門職外国人又はその配偶者との身分関係を証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00002.html"
+  }
+ ],
+ "hsp_parent_change:hsp_parent_pregnancy_proof": [
+  {
+   "where": "案内ページ（変更）提出書類",
+   "quote": "高度専門職外国人又はその配偶者が妊娠中であることを証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00002.html"
+  }
+ ],
+ "hsp_parent_change:hsp_parent_cards_pregnancy": [
+  {
+   "where": "案内ページ（変更）提出書類",
+   "quote": "高度専門職外国人及び高度専門職外国人の配偶者の在留カード又はパスポートの写し",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00002.html"
+  }
+ ],
+ "hsp_parent_change:hsp_parent_confirmation": [
+  {
+   "where": "案内ページ（変更）提出書類",
+   "quote": "高度人材外国人にかかる確認書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00002.html"
+  }
+ ],
+ "hsp_parent_change:agent_identity_document": [
+  {
+   "where": "案内ページ（変更）提出書類",
+   "quote": "提出する方の身分を証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00002.html"
+  }
+ ],
+ "hsp_parent_coe:application_form": [
+  {
+   "where": "案内ページ（認定）提出書類",
+   "quote": "在留資格認定証明書交付申請書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00002.html"
+  }
+ ],
+ "hsp_parent_coe:photo": [
+  {
+   "where": "案内ページ（認定）提出書類",
+   "quote": "写真　１葉",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00002.html"
+  }
+ ],
+ "hsp_parent_coe:passport_copy": [
+  {
+   "where": "案内ページ（認定）提出書類",
+   "quote": "旅券（パスポート）",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00002.html"
+  }
+ ],
+ "hsp_parent_coe:return_envelope": [
+  {
+   "where": "案内ページ（認定）提出書類",
+   "quote": "返信用封筒（定形封筒に宛先を明記の上、必要な額の郵便切手（簡易書留用）を貼付したもの）",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00002.html"
+  }
+ ],
+ "hsp_parent_coe:hsp_parent_income": [
+  {
+   "where": "案内ページ（認定）提出書類",
+   "quote": "高度専門職外国人の世帯年収（予定）を証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00002.html"
+  }
+ ],
+ "hsp_parent_coe:hsp_parent_relationship_child": [
+  {
+   "where": "案内ページ（認定）提出書類",
+   "quote": "申請人と高度専門職外国人又はその配偶者と身分関係、及び養育しようとする者が高度専門職外国人又はその配偶者の７歳未満の子であることを証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00002.html"
+  }
+ ],
+ "hsp_parent_coe:hsp_parent_cards_child": [
+  {
+   "where": "案内ページ（認定）提出書類",
+   "quote": "高度専門職外国人、高度専門職外国人の配偶者及びその７歳未満の子の在留カード又はパスポートの写し",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00002.html"
+  }
+ ],
+ "hsp_parent_coe:hsp_parent_relationship_pregnancy": [
+  {
+   "where": "案内ページ（認定）提出書類",
+   "quote": "申請人と高度専門職外国人又はその配偶者との身分関係を証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00002.html"
+  }
+ ],
+ "hsp_parent_coe:hsp_parent_pregnancy_proof": [
+  {
+   "where": "案内ページ（認定）提出書類",
+   "quote": "高度専門職外国人又はその配偶者が妊娠中であることを証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00002.html"
+  }
+ ],
+ "hsp_parent_coe:hsp_parent_confirmation": [
+  {
+   "where": "案内ページ（認定）提出書類",
+   "quote": "高度人材外国人にかかる確認書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00002.html"
+  }
+ ],
+ "hsp_parent_coe:agent_identity_document": [
+  {
+   "where": "案内ページ（認定）提出書類",
+   "quote": "提出する方の身分を証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00002.html"
+  }
+ ],
+ "hsp_domestic_family_change:application_form": [
+  {
+   "where": "案内ページ（変更・家庭事情型）提出書類",
+   "quote": "在留資格変更許可申請書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_family_change:photo": [
+  {
+   "where": "案内ページ（変更・家庭事情型）提出書類",
+   "quote": "写真　１葉",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_family_change:passport_card": [
+  {
+   "where": "案内ページ（変更・家庭事情型）提出書類",
+   "quote": "パスポート及び在留カード",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_family_change:hsp_domestic_activity": [
+  {
+   "where": "案内ページ（変更・家庭事情型）提出書類",
+   "quote": "申請人の活動の内容、期間、地位及び報酬を証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_family_change:hsp_domestic_employer_card": [
+  {
+   "where": "案内ページ（変更・家庭事情型）提出書類",
+   "quote": "雇用主である高度専門職外国人の在留カード又はパスポートの写し",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_family_change:hsp_domestic_income": [
+  {
+   "where": "案内ページ（変更・家庭事情型）提出書類",
+   "quote": "雇用主である高度専門職外国人の世帯年収（予定）を証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_family_change:hsp_domestic_no_other_employee": [
+  {
+   "where": "案内ページ（変更・家庭事情型）提出書類",
+   "quote": "雇用主である高度専門職外国人が申請人以外に家事使用人を雇用していない旨を記載した文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_family_change:hsp_domestic_language": [
+  {
+   "where": "案内ページ（変更・家庭事情型）提出書類",
+   "quote": "雇用主である高度専門職外国人が日常生活において使用する言語について会話力を有することを明らかにする資料",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_family_change:hsp_domestic_contract": [
+  {
+   "where": "案内ページ（変更・家庭事情型）提出書類",
+   "quote": "雇用契約書（写し）及び労働条件を理解したことを証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_family_change:hsp_domestic_child13": [
+  {
+   "where": "案内ページ（変更・家庭事情型）提出書類",
+   "quote": "高度専門職外国人が１３歳未満の子又は病気等により日常の家事に従事することができない配偶者を有することを証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_family_change:agent_identity_document": [
+  {
+   "where": "案内ページ（変更・家庭事情型）提出書類",
+   "quote": "提出する方の身分を証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_finance_coe:application_form": [
+  {
+   "where": "案内ページ（認定・金融人材型）提出書類",
+   "quote": "在留資格認定証明書交付申請書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_finance_coe:photo": [
+  {
+   "where": "案内ページ（認定・金融人材型）提出書類",
+   "quote": "写真　１葉",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_finance_coe:passport_copy": [
+  {
+   "where": "案内ページ（認定・金融人材型）提出書類",
+   "quote": "旅券（パスポート）",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_finance_coe:return_envelope": [
+  {
+   "where": "案内ページ（認定・金融人材型）提出書類",
+   "quote": "返信用封筒（定形封筒に宛先を明記の上、必要な額の郵便切手（簡易書留用）を貼付したもの）",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_finance_coe:hsp_domestic_activity": [
+  {
+   "where": "案内ページ（認定・金融人材型）提出書類",
+   "quote": "申請人の活動の内容、期間、地位及び報酬を証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_finance_coe:hsp_domestic_employer_card": [
+  {
+   "where": "案内ページ（認定・金融人材型）提出書類",
+   "quote": "雇用主である高度専門職外国人に係る次のいずれかの資料",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_finance_coe:hsp_domestic_income": [
+  {
+   "where": "案内ページ（認定・金融人材型）提出書類",
+   "quote": "雇用主である高度専門職外国人の世帯年収（予定）を証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_finance_coe:hsp_domestic_no_other_employee": [
+  {
+   "where": "案内ページ（認定・金融人材型）提出書類",
+   "quote": "雇用主である高度専門職外国人が申請人以外に家事使用人を雇用していない又は雇用主である高度専門職外国人の世帯年収（予定）が３",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_finance_coe:hsp_domestic_language": [
+  {
+   "where": "案内ページ（認定・金融人材型）提出書類",
+   "quote": "雇用主である高度専門職外国人が日常生活において使用する言語について会話力を有することを明らかにする資料",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_finance_coe:hsp_domestic_contract": [
+  {
+   "where": "案内ページ（認定・金融人材型）提出書類",
+   "quote": "雇用契約書（写し）及び労働条件を理解したことを証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_finance_coe:hsp_domestic_finance_registration": [
+  {
+   "where": "案内ページ（認定・金融人材型）提出書類",
+   "quote": "雇用主である高度専門職外国人の所属機関の金融商品取引法第２８条第２項に規定する第二種金融商品取引業、同条第３項に規定する投資助言・代理業又は同条第４項に規定する投資運用業に係る登録済通知書写し等",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_finance_coe:hsp_domestic_finance_explanation": [
+  {
+   "where": "案内ページ（認定・金融人材型）提出書類",
+   "quote": "雇用主が上記１０のいずれかの業務に従事することを説明する資料（参考様式）",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_finance_coe:agent_identity_document": [
+  {
+   "where": "案内ページ（認定・金融人材型）提出書類",
+   "quote": "提出する方の身分を証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_finance_change:application_form": [
+  {
+   "where": "案内ページ（変更・金融人材型）提出書類",
+   "quote": "在留資格変更許可申請書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_finance_change:photo": [
+  {
+   "where": "案内ページ（変更・金融人材型）提出書類",
+   "quote": "写真　１葉",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_finance_change:passport_card": [
+  {
+   "where": "案内ページ（変更・金融人材型）提出書類",
+   "quote": "パスポート及び在留カード",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_finance_change:hsp_domestic_activity": [
+  {
+   "where": "案内ページ（変更・金融人材型）提出書類",
+   "quote": "申請人の活動の内容、期間、地位及び報酬を証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_finance_change:hsp_domestic_employer_card": [
+  {
+   "where": "案内ページ（変更・金融人材型）提出書類",
+   "quote": "雇用主である高度専門職外国人の在留カード又はパスポートの写し",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_finance_change:hsp_domestic_income": [
+  {
+   "where": "案内ページ（変更・金融人材型）提出書類",
+   "quote": "雇用主である高度専門職外国人の世帯年収（予定）を証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_finance_change:hsp_domestic_no_other_employee": [
+  {
+   "where": "案内ページ（変更・金融人材型）提出書類",
+   "quote": "雇用主である高度専門職外国人が申請人以外に家事使用人を雇用していない又は雇用主である高度専門職外国人の世帯年収（予定）が３",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_finance_change:hsp_domestic_language": [
+  {
+   "where": "案内ページ（変更・金融人材型）提出書類",
+   "quote": "雇用主である高度専門職外国人が日常生活において使用する言語について会話力を有することを明らかにする資料",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_finance_change:hsp_domestic_contract": [
+  {
+   "where": "案内ページ（変更・金融人材型）提出書類",
+   "quote": "雇用契約書（写し）及び労働条件を理解したことを証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_finance_change:hsp_domestic_finance_registration": [
+  {
+   "where": "案内ページ（変更・金融人材型）提出書類",
+   "quote": "雇用主である高度専門職外国人の所属機関の金融商品取引法第２８条第２項に規定する第二種金融商品取引業、同条第３項に規定する投資助言・代理業又は同条第４項に規定する投資運用業に係る登録済通知書写し等",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_finance_change:hsp_domestic_finance_explanation": [
+  {
+   "where": "案内ページ（変更・金融人材型）提出書類",
+   "quote": "雇用主が上記１０のいずれかの業務に従事することを説明する資料（参考様式）",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_finance_change:agent_identity_document": [
+  {
+   "where": "案内ページ（変更・金融人材型）提出書類",
+   "quote": "提出する方の身分を証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_special_change:application_form": [
+  {
+   "where": "案内ページ（変更・特別高度人材型）提出書類",
+   "quote": "在留資格変更許可申請書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_special_change:photo": [
+  {
+   "where": "案内ページ（変更・特別高度人材型）提出書類",
+   "quote": "写真　１葉",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_special_change:passport_card": [
+  {
+   "where": "案内ページ（変更・特別高度人材型）提出書類",
+   "quote": "パスポート及び在留カード",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_special_change:hsp_domestic_activity": [
+  {
+   "where": "案内ページ（変更・特別高度人材型）提出書類",
+   "quote": "申請人の活動の内容、期間、地位及び報酬を証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_special_change:hsp_domestic_employer_card": [
+  {
+   "where": "案内ページ（変更・特別高度人材型）提出書類",
+   "quote": "雇用主である特別高度外国人の在留カード又はパスポートの写し",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_special_change:hsp_domestic_income": [
+  {
+   "where": "案内ページ（変更・特別高度人材型）提出書類",
+   "quote": "雇用主である特別高度外国人の世帯年収（予定）を証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_special_change:hsp_domestic_no_other_employee": [
+  {
+   "where": "案内ページ（変更・特別高度人材型）提出書類",
+   "quote": "雇用主である特別高度外国人が申請人以外に家事使用人を雇用していない又は雇用主である特別高度外国人の世帯年収（予定）が３",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_special_change:hsp_domestic_language": [
+  {
+   "where": "案内ページ（変更・特別高度人材型）提出書類",
+   "quote": "雇用主である特別高度外国人が日常生活において使用する言語について会話力を有することを明らかにする資料",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_special_change:hsp_domestic_contract": [
+  {
+   "where": "案内ページ（変更・特別高度人材型）提出書類",
+   "quote": "雇用契約書（写し）及び労働条件を理解したことを証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_special_change:agent_identity_document": [
+  {
+   "where": "案内ページ（変更・特別高度人材型）提出書類",
+   "quote": "提出する方の身分を証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_parent_acquisition:application_form": [
+  {
+   "where": "案内ページ（取得）提出書類",
+   "quote": "在留資格取得許可申請書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00002.html"
+  }
+ ],
+ "hsp_parent_acquisition:photo": [
+  {
+   "where": "案内ページ（取得）提出書類",
+   "quote": "写真　１葉",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00002.html"
+  }
+ ],
+ "hsp_parent_acquisition:passport_presentation": [
+  {
+   "where": "案内ページ（取得）提出書類",
+   "quote": "パスポート　提示",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00002.html"
+  }
+ ],
+ "hsp_parent_acquisition:agent_identity_document": [
+  {
+   "where": "案内ページ（取得）提出書類",
+   "quote": "提出する方の身分を証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00002.html"
+  }
+ ],
+ "hsp_parent_acquisition:nationality_proof": [
+  {
+   "where": "案内ページ（取得）提出書類",
+   "quote": "国籍を証する書類",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00002.html"
+  }
+ ],
+ "hsp_parent_acquisition:cause_proof": [
+  {
+   "where": "案内ページ（取得）提出書類",
+   "quote": "その事由を証する書類",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00002.html"
+  }
+ ],
+ "hsp_parent_acquisition:hsp_parent_income": [
+  {
+   "where": "案内ページ（取得）提出書類",
+   "quote": "高度専門職外国人の世帯年収（予定）を証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00002.html"
+  }
+ ],
+ "hsp_parent_acquisition:hsp_parent_relationship_child": [
+  {
+   "where": "案内ページ（取得）提出書類",
+   "quote": "申請人と高度専門職外国人又はその配偶者と身分関係、及び養育しようとする者が高度専門職外国人又はその配偶者の７歳未満の子であることを証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00002.html"
+  }
+ ],
+ "hsp_parent_acquisition:hsp_parent_cards_child": [
+  {
+   "where": "案内ページ（取得）提出書類",
+   "quote": "高度専門職外国人、高度専門職外国人の配偶者及びその７歳未満の子の在留カード又はパスポートの写し",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00002.html"
+  }
+ ],
+ "hsp_parent_acquisition:hsp_parent_relationship_pregnancy": [
+  {
+   "where": "案内ページ（取得）提出書類",
+   "quote": "申請人と高度専門職外国人又はその配偶者との身分関係を証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00002.html"
+  }
+ ],
+ "hsp_parent_acquisition:hsp_parent_pregnancy_proof": [
+  {
+   "where": "案内ページ（取得）提出書類",
+   "quote": "高度専門職外国人又はその配偶者が妊娠中であることを証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00002.html"
+  }
+ ],
+ "hsp_parent_acquisition:hsp_parent_cards_pregnancy": [
+  {
+   "where": "案内ページ（取得）提出書類",
+   "quote": "高度専門職外国人及び高度専門職外国人の配偶者の在留カード又はパスポートの写し",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00002.html"
+  }
+ ],
+ "hsp_parent_acquisition:hsp_parent_confirmation": [
+  {
+   "where": "案内ページ（取得）提出書類",
+   "quote": "高度人材外国人にかかる確認書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00002.html"
+  }
+ ],
+ "hsp_domestic_accompany_acquisition:application_form": [
+  {
+   "where": "案内ページ（取得・共通と入国帯同型）提出書類",
+   "quote": "在留資格取得許可申請書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_accompany_acquisition:photo": [
+  {
+   "where": "案内ページ（取得・共通と入国帯同型）提出書類",
+   "quote": "写真　１葉",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_accompany_acquisition:passport_presentation": [
+  {
+   "where": "案内ページ（取得・共通と入国帯同型）提出書類",
+   "quote": "パスポート　提示",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_accompany_acquisition:agent_identity_document": [
+  {
+   "where": "案内ページ（取得・共通と入国帯同型）提出書類",
+   "quote": "提出する方の身分を証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_accompany_acquisition:nationality_proof": [
+  {
+   "where": "案内ページ（取得・共通と入国帯同型）提出書類",
+   "quote": "国籍を証する書類",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_accompany_acquisition:cause_proof": [
+  {
+   "where": "案内ページ（取得・共通と入国帯同型）提出書類",
+   "quote": "その事由を証する書類",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_accompany_acquisition:hsp_domestic_activity": [
+  {
+   "where": "案内ページ（取得・共通と入国帯同型）提出書類",
+   "quote": "申請人の活動の内容、期間、地位及び報酬を証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_accompany_acquisition:hsp_domestic_employer_card": [
+  {
+   "where": "案内ページ（取得・共通と入国帯同型）提出書類",
+   "quote": "雇用主である高度専門職外国人の在留資格認定証明書交付申請の申請受付票、在留資格認定",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_accompany_acquisition:hsp_domestic_income": [
+  {
+   "where": "案内ページ（取得・共通と入国帯同型）提出書類",
+   "quote": "雇用主である高度専門職外国人の世帯年収（予定）を証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_accompany_acquisition:hsp_domestic_no_other_employee": [
+  {
+   "where": "案内ページ（取得・共通と入国帯同型）提出書類",
+   "quote": "雇用主である高度専門職外国人が申請人以外に家事使用人を雇用していない旨を記載した文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_accompany_acquisition:hsp_domestic_language": [
+  {
+   "where": "案内ページ（取得・共通と入国帯同型）提出書類",
+   "quote": "雇用主である高度専門職外国人が日常生活において使用する言語について会話力を有することを明らかにする資料",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_accompany_acquisition:hsp_domestic_contract": [
+  {
+   "where": "案内ページ（取得・共通と入国帯同型）提出書類",
+   "quote": "雇用契約書（写し）及び労働条件を理解したことを証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_accompany_acquisition:hsp_domestic_pledge": [
+  {
+   "where": "案内ページ（取得・共通と入国帯同型）提出書類",
+   "quote": "高度専門職外国人が出国する場合は、その者の負担により共に出国することが予定されていることを誓約する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_accompany_acquisition:hsp_domestic_one_year": [
+  {
+   "where": "案内ページ（取得・共通と入国帯同型）提出書類",
+   "quote": "上陸申請を行う直前までに継続して１年以上雇用されていることを明らかにする資料",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_accompany_acquisition:hsp_domestic_relative_year": [
+  {
+   "where": "案内ページ（取得・共通と入国帯同型）提出書類",
+   "quote": "年以上雇用されていたことを明らかにする資料",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_accompany_acquisition:hsp_domestic_relative_current": [
+  {
+   "where": "案内ページ（取得・共通と入国帯同型）提出書類",
+   "quote": "高度専門職外国人が本邦へ入国した後、上陸申請を行う直前まで引き続き親族に雇用されていることを明らかにする資料",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_accompany_acquisition:hsp_domestic_relative_kinship": [
+  {
+   "where": "案内ページ（取得・共通と入国帯同型）提出書類",
+   "quote": "高度専門職外国人と親族との親族関係を立証する資料",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_accompany_acquisition:hsp_domestic_relative_cohabitation": [
+  {
+   "where": "案内ページ（取得・共通と入国帯同型）提出書類",
+   "quote": "高度専門職外国人と親族との同居事実を立証する資料",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_family_acquisition:application_form": [
+  {
+   "where": "案内ページ（取得・共通と家庭事情型）提出書類",
+   "quote": "在留資格取得許可申請書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_family_acquisition:photo": [
+  {
+   "where": "案内ページ（取得・共通と家庭事情型）提出書類",
+   "quote": "写真　１葉",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_family_acquisition:passport_presentation": [
+  {
+   "where": "案内ページ（取得・共通と家庭事情型）提出書類",
+   "quote": "パスポート　提示",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_family_acquisition:agent_identity_document": [
+  {
+   "where": "案内ページ（取得・共通と家庭事情型）提出書類",
+   "quote": "提出する方の身分を証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_family_acquisition:nationality_proof": [
+  {
+   "where": "案内ページ（取得・共通と家庭事情型）提出書類",
+   "quote": "国籍を証する書類",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_family_acquisition:cause_proof": [
+  {
+   "where": "案内ページ（取得・共通と家庭事情型）提出書類",
+   "quote": "その事由を証する書類",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_family_acquisition:hsp_domestic_activity": [
+  {
+   "where": "案内ページ（取得・共通と家庭事情型）提出書類",
+   "quote": "申請人の活動の内容、期間、地位及び報酬を証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_family_acquisition:hsp_domestic_employer_card": [
+  {
+   "where": "案内ページ（取得・共通と家庭事情型）提出書類",
+   "quote": "雇用主である高度専門職外国人に係る次のいずれかの資料",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_family_acquisition:hsp_domestic_income": [
+  {
+   "where": "案内ページ（取得・共通と家庭事情型）提出書類",
+   "quote": "雇用主である高度専門職外国人の世帯年収（予定）を証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_family_acquisition:hsp_domestic_no_other_employee": [
+  {
+   "where": "案内ページ（取得・共通と家庭事情型）提出書類",
+   "quote": "雇用主である高度専門職外国人が申請人以外に家事使用人を雇用していない旨を記載した文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_family_acquisition:hsp_domestic_language": [
+  {
+   "where": "案内ページ（取得・共通と家庭事情型）提出書類",
+   "quote": "雇用主である高度専門職外国人が日常生活において使用する言語について会話力を有することを明らかにする資料",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_family_acquisition:hsp_domestic_contract": [
+  {
+   "where": "案内ページ（取得・共通と家庭事情型）提出書類",
+   "quote": "雇用契約書（写し）及び労働条件を理解したことを証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_family_acquisition:hsp_domestic_child13": [
+  {
+   "where": "案内ページ（取得・共通と家庭事情型）提出書類",
+   "quote": "高度専門職外国人が１３歳未満の子又は病気等により日常の家事に従事することができない配偶者を有することを証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_finance_acquisition:application_form": [
+  {
+   "where": "案内ページ（取得・共通と金融人材型）提出書類",
+   "quote": "在留資格取得許可申請書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_finance_acquisition:photo": [
+  {
+   "where": "案内ページ（取得・共通と金融人材型）提出書類",
+   "quote": "写真　１葉",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_finance_acquisition:passport_presentation": [
+  {
+   "where": "案内ページ（取得・共通と金融人材型）提出書類",
+   "quote": "パスポート　提示",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_finance_acquisition:agent_identity_document": [
+  {
+   "where": "案内ページ（取得・共通と金融人材型）提出書類",
+   "quote": "提出する方の身分を証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_finance_acquisition:nationality_proof": [
+  {
+   "where": "案内ページ（取得・共通と金融人材型）提出書類",
+   "quote": "国籍を証する書類",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_finance_acquisition:cause_proof": [
+  {
+   "where": "案内ページ（取得・共通と金融人材型）提出書類",
+   "quote": "その事由を証する書類",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_finance_acquisition:hsp_domestic_activity": [
+  {
+   "where": "案内ページ（取得・共通と金融人材型）提出書類",
+   "quote": "申請人の活動の内容、期間、地位及び報酬を証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_finance_acquisition:hsp_domestic_employer_card": [
+  {
+   "where": "案内ページ（取得・共通と金融人材型）提出書類",
+   "quote": "雇用主である高度専門職外国人に係る次のいずれかの資料",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_finance_acquisition:hsp_domestic_income": [
+  {
+   "where": "案内ページ（取得・共通と金融人材型）提出書類",
+   "quote": "雇用主である高度専門職外国人の世帯年収（予定）を証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_finance_acquisition:hsp_domestic_no_other_employee": [
+  {
+   "where": "案内ページ（取得・共通と金融人材型）提出書類",
+   "quote": "雇用主である高度専門職外国人が申請人以外に家事使用人を雇用していない又は雇用主である高度専門職外国人の世帯年収（予定）が３",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_finance_acquisition:hsp_domestic_language": [
+  {
+   "where": "案内ページ（取得・共通と金融人材型）提出書類",
+   "quote": "雇用主である高度専門職外国人が日常生活において使用する言語について会話力を有することを明らかにする資料",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_finance_acquisition:hsp_domestic_contract": [
+  {
+   "where": "案内ページ（取得・共通と金融人材型）提出書類",
+   "quote": "雇用契約書（写し）及び労働条件を理解したことを証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_finance_acquisition:hsp_domestic_finance_registration": [
+  {
+   "where": "案内ページ（取得・共通と金融人材型）提出書類",
+   "quote": "雇用主である高度専門職外国人の所属機関の金融商品取引法第２８条第２項に規定する第二種金融商品取引業、同条第３項に規定する投資助言・代理業又は同条第４項に規定する投資運用業に係る登録済通知書写し等",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_finance_acquisition:hsp_domestic_finance_explanation": [
+  {
+   "where": "案内ページ（取得・共通と金融人材型）提出書類",
+   "quote": "雇用主が上記１０のいずれかの業務に従事することを説明する資料（参考様式）",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_special_acquisition:application_form": [
+  {
+   "where": "案内ページ（取得・共通と特別高度人材型）提出書類",
+   "quote": "在留資格取得許可申請書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_special_acquisition:photo": [
+  {
+   "where": "案内ページ（取得・共通と特別高度人材型）提出書類",
+   "quote": "写真　１葉",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_special_acquisition:passport_presentation": [
+  {
+   "where": "案内ページ（取得・共通と特別高度人材型）提出書類",
+   "quote": "パスポート　提示",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_special_acquisition:agent_identity_document": [
+  {
+   "where": "案内ページ（取得・共通と特別高度人材型）提出書類",
+   "quote": "提出する方の身分を証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_special_acquisition:nationality_proof": [
+  {
+   "where": "案内ページ（取得・共通と特別高度人材型）提出書類",
+   "quote": "国籍を証する書類",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_special_acquisition:cause_proof": [
+  {
+   "where": "案内ページ（取得・共通と特別高度人材型）提出書類",
+   "quote": "その事由を証する書類",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_special_acquisition:hsp_domestic_activity": [
+  {
+   "where": "案内ページ（取得・共通と特別高度人材型）提出書類",
+   "quote": "申請人の活動の内容、期間、地位及び報酬を証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_special_acquisition:hsp_domestic_employer_card": [
+  {
+   "where": "案内ページ（取得・共通と特別高度人材型）提出書類",
+   "quote": "雇用主である特別高度外国人に係る次のいずれかの資料",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_special_acquisition:hsp_domestic_income": [
+  {
+   "where": "案内ページ（取得・共通と特別高度人材型）提出書類",
+   "quote": "雇用主である特別高度外国人の世帯年収（予定）を証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_special_acquisition:hsp_domestic_no_other_employee": [
+  {
+   "where": "案内ページ（取得・共通と特別高度人材型）提出書類",
+   "quote": "雇用主である特別高度外国人が申請人以外に家事使用人を雇用していない又は雇用主である特別高度外国人の世帯年収（予定）が３",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_special_acquisition:hsp_domestic_language": [
+  {
+   "where": "案内ページ（取得・共通と特別高度人材型）提出書類",
+   "quote": "雇用主である特別高度外国人が日常生活において使用する言語について会話力を有することを明らかにする資料",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
+ ],
+ "hsp_domestic_special_acquisition:hsp_domestic_contract": [
+  {
+   "where": "案内ページ（取得・共通と特別高度人材型）提出書類",
+   "quote": "雇用契約書（写し）及び労働条件を理解したことを証する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities01_00002.html"
+  }
  ]
 }

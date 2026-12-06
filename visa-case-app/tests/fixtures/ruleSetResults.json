@@ -2718,5 +2718,212 @@
       "kogyo_type_select"
     ],
     "digest": "21fc2e13416248256410920cfeddd10658867e440e707e598a32d90b5bff80bb"
+  },
+  "hsp_parent_renewal": {
+    "ruleIds": [
+      "application_form",
+      "photo",
+      "passport_card",
+      "hsp_parent_income",
+      "hsp_parent_cohabitation",
+      "hsp_parent_cards_child",
+      "hsp_parent_pregnancy_proof",
+      "agent_identity_document"
+    ],
+    "digest": "687a149682f5c3c02893d81f5f2fb6931d7e64f4b0d333c17f86c0c7a3a72d21"
+  },
+  "hsp_parent_change": {
+    "ruleIds": [
+      "application_form",
+      "photo",
+      "passport_card",
+      "hsp_parent_income",
+      "hsp_parent_cohabitation",
+      "hsp_parent_relationship_child",
+      "hsp_parent_cards_child",
+      "hsp_parent_relationship_pregnancy",
+      "hsp_parent_pregnancy_proof",
+      "hsp_parent_cards_pregnancy",
+      "hsp_parent_confirmation",
+      "agent_identity_document"
+    ],
+    "digest": "d02a9e0ab542763994edee6851e5963f650fa517749d0ac74b9d3fbd17686be0"
+  },
+  "hsp_parent_coe": {
+    "ruleIds": [
+      "application_form",
+      "photo",
+      "passport_copy",
+      "return_envelope",
+      "hsp_parent_income",
+      "hsp_parent_relationship_child",
+      "hsp_parent_cards_child",
+      "hsp_parent_relationship_pregnancy",
+      "hsp_parent_pregnancy_proof",
+      "hsp_parent_confirmation",
+      "agent_identity_document"
+    ],
+    "digest": "5bd7e760270a2fe24ece1dc5ef455763e31bf3a5e79d2399df5eb80124a83f58"
+  },
+  "hsp_domestic_family_change": {
+    "ruleIds": [
+      "application_form",
+      "photo",
+      "passport_card",
+      "hsp_domestic_activity",
+      "hsp_domestic_employer_card",
+      "hsp_domestic_income",
+      "hsp_domestic_no_other_employee",
+      "hsp_domestic_language",
+      "hsp_domestic_contract",
+      "hsp_domestic_child13",
+      "agent_identity_document"
+    ],
+    "digest": "5b0deb48fc7f42e44a2793c0e71017993ea32a3ec8d07809556bce61a234b6a1"
+  },
+  "hsp_domestic_finance_coe": {
+    "ruleIds": [
+      "application_form",
+      "photo",
+      "passport_copy",
+      "return_envelope",
+      "hsp_domestic_activity",
+      "hsp_domestic_employer_card",
+      "hsp_domestic_income",
+      "hsp_domestic_no_other_employee",
+      "hsp_domestic_language",
+      "hsp_domestic_contract",
+      "hsp_domestic_finance_registration",
+      "hsp_domestic_finance_explanation",
+      "agent_identity_document"
+    ],
+    "digest": "1f868128e4bb9944756045b6f25b8078723f6fc2581f2c8f5b5a676ed89c10c6"
+  },
+  "hsp_domestic_finance_change": {
+    "ruleIds": [
+      "application_form",
+      "photo",
+      "passport_card",
+      "hsp_domestic_activity",
+      "hsp_domestic_employer_card",
+      "hsp_domestic_income",
+      "hsp_domestic_no_other_employee",
+      "hsp_domestic_language",
+      "hsp_domestic_contract",
+      "hsp_domestic_finance_registration",
+      "hsp_domestic_finance_explanation",
+      "agent_identity_document"
+    ],
+    "digest": "cb65cbb383493191ff4690e5028ee4292e57eb9577c91b8b10714fc180676d92"
+  },
+  "hsp_domestic_special_change": {
+    "ruleIds": [
+      "application_form",
+      "photo",
+      "passport_card",
+      "hsp_domestic_activity",
+      "hsp_domestic_employer_card",
+      "hsp_domestic_income",
+      "hsp_domestic_no_other_employee",
+      "hsp_domestic_language",
+      "hsp_domestic_contract",
+      "agent_identity_document"
+    ],
+    "digest": "275c59cb6d4a028e7ac18cf326eb551f4f0c5211c64fb0ab4e90f5ff9734d350"
+  },
+  "hsp_parent_acquisition": {
+    "ruleIds": [
+      "application_form",
+      "photo",
+      "passport_presentation",
+      "agent_identity_document",
+      "nationality_proof",
+      "cause_proof",
+      "hsp_parent_income",
+      "hsp_parent_relationship_child",
+      "hsp_parent_cards_child",
+      "hsp_parent_relationship_pregnancy",
+      "hsp_parent_pregnancy_proof",
+      "hsp_parent_cards_pregnancy",
+      "hsp_parent_confirmation"
+    ],
+    "digest": "c192ef9acaaac402c0929506f0aa722125aaf9ac3617cda46d71e11945647bb4"
+  },
+  "hsp_domestic_accompany_acquisition": {
+    "ruleIds": [
+      "application_form",
+      "photo",
+      "passport_presentation",
+      "agent_identity_document",
+      "nationality_proof",
+      "cause_proof",
+      "hsp_domestic_activity",
+      "hsp_domestic_employer_card",
+      "hsp_domestic_income",
+      "hsp_domestic_no_other_employee",
+      "hsp_domestic_language",
+      "hsp_domestic_contract",
+      "hsp_domestic_pledge",
+      "hsp_domestic_one_year",
+      "hsp_domestic_relative_year",
+      "hsp_domestic_relative_current",
+      "hsp_domestic_relative_kinship",
+      "hsp_domestic_relative_cohabitation"
+    ],
+    "digest": "573d4aeb0bde613c13effa113cacd73b96687ab5a4b2a0aafcc12e39200ba50f"
+  },
+  "hsp_domestic_family_acquisition": {
+    "ruleIds": [
+      "application_form",
+      "photo",
+      "passport_presentation",
+      "agent_identity_document",
+      "nationality_proof",
+      "cause_proof",
+      "hsp_domestic_activity",
+      "hsp_domestic_employer_card",
+      "hsp_domestic_income",
+      "hsp_domestic_no_other_employee",
+      "hsp_domestic_language",
+      "hsp_domestic_contract",
+      "hsp_domestic_child13"
+    ],
+    "digest": "cc52814320d38885ede93defc18ad2c17a40cdd9907695ce239523991882aace"
+  },
+  "hsp_domestic_finance_acquisition": {
+    "ruleIds": [
+      "application_form",
+      "photo",
+      "passport_presentation",
+      "agent_identity_document",
+      "nationality_proof",
+      "cause_proof",
+      "hsp_domestic_activity",
+      "hsp_domestic_employer_card",
+      "hsp_domestic_income",
+      "hsp_domestic_no_other_employee",
+      "hsp_domestic_language",
+      "hsp_domestic_contract",
+      "hsp_domestic_finance_registration",
+      "hsp_domestic_finance_explanation"
+    ],
+    "digest": "1a67c13cd550e0e7bc3340c178eec4697daded7a7448acba6bcd1181cb406a34"
+  },
+  "hsp_domestic_special_acquisition": {
+    "ruleIds": [
+      "application_form",
+      "photo",
+      "passport_presentation",
+      "agent_identity_document",
+      "nationality_proof",
+      "cause_proof",
+      "hsp_domestic_activity",
+      "hsp_domestic_employer_card",
+      "hsp_domestic_income",
+      "hsp_domestic_no_other_employee",
+      "hsp_domestic_language",
+      "hsp_domestic_contract"
+    ],
+    "digest": "9ef8b474c2cd38a508c37d01f907447cc3c068b802316b6ac3f2432100425cf7"
   }
 }

@@ -1,10 +1,10 @@
 # 必要書類の選択肢（「いずれか」）の分類
 
-規則 2340 件（規則集合 138）のうち、書類名か注記に「いずれか」を含む **258 件** を、docs/official の原文で1件ずつ分類した一覧です（2026-12-06）。
+規則 2487 件（規則集合 150）のうち、書類名か注記に「いずれか」を含む **272 件** を、docs/official の原文で1件ずつ分類した一覧です（2026-12-06）。
 画面の選択肢のデータは `lib/requirements/choices.json`（規則集合 id と規則 id で引く。規則の本文 `rules.ts` は変えない）。
 
-- 原文で必要数と選択肢を確かめられた: **241 / 258 件**
-- 確かめられなかった: **17 件**（画面は「必要な数は原文で未確認」と出す。理由は表のメモ）
+- 原文で必要数と選択肢を確かめられた: **241 / 272 件**
+- 確かめられなかった: **28 件**（画面は「必要な数は原文で未確認」と出す。理由は表のメモ）
 - 原文が「両方の記載がある証明書であれば、いずれか一方でかまいません」の住民税の証明書は、1つを選ぶ形にせず「原則は両方」とした
 - 「選択ではない」は、「いずれか」が条件の言い回しで、選ぶものが無い行（画面に選択欄を出さない）
 - 分類は、技術・人文知識・国際業務と経営・管理は人の手で、ほかは原文を読む作業を分担して行い、引用が原文の文字と一致することを機械で確かめた。訳（en・ko）は行政書士の確認前の下書き
@@ -14,8 +14,8 @@
 - 書類を選ぶ・1つ（ラジオ）: 114件
 - 該当する場合を選ぶ・1つ（ラジオ）: 74件
 - 書類を選ぶ・原則両方・1通に両方の記載があれば一方（チェック）: 43件
-- 選択ではない（条件のみ）・—: 10件
-- 書類を選ぶ・必要な数は原文で未確認（チェック）: 9件
+- 選択ではない（条件のみ）・—: 13件
+- 書類を選ぶ・必要な数は原文で未確認（チェック）: 20件
 - 該当する場合を選ぶ・必要な数は原文で未確認（チェック）: 8件
 
 ## 一覧（267 件）
@@ -310,3 +310,17 @@
 | kazokutaizai_renewal | family_relationship_proof | 書類を選ぶ | 1つ（ラジオ） | 5 | docs/official/kazokutaizai_2026-10-18.txt | 済 |  |
 | kazokutaizai_renewal | supporter_income_proof | 該当する場合を選ぶ | 1つ（ラジオ） | 2 | docs/official/kazokutaizai_2026-10-18.txt | 済 | 取得と同じ場合分け。 |
 | kogyo_renewal | kogyo_activity_period | 書類を選ぶ | 1つ（ラジオ） | 3 | docs/official/kogyo-renewal-checksheet_001399945.pdf | 済 | 在職証明書・雇用契約書の写し・準ずる文書のいずれか。画面の選択欄は未追加（注記の表示のみ）。 |
+| hsp_parent_change | hsp_parent_relationship_child | 書類を選ぶ | 必要な数は原文で未確認（チェック） | 0 | docs/official/designatedactivities-hsp-parent_2026-12-06.txt | 未 | 身分関係を示す文書の例示（ア〜オ）。必要な数は原文に書かれていない。画面の選択欄は未追加（注記の表示のみ） |
+| hsp_parent_change | hsp_parent_relationship_pregnancy | 書類を選ぶ | 必要な数は原文で未確認（チェック） | 0 | docs/official/designatedactivities-hsp-parent_2026-12-06.txt | 未 | 身分関係を示す文書の例示（ア〜オ）。必要な数は原文に書かれていない。画面の選択欄は未追加（注記の表示のみ） |
+| hsp_parent_coe | hsp_parent_relationship_child | 書類を選ぶ | 必要な数は原文で未確認（チェック） | 0 | docs/official/designatedactivities-hsp-parent_2026-12-06.txt | 未 | 身分関係を示す文書の例示（ア〜オ）。必要な数は原文に書かれていない。画面の選択欄は未追加（注記の表示のみ） |
+| hsp_parent_coe | hsp_parent_relationship_pregnancy | 書類を選ぶ | 必要な数は原文で未確認（チェック） | 0 | docs/official/designatedactivities-hsp-parent_2026-12-06.txt | 未 | 身分関係を示す文書の例示（ア〜オ）。必要な数は原文に書かれていない。画面の選択欄は未追加（注記の表示のみ） |
+| hsp_domestic_finance_coe | hsp_domestic_employer_card | 書類を選ぶ | 必要な数は原文で未確認（チェック） | 0 | docs/official/designatedactivities-hsp-domestic_2026-12-06.txt | 未 | 在留カード又はパスポートの写し等の資料。必要な数は原文に書かれていない。画面の選択欄は未追加（注記の表示のみ） |
+| hsp_domestic_finance_coe | hsp_domestic_finance_explanation | 選択ではない（条件のみ） | — | 0 | docs/official/designatedactivities-hsp-domestic_2026-12-06.txt | 済 | いずれかは雇用主の業務の列挙で、出す書類は説明資料1通 |
+| hsp_domestic_finance_change | hsp_domestic_finance_explanation | 選択ではない（条件のみ） | — | 0 | docs/official/designatedactivities-hsp-domestic_2026-12-06.txt | 済 | いずれかは雇用主の業務の列挙で、出す書類は説明資料1通 |
+| hsp_parent_acquisition | hsp_parent_relationship_child | 書類を選ぶ | 必要な数は原文で未確認（チェック） | 0 | docs/official/designatedactivities-hsp-parent_2026-12-06.txt | 未 | 身分関係を示す文書の例示（ア〜オ）。必要な数は原文に書かれていない。画面の選択欄は未追加（注記の表示のみ） |
+| hsp_parent_acquisition | hsp_parent_relationship_pregnancy | 書類を選ぶ | 必要な数は原文で未確認（チェック） | 0 | docs/official/designatedactivities-hsp-parent_2026-12-06.txt | 未 | 身分関係を示す文書の例示（ア〜オ）。必要な数は原文に書かれていない。画面の選択欄は未追加（注記の表示のみ） |
+| hsp_domestic_accompany_acquisition | hsp_domestic_employer_card | 書類を選ぶ | 必要な数は原文で未確認（チェック） | 0 | docs/official/designatedactivities-hsp-domestic_2026-12-06.txt | 未 | 在留カード又はパスポートの写し等の資料。必要な数は原文に書かれていない。画面の選択欄は未追加（注記の表示のみ） |
+| hsp_domestic_family_acquisition | hsp_domestic_employer_card | 書類を選ぶ | 必要な数は原文で未確認（チェック） | 0 | docs/official/designatedactivities-hsp-domestic_2026-12-06.txt | 未 | 在留カード又はパスポートの写し等の資料。必要な数は原文に書かれていない。画面の選択欄は未追加（注記の表示のみ） |
+| hsp_domestic_finance_acquisition | hsp_domestic_employer_card | 書類を選ぶ | 必要な数は原文で未確認（チェック） | 0 | docs/official/designatedactivities-hsp-domestic_2026-12-06.txt | 未 | 在留カード又はパスポートの写し等の資料。必要な数は原文に書かれていない。画面の選択欄は未追加（注記の表示のみ） |
+| hsp_domestic_finance_acquisition | hsp_domestic_finance_explanation | 選択ではない（条件のみ） | — | 0 | docs/official/designatedactivities-hsp-domestic_2026-12-06.txt | 済 | いずれかは雇用主の業務の列挙で、出す書類は説明資料1通 |
+| hsp_domestic_special_acquisition | hsp_domestic_employer_card | 書類を選ぶ | 必要な数は原文で未確認（チェック） | 0 | docs/official/designatedactivities-hsp-domestic_2026-12-06.txt | 未 | 在留カード又はパスポートの写し等の資料。必要な数は原文に書かれていない。画面の選択欄は未追加（注記の表示のみ） |
