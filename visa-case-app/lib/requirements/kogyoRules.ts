@@ -1,5 +1,6 @@
 // 興行の提出書類一覧（チェックシート11点。docs/official/kogyo-*-checksheet_*.pdf、照合日 2026-12-06）。
-// 認定・変更は基準の区分ごとに表が分かれる（表1〜5。表1は招へい機関のカテゴリー1・2で要否が違う）。更新は1枚。
+// 認定・変更は基準の区分ごとに表が分かれる（表1〜5。表1は契約機関のカテゴリー1・2で要否が違う）。更新は1枚。
+// カテゴリー1は過去に基準1号イに適合するとして認定証明書の交付を受けたことがある機関、2はそれ以外（定義は基準省令に無い。照合表を参照）。
 // ○は必須。表1の△は凡例が「省略可」なので任意。表2〜5の△は凡例が無いため要確認。
 import type { RequirementRule, RuleSet, RuleSource } from "./rules";
 
@@ -20,6 +21,8 @@ const INVITER = "招へい機関の概要を明らかにする資料（登記事
 const VENUE_NOTE = "営業許可書の写し、施設の図面（間取りなど）、施設の写真（客席、控室、外観など）";
 const TERMS_NOTE = "雇用契約書又は出演承諾書等の写し、若しくはこれに準ずる文書の写し";
 const CONTRACT_NOTE = "興行契約書のほか、契約機関と出演施設を運営する機関との出演に関する契約書等も含む";
+// 基準省令第1号イ(1)・ハ(2)(i)の経験は「外国人の興行に係る業務」。チェックシートの書類名には「外国人の」が無い
+const EXPERIENCE_NOTE = "基準省令は「外国人の興行に係る業務」の経験とする";
 const OMIT_NOTE = "表1の△（省略可）";
 const PREVIOUS_NOTE = "前回から変更がない場合は省略可";
 
@@ -37,8 +40,8 @@ function table1(category1: boolean): RequirementRule[] {
     doc("kogyo_terms", TERMS, category1 ? omittable : { note: TERMS_NOTE }),
     doc("kogyo_contract_agency_staff", "契約機関の経営者（又は管理者）及び常勤の職員の名簿"),
     doc("kogyo_contract_agency_experience", "契約機関の経営者（又は管理者）が興行に係る業務を通算して3年以上経験していることを証する資料", category1
-      ? { level: "optional", note: `${OMIT_NOTE}。他の提出資料で確認できる場合は不要` }
-      : { note: "他の提出資料で確認できる場合は不要" }),
+      ? { level: "optional", note: `${OMIT_NOTE}。他の提出資料で確認できる場合は不要。${EXPERIENCE_NOTE}` }
+      : { note: `他の提出資料で確認できる場合は不要。${EXPERIENCE_NOTE}` }),
     doc("kogyo_contract_agency_statement", "契約機関の経営者及び常勤の職員が基準省令の欠格事由に該当しないことを申し立てる書面"),
     doc("kogyo_contract_agency_payment", "契約機関が過去3年間の契約の報酬を全額支払っていることを申し立てる書面", category1 ? { note: "チェックシートの※1（前回から変更がない場合は省略可）の対象かを確認する", verify: true } : {}),
     doc("kogyo_schedule", "滞在日程表、公演日程表、公演内容がわかる資料（広告・チラシ等）"),
@@ -63,11 +66,12 @@ const TABLES: Record<KogyoType, RequirementRule[]> = {
     doc("kogyo_contract", CONTRACT, { note: CONTRACT_NOTE }),
     doc("kogyo_terms", TERMS, { note: "報酬の支払時期と支払方法、報酬から控除される費用や受領後に支払う費用の額と算定根拠を明示する" }),
     doc("kogyo_contract_agency_staff", "契約機関の経営者（又は管理者）及び常勤の職員の名簿", { note: "興行契約に基づく場合。常勤の職員を5名以上雇用していることが必要" }),
-    doc("kogyo_contract_agency_experience", "契約機関の経営者（又は管理者）が興行に係る業務を通算して3年以上経験していることを証する資料", { note: "興行契約に基づく場合" }),
+    doc("kogyo_contract_agency_experience", "契約機関の経営者（又は管理者）が興行に係る業務を通算して3年以上経験していることを証する資料", { note: `興行契約に基づく場合。${EXPERIENCE_NOTE}` }),
     doc("kogyo_contract_agency_statement", "契約機関の経営者及び常勤の職員が基準省令の欠格事由に該当しないことを申し立てる書面", { note: "興行契約に基づく場合" }),
     doc("kogyo_contract_agency_payment", "契約機関が過去3年間の興行契約の報酬を全額支払っていることを証する文書", { note: "興行契約に基づく場合。契約書の写し、領収書・振込記録の写し、給与台帳等、所得税徴収高計算書等、決算書及び法人税申告書の写しのいずれか" }),
     doc("kogyo_operator_overview", "出演施設を運営する機関の概要を明らかにする資料（登記事項証明書、直近の決算書の写し等）"),
-    doc("kogyo_operator_staff", "運営機関の経営者及び出演施設の業務に従事する常勤の職員の名簿", { note: "常勤の職員を5名以上雇用していることが必要" }),
+    // チェックシートは「常勤の職員を5名以上」、基準省令第1号ハ(3)(v)は「当該施設の従業員の数が5名以上」。食い違うため要確認
+    doc("kogyo_operator_staff", "運営機関の経営者及び出演施設の業務に従事する常勤の職員の名簿", { note: "常勤の職員を5名以上雇用していることが必要（チェックシート）。基準省令は「施設の従業員が5名以上」とし、当該施設に興行の在留資格の人が申請人以外にいないときは、この人数の要件を適用しない", verify: true }),
     doc("kogyo_operator_statement", "運営機関の経営者及び常勤の職員が基準省令の欠格事由に該当しないことを申し立てる書面"),
     reference("滞在日程表・公演日程表・公演内容を知らせる広告・チラシ等"),
   ],
