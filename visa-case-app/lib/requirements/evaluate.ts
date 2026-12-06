@@ -1,5 +1,6 @@
 import { APPLICANT_IDENTITIES, EIJUU_TYPES, MEDICAL_APPLICANT_TYPES, RENEWAL_TIMES, SCHOOL_TYPES, TEIJUSHA_TYPES, type FormDetails } from "../formDetails";
 import { answerOf, askOf, type Ask } from "./conditions";
+import { tailorKogyoRuleSet } from "./kogyoRules";
 import { tailorTokuteiginouRuleSet } from "./tokuteiginouRules";
 import { tailorByNationality } from "./nationalityRules";
 import { PROCEDURE_TYPES, type CaseRecord, type RequirementState } from "../types";
@@ -284,7 +285,7 @@ export function evaluate(c: CaseRecord, ruleSets: RuleSet[] = RULE_SETS): Evalua
   const found = findRuleSet(c, ruleSets);
   // 特定技能は、所属機関の区分・分野の入力に合わせて書類を組み替える（他の規則集合は変わらない）
   // 国籍で要否が変わる書類（結核非発病証明書・二国間取決）も、国籍の入力に合わせて足す・絞る
-  const ruleSet = found && tailorByNationality(tailorTokuteiginouRuleSet(found, c.formDetails), c);
+  const ruleSet = found && tailorByNationality(tailorKogyoRuleSet(tailorTokuteiginouRuleSet(found, c.formDetails), c.formDetails), c);
   // 特定活動で種別が未選択のとき、要確認の注意を出す（規則集合の有無によらない）
   const status = statusOfCase(c);
   const needsSubtype = isTokuteiKatsudo(status) && tokuteiSubtypeOf(status, c.formDetails.tokuteiKatsudoType) === "";

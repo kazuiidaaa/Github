@@ -29,7 +29,7 @@ import type { MessageKey } from "@/lib/i18n/messages";
 import { HSP_ACTIVITIES, isAdvancedProfessional, resolveChangeForm, resolveCoeForm, resolveRenewalForm } from "@/lib/hspForm";
 import { describeHspForm, hspActivityHintKey, hspStatusOf, type HspProcedure } from "@/lib/hspFormGuide";
 import { SCHOOL_TYPE_KEYS } from "@/lib/i18n/caseRequirements";
-import { sswFields } from "@/lib/sswOptions";
+import { kogyoOptions, sswFields } from "@/lib/sswOptions";
 import { logAudit, newId, updateCase } from "@/lib/store";
 import { useAutoSaveForm } from "@/lib/useAutoSaveForm";
 import { FORM_DETAILS_ZENKAKU, RELATIVE_ZENKAKU, WORK_ENTRY_ZENKAKU, zenkakuHandlers, zenkakuModeOf } from "@/lib/zenkaku";
@@ -109,6 +109,7 @@ export function FormDetailsForm({ record, onGoOverview }: { record: CaseRecord; 
   const showSchoolType = medicalRuleSet?.basis === "schoolType" || (medicalRuleSet?.alsoBasis?.includes("schoolType") ?? false);
   // 特定技能の所属機関の区分と分野（様式の項目ではなく、必要書類の判定に使う）
   const ssw = sswFields(record, lang, t);
+  const kogyo = kogyoOptions(record, t);
   const [form, setForm] = useState<FormDetails>(record.formDetails);
   const [saved, setSaved] = useState(false);
   const errors = validateFormDetails(form, layout, t);
@@ -189,7 +190,8 @@ export function FormDetailsForm({ record, onGoOverview }: { record: CaseRecord; 
       | "eijuuType"
       | "renewalTimes"
       | "sswOrgType"
-      | "sswSector",
+      | "sswSector"
+      | "kogyoType",
   >(
     key: K,
     options: [FormDetails[K], string][],
@@ -284,6 +286,12 @@ export function FormDetailsForm({ record, onGoOverview }: { record: CaseRecord; 
         <Section title={t("caseRequirements.sswCardTitle")} hint={t("caseRequirements.sswCardHint")}>
           {ssw.orgTypes && select("sswOrgType", ssw.orgTypes, t("caseRequirements.sswOrgTypeLabel"))}
           {select("sswSector", ssw.sectors, t("caseRequirements.sswSectorLabel"))}
+        </Section>
+      )}
+
+      {kogyo && (
+        <Section title={t("caseRequirements.kogyoTypeLabel")} hint={t("caseRequirements.kogyoTypeHint")}>
+          {select("kogyoType", kogyo, t("caseRequirements.kogyoTypeLabel"))}
         </Section>
       )}
 

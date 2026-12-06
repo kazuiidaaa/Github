@@ -25,6 +25,7 @@ export interface CaseEditDraft {
   /** 特定技能の所属機関の区分と分野（保存先は formDetails） */
   sswOrgType: FormDetails["sswOrgType"];
   sswSector: FormDetails["sswSector"];
+  kogyoType: FormDetails["kogyoType"];
 }
 
 /** 検証する欄（画面の上からの並び順）。保存時は、この順で最初の誤りの欄へフォーカスを移す */
@@ -45,6 +46,7 @@ export function draftFromRecord(record: CaseRecord): CaseEditDraft {
     memo: record.memo,
     sswOrgType: record.formDetails.sswOrgType,
     sswSector: record.formDetails.sswSector,
+    kogyoType: record.formDetails.kogyoType,
   };
 }
 
@@ -61,7 +63,8 @@ export function isDraftDirty(initial: CaseEditDraft, draft: CaseEditDraft): bool
     initial.acceptedDate !== draft.acceptedDate ||
     initial.memo !== draft.memo ||
     initial.sswOrgType !== draft.sswOrgType ||
-    initial.sswSector !== draft.sswSector
+    initial.sswSector !== draft.sswSector ||
+    initial.kogyoType !== draft.kogyoType
   );
 }
 
@@ -85,7 +88,7 @@ export function applyCaseEdit(c: CaseRecord, draft: CaseEditDraft): CaseRecord {
     targetStatus: needsTargetStatus(draft.procedureType) ? draft.targetStatus.trim() : "",
     acceptedDate: draft.acceptedDate,
     memo: draft.memo,
-    formDetails: { ...c.formDetails, sswOrgType: draft.sswOrgType, sswSector: draft.sswSector },
+    formDetails: { ...c.formDetails, sswOrgType: draft.sswOrgType, sswSector: draft.sswSector, kogyoType: draft.kogyoType },
   };
 }
 

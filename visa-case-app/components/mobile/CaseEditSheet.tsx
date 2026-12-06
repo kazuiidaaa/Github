@@ -25,7 +25,7 @@ import { focusField } from "@/lib/formFocus";
 import { procedureDescriptionText, targetStatusLegend } from "@/lib/i18n/caseNew";
 import { useLang, useT } from "@/lib/i18n/LanguageProvider";
 import { useTerm } from "@/lib/i18n/terms";
-import { sswFields } from "@/lib/sswOptions";
+import { kogyoOptions, sswFields } from "@/lib/sswOptions";
 import { logAudit, settleWrites, updateCase, useCan } from "@/lib/store";
 import {
   ADVANCED_PROFESSIONAL_STATUS,
@@ -90,6 +90,7 @@ export function CaseEditSheet({ record, onClose }: { record: CaseRecord; onClose
   const needsTarget = needsTargetStatus(draft.procedureType);
   const targetLegend = targetStatusLegend(t, draft.procedureType);
   const ssw = sswFields(draft, lang, t);
+  const kogyo = kogyoOptions(draft, t);
   const errorList = CASE_EDIT_ERROR_ORDER.filter((k) => errors[k] && (k !== "targetStatus" || needsTarget));
 
   const optionText = { ...residenceOptionText(t), term };
@@ -265,6 +266,20 @@ export function CaseEditSheet({ record, onClose }: { record: CaseRecord; onClose
               options={ssw.sectors.map(([value, label]) => ({ value, label }))}
               value={draft.sswSector}
               onChange={(v) => set({ sswSector: v as CaseEditDraft["sswSector"] })}
+              placeholder={t("caseForm.unselected")}
+              wrapValue
+            />
+          </GroupedList>
+        )}
+
+        {kogyo && (
+          <GroupedList header={term("興行")}>
+            <SelectRow
+              id={fieldId("kogyoType")}
+              label={t("caseRequirements.kogyoTypeLabel")}
+              options={kogyo.map(([value, label]) => ({ value, label }))}
+              value={draft.kogyoType}
+              onChange={(v) => set({ kogyoType: v as CaseEditDraft["kogyoType"] })}
               placeholder={t("caseForm.unselected")}
               wrapValue
             />

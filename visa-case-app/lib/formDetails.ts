@@ -1,3 +1,4 @@
+import { KOGYO_TYPES, type KogyoType } from "./requirements/kogyoRules";
 import { normalizeExpenses, type ExpenseItem } from "./caseExpenses";
 import { sanitizePointChecks } from "./hspPoints";
 import { isValidDate } from "./format";
@@ -214,6 +215,8 @@ export interface FormDetails {
   /** 特定技能の所属機関の区分（第2表の1・2・3）と分野（第3表）。在留資格が特定技能のときだけ使う */
   sswOrgType: "" | SswOrgType;
   sswSector: "" | SswSector;
+  /** 興行の活動の区分（チェックシートの表。認定・変更だけ使う） */
+  kogyoType: "" | KogyoType;
   // 在留資格取得許可申請（別記第三十六号様式）固有の項目。根拠：docs/official-forms-research.md（取得編）
   /** 11 在留資格取得の事由 */
   acquisitionCause: "" | "birth" | "nationalityLoss" | "other";
@@ -332,6 +335,7 @@ export const EMPTY_FORM_DETAILS: FormDetails = {
   renewalTimes: "",
   sswOrgType: "",
   sswSector: "",
+  kogyoType: "",
   acquisitionCause: "",
   acquisitionCauseOther: "",
   hspActivity: "",
@@ -399,6 +403,7 @@ export function normalizeFormDetails(raw: unknown): FormDetails {
     renewalTimes: (RENEWAL_TIMES as readonly unknown[]).includes(r.renewalTimes) ? (r.renewalTimes as RenewalTimes) : "",
     sswOrgType: (SSW_ORG_TYPES as readonly unknown[]).includes(r.sswOrgType) ? (r.sswOrgType as SswOrgType) : "",
     sswSector: (SSW_SECTORS as readonly unknown[]).includes(r.sswSector) ? (r.sswSector as SswSector) : "",
+    kogyoType: (KOGYO_TYPES as readonly unknown[]).includes(r.kogyoType) ? (r.kogyoType as KogyoType) : "",
     expenses: normalizeExpenses(r.expenses),
     expenseBudget: typeof r.expenseBudget === "string" ? r.expenseBudget : "",
   };

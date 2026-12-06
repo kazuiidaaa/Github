@@ -2681,64 +2681,29 @@
       "passport_card",
       "kogyo_activity_period",
       "kogyo_contract",
-      "kogyo_income_tax"
+      "kogyo_income_tax",
+      "kogyo_venue_change",
+      "kogyo_schedule"
     ],
-    "digest": "a484be63e340ca8188d4a6766b83ab945ea04a5a33038f9b6b39122d8e0a5780"
+    "digest": "cecc66b9c71c12791bfff222f2b2554cd7be14255279a12fd9ac2a8543388bbe"
   },
   "kogyo_change": {
     "ruleIds": [
       "application_form",
       "photo",
       "passport_card",
-      "kogyo_career",
-      "kogyo_venue",
-      "kogyo_contract",
-      "kogyo_terms",
-      "kogyo_contract_agency_overview",
-      "kogyo_contract_agency_staff",
-      "kogyo_contract_agency_statement",
-      "kogyo_contract_agency_payment",
-      "kogyo_operator_overview",
-      "kogyo_operator_staff",
-      "kogyo_operator_statement",
-      "kogyo_organization_overview",
-      "kogyo_organization_staff",
-      "kogyo_organization_statement",
-      "kogyo_organization_payment",
-      "kogyo_inviter_overview",
-      "kogyo_inviter_registry_staff",
-      "kogyo_subcontract",
-      "kogyo_achievements",
-      "kogyo_entertainment_terms"
+      "kogyo_type_select"
     ],
-    "digest": "8bd894fd58f1e5eb5f3f66fc7a601423add39834f55e9c069f399a93a22ed388"
+    "digest": "f645ab85fd4c06953ff45dd329dbc9fe6482581aa1dceaba3980391febded965"
   },
   "kogyo_coe": {
     "ruleIds": [
       "application_form",
       "photo",
       "passport_copy",
-      "kogyo_career",
-      "kogyo_venue",
-      "kogyo_contract",
-      "kogyo_terms",
-      "kogyo_contract_agency_overview",
-      "kogyo_contract_agency_staff",
-      "kogyo_contract_agency_statement",
-      "kogyo_contract_agency_payment",
-      "kogyo_operator_overview",
-      "kogyo_operator_staff",
-      "kogyo_operator_statement",
-      "kogyo_organization_overview",
-      "kogyo_organization_staff",
-      "kogyo_organization_statement",
-      "kogyo_organization_payment",
-      "kogyo_inviter_overview",
-      "kogyo_inviter_registry_staff",
-      "kogyo_subcontract",
-      "kogyo_achievements",
-      "kogyo_entertainment_terms"
+      "return_envelope",
+      "kogyo_type_select"
     ],
-    "digest": "f49797999d94b6505ac613bed9a443b1c7dea1631bc4cfe55b610c2062cc1a54"
+    "digest": "21fc2e13416248256410920cfeddd10658867e440e707e598a32d90b5bff80bb"
   }
 }
