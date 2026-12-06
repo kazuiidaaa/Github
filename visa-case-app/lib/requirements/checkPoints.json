@@ -761,10 +761,34 @@
    "url": "https://www.moj.go.jp/isa/content/001426564.pdf"
   }
  ],
- "nihonjin_haigusha_coe:parents_questionnaire": [],
- "nihonjin_haigusha_change:parents_questionnaire": [],
- "eijusha_haigusha_change:questionnaire": [],
- "eijusha_haigusha_coe:questionnaire": [],
+ "nihonjin_haigusha_coe:parents_questionnaire": [
+  {
+   "where": "案内ページ（日本人の配偶者等・配偶者）の質問書",
+   "quote": "質問書（PDF：387KB） １通",
+   "present": true
+  }
+ ],
+ "nihonjin_haigusha_change:parents_questionnaire": [
+  {
+   "where": "案内ページ（日本人の配偶者等・配偶者）の質問書",
+   "quote": "質問書（PDF：387KB） １通",
+   "present": true
+  }
+ ],
+ "eijusha_haigusha_change:questionnaire": [
+  {
+   "where": "案内ページ（永住者の配偶者等）の質問書",
+   "quote": "質問書（PDF：387KB） １通",
+   "present": true
+  }
+ ],
+ "eijusha_haigusha_coe:questionnaire": [
+  {
+   "where": "案内ページ（永住者の配偶者等）の質問書",
+   "quote": "質問書（PDF：387KB） １通",
+   "present": true
+  }
+ ],
  "teijusha_coe:teijusha_adoption_notification_adopted_japanese": [
   {
    "where": "チェックシート（日本人の養子・認定）No.5",
@@ -1163,12 +1187,114 @@
    "url": "https://www.moj.go.jp/isa/content/001426555.pdf"
   }
  ],
- "tokuteiginou1_change:ssw_org_social_insurance": [],
- "tokuteiginou1_coe:ssw_org_social_insurance": [],
- "tokuteiginou2_change:ssw_org_social_insurance": [],
- "tokuteiginou2_coe:ssw_org_social_insurance": [],
- "tokuteiginou_change:ssw_org_social_insurance": [],
- "tokuteiginou_coe:ssw_org_social_insurance": [],
+ "tokuteiginou1_change:ssw_org_social_insurance": [
+  {
+   "where": "特定技能1号 第2表の2（法人）",
+   "quote": "以下のいずれかの書類 ・社会保険料納入状況回答票 ・申請日の属する月の前々月までの２４か月分の健康保険・厚生年金保険料領収証書の写し",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001468653.xlsx"
+  },
+  {
+   "where": "特定技能1号 第2表の3（個人事業主）",
+   "quote": "以下のいずれかの書類 ・社会保険料納入状況回答票 ・申請日の属する月の前々月までの２４か月分の健康保険・厚生年金保険料領収証書の写し",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001468654.xlsx"
+  }
+ ],
+ "tokuteiginou1_coe:ssw_org_social_insurance": [
+  {
+   "where": "特定技能1号 第2表の2（法人）",
+   "quote": "以下のいずれかの書類 ・社会保険料納入状況回答票 ・申請日の属する月の前々月までの２４か月分の健康保険・厚生年金保険料領収証書の写し",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001468651.xlsx"
+  },
+  {
+   "where": "特定技能1号 第2表の3（個人事業主）",
+   "quote": "以下のいずれかの書類 ・社会保険料納入状況回答票 ・申請日の属する月の前々月までの２４か月分の健康保険・厚生年金保険料領収証書の写し",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001468652.xlsx"
+  }
+ ],
+ "tokuteiginou2_change:ssw_org_social_insurance": [
+  {
+   "where": "特定技能2号 第2表の2（法人）",
+   "quote": "以下のいずれかの書類 ・社会保険料納入状況回答票 ・申請日の属する月の前々月までの２４か月分の健康保険・厚生年金保険料領収証書の写し",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001459984.xlsx"
+  },
+  {
+   "where": "特定技能2号 第2表の3（個人事業主）",
+   "quote": "以下のいずれかの書類 ・社会保険料納入状況回答票 ・申請日の属する月の前々月までの２４か月分の健康保険・厚生年金保険料領収証書の写し",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001459985.xlsx"
+  }
+ ],
+ "tokuteiginou2_coe:ssw_org_social_insurance": [
+  {
+   "where": "特定技能2号 第2表の2（法人）",
+   "quote": "以下のいずれかの書類 ・社会保険料納入状況回答票 ・申請日の属する月の前々月までの２４か月分の健康保険・厚生年金保険料領収証書の写し",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001459982.xlsx"
+  },
+  {
+   "where": "特定技能2号 第2表の3（個人事業主）",
+   "quote": "以下のいずれかの書類 ・社会保険料納入状況回答票 ・申請日の属する月の前々月までの２４か月分の健康保険・厚生年金保険料領収証書の写し",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001459983.xlsx"
+  }
+ ],
+ "tokuteiginou_change:ssw_org_social_insurance": [
+  {
+   "where": "特定技能1号 第2表の2（法人）",
+   "quote": "以下のいずれかの書類 ・社会保険料納入状況回答票 ・申請日の属する月の前々月までの２４か月分の健康保険・厚生年金保険料領収証書の写し",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001468653.xlsx"
+  },
+  {
+   "where": "特定技能1号 第2表の3（個人事業主）",
+   "quote": "以下のいずれかの書類 ・社会保険料納入状況回答票 ・申請日の属する月の前々月までの２４か月分の健康保険・厚生年金保険料領収証書の写し",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001468654.xlsx"
+  },
+  {
+   "where": "特定技能2号 第2表の2（法人）",
+   "quote": "以下のいずれかの書類 ・社会保険料納入状況回答票 ・申請日の属する月の前々月までの２４か月分の健康保険・厚生年金保険料領収証書の写し",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001459984.xlsx"
+  },
+  {
+   "where": "特定技能2号 第2表の3（個人事業主）",
+   "quote": "以下のいずれかの書類 ・社会保険料納入状況回答票 ・申請日の属する月の前々月までの２４か月分の健康保険・厚生年金保険料領収証書の写し",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001459985.xlsx"
+  }
+ ],
+ "tokuteiginou_coe:ssw_org_social_insurance": [
+  {
+   "where": "特定技能1号 第2表の2（法人）",
+   "quote": "以下のいずれかの書類 ・社会保険料納入状況回答票 ・申請日の属する月の前々月までの２４か月分の健康保険・厚生年金保険料領収証書の写し",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001468651.xlsx"
+  },
+  {
+   "where": "特定技能1号 第2表の3（個人事業主）",
+   "quote": "以下のいずれかの書類 ・社会保険料納入状況回答票 ・申請日の属する月の前々月までの２４か月分の健康保険・厚生年金保険料領収証書の写し",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001468652.xlsx"
+  },
+  {
+   "where": "特定技能2号 第2表の2（法人）",
+   "quote": "以下のいずれかの書類 ・社会保険料納入状況回答票 ・申請日の属する月の前々月までの２４か月分の健康保険・厚生年金保険料領収証書の写し",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001459982.xlsx"
+  },
+  {
+   "where": "特定技能2号 第2表の3（個人事業主）",
+   "quote": "以下のいずれかの書類 ・社会保険料納入状況回答票 ・申請日の属する月の前々月までの２４か月分の健康保険・厚生年金保険料領収証書の写し",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001459983.xlsx"
+  }
+ ],
  "tanki_taizai_change:tanki_onward_passport": [
   {
    "where": "案内ページ「短期滞在」変更の提出書類（本邦以外に入国できる旅券の記載なし）",
