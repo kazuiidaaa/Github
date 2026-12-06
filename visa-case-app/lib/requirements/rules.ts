@@ -1062,16 +1062,30 @@ export const KEIEI_KANRI_CHANGE: RuleSet = {
 };
 
 // 在留資格「高度専門職」。現時点で規則に載せているのは、手続共通の書類と、ポイント計算表・その疎明資料（Issue #186）。
-// 申請書・写真・パスポート・在留カードは、手続共通の書類（procedureCommonRules。Issue #291）。それ以外の提出書類は、一覧の提供後に追加する（それまでは、一覧が全部ではないことを title に示す）。
+// 申請書・写真・パスポート・在留カードは、手続共通の書類（procedureCommonRules。Issue #291）。活動に応じた資料は在留資格ごとに展開せず1件で案内する（活動の在留資格を選ぶ入力が無いため。title に「一部のみ整備」を示す）。
 // 手続ごとの提出の要否は、出入国在留管理庁の案内ページ（高度専門職）による。取得許可申請（Issue #212）は、取得の事由で判定する
 // ACQUISITION_BY_CAUSE の書類に、ポイント計算表・疎明資料を足した HSP_ACQUISITION を、号の有無・種類を問わず適用する。
-const HSP = "高度専門職";
-const HSP_SOURCE: RuleSource = {
-  title: "在留資格「高度専門職」ポイント計算表（出入国在留管理庁）",
-  url: "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00004.html",
+const THREE_STATUS_COMPARED_AT = "2026-12-06";
+const IMMIGRATION_REGULATION_SOURCE: RuleSource = {
+  title: "出入国管理及び難民認定法施行規則（第6条の2・第20条・第21条、別表第三・第三の七。e-Gov法令検索）",
+  url: "https://laws.e-gov.go.jp/law/356M50000010054",
   kind: "page",
+  comparedAt: THREE_STATUS_COMPARED_AT,
 };
-const HSP_PARTIAL = "（共通書類・ポイント計算表・疎明資料のみ整備。他の書類は未整備）";
+const HSP = "高度専門職";
+const HSP_PAGE_URL = "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00004.html";
+// 認定・変更・更新の出典（案内ページの各手続の節と、施行規則の別表第三・第三の七。照合表 coe-change-renewal-highlyskilled-2026-12-06.md）
+const HSP_PROCEDURE_SOURCES: RuleSource[] = [
+  { title: "在留資格「高度専門職」（高度人材ポイント制）（出入国在留管理庁）", url: HSP_PAGE_URL, kind: "page", comparedAt: "2026-10-18" },
+  IMMIGRATION_REGULATION_SOURCE,
+];
+const HSP_ACTIVITY_NAME = "本邦において行おうとする活動に応じた資料";
+const HSP_ACTIVITY_NOTE =
+  "入管法施行規則別表第３の「教授」から「報道」まで又は「経営・管理」から「技能」までのいずれかの在留資格の項の下欄に掲げる資料（各在留資格の案内ページから提出書類を確認する）。その資料がカテゴリーにより分かれている場合は、当該カテゴリーに応じた資料";
+const hspActivityMaterials: RequirementRule = { id: "activity_materials", name: HSP_ACTIVITY_NAME, party: "applicant", categories: ALL, level: "required", note: HSP_ACTIVITY_NOTE };
+const HSP_RETURN_ENVELOPE: RequirementRule = { id: "return_envelope", name: "返信用封筒（簡易書留用切手を貼付）", party: "applicant", categories: ALL, level: "required" };
+// 2号の変更で、施行規則の別表第三にあり、案内ページの提出書類に無いもの
+const HSP2_LAW_ONLY_NOTE = "施行規則の別表第三にあるが、案内ページの提出書類には無い。提出するかは行政書士が確認する";
 
 /**
  * ポイント計算表で選んだ項目から導く、疎明資料の番号ごとの必要書類（Issue #186）。規則集合には載せず、evaluate が案件の入力から生成する。
@@ -1125,13 +1139,13 @@ const HSP_GRADE_2 = "高度専門職（2号）";
 
 export const HSP_COE: RuleSet = {
   id: "hsp_coe",
-  title: `高度専門職 在留資格認定証明書交付申請${HSP_PARTIAL}`,
+  title: "高度専門職 在留資格認定証明書交付申請（一部のみ整備）",
   procedureType: "coe",
   residenceStatus: HSP,
   excludeStatuses: [HSP_GRADE_2],
   checkedAt: "2026-10-06",
-  sources: [HSP_SOURCE],
-  rules: [...procedureCommonRules("coe"), ...hspPointRules("1号イ・ロ・ハのうち、活動の区分に応じた1通")],
+  sources: HSP_PROCEDURE_SOURCES,
+  rules: [...procedureCommonRules("coe"), HSP_RETURN_ENVELOPE, hspActivityMaterials, ...hspPointRules("1号イ・ロ・ハのうち、活動の区分に応じた1通")],
 };
 
 /**
@@ -1229,38 +1243,41 @@ const hsp2Documents: RequirementRule[] = [
 /** 2号の変更は、HSP_CHANGE より先に照合する（RULE_SETS の並び順） */
 export const HSP_CHANGE_2: RuleSet = {
   id: "hsp_change_2",
-  title: `高度専門職2号への在留資格変更許可申請（共通書類・ポイント計算表・疎明資料・所得納税社会保険の書類のみ整備。他の書類は未整備）`,
+  title: "高度専門職2号への在留資格変更許可申請（一部のみ整備）",
   procedureType: "change",
   residenceStatus: "高度専門職（2号）",
   checkedAt: "2026-10-06",
-  sources: [HSP_SOURCE],
+  sources: HSP_PROCEDURE_SOURCES,
   rules: [
     ...procedureCommonRules("change"),
+    hspActivityMaterials,
     ...hspPointRules("1号イ・ロ・ハのいずれかのシート。要件：1号又は高度外国人材としての特定活動で3年以上在留し、70点以上であること"),
     ...hsp2Documents,
+    { id: "hsp2_activity_period", name: "高度専門職1号の在留資格をもって在留しながら活動を行った期間が3年（特別高度人材は1年）以上であることを明らかにする資料", party: "applicant", categories: ALL, level: "check", note: HSP2_LAW_ONLY_NOTE, verify: true },
+    { id: "hsp2_good_conduct", name: "素行が善良であることを証する書類", party: "applicant", categories: ALL, level: "check", note: HSP2_LAW_ONLY_NOTE, verify: true },
   ],
 };
 
 export const HSP_CHANGE: RuleSet = {
   id: "hsp_change",
-  title: `高度専門職（1号）への在留資格変更許可申請${HSP_PARTIAL}`,
+  title: "高度専門職（1号）への在留資格変更許可申請（一部のみ整備）",
   procedureType: "change",
   residenceStatus: HSP,
   checkedAt: "2026-10-06",
-  sources: [HSP_SOURCE],
-  rules: [...procedureCommonRules("change"), ...hspPointRules("1号イ・ロ・ハのうち、活動の区分に応じた1通")],
+  sources: HSP_PROCEDURE_SOURCES,
+  rules: [...procedureCommonRules("change"), hspActivityMaterials, ...hspPointRules("1号イ・ロ・ハのうち、活動の区分に応じた1通")],
 };
 
 /** 高度専門職2号は在留期限が無期限のため、更新の手続はない。更新は1号が対象 */
 export const HSP_RENEWAL: RuleSet = {
   id: "hsp_renewal",
-  title: `高度専門職（1号）の在留期間更新許可申請${HSP_PARTIAL}`,
+  title: "高度専門職（1号）の在留期間更新許可申請（一部のみ整備）",
   procedureType: "renewal",
   residenceStatus: HSP,
   excludeStatuses: [HSP_GRADE_2],
   checkedAt: "2026-10-06",
-  sources: [HSP_SOURCE],
-  rules: [...procedureCommonRules("renewal"), ...hspPointRules("1号イ・ロ・ハのうち、活動の区分に応じた1通")],
+  sources: HSP_PROCEDURE_SOURCES,
+  rules: [...procedureCommonRules("renewal"), hspActivityMaterials, ...hspPointRules("1号イ・ロ・ハのうち、活動の区分に応じた1通")],
 };
 
 /**
@@ -1291,16 +1308,15 @@ const HSP_ACQUISITION_OVERRIDES: Record<string, Partial<RequirementRule>> = {
   // R-3：事由を問わず、活動に応じた資料
   activity_materials: {
     causes: ALL_CAUSES,
-    name: "本邦において行おうとする活動に応じた資料",
-    note: "入管法施行規則別表第３の「教授」から「報道」まで又は「経営・管理」から「技能」までのいずれかの在留資格の項の下欄に掲げる資料（各在留資格の案内ページから提出書類を確認する）。その資料がカテゴリーにより分かれている場合は、当該カテゴリーに応じた資料",
+    name: HSP_ACTIVITY_NAME,
+    note: HSP_ACTIVITY_NOTE,
   },
 };
 const HSP_ACQUISITION_POINT_TABLE_NOTE = "参考書式。活動の区分（高度専門職1号イ・ロ・ハ）に応じ、いずれかの分野のものを1通";
 const HSP_ACQUISITION_EVIDENCE_NOTE = "ポイント計算表の各項目に関する疎明資料。ポイントの合計が70点以上あることを確認できる資料を提出すれば足り、該当する項目全ての疎明資料を提出する必要はない。ポイント計算表の項目を選ぶと、その疎明資料の番号（①〜㉑）ごとの項目が、この下に出る（docs/hsp-point-evidence.md）";
 // 出典：高度専門職ページ（取得の節）と、取得許可申請の手続案内。どちらも 2026-10-18 に原文と照合済み。申請書の様式は記載事項を照合していないため、日付を入れない。
-// HSP_SOURCE（ポイント計算表の題名）は、高度専門職の認定・変更・更新と共有し、それらは照合していないため、触らない
 const HSP_ACQUISITION_SOURCES: RuleSource[] = [
-  { title: "在留資格「高度専門職」在留資格取得許可申請（高度専門職１号）（出入国在留管理庁）", url: HSP_SOURCE.url, kind: "page", comparedAt: "2026-10-18" },
+  { title: "在留資格「高度専門職」在留資格取得許可申請（高度専門職１号）（出入国在留管理庁）", url: HSP_PAGE_URL, kind: "page", comparedAt: "2026-10-18" },
   { title: "在留資格取得許可申請の手続案内（出入国在留管理庁）", url: "https://www.moj.go.jp/isa/applications/procedures/16-10.html", kind: "page", comparedAt: "2026-10-18" },
   ...ACQUISITION_BY_CAUSE.sources,
 ];
@@ -5646,17 +5662,10 @@ export const KOYO_RENEWAL: RuleSet = {
 // ===== 家族滞在・短期滞在・興行の認定・変更・更新 =====
 // 家族滞在は案内ページ（kazokutaizai_2026-10-18.txt）と施行規則の別表第三・第三の七、短期滞在は案内ページ（tanki-taizai_2026-10-18.txt）と別表第三、
 // 興行は別表第三・第三の七（版は 356M50000010054_20261116_508M60000010052）による。家族滞在はチェックシート3点と照合済み（興行はチェックシート11点と照合済み、短期滞在は未照合）。照合表は docs/official/reconciliation/coe-change-renewal-kazoku-tanki-kogyo-2026-12-06.md
-const THREE_STATUS_COMPARED_AT = "2026-12-06";
 const THREE_PROCEDURE_TITLES: Record<CommonProcedure, string> = {
   coe: "在留資格認定証明書交付申請",
   change: "在留資格変更許可申請",
   renewal: "在留期間更新許可申請",
-};
-const IMMIGRATION_REGULATION_SOURCE: RuleSource = {
-  title: "出入国管理及び難民認定法施行規則（第6条の2・第20条・第21条、別表第三・第三の七。e-Gov法令検索）",
-  url: "https://laws.e-gov.go.jp/law/356M50000010054",
-  kind: "page",
-  comparedAt: THREE_STATUS_COMPARED_AT,
 };
 const threeStatusSet = (idPrefix: string, residenceStatus: string, procedure: CommonProcedure, sources: RuleSource[], rules: RequirementRule[]): RuleSet => ({
   id: `${idPrefix}_${procedure}`,

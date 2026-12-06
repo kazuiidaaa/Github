@@ -354,22 +354,6 @@ export const RULE_TEXT_TRANSLATIONS: Record<string, Translated> = {
     "Business Manager: application for certificate of eligibility",
     "경영·관리 사증발급인정서 교부 신청",
   ],
-  "高度専門職2号への在留資格変更許可申請（共通書類・ポイント計算表・疎明資料・所得納税社会保険の書類のみ整備。他の書類は未整備）": [
-    "Application for change of status of residence to Highly Skilled Professional (ii) (only the common documents, points calculation table, supporting materials, and income, tax and social insurance documents are covered; other documents are not yet covered)",
-    "고도전문직 2호로의 체류자격 변경 허가 신청(공통 서류·포인트 계산표·소명 자료·소득 납세 사회보험 서류만 정비. 다른 서류는 미정비)",
-  ],
-  "高度専門職（1号）への在留資格変更許可申請（共通書類・ポイント計算表・疎明資料のみ整備。他の書類は未整備）": [
-    "Application for change of status of residence to Highly Skilled Professional (i) (only the common documents, points calculation table and supporting materials are covered; other documents are not yet covered)",
-    "고도전문직(1호)으로의 체류자격 변경 허가 신청(공통 서류·포인트 계산표·소명 자료만 정비. 다른 서류는 미정비)",
-  ],
-  "高度専門職 在留資格認定証明書交付申請（共通書類・ポイント計算表・疎明資料のみ整備。他の書類は未整備）": [
-    "Highly Skilled Professional: application for certificate of eligibility (only the common documents, points calculation table and supporting materials are covered; other documents are not yet covered)",
-    "고도전문직 사증발급인정서 교부 신청(공통 서류·포인트 계산표·소명 자료만 정비. 다른 서류는 미정비)",
-  ],
-  "高度専門職（1号）の在留期間更新許可申請（共通書類・ポイント計算表・疎明資料のみ整備。他の書類は未整備）": [
-    "Application for extension of the period of stay as Highly Skilled Professional (i) (only the common documents, points calculation table and supporting materials are covered; other documents are not yet covered)",
-    "고도전문직(1호)의 체류기간 연장 허가 신청(공통 서류·포인트 계산표·소명 자료만 정비. 다른 서류는 미정비)",
-  ],
   "高度専門職 在留資格取得許可申請（一部のみ整備）": [
     "Highly Skilled Professional: application for permission for acquisition of status of residence (only partly covered)",
     "고도전문직 체류자격 취득 허가 신청(일부만 정비)",
@@ -431,10 +415,6 @@ export const RULE_TEXT_TRANSLATIONS: Record<string, Translated> = {
   "在留資格「経営・管理」（出入国在留管理庁）": [
     "Status of residence \"Business Manager\" (Immigration Services Agency of Japan)",
     "체류자격 '경영·관리'(출입국재류관리청)",
-  ],
-  "在留資格「高度専門職」ポイント計算表（出入国在留管理庁）": [
-    "Status of residence \"Highly Skilled Professional\" points calculation table (Immigration Services Agency of Japan)",
-    "체류자격 '고도전문직' 포인트 계산표(출입국재류관리청)",
   ],
   "在留資格「高度専門職」在留資格取得許可申請（高度専門職１号）（出入国在留管理庁）": [
     "Status of residence \"Highly Skilled Professional\": application for permission for acquisition of status of residence (Highly Skilled Professional Type 1) (Immigration Services Agency of Japan)",
@@ -2149,10 +2129,17 @@ export const RULE_TEXT_TRANSLATIONS: Record<string, Translated> = {
   "公用 在留資格変更許可申請": ["Official: Change of Status of Residence", "공용 재류자격 변경 허가 신청"],
   "公用 在留期間更新許可申請": ["Official: Extension of Period of Stay", "공용 재류기간 갱신 허가 신청"],
   // 家族滞在・短期滞在・興行の認定・変更・更新（行政書士の確認前の下書き）
+  "高度専門職 在留資格認定証明書交付申請（一部のみ整備）": ["Highly Skilled Professional: application for certificate of eligibility (only partly covered)", "고도전문직 사증발급인정서 교부 신청(일부만 정비)"],
+  "高度専門職（1号）への在留資格変更許可申請（一部のみ整備）": ["Application for change of status of residence to Highly Skilled Professional (i) (only partly covered)", "고도전문직(1호)으로의 체류자격 변경 허가 신청(일부만 정비)"],
+  "高度専門職（1号）の在留期間更新許可申請（一部のみ整備）": ["Application for extension of the period of stay as Highly Skilled Professional (i) (only partly covered)", "고도전문직(1호)의 체류기간 연장 허가 신청(일부만 정비)"],
+  "高度専門職2号への在留資格変更許可申請（一部のみ整備）": ["Application for change of status of residence to Highly Skilled Professional (ii) (only partly covered)", "고도전문직 2호로의 체류자격 변경 허가 신청(일부만 정비)"],
+  "在留資格「高度専門職」（高度人材ポイント制）（出入国在留管理庁）": ["Status of residence \"Highly Skilled Professional\" (points-based system) (Immigration Services Agency of Japan)", "체류자격 '고도전문직'(고도인재 포인트제)(출입국재류관리청)"],
+  "高度専門職1号の在留資格をもって在留しながら活動を行った期間が3年（特別高度人材は1年）以上であることを明らかにする資料": ["Materials showing that you have engaged in the activities while residing as Highly Skilled Professional (i) for at least 3 years (1 year for a special highly skilled professional)", "고도전문직 1호 체류자격으로 체류하면서 활동한 기간이 3년(특별고도인재는 1년) 이상임을 밝히는 자료"],
+  "素行が善良であることを証する書類": ["Documents proving good conduct", "품행이 선량함을 증명하는 서류"],
+  "常勤の職員を5名以上雇用していることが必要（チェックシート）。基準省令は「施設の従業員が5名以上」とし、当該施設に興行の在留資格の人が申請人以外にいないときは、この人数の要件を適用しない": ["Five or more full-time employees are required (checklist). The ministerial ordinance says \"five or more employees of the venue\", and this headcount requirement does not apply when no one other than the applicant stays at that venue under the Entertainer status", "상근 직원을 5명 이상 고용해야 한다(체크시트). 기준 성령은 '시설의 종업원이 5명 이상'이라 하며, 해당 시설에 신청인 외에 흥행 체류자격자가 없는 경우에는 이 인원 요건을 적용하지 않는다"],
   "表1の△（省略可）。他の提出資料で確認できる場合は不要。基準省令は「外国人の興行に係る業務」の経験とする": ["△ in table 1 (may be omitted). Not needed if confirmed by other materials. The ministerial ordinance requires experience in business concerning shows by foreign nationals", "표1의 △(생략 가능). 다른 제출 자료로 확인되면 불필요. 기준 성령은 '외국인의 흥행에 관한 업무' 경험으로 한다"],
   "他の提出資料で確認できる場合は不要。基準省令は「外国人の興行に係る業務」の経験とする": ["Not needed if confirmed by other materials. The ministerial ordinance requires experience in business concerning shows by foreign nationals", "다른 제출 자료로 확인되면 불필요. 기준 성령은 '외국인의 흥행에 관한 업무' 경험으로 한다"],
   "興行契約に基づく場合。基準省令は「外国人の興行に係る業務」の経験とする": ["For activities under an entertainment contract. The ministerial ordinance requires experience in business concerning shows by foreign nationals", "흥행 계약에 근거한 경우. 기준 성령은 '외국인의 흥행에 관한 업무' 경험으로 한다"],
-  "常勤の職員を5名以上雇用していることが必要（チェックシート）。基準省令は「施設の従業員が5名以上」とし、当該施設に興行の在留資格の人が申請人以外にいないときは、この人数の要件を適用しない": ["Five or more full-time employees are required (checklist). The ministerial ordinance says \"five or more employees of the venue\", and this headcount requirement does not apply when no one other than the applicant stays at that venue under the Entertainer status", "상근 직원을 5명 이상 고용해야 한다(체크시트). 기준 성령은 '시설의 종업원이 5명 이상'이라 하며, 해당 시설에 신청인 외에 흥행 체류자격자가 없는 경우에는 이 인원 요건을 적용하지 않는다"],
   "返信用封筒（簡易書留用切手を貼付）": ["Return envelope (with simplified registered mail postage)", "회신용 봉투(간이등기 우표 부착)"],
   "「短期滞在」の在留資格に係る活動を引き続き必要とする理由を明らかにする資料": ["Materials showing why it is necessary to continue the activities of the Temporary Visitor status", "'단기체재' 재류자격 활동을 계속해야 하는 이유를 밝히는 자료"],
   "日本に入国してから現在までの活動を説明する資料（書式自由）": ["Explanation of your activities from entry into Japan to date (free format)", "일본 입국 후 현재까지의 활동을 설명하는 자료(서식 자유)"],

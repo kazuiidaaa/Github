@@ -2121,7 +2121,11 @@
  {
   "ruleId": "activity_materials",
   "sets": [
-   "hsp_acquisition"
+   "hsp_acquisition",
+   "hsp_coe",
+   "hsp_change",
+   "hsp_change_2",
+   "hsp_renewal"
   ],
   "kind": "criteria",
   "mode": "unknown",
