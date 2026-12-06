@@ -1090,6 +1090,7 @@ const hspActivityMaterials: RequirementRule = { id: "activity_materials", name: 
 const HSP_RETURN_ENVELOPE: RequirementRule = { id: "return_envelope", name: "返信用封筒（簡易書留用切手を貼付）", party: "applicant", categories: ALL, level: "required" };
 // 2号の変更で、施行規則の別表第三にあり、案内ページの提出書類に無いもの
 const HSP2_LAW_ONLY_NOTE = "案内ページに記載なし（施行規則別表第三にはあり）";
+const HSP2_ACTIVITY_NOTE = "案内ページに記載なし（施行規則別表第三にはあり）。案内ページの要件は、1号又は高度外国人材としての特定活動で3年以上在留していること";
 
 /**
  * ポイント計算表で選んだ項目から導く、疎明資料の番号ごとの必要書類（Issue #186）。規則集合には載せず、evaluate が案件の入力から生成する。
@@ -1267,7 +1268,7 @@ export const HSP_CHANGE_2: RuleSet = {
     hspActivityMaterials,
     ...hspPointRules("1号イ・ロ・ハのいずれかのシート。要件：1号又は高度外国人材としての特定活動で3年以上在留し、70点以上であること"),
     ...hsp2Documents,
-    { id: "hsp2_activity_period", name: "高度専門職1号の在留資格をもって在留しながら活動を行った期間が3年（特別高度人材は1年）以上であることを明らかにする資料", party: "applicant", categories: ALL, level: "check", note: HSP2_LAW_ONLY_NOTE, verify: true },
+    { id: "hsp2_activity_period", name: "高度専門職1号の在留資格をもって在留しながら活動を行った期間が3年（特別高度人材は1年）以上であることを明らかにする資料", party: "applicant", categories: ALL, level: "check", note: HSP2_ACTIVITY_NOTE, verify: true },
     { id: "hsp2_good_conduct", name: "素行が善良であることを証する書類", party: "applicant", categories: ALL, level: "check", note: HSP2_LAW_ONLY_NOTE, verify: true },
   ],
 };
