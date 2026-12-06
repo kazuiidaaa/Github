@@ -215,6 +215,7 @@
 "houmu_kaikei_acquisition:agent_identity_document":"proxy",
 "hsp2_80points_evidence":"&omitAs80Points",
 "hsp2_employer_insurance":"&employerNow",
+"hsp2_insurance_reason":"&cannotProveInsurancePayment",
 "hsp2_resident_tax_reason":"&cannotProveTaxPayment",
 "hsp_acquisition:agent_identity_document":"proxy",
 "iryo_acquisition:agent_identity_document":"proxy",

@@ -1136,7 +1136,7 @@ const hspPointRules = (tableNote: string): RequirementRule[] => [
     note: "該当する全項目の資料は不要。審査の過程で、追加の資料を求められる場合がある。ポイント計算表の項目を選ぶと、その疎明資料の番号（①〜㉑）ごとの項目が、この下に出る（docs/hsp-point-evidence.md）",
     verify: true,
   },
-  { id: "hsp_jskip_materials", name: "特別高度人材の基準に当たることを証する資料", party: "applicant", categories: ALL, level: "check", note: "特別高度人材として申請する場合。ポイント計算表に代わる資料（施行規則別表第三）。中身は案内ページに記載なし", verify: true },
+  { id: "hsp_jskip_materials", name: "特別高度人材の基準に当たることを証する資料", party: "applicant", categories: ALL, level: "check", note: "特別高度人材として申請する場合。ポイント計算表に代わる資料（施行規則別表第三）。基準は、1号イ・ロが年収2000万円以上かつ修士以上の学位か実務経験10年以上、1号ハが年収4000万円以上かつ経営・管理の経験5年以上（特別高度人材の基準を定める省令）", verify: true },
 ];
 
 /** 高度専門職2号には認定・更新の手続がないため、それらの規則（1号）には2号の表記を一致させない（Issue #212） */
@@ -1195,7 +1195,7 @@ const hsp2Documents: RequirementRule[] = [
     party: "applicant",
     categories: ALL,
     level: "required",
-    note: "直近5年分の所得及び納税状況を証明する資料。発行日から3か月以内のもの",
+    note: "納税証明書（その3）は未納がないことを証明するもので、対象期間の指定は不要。5税目すべて。発行日から3か月以内のもの",
     verify: true,
   },
   {
@@ -1223,6 +1223,15 @@ const hsp2Documents: RequirementRule[] = [
     categories: ALL,
     level: "required",
     note: "直近2年間。80点以上を維持して1年以上継続在留している場合は、直近1年分でよい。発行日から3か月以内のもの",
+    verify: true,
+  },
+  {
+    id: "hsp2_insurance_reason",
+    name: "公的年金・公的医療保険の資料の提出が困難な理由書",
+    party: "applicant",
+    categories: ALL,
+    level: "check",
+    note: "公的年金又は国民健康保険の納付状況を証明する資料を提出できない場合のみ",
     verify: true,
   },
   {
@@ -2587,7 +2596,7 @@ export const SHUKYO_RENEWAL: RuleSet = {
       party: "organization",
       categories: ALL,
       level: "check",
-      note: "案内ページ（shukyo_2026-10-18.txt 111行）には「適宜」とあるが、チェックシート（更新 001365799）には無いため要確認",
+      note: "案内ページには「適宜」とあるが、チェックシート（更新 001365799）には無いため要確認",
       verify: true,
     },
     shukyoOrganizationOverview,

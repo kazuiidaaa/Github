@@ -260,10 +260,6 @@ export const RULE_TEXT_TRANSLATIONS: Record<string, Translated> = {
     "Only if the materials proving payment of resident tax cannot be submitted",
     "주민세 납부를 증명하는 자료를 제출할 수 없는 경우에만",
   ],
-  "直近5年分の所得及び納税状況を証明する資料。発行日から3か月以内のもの": [
-    "Material proving the income and tax payment status for the most recent 5 years. Issued within 3 months",
-    "최근 5년분의 소득 및 납세 상황을 증명하는 자료. 발급일로부터 3개월 이내의 것",
-  ],
   "直近5年分の所得及び納税状況を証明する資料": [
     "Material proving the income and tax payment status for the most recent 5 years",
     "최근 5년분의 소득 및 납세 상황을 증명하는 자료",
@@ -1455,9 +1451,9 @@ export const RULE_TEXT_TRANSLATIONS: Record<string, Translated> = {
     "Not on the guidance page (checklist 001426551 says it must be presented)",
     "안내 페이지에 없음. 체크시트 001426551에는 제시 필요로 기재. 담당자 판단",
   ],
-  "案内ページ（shukyo_2026-10-18.txt 111行）には「適宜」とあるが、チェックシート（更新 001365799）には無いため要確認": [
-    "The guidance page (shukyo_2026-10-18.txt, line 111) lists it as 'as appropriate', but the checklist (extension, 001365799) does not, so it needs checking",
-    "안내 페이지(shukyo_2026-10-18.txt 111행)에는 '적의'로 되어 있으나, 체크시트(갱신 001365799)에는 없으므로 확인 필요",
+  "案内ページには「適宜」とあるが、チェックシート（更新 001365799）には無いため要確認": [
+    "The guidance page lists it as 'as appropriate', but the checklist (extension, 001365799) does not, so it needs checking",
+    "안내 페이지에는 '적의'로 되어 있으나, 체크시트(갱신 001365799)에는 없으므로 확인 필요",
   ],
   // 永住者の配偶者等・定住者の取得（Issue #420。照合表 acquisition-eijushahaigusha-2026-10-24.md・acquisition-teijusha-2026-10-24.md）。訳文は行政書士の確認前の下書き
   "永住者の配偶者等 在留資格取得許可申請（一部のみ整備）": ["Permanent Resident's Spouse etc. - Application for permission for acquisition of status of residence (partially covered)", "영주자의 배우자 등 체류자격 취득 허가 신청(일부만 정비)"],
@@ -1805,7 +1801,10 @@ export const RULE_TEXT_TRANSLATIONS: Record<string, Translated> = {
   "具体的に記載する": ["Describe specifically", "구체적으로 기재한다"],
   "1通。例：預金残高証明書、帰国用航空券": ["1 copy. e.g. bank balance certificate, return air ticket", "1통. 예: 예금잔고증명서, 귀국 항공권"],
   "短期滞在 在留資格変更許可申請（一部のみ整備）": ["Temporary Visitor: Application for change of status of residence (partially prepared)", "단기체재 재류자격 변경 허가 신청(일부만 정비)"],
-  "特別高度人材として申請する場合。ポイント計算表に代わる資料（施行規則別表第三）。中身は案内ページに記載なし": ["When applying as J-Skip. Materials in place of the points calculation table (Appended Table 3 of the Ordinance). The guidance page does not describe them", "특별고도인재로 신청하는 경우. 포인트 계산표를 대신하는 자료(시행규칙 별표 제3). 내용은 안내 페이지에 기재 없음"],
+  "納税証明書（その3）は未納がないことを証明するもので、対象期間の指定は不要。5税目すべて。発行日から3か月以内のもの": ["Tax payment certificate (No. 3) proves there is no unpaid tax; no period needs to be specified. All five tax items. Issued within 3 months", "납세증명서(그 3)는 미납이 없음을 증명하는 것으로, 대상 기간 지정은 불필요. 5개 세목 모두. 발급일로부터 3개월 이내의 것"],
+  "公的年金・公的医療保険の資料の提出が困難な理由書": ["Statement of reasons why public pension or medical insurance materials are difficult to submit", "공적 연금·공적 의료보험 자료 제출이 곤란한 이유서"],
+  "公的年金又は国民健康保険の納付状況を証明する資料を提出できない場合のみ": ["Only when materials proving payment of public pension or National Health Insurance premiums cannot be submitted", "공적 연금 또는 국민건강보험 납부 상황을 증명하는 자료를 제출할 수 없는 경우에만"],
+  "特別高度人材として申請する場合。ポイント計算表に代わる資料（施行規則別表第三）。基準は、1号イ・ロが年収2000万円以上かつ修士以上の学位か実務経験10年以上、1号ハが年収4000万円以上かつ経営・管理の経験5年以上（特別高度人材の基準を定める省令）": ["When applying as J-Skip. Materials in place of the points calculation table (Appended Table 3 of the Ordinance). Criteria: for 1(a)/(b), annual income of 20 million yen or more and a master's degree or higher or 10 years of experience; for 1(c), 40 million yen or more and 5 years of business management experience (Ministerial Ordinance on J-Skip criteria)", "특별고도인재로 신청하는 경우. 포인트 계산표를 대신하는 자료(시행규칙 별표 제3). 기준: 1호 가·나는 연 수입 2000만 엔 이상이면서 석사 이상 학위 또는 실무 경험 10년 이상, 1호 다는 연 수입 4000만 엔 이상이면서 경영·관리 경험 5년 이상(특별고도인재 기준 성령)"],
   "案内ページに記載なし（施行規則別表第三にはあり）": ["Not on the guidance page (listed in Appended Table 3 of the Ordinance)", "안내 페이지에 기재 없음(시행규칙 별표 제3에는 있음)"],
   "興行 在留期間更新許可申請（一部のみ整備）": ["Entertainer: Application for extension of period of stay (partially prepared)", "흥행 재류기간 갱신 허가 신청(일부만 정비)"],
   "興行 在留資格変更許可申請（一部のみ整備）": ["Entertainer: Application for change of status of residence (partially prepared)", "흥행 재류자격 변경 허가 신청(일부만 정비)"],

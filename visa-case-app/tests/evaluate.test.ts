@@ -565,7 +565,7 @@ describe("高度専門職2号の変更の所得・納税・社会保険の書類
   });
 
   it("申請人の状況で要否が変わる書類は、推測せず「要確認」にする", () => {
-    for (const id of ["hsp2_resident_tax_payment", "hsp2_resident_tax_reason", "hsp2_employer_insurance", "hsp2_80points_evidence"]) {
+    for (const id of ["hsp2_resident_tax_payment", "hsp2_resident_tax_reason", "hsp2_insurance_reason", "hsp2_employer_insurance", "hsp2_80points_evidence"]) {
       expect(level(id), id).toBe("check");
     }
   });
@@ -580,8 +580,8 @@ describe("高度専門職2号の変更の所得・納税・社会保険の書類
     expect(note("hsp2_resident_tax_payment")).toContain("特別徴収");
   });
 
-  it("書類は、共通書類3件・活動に応じた資料・ポイント計算表と合わせて17件。要確認の6件は、必要書類の件数に数えない", () => {
-    expect(ev.items).toHaveLength(17);
+  it("書類は、共通書類3件・活動に応じた資料・ポイント計算表と合わせて18件。要確認の7件は、必要書類の件数に数えない", () => {
+    expect(ev.items).toHaveLength(18);
     expect(ev.requiredCount).toBe(11);
   });
 

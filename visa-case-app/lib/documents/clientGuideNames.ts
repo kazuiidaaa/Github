@@ -215,6 +215,7 @@ export const REQUIREMENT_NAME_TRANSLATIONS: Record<string, Translated> = {
     "Materials proving payment of resident tax (copy of a bankbook, receipt, etc.)",
     "주민세 납부를 증명하는 자료(통장 사본, 영수증 등)",
   ],
+  "公的年金・公的医療保険の資料の提出が困難な理由書": ["Statement of reasons why public pension or medical insurance materials are difficult to submit", "공적 연금·공적 의료보험 자료 제출이 곤란한 이유서"],
   "住民税の資料の提出が困難な理由書": [
     "Written explanation of why it is difficult to submit the resident tax materials",
     "주민세 자료를 제출하기 어려운 이유서",

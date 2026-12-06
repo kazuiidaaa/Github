@@ -190,6 +190,7 @@ export const CONDITION_KEYS = [
   "notDoctorDentist",
   "careerInDispatchLetter",
   "cannotProveTaxPayment",
+  "cannotProveInsurancePayment",
   "omitAs80Points",
   "employerNow",
   "jskipConfirmedYear",

@@ -151,12 +151,13 @@
       "hsp2_income_proof",
       "hsp2_public_pension",
       "hsp2_public_health_insurance",
+      "hsp2_insurance_reason",
       "hsp2_employer_insurance",
       "hsp2_80points_evidence",
       "hsp2_activity_period",
       "hsp2_good_conduct"
     ],
-    "digest": "81ab9d3e0b8d26d2213eaaca9cb230a20dec8eae617cdf8f9dc923b0ad4c5d7d"
+    "digest": "3ffd296081e66746e373ed1f0db7b63243160ae9612740070d9585d99048b2a1"
   },
   "hsp_change": {
     "ruleIds": [
