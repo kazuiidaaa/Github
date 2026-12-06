@@ -167,3 +167,5 @@
 | tokuteiginou2-renewal-table3-1_001468675.xlsx | 特定技能2号・更新・第3表（1番目） | https://www.moj.go.jp/isa/content/001468675.xlsx |
 | tokuteiginou2-renewal-table3-2_001460055.xlsx | 特定技能2号・更新・第3表（2番目） | https://www.moj.go.jp/isa/content/001460055.xlsx |
 | tokuteiginou2-renewal-table3-3_001459997.xlsx | 特定技能2号・更新・第3表（3番目） | https://www.moj.go.jp/isa/content/001459997.xlsx |
+
+- 家族滞在のチェックシート3点(`kazokutaizai-coe-checksheet_001404137.pdf`:認定、`kazokutaizai-change-checksheet_001367761.pdf`:変更、`kazokutaizai-renewal-checksheet_001395563.pdf`:更新)。2026-12-06に人がブラウザで取得して提供。出典:https://www.moj.go.jp/isa/applications/status/dependent.html

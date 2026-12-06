@@ -5644,7 +5644,7 @@ export const KOYO_RENEWAL: RuleSet = {
 
 // ===== 家族滞在・短期滞在・興行の認定・変更・更新 =====
 // 家族滞在は案内ページ（kazokutaizai_2026-10-18.txt）と施行規則の別表第三・第三の七、短期滞在は案内ページ（tanki-taizai_2026-10-18.txt）と別表第三、
-// 興行は別表第三・第三の七（版は 356M50000010054_20261116_508M60000010052）による。チェックシートは照合していない。照合表は docs/official/reconciliation/coe-change-renewal-kazoku-tanki-kogyo-2026-12-06.md
+// 興行は別表第三・第三の七（版は 356M50000010054_20261116_508M60000010052）による。家族滞在はチェックシート3点と照合済み（短期滞在・興行は未照合）。照合表は docs/official/reconciliation/coe-change-renewal-kazoku-tanki-kogyo-2026-12-06.md
 const THREE_STATUS_COMPARED_AT = "2026-12-06";
 const THREE_PROCEDURE_TITLES: Record<CommonProcedure, string> = {
   coe: "在留資格認定証明書交付申請",
@@ -5669,6 +5669,7 @@ const threeStatusSet = (idPrefix: string, residenceStatus: string, procedure: Co
 const statusDoc = (id: string, name: string, rest: Partial<RequirementRule> = {}): RequirementRule => ({ id, name, party: "applicant", categories: ALL, level: "required", ...rest });
 
 const KAZOKU_PROCEDURE_INCOME_NOTE = KAZOKU_INCOME_NOTE.replace("（チェックシート No.8 は○）", "");
+const KAZOKU_CHECKSHEET_IDS: Record<CommonProcedure, string> = { coe: "001404137", change: "001367761", renewal: "001395563" };
 const kazokuProcedureSet = (procedure: CommonProcedure): RuleSet =>
   threeStatusSet(
     "kazokutaizai",
@@ -5676,6 +5677,12 @@ const kazokuProcedureSet = (procedure: CommonProcedure): RuleSet =>
     procedure,
     [
       { title: "在留資格「家族滞在」（出入国在留管理庁）", url: "https://www.moj.go.jp/isa/applications/status/dependent.html", kind: "page", comparedAt: ACQUISITION_PAGE_COMPARED_AT },
+      {
+        title: `「家族滞在」提出書類チェックシート（${THREE_PROCEDURE_TITLES[procedure]}用。出入国在留管理庁）`,
+        url: `https://www.moj.go.jp/isa/content/${KAZOKU_CHECKSHEET_IDS[procedure]}.pdf`,
+        kind: "pdf",
+        comparedAt: THREE_STATUS_COMPARED_AT,
+      },
       IMMIGRATION_REGULATION_SOURCE,
     ],
     [
