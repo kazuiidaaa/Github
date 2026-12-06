@@ -1805,6 +1805,7 @@ export const RULE_TEXT_TRANSLATIONS: Record<string, Translated> = {
   "具体的に記載する": ["Describe specifically", "구체적으로 기재한다"],
   "1通。例：預金残高証明書、帰国用航空券": ["1 copy. e.g. bank balance certificate, return air ticket", "1통. 예: 예금잔고증명서, 귀국 항공권"],
   "短期滞在 在留資格変更許可申請（一部のみ整備）": ["Temporary Visitor: Application for change of status of residence (partially prepared)", "단기체재 재류자격 변경 허가 신청(일부만 정비)"],
+  "特別高度人材として申請する場合。ポイント計算表に代わる資料（施行規則別表第三）。中身は案内ページに記載なし": ["When applying as J-Skip. Materials in place of the points calculation table (Appended Table 3 of the Ordinance). The guidance page does not describe them", "특별고도인재로 신청하는 경우. 포인트 계산표를 대신하는 자료(시행규칙 별표 제3). 내용은 안내 페이지에 기재 없음"],
   "案内ページに記載なし（施行規則別表第三にはあり）": ["Not on the guidance page (listed in Appended Table 3 of the Ordinance)", "안내 페이지에 기재 없음(시행규칙 별표 제3에는 있음)"],
   "興行 在留期間更新許可申請（一部のみ整備）": ["Entertainer: Application for extension of period of stay (partially prepared)", "흥행 재류기간 갱신 허가 신청(일부만 정비)"],
   "興行 在留資格変更許可申請（一部のみ整備）": ["Entertainer: Application for change of status of residence (partially prepared)", "흥행 재류자격 변경 허가 신청(일부만 정비)"],

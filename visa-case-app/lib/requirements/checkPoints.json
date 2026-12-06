@@ -1019,5 +1019,9 @@
    "present": true,
    "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities11.html"
   }
- ]
+ ],
+ "hsp_coe:hsp_jskip_materials": [],
+ "hsp_change:hsp_jskip_materials": [],
+ "hsp_change_2:hsp_jskip_materials": [],
+ "hsp_renewal:hsp_jskip_materials": []
 }

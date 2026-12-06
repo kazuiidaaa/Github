@@ -1136,6 +1136,7 @@ const hspPointRules = (tableNote: string): RequirementRule[] => [
     note: "該当する全項目の資料は不要。審査の過程で、追加の資料を求められる場合がある。ポイント計算表の項目を選ぶと、その疎明資料の番号（①〜㉑）ごとの項目が、この下に出る（docs/hsp-point-evidence.md）",
     verify: true,
   },
+  { id: "hsp_jskip_materials", name: "特別高度人材の基準に当たることを証する資料", party: "applicant", categories: ALL, level: "check", note: "特別高度人材として申請する場合。ポイント計算表に代わる資料（施行規則別表第三）。中身は案内ページに記載なし", verify: true },
 ];
 
 /** 高度専門職2号には認定・更新の手続がないため、それらの規則（1号）には2号の表記を一致させない（Issue #212） */

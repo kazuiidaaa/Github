@@ -382,6 +382,7 @@ export function RequirementsPanel({
                   onPatch={patch}
                   choice={choiceOf(ruleSetId, i.rule.id)}
                   refs={CHECK_POINTS[`${ruleSetId}:${i.rule.id}`]}
+                  extra={i.rule.id === "activity_materials" && record.formDetails.hspActivity ? t("caseRequirements.hspActivityChosen", { activity: record.formDetails.hspActivity }) : undefined}
                   selected={selectedOptions(record.requirementStates, i.rule.id)}
                   onChoose={choose}
                   photo={i.rule.id === "photo" ? findDocumentOfType(record.documents, "photo") : undefined}
@@ -516,6 +517,7 @@ export function Row({
   onPatch,
   choice,
   refs,
+  extra,
   selected = [],
   onChoose,
   photo,
@@ -525,6 +527,8 @@ export function Row({
   today: string;
   onPatch: (id: string, change: Partial<RequirementState>, action: string) => void;
   refs?: CheckPoint[];
+  /** 案件の入力から足す、この行の補足 */
+  extra?: string;
   /** 原文の選択肢（lib/requirements/choices.ts）。あれば、条件・必要数・選択肢を分けて出し、注記の全文は畳む */
   choice?: RequirementChoice;
   selected?: string[];
@@ -556,6 +560,7 @@ export function Row({
               })
             : reasonText(t, item.reasonCode, (n) => requirementNote(lang, n))}
         </p>
+        {extra && <p className="mt-1 text-xs font-bold">{extra}</p>}
         {choice && onChoose && (
           <>
             <RequirementChoices choice={choice} label={ruleName} selected={selected} onChange={(v) => onChoose(rule.id, v)} />

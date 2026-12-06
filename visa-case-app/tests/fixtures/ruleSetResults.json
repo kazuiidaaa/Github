@@ -143,6 +143,7 @@
       "activity_materials",
       "hsp_point_table",
       "hsp_point_evidence",
+      "hsp_jskip_materials",
       "hsp2_resident_tax_certificates",
       "hsp2_resident_tax_payment",
       "hsp2_resident_tax_reason",
@@ -164,7 +165,8 @@
       "passport_card",
       "activity_materials",
       "hsp_point_table",
-      "hsp_point_evidence"
+      "hsp_point_evidence",
+      "hsp_jskip_materials"
     ],
     "digest": "219b0582ac14571fd897f53addfa03f75459a202ec1f8e905ec7bcb3110a7555"
   },
@@ -176,7 +178,8 @@
       "return_envelope",
       "activity_materials",
       "hsp_point_table",
-      "hsp_point_evidence"
+      "hsp_point_evidence",
+      "hsp_jskip_materials"
     ],
     "digest": "2fe24d15741ebd7ece25f8bdb8670a16766c1d9bd57f0a3c20775a1df0b4a4fe"
   },
@@ -187,7 +190,8 @@
       "passport_card",
       "activity_materials",
       "hsp_point_table",
-      "hsp_point_evidence"
+      "hsp_point_evidence",
+      "hsp_jskip_materials"
     ],
     "digest": "64167e275fc745e997a1ac2c8f5bfbf4c48b89c02ac95e5cdb09f3a65a600df5"
   },

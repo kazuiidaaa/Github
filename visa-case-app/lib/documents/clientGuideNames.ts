@@ -202,6 +202,7 @@ export const REQUIREMENT_NAME_TRANSLATIONS: Record<string, Translated> = {
     "Points calculation table (Highly Skilled Professional, No. 1 (a), (b), or (c), whichever matches the type of activity)",
     "포인트 계산표(고도전문직 제1호 이·로·하 중 활동 구분에 해당하는 것)",
   ],
+  "特別高度人材の基準に当たることを証する資料": ["Materials proving that the J-Skip criteria are met", "특별고도인재 기준에 해당함을 증명하는 자료"],
   "ポイント計算表の疎明資料（ポイントの合計が70点以上あることを確認できる資料）": [
     "Supporting materials for the points calculation table (materials confirming that the total is 70 points or more)",
     "포인트 계산표의 소명 자료(포인트 합계가 70점 이상임을 확인할 수 있는 자료)",

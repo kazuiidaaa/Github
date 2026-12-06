@@ -265,3 +265,12 @@ describe("答えれば要否が決まるように足した質問", () => {
     expect(keys("ryugaku_selfPayslip")).toContain("partTimeOverYear=no");
   });
 });
+
+describe("高度専門職の J-Skip", () => {
+  it("ポイント計算表は「当てはまらない」で必要のまま、代わりの資料は尋ねるだけ。取得には付けない", () => {
+    const of = (set: string, id: string) => askOf(RULE_SETS.find((s) => s.id === set)!.rules.find((r) => r.id === id)!);
+    expect(of("hsp_coe", "hsp_point_table")?.all).toEqual([{ key: "hspJskip", is: "no" }]);
+    expect(of("hsp_renewal", "hsp_jskip_materials")).toMatchObject({ key: "hspJskip", partial: true });
+    expect(of("hsp_acquisition", "hsp_point_table")).toBeUndefined();
+  });
+});

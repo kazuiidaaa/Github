@@ -151,7 +151,7 @@ function findRuleSet(c: CaseRecord, ruleSets: RuleSet[]): RuleSet | null {
  * 使うシートが決まらない間、または項目を選んでいない間は、出さない（親の「疎明資料」1件のみ）。
  */
 function hspEvidenceItems(c: CaseRecord, ruleSet: RuleSet): EvaluatedItem[] {
-  if (!ruleSet.id.startsWith("hsp_")) return [];
+  if (!ruleSet.id.startsWith("hsp_") || c.formDetails.conditions.hspJskip === "yes") return [];
   const resolution = resolveHspPointSheet(statusOfCase(c), c.formDetails.hspPointSheet);
   if (resolution.kind !== "resolved") return [];
   return evidenceNumbers(resolution.sheet, c.formDetails.hspPointChecks).map((mark) => {
@@ -187,6 +187,8 @@ function applyAnswer(c: CaseRecord, item: EvaluatedItem, source: RequirementRule
 
 /** 規則の1件を、判定結果に足す。疎明資料の親は、番号ごとの項目が出ているとき、入力済みの状態がなければ隠す（重複するため） */
 function pushItem(items: EvaluatedItem[], c: CaseRecord, ruleSet: RuleSet, evaluated: EvaluatedItem, source: RequirementRule = evaluated.rule): void {
+  // J-Skip の代わりの資料は、J-Skip で申請すると答えたときだけ出す
+  if (evaluated.rule.id === "hsp_jskip_materials" && c.formDetails.conditions.hspJskip !== "yes") return;
   const item = applyAnswer(c, evaluated, source);
   const evidence = item.rule.id === "hsp_point_evidence" ? hspEvidenceItems(c, ruleSet) : [];
   const { state } = item;

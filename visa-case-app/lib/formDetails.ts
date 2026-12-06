@@ -118,6 +118,7 @@ export const CONDITION_KEYS = [
   "formerTrainee",
   "pointRoute",
   "jskipRoute",
+  "hspJskip",
   "contribution",
   "withholdingExempt",
   "manages",

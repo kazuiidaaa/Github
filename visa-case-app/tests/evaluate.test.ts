@@ -601,3 +601,17 @@ describe("号つきの高度専門職（Issue #181）", () => {
     }
   });
 });
+
+describe("高度専門職の J-Skip の回答", () => {
+  const run = (hspJskip?: "yes" | "no") =>
+    evaluate(make({ procedureType: "change", targetStatus: "高度専門職（1号ロ）", formDetails: { ...EMPTY_FORM_DETAILS, conditions: hspJskip ? { hspJskip } : {} } }));
+  const result = (ev: ReturnType<typeof run>, id: string) => ev.items.find((i) => i.rule.id === id)?.result;
+
+  it("未回答はポイント計算表が必要のまま。「当てはまる」で不要になり、代わりの資料が要確認で出る", () => {
+    expect(result(run(), "hsp_point_table")).toBe("required");
+    expect(result(run(), "hsp_jskip_materials")).toBeUndefined();
+    expect(result(run("yes"), "hsp_point_table")).toBe("not_required");
+    expect(result(run("yes"), "hsp_jskip_materials")).toBe("check");
+    expect(result(run("no"), "hsp_point_table")).toBe("required");
+  });
+});
