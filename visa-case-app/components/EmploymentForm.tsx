@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { AddressField } from "@/components/AddressField";
+import { CategoryGuide } from "@/components/CategoryGuide";
 import { Button, Field, inputClass, ToneIcon } from "@/components/ui";
 import { isValidDate } from "@/lib/format";
 import { DateField, useDateInvalidMessage } from "@/components/DateField";
@@ -87,6 +88,7 @@ export function EmploymentFields({
               ))}
             </select>
           </Field>
+          <CategoryGuide ruleSet={ruleSet} value={form.category} />
         </div>
         {/* 押しやすさのため、行の高さは 44px（人の決定。Issue #392） */}
         <label className="flex min-h-[44px] cursor-pointer items-center gap-3 text-sm md:col-span-2">

@@ -7,6 +7,7 @@ import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { ChoiceGroup, type ChoiceOption } from "@/components/ChoiceGroup";
 import { Badge, Button, inputClass } from "@/components/ui";
 import { CustomRequirementForm, type CustomRequirementInput } from "@/components/CustomRequirementForm";
+import { RequirementChoices } from "@/components/RequirementChoices";
 import { findDocumentOfType } from "@/lib/documentKinds";
 import { formatDateTime, todayString } from "@/lib/format";
 import { noRuleMessage } from "@/lib/i18n/caseNew";
@@ -15,9 +16,12 @@ import { useLang, useT } from "@/lib/i18n/LanguageProvider";
 import { useLabels } from "@/lib/i18n/labels";
 import { ruleText } from "@/lib/i18n/ruleTexts";
 import { evaluate, type EvaluatedItem, type Result } from "@/lib/requirements/evaluate";
+import { answerOf } from "@/lib/requirements/conditions";
 import { ruleSetComparedAt } from "@/lib/requirements/rules";
+import { choiceOf, selectedOptions, withSelection, type RequirementChoice } from "@/lib/requirements/choices";
 import { isOverdue, progressOf } from "@/lib/requirements/progress";
 import { sswFields } from "@/lib/sswOptions";
+import { CONDITION_KEYS, type ConditionKey } from "@/lib/formDetails";
 import { logAudit, newId, updateCase } from "@/lib/store";
 import { useAutoSave } from "@/lib/useAutoSave";
 import {
@@ -108,6 +112,7 @@ export function RequirementsPanel({
   const t = useT();
   const { lang } = useLang();
   const ev = evaluate(record);
+  const ruleSetId = ev.ruleSet?.id ?? "";
   const ssw = sswFields(record, lang, t);
   // 区分（カテゴリー）・取得の事由が未選択のときの案内。両方が未選択の技人国の取得は、1つの文にまとめる（Issue #402）
   const notices = selectionNotices(ev);
@@ -121,6 +126,19 @@ export function RequirementsPanel({
   const [adding, setAdding] = useState(false);
   const [removing, setRemoving] = useState<CustomRequirement | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
+
+  // この案件の書類が尋ねる条件だけを出す
+  const asked = CONDITION_KEYS.filter((k) => ev.items.some((i) => i.ask?.key === k));
+
+  function answer(key: ConditionKey, value: "" | "yes" | "no") {
+    updateCase(record.id, (c) => {
+      const conditions = { ...c.formDetails.conditions };
+      if (value) conditions[key] = value;
+      else delete conditions[key];
+      return { ...c, formDetails: { ...c.formDetails, conditions } };
+    });
+    logAudit(record.id, "form_details_saved", { condition: key, answer: value });
+  }
 
   function patchCustom(id: string, change: Partial<CustomRequirement>, action: string) {
     updateCase(record.id, (c) => ({
@@ -156,6 +174,11 @@ export function RequirementsPanel({
     logAudit(record.id, action, { requirementId: id, ...change });
   }
 
+  function choose(id: string, selected: string[]) {
+    updateCase(record.id, (c) => ({ ...c, requirementStates: withSelection(c.requirementStates, id, selected) }));
+    logAudit(record.id, "requirement_choice_changed", { requirementId: id, selected });
+  }
+
   /** 進捗の項目（規則の書類、または追加した書類）の表示名。規則の書類は訳し、追加した書類は入力のまま */
   function nameOf(i: { key: string; name: string }): string {
     const item = ev.items.find((x) => x.rule.id === i.key);
@@ -186,7 +209,7 @@ export function RequirementsPanel({
             <p className="mt-1">
               {t("caseRequirements.referenceNotice")}
             </p>
-            <ul className="mt-1 list-inside list-disc">
+            <ul className="mt-1 list-disc pl-5">
               {ev.ruleSet.sources.map((s) => (
                 <li key={s.url}>
                   <a href={s.url} target="_blank" rel="noreferrer" className={linkButtonClass}>
@@ -257,6 +280,31 @@ export function RequirementsPanel({
         </p>
       )}
 
+      {asked.length > 0 && (
+        <section className="mac-card space-y-3 rounded-2xl border border-slate-200 bg-white p-4 text-sm">
+          <h3 className="font-bold">{t("caseRequirements.conditionsTitle")}</h3>
+          <p className="text-xs text-muted">{t("caseRequirements.conditionsHint")}</p>
+          {asked.map((k) => {
+            const derived = answerOf(record, k);
+            return (
+              <ChoiceGroup
+                key={k}
+                legend={t(`caseRequirements.condition_${k}`)}
+                variant="segment"
+                options={[
+                  { value: "yes", label: t("caseRequirements.answerYes") },
+                  { value: "no", label: t("caseRequirements.answerNo") },
+                ]}
+                value={record.formDetails.conditions[k] ?? ""}
+                onChange={(v) => answer(k, v as "yes" | "no")}
+                onClear={() => answer(k, "")}
+                hint={derived?.from ? t("caseRequirements.answerDerived", { from: t(`caseRequirements.answerFrom_${derived.from}`) }) : undefined}
+              />
+            );
+          })}
+        </section>
+      )}
+
       <section className="mac-card rounded-2xl border border-slate-200 bg-white p-4 text-sm">
         <p>
           {t("caseRequirements.summaryRequired", { count: progress.requiredCount })}
@@ -307,6 +355,9 @@ export function RequirementsPanel({
                   item={i}
                   today={today}
                   onPatch={patch}
+                  choice={choiceOf(ruleSetId, i.rule.id)}
+                  selected={selectedOptions(record.requirementStates, i.rule.id)}
+                  onChoose={choose}
                   photo={i.rule.id === "photo" ? findDocumentOfType(record.documents, "photo") : undefined}
                   onGoDocuments={onGoDocuments}
                 />
@@ -416,12 +467,19 @@ export function Row({
   item,
   today,
   onPatch,
+  choice,
+  selected = [],
+  onChoose,
   photo,
   onGoDocuments,
 }: {
   item: EvaluatedItem;
   today: string;
   onPatch: (id: string, change: Partial<RequirementState>, action: string) => void;
+  /** 原文の選択肢（lib/requirements/choices.ts）。あれば、条件・必要数・選択肢を分けて出し、注記の全文は畳む */
+  choice?: RequirementChoice;
+  selected?: string[];
+  onChoose?: (id: string, selected: string[]) => void;
   /** 「書類」タブに登録済みの証明写真（写真の行のみ） */
   photo?: DocumentRecord;
   onGoDocuments: () => void;
@@ -437,13 +495,24 @@ export function Row({
       <td className={TD_CLASS}>
         <p className={`${NAME_CLASS} ${item.effective === "not_required" ? "text-muted" : ""}`}>{ruleName}</p>
         <p className="mt-1 text-xs text-muted">
-          {rule.note
+          {rule.note && !choice
             ? t("caseRequirements.reasonWithNote", {
                 reason: reasonText(t, item.reasonCode, (n) => requirementNote(lang, n)),
                 note: requirementNote(lang, rule.note),
               })
             : reasonText(t, item.reasonCode, (n) => requirementNote(lang, n))}
         </p>
+        {choice && onChoose && (
+          <>
+            <RequirementChoices choice={choice} label={ruleName} selected={selected} onChange={(v) => onChoose(rule.id, v)} />
+            {rule.note && (
+              <details className="mt-1 text-xs text-muted">
+                <summary className="min-h-[44px] cursor-pointer py-3">{t("caseRequirements.choiceNoteFull")}</summary>
+                <p>{requirementNote(lang, rule.note)}</p>
+              </details>
+            )}
+          </>
+        )}
         {rule.verify && <Badge tone="blue">{t("caseRequirements.verifyBadge")}</Badge>}
         {rule.id === "photo" && (
           <div className="mt-2 text-xs">
@@ -480,7 +549,7 @@ export function Row({
         <DueInput
           label={ruleName}
           value={state.dueDate}
-          overdue={item.effective === "required" && isOverdue(state.status, state.dueDate, today)}
+          overdue={(item.effective === "required" || item.effective === "check") && isOverdue(state.status, state.dueDate, today)}
           onChange={(v) => onPatch(rule.id, { dueDate: v || undefined }, "requirement_due_changed")}
         />
       </td>

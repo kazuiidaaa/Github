@@ -1,5 +1,7 @@
 import { APPLICANT_IDENTITIES, EIJUU_TYPES, MEDICAL_APPLICANT_TYPES, RENEWAL_TIMES, SCHOOL_TYPES, TEIJUSHA_TYPES, type FormDetails } from "../formDetails";
+import { answerOf, askOf, type Ask } from "./conditions";
 import { tailorTokuteiginouRuleSet } from "./tokuteiginouRules";
+import { tailorByNationality } from "./nationalityRules";
 import { PROCEDURE_TYPES, type CaseRecord, type RequirementState } from "../types";
 import { evidenceNumbers, resolveHspPointSheet } from "../hspPoints";
 import { jaT, reasonText, type ReasonCode } from "../i18n/caseRequirements";
@@ -36,6 +38,8 @@ export interface EvaluatedItem {
   /** reason の元。画面で、表示言語に合わせて組み立て直すために持つ */
   reasonCode: ReasonCode;
   state: RequirementState;
+  /** 書類が尋ねる条件（当てはまるかの質問）。画面で、質問を出す書類を選ぶために持つ */
+  ask?: Ask;
 }
 
 export interface Evaluation {
@@ -157,8 +161,28 @@ function hspEvidenceItems(c: CaseRecord, ruleSet: RuleSet): EvaluatedItem[] {
   });
 }
 
+/**
+ * 当てはまるかの回答で、書類の要否を確定する（行政書士の判断の上書きが優先）。
+ * 「当てはまらない」は、条件付きの書類（要確認・必要）を不要にする。「当てはまる」は、ほかに条件が残らない要確認の書類だけを必要にする。
+ * 未回答は変えない（要確認のまま）。source は、国籍で注記を差し替える前の規則（差し替え後の注記には条件の文言が無いことがある）
+ */
+function applyAnswer(c: CaseRecord, item: EvaluatedItem, source: RequirementRule): EvaluatedItem {
+  const ask = askOf(source);
+  if (!ask) return item;
+  const found = answerOf(c, ask.key);
+  const withAsk = { ...item, ask };
+  if (!found) return withAsk;
+  let result: Result = item.result;
+  if (found.answer === "no" && (item.result === "check" || item.result === "required")) result = "not_required";
+  else if (found.answer === "yes" && item.result === "check" && !ask.partial) result = "required";
+  else if (!(found.answer === "yes" && item.result === "check")) return withAsk;
+  const reasonCode: ReasonCode = { kind: "answered", answer: found.answer, partial: result === "check", ...(found.from ? { from: found.from } : {}) };
+  return { ...withAsk, result, effective: item.state.override ?? result, reason: reasonText(jaT, reasonCode), reasonCode };
+}
+
 /** 規則の1件を、判定結果に足す。疎明資料の親は、番号ごとの項目が出ているとき、入力済みの状態がなければ隠す（重複するため） */
-function pushItem(items: EvaluatedItem[], c: CaseRecord, ruleSet: RuleSet, item: EvaluatedItem): void {
+function pushItem(items: EvaluatedItem[], c: CaseRecord, ruleSet: RuleSet, evaluated: EvaluatedItem, source: RequirementRule = evaluated.rule): void {
+  const item = applyAnswer(c, evaluated, source);
   const evidence = item.rule.id === "hsp_point_evidence" ? hspEvidenceItems(c, ruleSet) : [];
   const { state } = item;
   // 親に入力済みの状態（受領・期限・判断・メモ）があれば残す
@@ -259,7 +283,8 @@ export function evaluate(c: CaseRecord, ruleSets: RuleSet[] = RULE_SETS): Evalua
   };
   const found = findRuleSet(c, ruleSets);
   // 特定技能は、所属機関の区分・分野の入力に合わせて書類を組み替える（他の規則集合は変わらない）
-  const ruleSet = found && tailorTokuteiginouRuleSet(found, c.formDetails);
+  // 国籍で要否が変わる書類（結核非発病証明書・二国間取決）も、国籍の入力に合わせて足す・絞る
+  const ruleSet = found && tailorByNationality(tailorTokuteiginouRuleSet(found, c.formDetails), c);
   // 特定活動で種別が未選択のとき、要確認の注意を出す（規則集合の有無によらない）
   const status = statusOfCase(c);
   const needsSubtype = isTokuteiKatsudo(status) && tokuteiSubtypeOf(status, c.formDetails.tokuteiKatsudoType) === "";
@@ -486,7 +511,7 @@ function evaluateByAxes(c: CaseRecord, ruleSet: RuleSet): Evaluation {
       reason: reasonText(jaT, reasonCode),
       reasonCode,
       state,
-    });
+    }, rule);
   }
   return { ...summarize(ruleSet, needsCategory, categoryOutOfRange, needsCause, items), needsApplicantType, needsIdentity, needsTeijushaType, needsSchoolType, needsEijuuType, needsRenewalTimes };
 }

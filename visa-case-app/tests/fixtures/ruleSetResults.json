@@ -91,7 +91,7 @@
       "public_dues_documents",
       "office_facility_documents"
     ],
-    "digest": "e7f685eeec1febf5718860e3a653bbcadcea3f38373c099ef55f9bcdf26bda82"
+    "digest": "adba591f54fac08e99102c4b08ed9ae93ca0ff5b11298fa9500139f3bb99ff3c"
   },
   "keiei_kanri_change": {
     "ruleIds": [
@@ -1054,10 +1054,11 @@
       "application_form",
       "photo",
       "passport_card",
+      "dispatch_continuation",
       "organization_overview",
       "resident_tax_certificates"
     ],
-    "digest": "66aee9201f0d446712351751ec99997b975b54f37fd118cd1df7c86c48a2c422"
+    "digest": "e8f333aef14c9a621da52aee85e0341b6dbfaa7de4d0f65d0c80ffd3f6681db9"
   },
   "shukyo_change": {
     "ruleIds": [
@@ -1136,6 +1137,7 @@
     "ruleIds": [
       "application_form",
       "photo",
+      "return_envelope",
       "ryugaku_checklist",
       "ryugaku_checklist_2",
       "ryugaku_checklist_3",
@@ -1181,7 +1183,7 @@
       "ryugaku_support_2",
       "ryugaku_denial"
     ],
-    "digest": "16e6eed6794461d907b47cccc60e81b8af057c05d0aca4bc153848fc618a63ae"
+    "digest": "d3beb9b0350276172ff708701f308a58b5f474dd1d75bdc10c4382ca0adbb022"
   },
   "ryugaku_change": {
     "ruleIds": [

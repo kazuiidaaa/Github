@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { Button, Field, inputClass } from "@/components/ui";
-import type { FormDetails } from "@/lib/formDetails";
+import { withoutOfficeOnly, type FormDetails } from "@/lib/formDetails";
 import { HSP_PASS_POINTS, HSP_POINT_SHEETS, estimateHspPoints, hspPointConfirmLines, pointCheckId, resolveHspPointSheet, type HspPointSheetKey } from "@/lib/hspPoints";
 import { useDemo } from "@/lib/demo";
 import { downloadHspPointXlsx } from "@/lib/documents/officialFormClient";
@@ -54,7 +54,7 @@ export function HspPointSection({
     setBusy(true);
     setMessage("");
     try {
-      const input = { ...officialFormInputOf(record), formDetails: JSON.parse(JSON.stringify(form)) as FormDetails, targetStatus: status };
+      const input = { ...officialFormInputOf(record), formDetails: JSON.parse(JSON.stringify(withoutOfficeOnly(form))) as FormDetails, targetStatus: status };
       const created = await saveHspPointSheet(record, input);
       await downloadFile(created);
       setMessage(t("casePoints.savedMessage", { version: created.version }));
@@ -70,7 +70,7 @@ export function HspPointSection({
     setBusy(true);
     setMessage("");
     try {
-      const input = { ...officialFormInputOf(record), formDetails: JSON.parse(JSON.stringify(form)) as FormDetails, targetStatus: status };
+      const input = { ...officialFormInputOf(record), formDetails: JSON.parse(JSON.stringify(withoutOfficeOnly(form))) as FormDetails, targetStatus: status };
       const warnings = await downloadHspPointXlsx(record.procedureType, input, `ポイント計算表_${record.caseName}.xlsx`.replace(/[\\/:*?"<>|]/g, "_"));
       setMessage(warnings.length > 0 ? t("casePoints.createdWithWarnings", { warnings: warnings.join(" ") }) : t("casePoints.created"));
     } catch (e) {

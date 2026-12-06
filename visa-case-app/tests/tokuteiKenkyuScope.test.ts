@@ -68,7 +68,7 @@ describe("特定研究等活動の規則集合", () => {
   const make = (procedureType: string, subtype: Subtype): CaseRecord =>
     ({
       id: "c1", caseName: "試験", procedureType, currentStatus: "特定活動", targetStatus: "特定活動", memo: "", workflowStatus: "preparing",
-      createdAt: "", updatedAt: "", applicant: { ...EMPTY_APPLICANT }, employment: { ...EMPTY_EMPLOYMENT },
+      createdAt: "", updatedAt: "", applicant: { ...EMPTY_APPLICANT, nationality: "Canada" /* 結核非発病証明書の対象外の国籍 */ }, employment: { ...EMPTY_EMPLOYMENT },
       formDetails: { ...EMPTY_FORM_DETAILS, tokuteiKatsudoType: subtype }, requirementStates: {}, customRequirements: [],
       acceptedDate: "", plannedApplicationDate: "", checkMemo: "", checks: [], documents: [],
     }) as CaseRecord;

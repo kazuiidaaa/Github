@@ -20,7 +20,7 @@ function make(procedureType: ProcedureType, status: string): CaseRecord {
     workflowStatus: "preparing",
     createdAt: "",
     updatedAt: "",
-    applicant: { ...EMPTY_APPLICANT },
+    applicant: { ...EMPTY_APPLICANT, nationality: "Canada" /* 結核非発病証明書の対象外の国籍 */ },
     employment: { ...EMPTY_EMPLOYMENT, category: "1" },
     formDetails: { ...EMPTY_FORM_DETAILS },
     requirementStates: {},

@@ -1,0 +1,3299 @@
+[
+ {
+  "ruleId": "eijuu_occupation_spouse",
+  "sets": [
+   "eijuu_nihonjin_haigusha",
+   "eijuu_eijusha_haigusha"
+  ],
+  "kind": "criteria",
+  "mode": "one",
+  "options": [
+   {
+    "id": "employed",
+    "ja": "(1)会社等に勤務している場合：在職証明書",
+    "en": "(1) Employed by a company etc.: certificate of employment",
+    "ko": "(1) 회사 등에 근무하는 경우: 재직증명서"
+   },
+   {
+    "id": "self_employed",
+    "ja": "(2)自営業等である場合：確定申告書控えの写し、営業許可書の写し（ある場合）",
+    "en": "(2) Self-employed etc.: copy of tax return; copy of business license (if any)",
+    "ko": "(2) 자영업 등인 경우: 확정신고서 사본, 영업허가서 사본(있는 경우)"
+   },
+   {
+    "id": "other",
+    "ja": "(3)その他の場合：職業に係る説明書（書式自由）及びその立証資料",
+    "en": "(3) Other: written explanation of occupation (free format) and supporting evidence",
+    "ko": "(3) 기타: 직업에 관한 설명서(자유 형식) 및 입증자료"
+   }
+  ],
+  "source": "docs/official/eijuu-checklist-nihonjinhaigusha_001422063.xlsx"
+ },
+ {
+  "ruleId": "eijuu_occupation_child",
+  "sets": [
+   "eijuu_nihonjin_haigusha",
+   "eijuu_eijusha_haigusha"
+  ],
+  "kind": "criteria",
+  "mode": "one",
+  "options": [
+   {
+    "id": "employed",
+    "ja": "(1)会社等に勤務している場合：在職証明書",
+    "en": "(1) Employed by a company etc.: certificate of employment",
+    "ko": "(1) 회사 등에 근무하는 경우: 재직증명서"
+   },
+   {
+    "id": "self_employed",
+    "ja": "(2)自営業等である場合：確定申告書控えの写し、営業許可書の写し（ある場合）",
+    "en": "(2) Self-employed etc.: copy of tax return; copy of business license (if any)",
+    "ko": "(2) 자영업 등인 경우: 확정신고서 사본, 영업허가서 사본(있는 경우)"
+   },
+   {
+    "id": "other",
+    "ja": "(3)その他の場合：職業に係る説明書（書式自由）及びその立証資料",
+    "en": "(3) Other: written explanation of occupation (free format) and supporting evidence",
+    "ko": "(3) 기타: 직업에 관한 설명서(자유 형식) 및 입증자료"
+   }
+  ],
+  "source": "docs/official/eijuu-checklist-nihonjin-child_001422064.xlsx"
+ },
+ {
+  "ruleId": "eijuu_resident_tax_certificate_spouse",
+  "sets": [
+   "eijuu_nihonjin_haigusha",
+   "eijuu_eijusha_haigusha"
+  ],
+  "kind": "document",
+  "mode": "bothOrEither",
+  "condition": {
+   "ja": "1年間の総所得及び納税状況の両方が記載されている証明書であれば、課税（又は非課税）証明書と納税証明書はいずれか一方でよい（そうでなければ両方）。",
+   "en": "If a certificate shows both annual total income and tax payment status, only one of the assessment and payment certificates is needed (otherwise both).",
+   "ko": "1년간의 총소득과 납세 상황이 모두 기재된 증명서라면 과세(비과세)증명서와 납세증명서 중 하나만 내면 된다(그렇지 않으면 둘 다)."
+  },
+  "options": [
+   {
+    "id": "taxation",
+    "ja": "住民税の課税（又は非課税）証明書",
+    "en": "Resident tax assessment (or non-taxation) certificate",
+    "ko": "주민세 과세(또는 비과세) 증명서"
+   },
+   {
+    "id": "payment",
+    "ja": "住民税の納税証明書",
+    "en": "Resident tax payment certificate",
+    "ko": "주민세 납세증명서"
+   }
+  ],
+  "source": "docs/official/eijuu-checklist-nihonjinhaigusha_001422063.xlsx"
+ },
+ {
+  "ruleId": "eijuu_resident_tax_certificate_child",
+  "sets": [
+   "eijuu_nihonjin_haigusha",
+   "eijuu_eijusha_haigusha"
+  ],
+  "kind": "document",
+  "mode": "bothOrEither",
+  "condition": {
+   "ja": "1年間の総所得及び納税状況の両方が記載されている証明書であれば、課税（又は非課税）証明書と納税証明書はいずれか一方でよい（そうでなければ両方）。",
+   "en": "If a certificate shows both annual total income and tax payment status, only one of the assessment and payment certificates is needed (otherwise both).",
+   "ko": "1년간의 총소득과 납세 상황이 모두 기재된 증명서라면 과세(비과세)증명서와 납세증명서 중 하나만 내면 된다(그렇지 않으면 둘 다)."
+  },
+  "options": [
+   {
+    "id": "taxation",
+    "ja": "住民税の課税（又は非課税）証明書",
+    "en": "Resident tax assessment (or non-taxation) certificate",
+    "ko": "주민세 과세(또는 비과세) 증명서"
+   },
+   {
+    "id": "payment",
+    "ja": "住民税の納税証明書",
+    "en": "Resident tax payment certificate",
+    "ko": "주민세 납세증명서"
+   }
+  ],
+  "source": "docs/official/eijuu-checklist-nihonjin-child_001422064.xlsx"
+ },
+ {
+  "ruleId": "eijuu_resident_tax_payment_spouse",
+  "sets": [
+   "eijuu_nihonjin_haigusha",
+   "eijuu_eijusha_haigusha"
+  ],
+  "kind": "document",
+  "mode": "bothOrEither",
+  "condition": {
+   "ja": "1年間の総所得及び納税状況の両方が記載されている証明書であれば、課税（又は非課税）証明書と納税証明書はいずれか一方でよい（そうでなければ両方）。",
+   "en": "If a certificate shows both annual total income and tax payment status, only one of the assessment and payment certificates is needed (otherwise both).",
+   "ko": "1년간의 총소득과 납세 상황이 모두 기재된 증명서라면 과세(비과세)증명서와 납세증명서 중 하나만 내면 된다(그렇지 않으면 둘 다)."
+  },
+  "options": [
+   {
+    "id": "taxation",
+    "ja": "住民税の課税（又は非課税）証明書",
+    "en": "Resident tax assessment (or non-taxation) certificate",
+    "ko": "주민세 과세(또는 비과세) 증명서"
+   },
+   {
+    "id": "payment",
+    "ja": "住民税の納税証明書",
+    "en": "Resident tax payment certificate",
+    "ko": "주민세 납세증명서"
+   }
+  ],
+  "source": "docs/official/eijuu-checklist-nihonjinhaigusha_001422063.xlsx"
+ },
+ {
+  "ruleId": "eijuu_resident_tax_payment_child",
+  "sets": [
+   "eijuu_nihonjin_haigusha",
+   "eijuu_eijusha_haigusha"
+  ],
+  "kind": "document",
+  "mode": "bothOrEither",
+  "condition": {
+   "ja": "1年間の総所得及び納税状況の両方が記載されている証明書であれば、課税（又は非課税）証明書と納税証明書はいずれか一方でよい（そうでなければ両方）。",
+   "en": "If a certificate shows both annual total income and tax payment status, only one of the assessment and payment certificates is needed (otherwise both).",
+   "ko": "1년간의 총소득과 납세 상황이 모두 기재된 증명서라면 과세(비과세)증명서와 납세증명서 중 하나만 내면 된다(그렇지 않으면 둘 다)."
+  },
+  "options": [
+   {
+    "id": "taxation",
+    "ja": "住民税の課税（又は非課税）証明書",
+    "en": "Resident tax assessment (or non-taxation) certificate",
+    "ko": "주민세 과세(또는 비과세) 증명서"
+   },
+   {
+    "id": "payment",
+    "ja": "住民税の納税証明書",
+    "en": "Resident tax payment certificate",
+    "ko": "주민세 납세증명서"
+   }
+  ],
+  "source": "docs/official/eijuu-checklist-nihonjin-child_001422064.xlsx"
+ },
+ {
+  "ruleId": "eijuu_social_insurance_receipt_spouse",
+  "sets": [
+   "eijuu_nihonjin_haigusha",
+   "eijuu_eijusha_haigusha"
+  ],
+  "kind": "document",
+  "mode": "one",
+  "condition": {
+   "ja": "申請時の直近2年間に社会保険適用事業所の事業主である期間がある方は、いずれかの資料を提出する。",
+   "en": "Those who were an employer of a social-insurance-covered business at any time in the last 2 year(s) submit one of the two.",
+   "ko": "신청 시 최근 2년간 사회보험 적용 사업소의 사업주였던 기간이 있는 사람은 둘 중 하나를 제출한다."
+  },
+  "options": [
+   {
+    "id": "premium_receipts",
+    "ja": "直近2年間の健康保険・厚生年金保険料領収証書（写し）",
+    "en": "Health insurance / employees' pension premium receipts (copies), last 2 year(s)",
+    "ko": "최근 2년간 건강보험·후생연금 보험료 영수증(사본)"
+   },
+   {
+    "id": "payment_certificate",
+    "ja": "直近2年間の社会保険料納入証明書又は社会保険料納入確認（申請）書",
+    "en": "Social insurance premium payment certificate or payment confirmation (application) form, last 2 year(s)",
+    "ko": "최근 2년간 사회보험료 납입증명서 또는 납입확인(신청)서"
+   }
+  ],
+  "source": "docs/official/eijuu-checklist-nihonjinhaigusha_001422063.xlsx"
+ },
+ {
+  "ruleId": "eijuu_social_insurance_receipt_child",
+  "sets": [
+   "eijuu_nihonjin_haigusha",
+   "eijuu_eijusha_haigusha"
+  ],
+  "kind": "document",
+  "mode": "one",
+  "condition": {
+   "ja": "申請時の直近1年間に社会保険適用事業所の事業主である期間がある方は、いずれかの資料を提出する。",
+   "en": "Those who were an employer of a social-insurance-covered business at any time in the last 1 year(s) submit one of the two.",
+   "ko": "신청 시 최근 1년간 사회보험 적용 사업소의 사업주였던 기간이 있는 사람은 둘 중 하나를 제출한다."
+  },
+  "options": [
+   {
+    "id": "premium_receipts",
+    "ja": "直近1年間の健康保険・厚生年金保険料領収証書（写し）",
+    "en": "Health insurance / employees' pension premium receipts (copies), last 1 year(s)",
+    "ko": "최근 1년간 건강보험·후생연금 보험료 영수증(사본)"
+   },
+   {
+    "id": "payment_certificate",
+    "ja": "直近1年間の社会保険料納入証明書又は社会保険料納入確認（申請）書",
+    "en": "Social insurance premium payment certificate or payment confirmation (application) form, last 1 year(s)",
+    "ko": "최근 1년간 사회보험료 납입증명서 또는 납입확인(신청)서"
+   }
+  ],
+  "source": "docs/official/eijuu-checklist-nihonjin-child_001422064.xlsx"
+ },
+ {
+  "ruleId": "eijuu_social_insurance_certificate_spouse",
+  "sets": [
+   "eijuu_nihonjin_haigusha",
+   "eijuu_eijusha_haigusha"
+  ],
+  "kind": "document",
+  "mode": "one",
+  "condition": {
+   "ja": "申請時の直近2年間に社会保険適用事業所の事業主である期間がある方は、いずれかの資料を提出する。",
+   "en": "Those who were an employer of a social-insurance-covered business at any time in the last 2 year(s) submit one of the two.",
+   "ko": "신청 시 최근 2년간 사회보험 적용 사업소의 사업주였던 기간이 있는 사람은 둘 중 하나를 제출한다."
+  },
+  "options": [
+   {
+    "id": "premium_receipts",
+    "ja": "直近2年間の健康保険・厚生年金保険料領収証書（写し）",
+    "en": "Health insurance / employees' pension premium receipts (copies), last 2 year(s)",
+    "ko": "최근 2년간 건강보험·후생연금 보험료 영수증(사본)"
+   },
+   {
+    "id": "payment_certificate",
+    "ja": "直近2年間の社会保険料納入証明書又は社会保険料納入確認（申請）書",
+    "en": "Social insurance premium payment certificate or payment confirmation (application) form, last 2 year(s)",
+    "ko": "최근 2년간 사회보험료 납입증명서 또는 납입확인(신청)서"
+   }
+  ],
+  "source": "docs/official/eijuu-checklist-nihonjinhaigusha_001422063.xlsx"
+ },
+ {
+  "ruleId": "eijuu_social_insurance_certificate_child",
+  "sets": [
+   "eijuu_nihonjin_haigusha",
+   "eijuu_eijusha_haigusha"
+  ],
+  "kind": "document",
+  "mode": "one",
+  "condition": {
+   "ja": "申請時の直近1年間に社会保険適用事業所の事業主である期間がある方は、いずれかの資料を提出する。",
+   "en": "Those who were an employer of a social-insurance-covered business at any time in the last 1 year(s) submit one of the two.",
+   "ko": "신청 시 최근 1년간 사회보험 적용 사업소의 사업주였던 기간이 있는 사람은 둘 중 하나를 제출한다."
+  },
+  "options": [
+   {
+    "id": "premium_receipts",
+    "ja": "直近1年間の健康保険・厚生年金保険料領収証書（写し）",
+    "en": "Health insurance / employees' pension premium receipts (copies), last 1 year(s)",
+    "ko": "최근 1년간 건강보험·후생연금 보험료 영수증(사본)"
+   },
+   {
+    "id": "payment_certificate",
+    "ja": "直近1年間の社会保険料納入証明書又は社会保険料納入確認（申請）書",
+    "en": "Social insurance premium payment certificate or payment confirmation (application) form, last 1 year(s)",
+    "ko": "최근 1년간 사회보험료 납입증명서 또는 납입확인(신청)서"
+   }
+  ],
+  "source": "docs/official/eijuu-checklist-nihonjin-child_001422064.xlsx"
+ },
+ {
+  "ruleId": "eijuu_marriage_proof",
+  "sets": [
+   "eijuu_eijusha_haigusha"
+  ],
+  "kind": "document",
+  "mode": "one",
+  "options": [
+   {
+    "id": "marriage_certificate",
+    "ja": "a.配偶者との婚姻証明書",
+    "en": "a. Certificate of marriage to the spouse",
+    "ko": "a. 배우자와의 혼인증명서"
+   },
+   {
+    "id": "equivalent",
+    "ja": "b.上記aに準ずる文書（申請人と配偶者の方の身分関係を証するもの）",
+    "en": "b. Document equivalent to a (proving the relationship with the spouse)",
+    "ko": "b. a에 준하는 문서(신청인과 배우자의 신분관계 증명)"
+   }
+  ],
+  "source": "docs/official/eijuu-checklist-eijushahaigusha_001422065.xlsx"
+ },
+ {
+  "ruleId": "eijuu_parentage_proof",
+  "sets": [
+   "eijuu_eijusha_haigusha"
+  ],
+  "kind": "document",
+  "mode": "one",
+  "options": [
+   {
+    "id": "birth_certificate",
+    "ja": "a.出生証明書",
+    "en": "a. Birth certificate",
+    "ko": "a. 출생증명서"
+   },
+   {
+    "id": "equivalent",
+    "ja": "b.上記aに準ずる文書（申請人と永住者又は特別永住者との身分関係を証するもの）",
+    "en": "b. Document equivalent to a (proving the relationship with the (special) permanent resident)",
+    "ko": "b. a에 준하는 문서(신청인과 영주자·특별영주자의 신분관계 증명)"
+   }
+  ],
+  "source": "docs/official/eijuu-checklist-eijusha-child_001422066.xlsx"
+ },
+ {
+  "ruleId": "eijuu_identity_proof",
+  "sets": [
+   "eijuu_teijusha",
+   "eijuu_kazokutaizai"
+  ],
+  "kind": "document",
+  "mode": "one",
+  "options": [
+   {
+    "id": "family_register",
+    "ja": "(1)戸籍謄本（全部事項証明書）",
+    "en": "(1) Family register (certificate of all matters)",
+    "ko": "(1) 호적등본(전부사항증명서)"
+   },
+   {
+    "id": "birth_certificate",
+    "ja": "(2)出生証明書",
+    "en": "(2) Birth certificate",
+    "ko": "(2) 출생증명서"
+   },
+   {
+    "id": "marriage_certificate",
+    "ja": "(3)婚姻証明書",
+    "en": "(3) Marriage certificate",
+    "ko": "(3) 혼인증명서"
+   },
+   {
+    "id": "acknowledgment_certificate",
+    "ja": "(4)認知届の記載事項証明書",
+    "en": "(4) Certificate of matters stated in the acknowledgment-of-paternity notification",
+    "ko": "(4) 인지신고 기재사항증명서"
+   },
+   {
+    "id": "equivalent",
+    "ja": "(5)上記(1)～(4)に準ずるもの",
+    "en": "(5) Documents equivalent to (1)-(4)",
+    "ko": "(5) 위 (1)~(4)에 준하는 것"
+   }
+  ],
+  "source": "docs/official/eijuu-checklist-teijusha_001422067.xlsx"
+ },
+ {
+  "ruleId": "eijuu_occupation",
+  "sets": [
+   "eijuu_teijusha",
+   "eijuu_kazokutaizai",
+   "eijuu_work_gijinkoku",
+   "eijuu_work_ginou",
+   "eijuu_work_keiei",
+   "eijuu_work_kigyonai",
+   "eijuu_work_kyoju",
+   "eijuu_work_kyoiku",
+   "eijuu_work_kenkyu",
+   "eijuu_work_iryo",
+   "eijuu_work_kaigo",
+   "eijuu_work_geijutsu",
+   "eijuu_work_shukyo",
+   "eijuu_work_hodo",
+   "eijuu_work_houmu",
+   "eijuu_work_kogyo"
+  ],
+  "kind": "criteria",
+  "mode": "one",
+  "options": [
+   {
+    "id": "employed",
+    "ja": "(1)会社等に勤務している場合：在職証明書",
+    "en": "(1) Employed by a company etc.: certificate of employment",
+    "ko": "(1) 회사 등에 근무하는 경우: 재직증명서"
+   },
+   {
+    "id": "self_employed",
+    "ja": "(2)自営業等である場合：確定申告書控えの写し、営業許可書の写し（ある場合）",
+    "en": "(2) Self-employed etc.: copy of tax return; copy of business license (if any)",
+    "ko": "(2) 자영업 등인 경우: 확정신고서 사본, 영업허가서 사본(있는 경우)"
+   },
+   {
+    "id": "other",
+    "ja": "(3)その他の場合：職業に係る説明書（書式自由）及びその立証資料",
+    "en": "(3) Other: written explanation of occupation (free format) and supporting evidence",
+    "ko": "(3) 기타: 직업에 관한 설명서(자유 형식) 및 입증자료"
+   }
+  ],
+  "source": "docs/official/eijuu-checklist-teijusha_001422067.xlsx"
+ },
+ {
+  "ruleId": "eijuu_resident_tax_certificate",
+  "sets": [
+   "eijuu_teijusha",
+   "eijuu_kazokutaizai"
+  ],
+  "kind": "document",
+  "mode": "bothOrEither",
+  "condition": {
+   "ja": "1年間の総所得及び納税状況の両方が記載されている証明書であれば、課税（又は非課税）証明書と納税証明書はいずれか一方でよい（そうでなければ両方）。",
+   "en": "If a certificate shows both annual total income and tax payment status, only one of the assessment and payment certificates is needed (otherwise both).",
+   "ko": "1년간의 총소득과 납세 상황이 모두 기재된 증명서라면 과세(비과세)증명서와 납세증명서 중 하나만 내면 된다(그렇지 않으면 둘 다)."
+  },
+  "options": [
+   {
+    "id": "taxation",
+    "ja": "住民税の課税（又は非課税）証明書",
+    "en": "Resident tax assessment (or non-taxation) certificate",
+    "ko": "주민세 과세(또는 비과세) 증명서"
+   },
+   {
+    "id": "payment",
+    "ja": "住民税の納税証明書",
+    "en": "Resident tax payment certificate",
+    "ko": "주민세 납세증명서"
+   }
+  ],
+  "source": "docs/official/eijuu-checklist-teijusha_001422067.xlsx"
+ },
+ {
+  "ruleId": "eijuu_social_insurance_receipt",
+  "sets": [
+   "eijuu_teijusha",
+   "eijuu_kazokutaizai"
+  ],
+  "kind": "document",
+  "mode": "one",
+  "condition": {
+   "ja": "申請時の直近2年間に社会保険適用事業所の事業主である期間がある方は、いずれかの資料を提出する。",
+   "en": "Those who were an employer of a social-insurance-covered business at any time in the last 2 year(s) submit one of the two.",
+   "ko": "신청 시 최근 2년간 사회보험 적용 사업소의 사업주였던 기간이 있는 사람은 둘 중 하나를 제출한다."
+  },
+  "options": [
+   {
+    "id": "premium_receipts",
+    "ja": "直近2年間の健康保険・厚生年金保険料領収証書（写し）",
+    "en": "Health insurance / employees' pension premium receipts (copies), last 2 year(s)",
+    "ko": "최근 2년간 건강보험·후생연금 보험료 영수증(사본)"
+   },
+   {
+    "id": "payment_certificate",
+    "ja": "直近2年間の社会保険料納入証明書又は社会保険料納入確認（申請）書",
+    "en": "Social insurance premium payment certificate or payment confirmation (application) form, last 2 year(s)",
+    "ko": "최근 2년간 사회보험료 납입증명서 또는 납입확인(신청)서"
+   }
+  ],
+  "source": "docs/official/eijuu-checklist-teijusha_001422067.xlsx"
+ },
+ {
+  "ruleId": "eijuu_social_insurance_certificate",
+  "sets": [
+   "eijuu_teijusha",
+   "eijuu_kazokutaizai"
+  ],
+  "kind": "document",
+  "mode": "one",
+  "condition": {
+   "ja": "申請時の直近2年間に社会保険適用事業所の事業主である期間がある方は、いずれかの資料を提出する。",
+   "en": "Those who were an employer of a social-insurance-covered business at any time in the last 2 year(s) submit one of the two.",
+   "ko": "신청 시 최근 2년간 사회보험 적용 사업소의 사업주였던 기간이 있는 사람은 둘 중 하나를 제출한다."
+  },
+  "options": [
+   {
+    "id": "premium_receipts",
+    "ja": "直近2年間の健康保険・厚生年金保険料領収証書（写し）",
+    "en": "Health insurance / employees' pension premium receipts (copies), last 2 year(s)",
+    "ko": "최근 2년간 건강보험·후생연금 보험료 영수증(사본)"
+   },
+   {
+    "id": "payment_certificate",
+    "ja": "直近2年間の社会保険料納入証明書又は社会保険料納入確認（申請）書",
+    "en": "Social insurance premium payment certificate or payment confirmation (application) form, last 2 year(s)",
+    "ko": "최근 2년간 사회보험료 납입증명서 또는 납입확인(신청)서"
+   }
+  ],
+  "source": "docs/official/eijuu-checklist-teijusha_001422067.xlsx"
+ },
+ {
+  "ruleId": "eijuu_assets",
+  "sets": [
+   "eijuu_teijusha",
+   "eijuu_kazokutaizai",
+   "eijuu_work_gijinkoku",
+   "eijuu_work_ginou",
+   "eijuu_work_keiei",
+   "eijuu_work_kigyonai",
+   "eijuu_work_kyoju",
+   "eijuu_work_kyoiku",
+   "eijuu_work_kenkyu",
+   "eijuu_work_iryo",
+   "eijuu_work_kaigo",
+   "eijuu_work_geijutsu",
+   "eijuu_work_shukyo",
+   "eijuu_work_hodo",
+   "eijuu_work_houmu",
+   "eijuu_work_kogyo"
+  ],
+  "kind": "document",
+  "mode": "one",
+  "options": [
+   {
+    "id": "bankbook",
+    "ja": "(1)預貯金通帳の写し",
+    "en": "(1) Copy of bank passbook",
+    "ko": "(1) 예금통장 사본"
+   },
+   {
+    "id": "real_estate_registry",
+    "ja": "(2)不動産の登記事項証明書",
+    "en": "(2) Certificate of registered matters for real estate",
+    "ko": "(2) 부동산 등기사항증명서"
+   },
+   {
+    "id": "equivalent",
+    "ja": "(3)上記(1)及び(2)に準ずるもの",
+    "en": "(3) Documents equivalent to (1) and (2)",
+    "ko": "(3) 위 (1), (2)에 준하는 것"
+   }
+  ],
+  "source": "docs/official/eijuu-checklist-teijusha_001422067.xlsx"
+ },
+ {
+  "ruleId": "eijuu_occupation",
+  "sets": [
+   "eijuu_koudo"
+  ],
+  "kind": "criteria",
+  "mode": "one",
+  "options": [
+   {
+    "id": "employed",
+    "ja": "(1)会社等に勤務している場合：在職証明書",
+    "en": "(1) Employed by a company etc.: certificate of employment",
+    "ko": "(1) 회사 등에 근무하는 경우: 재직증명서"
+   },
+   {
+    "id": "self_employed",
+    "ja": "(2)自営業等：確定申告書控えの写し又は当該法人の登記事項証明書、営業許可書の写し（ある場合）",
+    "en": "(2) Self-employed etc.: copy of tax return or the corporation's certificate of registered matters; business license copy (if any)",
+    "ko": "(2) 자영업 등: 확정신고서 사본 또는 해당 법인의 등기사항증명서, 영업허가서 사본(있는 경우)"
+   },
+   {
+    "id": "other",
+    "ja": "(3)その他の場合：職業に係る説明書（書式自由）及びその立証資料",
+    "en": "(3) Other: written explanation of occupation (free format) and supporting evidence",
+    "ko": "(3) 기타: 직업에 관한 설명서(자유 형식) 및 입증자료"
+   }
+  ],
+  "source": "docs/official/eijuu-checklist-koudo80_001422072.xlsx"
+ },
+ {
+  "ruleId": "eijuu_resident_tax_certificate",
+  "sets": [
+   "eijuu_koudo"
+  ],
+  "kind": "document",
+  "mode": "bothOrEither",
+  "condition": {
+   "ja": "1年間の総所得及び納税状況の両方が記載されている証明書であれば、課税（又は非課税）証明書と納税証明書はいずれか一方でよい（そうでなければ両方）。",
+   "en": "If a certificate shows both annual total income and tax payment status, only one of the assessment and payment certificates is needed (otherwise both).",
+   "ko": "1년간의 총소득과 납세 상황이 모두 기재된 증명서라면 과세(비과세)증명서와 납세증명서 중 하나만 내면 된다(그렇지 않으면 둘 다)."
+  },
+  "options": [
+   {
+    "id": "taxation",
+    "ja": "住民税の課税（又は非課税）証明書",
+    "en": "Resident tax assessment (or non-taxation) certificate",
+    "ko": "주민세 과세(또는 비과세) 증명서"
+   },
+   {
+    "id": "payment",
+    "ja": "住民税の納税証明書",
+    "en": "Resident tax payment certificate",
+    "ko": "주민세 납세증명서"
+   }
+  ],
+  "source": "docs/official/eijuu-checklist-koudo80_001422072.xlsx"
+ },
+ {
+  "ruleId": "eijuu_social_insurance_receipt",
+  "sets": [
+   "eijuu_koudo"
+  ],
+  "kind": "document",
+  "mode": "one",
+  "condition": {
+   "ja": "申請時の直近1年間（80点以上・特別高度人材）又は2年間（70点以上）に社会保険適用事業所の事業主である期間がある方は、いずれかの資料を提出する。",
+   "en": "Those who were an employer of a covered business in the last 1 year (80+ points / J-Skip) or 2 years (70+ points) submit one of the two.",
+   "ko": "최근 1년(80점 이상·특별고도인재) 또는 2년(70점 이상) 사이에 적용 사업소의 사업주였던 기간이 있으면 둘 중 하나를 제출한다."
+  },
+  "options": [
+   {
+    "id": "premium_receipts",
+    "ja": "健康保険・厚生年金保険料領収証書（写し）",
+    "en": "Health insurance / employees' pension premium receipts (copies)",
+    "ko": "건강보험·후생연금 보험료 영수증(사본)"
+   },
+   {
+    "id": "payment_certificate",
+    "ja": "社会保険料納入証明書又は社会保険料納入確認（申請）書",
+    "en": "Social insurance premium payment certificate or confirmation (application) form",
+    "ko": "사회보험료 납입증명서 또는 납입확인(신청)서"
+   }
+  ],
+  "source": "docs/official/eijuu-checklist-koudo80_001422072.xlsx"
+ },
+ {
+  "ruleId": "eijuu_social_insurance_certificate",
+  "sets": [
+   "eijuu_koudo"
+  ],
+  "kind": "document",
+  "mode": "one",
+  "condition": {
+   "ja": "申請時の直近1年間（80点以上・特別高度人材）又は2年間（70点以上）に社会保険適用事業所の事業主である期間がある方は、いずれかの資料を提出する。",
+   "en": "Those who were an employer of a covered business in the last 1 year (80+ points / J-Skip) or 2 years (70+ points) submit one of the two.",
+   "ko": "최근 1년(80점 이상·특별고도인재) 또는 2년(70점 이상) 사이에 적용 사업소의 사업주였던 기간이 있으면 둘 중 하나를 제출한다."
+  },
+  "options": [
+   {
+    "id": "premium_receipts",
+    "ja": "健康保険・厚生年金保険料領収証書（写し）",
+    "en": "Health insurance / employees' pension premium receipts (copies)",
+    "ko": "건강보험·후생연금 보험료 영수증(사본)"
+   },
+   {
+    "id": "payment_certificate",
+    "ja": "社会保険料納入証明書又は社会保険料納入確認（申請）書",
+    "en": "Social insurance premium payment certificate or confirmation (application) form",
+    "ko": "사회보험료 납입증명서 또는 납입확인(신청)서"
+   }
+  ],
+  "source": "docs/official/eijuu-checklist-koudo80_001422072.xlsx"
+ },
+ {
+  "ruleId": "eijuu_point_sheet_now",
+  "sets": [
+   "eijuu_koudo"
+  ],
+  "kind": "criteria",
+  "mode": "one",
+  "condition": {
+   "ja": "ポイント計算（80点以上・70点以上）で申請する場合（特別高度人材の一覧表にはこの行がない）。",
+   "en": "When applying on the points basis (80+ or 70+); the J-Skip checklist has no such row.",
+   "ko": "포인트 계산(80점·70점 이상)으로 신청하는 경우(특별고도인재 일람표에는 이 항목이 없음)."
+  },
+  "options": [
+   {
+    "id": "field_i_a",
+    "ja": "高度専門職１号イ",
+    "en": "Highly Skilled Professional (i)(a)",
+    "ko": "고도전문직 1호 イ"
+   },
+   {
+    "id": "field_i_b",
+    "ja": "高度専門職１号ロ",
+    "en": "Highly Skilled Professional (i)(b)",
+    "ko": "고도전문직 1호 ロ"
+   },
+   {
+    "id": "field_i_c",
+    "ja": "高度専門職１号ハ",
+    "en": "Highly Skilled Professional (i)(c)",
+    "ko": "고도전문직 1호 ハ"
+   }
+  ],
+  "source": "docs/official/eijuu-checklist-koudo80_001422072.xlsx"
+ },
+ {
+  "ruleId": "eijuu_assets",
+  "sets": [
+   "eijuu_koudo"
+  ],
+  "kind": "document",
+  "mode": "one",
+  "options": [
+   {
+    "id": "bankbook",
+    "ja": "(1)預貯金通帳の写し",
+    "en": "(1) Copy of bank passbook",
+    "ko": "(1) 예금통장 사본"
+   },
+   {
+    "id": "real_estate_registry",
+    "ja": "(2)不動産の登記事項証明書",
+    "en": "(2) Certificate of registered matters for real estate",
+    "ko": "(2) 부동산 등기사항증명서"
+   },
+   {
+    "id": "equivalent",
+    "ja": "(3)上記(1)及び(2)に準ずるもの",
+    "en": "(3) Documents equivalent to (1) and (2)",
+    "ko": "(3) 위 (1), (2)에 준하는 것"
+   }
+  ],
+  "source": "docs/official/eijuu-checklist-koudo80_001422072.xlsx"
+ },
+ {
+  "ruleId": "eijuu_resident_tax_certificate",
+  "sets": [
+   "eijuu_work_gijinkoku",
+   "eijuu_work_ginou",
+   "eijuu_work_keiei",
+   "eijuu_work_kigyonai",
+   "eijuu_work_kyoju",
+   "eijuu_work_kyoiku",
+   "eijuu_work_kenkyu",
+   "eijuu_work_iryo",
+   "eijuu_work_kaigo",
+   "eijuu_work_geijutsu",
+   "eijuu_work_shukyo",
+   "eijuu_work_hodo",
+   "eijuu_work_houmu",
+   "eijuu_work_kogyo"
+  ],
+  "kind": "document",
+  "mode": "bothOrEither",
+  "condition": {
+   "ja": "1年間の総所得及び納税状況の両方が記載されている証明書であれば、課税（又は非課税）証明書と納税証明書はいずれか一方でよい（そうでなければ両方）。",
+   "en": "If a certificate shows both annual total income and tax payment status, only one of the assessment and payment certificates is needed (otherwise both).",
+   "ko": "1년간의 총소득과 납세 상황이 모두 기재된 증명서라면 과세(비과세)증명서와 납세증명서 중 하나만 내면 된다(그렇지 않으면 둘 다)."
+  },
+  "options": [
+   {
+    "id": "taxation",
+    "ja": "住民税の課税（又は非課税）証明書",
+    "en": "Resident tax assessment (or non-taxation) certificate",
+    "ko": "주민세 과세(또는 비과세) 증명서"
+   },
+   {
+    "id": "payment",
+    "ja": "住民税の納税証明書",
+    "en": "Resident tax payment certificate",
+    "ko": "주민세 납세증명서"
+   }
+  ],
+  "source": "docs/official/eijuu-checklist-work_001422070.xlsx"
+ },
+ {
+  "ruleId": "eijuu_social_insurance_receipt",
+  "sets": [
+   "eijuu_work_gijinkoku",
+   "eijuu_work_ginou",
+   "eijuu_work_keiei",
+   "eijuu_work_kigyonai",
+   "eijuu_work_kyoju",
+   "eijuu_work_kyoiku",
+   "eijuu_work_kenkyu",
+   "eijuu_work_iryo",
+   "eijuu_work_kaigo",
+   "eijuu_work_geijutsu",
+   "eijuu_work_shukyo",
+   "eijuu_work_hodo",
+   "eijuu_work_houmu",
+   "eijuu_work_kogyo"
+  ],
+  "kind": "document",
+  "mode": "one",
+  "condition": {
+   "ja": "申請時の直近2年間に社会保険適用事業所の事業主である期間がある方は、いずれかの資料を提出する。",
+   "en": "Those who were an employer of a social-insurance-covered business at any time in the last 2 year(s) submit one of the two.",
+   "ko": "신청 시 최근 2년간 사회보험 적용 사업소의 사업주였던 기간이 있는 사람은 둘 중 하나를 제출한다."
+  },
+  "options": [
+   {
+    "id": "premium_receipts",
+    "ja": "直近2年間の健康保険・厚生年金保険料領収証書（写し）",
+    "en": "Health insurance / employees' pension premium receipts (copies), last 2 year(s)",
+    "ko": "최근 2년간 건강보험·후생연금 보험료 영수증(사본)"
+   },
+   {
+    "id": "payment_certificate",
+    "ja": "直近2年間の社会保険料納入証明書又は社会保険料納入確認（申請）書",
+    "en": "Social insurance premium payment certificate or payment confirmation (application) form, last 2 year(s)",
+    "ko": "최근 2년간 사회보험료 납입증명서 또는 납입확인(신청)서"
+   }
+  ],
+  "source": "docs/official/eijuu-checklist-work_001422070.xlsx"
+ },
+ {
+  "ruleId": "eijuu_social_insurance_certificate",
+  "sets": [
+   "eijuu_work_gijinkoku",
+   "eijuu_work_ginou",
+   "eijuu_work_keiei",
+   "eijuu_work_kigyonai",
+   "eijuu_work_kyoju",
+   "eijuu_work_kyoiku",
+   "eijuu_work_kenkyu",
+   "eijuu_work_iryo",
+   "eijuu_work_kaigo",
+   "eijuu_work_geijutsu",
+   "eijuu_work_shukyo",
+   "eijuu_work_hodo",
+   "eijuu_work_houmu",
+   "eijuu_work_kogyo"
+  ],
+  "kind": "document",
+  "mode": "one",
+  "condition": {
+   "ja": "申請時の直近2年間に社会保険適用事業所の事業主である期間がある方は、いずれかの資料を提出する。",
+   "en": "Those who were an employer of a social-insurance-covered business at any time in the last 2 year(s) submit one of the two.",
+   "ko": "신청 시 최근 2년간 사회보험 적용 사업소의 사업주였던 기간이 있는 사람은 둘 중 하나를 제출한다."
+  },
+  "options": [
+   {
+    "id": "premium_receipts",
+    "ja": "直近2年間の健康保険・厚生年金保険料領収証書（写し）",
+    "en": "Health insurance / employees' pension premium receipts (copies), last 2 year(s)",
+    "ko": "최근 2년간 건강보험·후생연금 보험료 영수증(사본)"
+   },
+   {
+    "id": "payment_certificate",
+    "ja": "直近2年間の社会保険料納入証明書又は社会保険料納入確認（申請）書",
+    "en": "Social insurance premium payment certificate or payment confirmation (application) form, last 2 year(s)",
+    "ko": "최근 2년간 사회보험료 납입증명서 또는 납입확인(신청)서"
+   }
+  ],
+  "source": "docs/official/eijuu-checklist-work_001422070.xlsx"
+ },
+ {
+  "ruleId": "family_relationship_proof",
+  "sets": [
+   "kazokutaizai_acquisition"
+  ],
+  "kind": "document",
+  "mode": "one",
+  "options": [
+   {
+    "id": "koseki",
+    "ja": "戸籍謄本",
+    "en": "Family register transcript",
+    "ko": "호적등본"
+   },
+   {
+    "id": "marriage_acceptance",
+    "ja": "婚姻届受理証明書",
+    "en": "Certificate of acceptance of marriage notification",
+    "ko": "혼인신고 수리증명서"
+   },
+   {
+    "id": "marriage_certificate",
+    "ja": "結婚証明書（写し）",
+    "en": "Marriage certificate (copy)",
+    "ko": "결혼증명서(사본)"
+   },
+   {
+    "id": "birth_certificate",
+    "ja": "出生証明書（写し）",
+    "en": "Birth certificate (copy)",
+    "ko": "출생증명서(사본)"
+   },
+   {
+    "id": "equivalent",
+    "ja": "上記（１）～（４）までに準ずる文書",
+    "en": "Document equivalent to (1)-(4)",
+    "ko": "(1)~(4)에 준하는 문서"
+   }
+  ],
+  "source": "docs/official/kazokutaizai_2026-10-18.txt"
+ },
+ {
+  "ruleId": "supporter_income_proof",
+  "sets": [
+   "kazokutaizai_acquisition"
+  ],
+  "kind": "criteria",
+  "mode": "one",
+  "options": [
+   {
+    "id": "income_activity",
+    "ja": "扶養者が収入を伴う事業を運営する活動又は報酬を受ける活動を行っている場合",
+    "en": "Supporter runs a business with income or does paid activities",
+    "ko": "부양자가 수입을 수반하는 사업 운영 또는 보수를 받는 활동을 하는 경우"
+   },
+   {
+    "id": "other_activity",
+    "ja": "(1)以外の活動を行っている場合",
+    "en": "Supporter does activities other than (1)",
+    "ko": "(1) 이외의 활동을 하는 경우"
+   }
+  ],
+  "source": "docs/official/kazokutaizai_2026-10-18.txt"
+ },
+ {
+  "ruleId": "teijusha_stay_cost_documents",
+  "sets": [
+   "teijusha_acquisition"
+  ],
+  "kind": "criteria",
+  "mode": "one",
+  "options": [
+   {
+    "id": "self_proof",
+    "ja": "申請人が自ら証明する場合：預貯金残高証明書、雇用予定証明書又は採用内定通知書",
+    "en": "Applicant proves it: bank balance certificate; certificate of prospective employment or job offer",
+    "ko": "신청인이 직접 증명: 예금잔고증명서, 고용예정증명서 또는 채용내정통지서"
+   },
+   {
+    "id": "supporter_in_japan",
+    "ja": "申請人に代わって滞在費用支弁者が日本にいる場合：住民税の課税（又は非課税）証明書及び納税証明書",
+    "en": "A supporter in Japan pays instead: resident tax (or exemption) certificate and tax payment certificate",
+    "ko": "신청인 대신 체재비 부담자가 일본에 있는 경우: 주민세 과세(비과세)증명서 및 납세증명서"
+   }
+  ],
+  "source": "docs/official/teijusha1-nikkei3-acquisition_2026-10-24.txt"
+ },
+ {
+  "ruleId": "teijusha_income_documents",
+  "sets": [
+   "teijusha_acquisition"
+  ],
+  "kind": "criteria",
+  "mode": "one",
+  "options": [
+   {
+    "id": "employed",
+    "ja": "対象者が会社に勤務：対象者の在職証明書",
+    "en": "The relevant person employed by a company: certificate of employment",
+    "ko": "대상자이(가) 회사 근무: 재직증명서"
+   },
+   {
+    "id": "self_employed",
+    "ja": "対象者が自営業等：確定申告書の控えの写し・営業許可書の写し（ある場合）",
+    "en": "The relevant person self-employed: copy of tax return; copy of business license (if any)",
+    "ko": "대상자이(가) 자영업 등: 확정신고서 사본, 영업허가서 사본(있는 경우)"
+   },
+   {
+    "id": "unemployed",
+    "ja": "対象者が無職：預貯金通帳の写し",
+    "en": "The relevant person not employed: copy of bank passbook",
+    "ko": "대상자이(가) 무직: 예금통장 사본"
+   }
+  ],
+  "source": "docs/official/teijusha4-1-jisshi-eijusha-acquisition_2026-10-24.txt"
+ },
+ {
+  "ruleId": "teijusha_japanese_proficiency",
+  "sets": [
+   "teijusha_acquisition"
+  ],
+  "kind": "document",
+  "mode": "one",
+  "condition": {
+   "ja": "在留期間「５年」を希望する場合に提出が必要（未成年者を除く）。",
+   "en": "Required when requesting a 5-year period of stay (excluding minors).",
+   "ko": "재류기간 '5년'을 희망하는 경우 필요(미성년자 제외)."
+  },
+  "options": [
+   {
+    "id": "japanese_school",
+    "ja": "法務大臣が告示で定める日本語教育機関において６月以上の日本語教育を受けたことを証明する文書",
+    "en": "6+ months of study at a Japanese language institution designated by public notice",
+    "ko": "법무대신 고시 일본어교육기관에서 6개월 이상 교육받은 증명 문서"
+   },
+   {
+    "id": "b1_level",
+    "ja": "「日本語教育の参照枠」におけるB１相当以上の日本語能力を有していることを証明する文書",
+    "en": "Proof of Japanese ability at B1 or higher (e.g. JLPT N2)",
+    "ko": "B1 상당 이상의 일본어 능력 증명 문서(JLPT N2 등)"
+   },
+   {
+    "id": "school_education",
+    "ja": "学校教育法第１条に規定する学校（幼稚園を除く。）で１年以上の教育を受けた証明文書",
+    "en": "1+ year of education at an Article 1 school (excluding kindergartens)",
+    "ko": "학교교육법 제1조 학교(유치원 제외)에서 1년 이상 교육받은 증명 문서"
+   }
+  ],
+  "source": "docs/official/teijusha2-nikkei2spouse-acquisition_2026-10-24.txt"
+ },
+ {
+  "ruleId": "teijusha_income_documents_nikkei2",
+  "sets": [
+   "teijusha_coe"
+  ],
+  "kind": "criteria",
+  "mode": "one",
+  "options": [
+   {
+    "id": "employed",
+    "ja": "2世の方が会社に勤務：2世の方の在職証明書",
+    "en": "The second-generation person employed by a company: certificate of employment",
+    "ko": "2세이(가) 회사 근무: 재직증명서"
+   },
+   {
+    "id": "self_employed",
+    "ja": "2世の方が自営業等：確定申告書の控えの写し・営業許可書の写し（ある場合）",
+    "en": "The second-generation person self-employed: copy of tax return; copy of business license (if any)",
+    "ko": "2세이(가) 자영업 등: 확정신고서 사본, 영업허가서 사본(있는 경우)"
+   },
+   {
+    "id": "unemployed",
+    "ja": "2世の方が無職：預貯金通帳の写し",
+    "en": "The second-generation person not employed: copy of bank passbook",
+    "ko": "2세이(가) 무직: 예금통장 사본"
+   }
+  ],
+  "source": "docs/official/teijusha-coe-checksheet-nikkei2spouse_001426580.pdf"
+ },
+ {
+  "ruleId": "teijusha_income_documents_nikkei3",
+  "sets": [
+   "teijusha_coe"
+  ],
+  "kind": "criteria",
+  "mode": "one",
+  "options": [
+   {
+    "id": "employed",
+    "ja": "3世の方が会社に勤務：3世の方の在職証明書",
+    "en": "The third-generation person employed by a company: certificate of employment",
+    "ko": "3세이(가) 회사 근무: 재직증명서"
+   },
+   {
+    "id": "self_employed",
+    "ja": "3世の方が自営業等：確定申告書の控えの写し・営業許可書の写し（ある場合）",
+    "en": "The third-generation person self-employed: copy of tax return; copy of business license (if any)",
+    "ko": "3세이(가) 자영업 등: 확정신고서 사본, 영업허가서 사본(있는 경우)"
+   },
+   {
+    "id": "unemployed",
+    "ja": "3世の方が無職：預貯金通帳の写し",
+    "en": "The third-generation person not employed: copy of bank passbook",
+    "ko": "3세이(가) 무직: 예금통장 사본"
+   }
+  ],
+  "source": "docs/official/teijusha-coe-checksheet-nikkei3spouse_001426604.pdf"
+ },
+ {
+  "ruleId": "teijusha_income_documents_supporter",
+  "sets": [
+   "teijusha_coe",
+   "teijusha_change",
+   "teijusha_renewal"
+  ],
+  "kind": "criteria",
+  "mode": "one",
+  "options": [
+   {
+    "id": "employed",
+    "ja": "扶養者が会社に勤務：扶養者の在職証明書",
+    "en": "The supporter employed by a company: certificate of employment",
+    "ko": "부양자이(가) 회사 근무: 재직증명서"
+   },
+   {
+    "id": "self_employed",
+    "ja": "扶養者が自営業等：確定申告書の控えの写し・営業許可書の写し（ある場合）",
+    "en": "The supporter self-employed: copy of tax return; copy of business license (if any)",
+    "ko": "부양자이(가) 자영업 등: 확정신고서 사본, 영업허가서 사본(있는 경우)"
+   },
+   {
+    "id": "unemployed",
+    "ja": "扶養者が無職：預貯金通帳の写し",
+    "en": "The supporter not employed: copy of bank passbook",
+    "ko": "부양자이(가) 무직: 예금통장 사본"
+   }
+  ],
+  "source": "docs/official/teijusha-coe-checksheet-child-permanent_001426620.pdf"
+ },
+ {
+  "ruleId": "teijusha_income_documents_japaneseOrSpouse",
+  "sets": [
+   "teijusha_coe",
+   "teijusha_change",
+   "teijusha_renewal"
+  ],
+  "kind": "criteria",
+  "mode": "one",
+  "options": [
+   {
+    "id": "employed",
+    "ja": "日本人又は日本人の配偶者の方（収入の多い方）が会社に勤務：日本人又は日本人の配偶者の方（収入の多い方）の在職証明書",
+    "en": "The Japanese national or their spouse (higher earner) employed by a company: certificate of employment",
+    "ko": "일본인 또는 그 배우자(수입이 많은 쪽)이(가) 회사 근무: 재직증명서"
+   },
+   {
+    "id": "self_employed",
+    "ja": "日本人又は日本人の配偶者の方（収入の多い方）が自営業等：確定申告書の控えの写し・営業許可書の写し（ある場合）",
+    "en": "The Japanese national or their spouse (higher earner) self-employed: copy of tax return; copy of business license (if any)",
+    "ko": "일본인 또는 그 배우자(수입이 많은 쪽)이(가) 자영업 등: 확정신고서 사본, 영업허가서 사본(있는 경우)"
+   },
+   {
+    "id": "unemployed",
+    "ja": "日本人及び日本人の配偶者の方が無職：預貯金通帳の写し",
+    "en": "The Japanese national or their spouse (higher earner) not employed: copy of bank passbook",
+    "ko": "일본인 또는 그 배우자(수입이 많은 쪽)이(가) 무직: 예금통장 사본"
+   }
+  ],
+  "source": "docs/official/teijusha-coe-checksheet-child-japanesespouse_001426633.pdf"
+ },
+ {
+  "ruleId": "teijusha_income_documents_permanentOrSpouse",
+  "sets": [
+   "teijusha_coe",
+   "teijusha_change",
+   "teijusha_renewal"
+  ],
+  "kind": "criteria",
+  "mode": "one",
+  "options": [
+   {
+    "id": "employed",
+    "ja": "永住者又は永住者の配偶者の方（収入の多い方）が会社に勤務：永住者又は永住者の配偶者の方（収入の多い方）の在職証明書",
+    "en": "The permanent resident or their spouse (higher earner) employed by a company: certificate of employment",
+    "ko": "영주자 또는 그 배우자(수입이 많은 쪽)이(가) 회사 근무: 재직증명서"
+   },
+   {
+    "id": "self_employed",
+    "ja": "永住者又は永住者の配偶者の方（収入の多い方）が自営業等：確定申告書の控えの写し・営業許可書の写し（ある場合）",
+    "en": "The permanent resident or their spouse (higher earner) self-employed: copy of tax return; copy of business license (if any)",
+    "ko": "영주자 또는 그 배우자(수입이 많은 쪽)이(가) 자영업 등: 확정신고서 사본, 영업허가서 사본(있는 경우)"
+   },
+   {
+    "id": "unemployed",
+    "ja": "永住者及び永住者の配偶者の方が無職：預貯金通帳の写し",
+    "en": "The permanent resident or their spouse (higher earner) not employed: copy of bank passbook",
+    "ko": "영주자 또는 그 배우자(수입이 많은 쪽)이(가) 무직: 예금통장 사본"
+   }
+  ],
+  "source": "docs/official/teijusha-coe-checksheet-child-permanentspouse_001426640.pdf"
+ },
+ {
+  "ruleId": "teijusha_income_documents_japanese",
+  "sets": [
+   "teijusha_coe",
+   "teijusha_change",
+   "teijusha_renewal"
+  ],
+  "kind": "criteria",
+  "mode": "one",
+  "options": [
+   {
+    "id": "employed",
+    "ja": "日本人の方が会社に勤務：日本人の方の在職証明書",
+    "en": "The Japanese national employed by a company: certificate of employment",
+    "ko": "일본인이(가) 회사 근무: 재직증명서"
+   },
+   {
+    "id": "self_employed",
+    "ja": "日本人の方が自営業等：確定申告書の控えの写し・営業許可書の写し（ある場合）",
+    "en": "The Japanese national self-employed: copy of tax return; copy of business license (if any)",
+    "ko": "일본인이(가) 자영업 등: 확정신고서 사본, 영업허가서 사본(있는 경우)"
+   },
+   {
+    "id": "unemployed",
+    "ja": "日本人の方が無職：預貯金通帳の写し",
+    "en": "The Japanese national not employed: copy of bank passbook",
+    "ko": "일본인이(가) 무직: 예금통장 사본"
+   }
+  ],
+  "source": "docs/official/teijusha-coe-checksheet-adopted-japanese_001426644.pdf"
+ },
+ {
+  "ruleId": "teijusha_stay_cost_documents",
+  "sets": [
+   "teijusha_coe",
+   "teijusha_change"
+  ],
+  "kind": "criteria",
+  "mode": "one",
+  "options": [
+   {
+    "id": "self_proof",
+    "ja": "申請人が自ら証明する場合：預貯金残高証明書、雇用予定証明書又は採用内定通知書",
+    "en": "Applicant proves it: bank balance certificate; certificate of prospective employment or job offer",
+    "ko": "신청인이 직접 증명: 예금잔고증명서, 고용예정증명서 또는 채용내정통지서"
+   },
+   {
+    "id": "supporter_in_japan",
+    "ja": "申請人に代わって滞在費用支弁者が日本にいる場合：住民税の課税（又は非課税）証明書及び納税証明書",
+    "en": "A supporter in Japan pays instead: resident tax (or exemption) certificate and tax payment certificate",
+    "ko": "신청인 대신 체재비 부담자가 일본에 있는 경우: 주민세 과세(비과세)증명서 및 납세증명서"
+   }
+  ],
+  "source": "docs/official/teijusha-coe-checksheet-nikkei3_001426562.pdf"
+ },
+ {
+  "ruleId": "teijusha_income_documents_nikkei2OrApplicant",
+  "sets": [
+   "teijusha_change",
+   "teijusha_renewal"
+  ],
+  "kind": "criteria",
+  "mode": "one",
+  "options": [
+   {
+    "id": "employed",
+    "ja": "2世の方又は申請人（収入の多い方）が会社に勤務：2世の方又は申請人（収入の多い方）の在職証明書",
+    "en": "The second-generation person or applicant (higher earner) employed by a company: certificate of employment",
+    "ko": "2세 또는 신청인(수입이 많은 쪽)이(가) 회사 근무: 재직증명서"
+   },
+   {
+    "id": "self_employed",
+    "ja": "2世の方又は申請人（収入の多い方）が自営業等：確定申告書の控えの写し・営業許可書の写し（ある場合）",
+    "en": "The second-generation person or applicant (higher earner) self-employed: copy of tax return; copy of business license (if any)",
+    "ko": "2세 또는 신청인(수입이 많은 쪽)이(가) 자영업 등: 확정신고서 사본, 영업허가서 사본(있는 경우)"
+   },
+   {
+    "id": "unemployed",
+    "ja": "2世の方及び申請人が無職：預貯金通帳の写し",
+    "en": "The second-generation person or applicant (higher earner) not employed: copy of bank passbook",
+    "ko": "2세 또는 신청인(수입이 많은 쪽)이(가) 무직: 예금통장 사본"
+   }
+  ],
+  "source": "docs/official/teijusha-change-checksheet-nikkei2spouse_001426581.pdf"
+ },
+ {
+  "ruleId": "teijusha_income_documents_nikkei3OrApplicant",
+  "sets": [
+   "teijusha_change",
+   "teijusha_renewal"
+  ],
+  "kind": "criteria",
+  "mode": "one",
+  "options": [
+   {
+    "id": "employed",
+    "ja": "3世の方又は申請人（収入の多い方）が会社に勤務：3世の方又は申請人（収入の多い方）の在職証明書",
+    "en": "The third-generation person or applicant (higher earner) employed by a company: certificate of employment",
+    "ko": "3세 또는 신청인(수입이 많은 쪽)이(가) 회사 근무: 재직증명서"
+   },
+   {
+    "id": "self_employed",
+    "ja": "3世の方又は申請人（収入の多い方）が自営業等：確定申告書の控えの写し・営業許可書の写し（ある場合）",
+    "en": "The third-generation person or applicant (higher earner) self-employed: copy of tax return; copy of business license (if any)",
+    "ko": "3세 또는 신청인(수입이 많은 쪽)이(가) 자영업 등: 확정신고서 사본, 영업허가서 사본(있는 경우)"
+   },
+   {
+    "id": "unemployed",
+    "ja": "3世の方及び申請人が無職：預貯金通帳の写し",
+    "en": "The third-generation person or applicant (higher earner) not employed: copy of bank passbook",
+    "ko": "3세 또는 신청인(수입이 많은 쪽)이(가) 무직: 예금통장 사본"
+   }
+  ],
+  "source": "docs/official/teijusha-change-checksheet-nikkei3spouse_001426605.pdf"
+ },
+ {
+  "ruleId": "teijusha_income_documents_applicantOrSpouse",
+  "sets": [
+   "teijusha_renewal"
+  ],
+  "kind": "criteria",
+  "mode": "one",
+  "options": [
+   {
+    "id": "employed",
+    "ja": "申請人又は配偶者の方（収入の多い方）が会社に勤務：申請人又は配偶者の方（収入の多い方）の在職証明書",
+    "en": "The applicant or spouse (higher earner) employed by a company: certificate of employment",
+    "ko": "신청인 또는 배우자(수입이 많은 쪽)이(가) 회사 근무: 재직증명서"
+   },
+   {
+    "id": "self_employed",
+    "ja": "申請人又は配偶者の方（収入の多い方）が自営業等：確定申告書の控えの写し・営業許可書の写し（ある場合）",
+    "en": "The applicant or spouse (higher earner) self-employed: copy of tax return; copy of business license (if any)",
+    "ko": "신청인 또는 배우자(수입이 많은 쪽)이(가) 자영업 등: 확정신고서 사본, 영업허가서 사본(있는 경우)"
+   },
+   {
+    "id": "unemployed",
+    "ja": "申請人及び配偶者が無職：預貯金通帳の写し",
+    "en": "The applicant or spouse (higher earner) not employed: copy of bank passbook",
+    "ko": "신청인 또는 배우자(수입이 많은 쪽)이(가) 무직: 예금통장 사본"
+   }
+  ],
+  "source": "docs/official/teijusha-renewal-checksheet-nikkei3-first_001426567.pdf"
+ },
+ {
+  "ruleId": "nihonjin_child_birth_or_adoption",
+  "sets": [
+   "nihonjin_haigusha_acquisition"
+  ],
+  "kind": "document",
+  "mode": "one",
+  "options": [
+   {
+    "id": "jp_birth_acceptance",
+    "ja": "日本で出生：出生届受理証明書",
+    "en": "Born in Japan: certificate of acceptance of birth notification",
+    "ko": "일본 출생: 출생신고 수리증명서"
+   },
+   {
+    "id": "jp_recognition_acceptance",
+    "ja": "日本で出生：認知届受理証明書",
+    "en": "Born in Japan: certificate of acceptance of acknowledgment notification",
+    "ko": "일본 출생: 인지신고 수리증명서"
+   },
+   {
+    "id": "abroad_birth_certificate",
+    "ja": "海外で出生：出生国の機関から発行された出生証明書",
+    "en": "Born abroad: birth certificate issued in the country of birth",
+    "ko": "해외 출생: 출생국 기관 발행 출생증명서"
+   },
+   {
+    "id": "abroad_recognition_certificate",
+    "ja": "海外で出生：出生国の機関から発行された認知に係る証明書",
+    "en": "Born abroad: certificate of acknowledgment issued in the country of birth",
+    "ko": "해외 출생: 출생국 기관 발행 인지 관련 증명서"
+   },
+   {
+    "id": "special_adoption_acceptance",
+    "ja": "特別養子：特別養子縁組届出受理証明書",
+    "en": "Special adoption: certificate of acceptance of the adoption notification",
+    "ko": "특별양자: 특별양자결연 신고 수리증명서"
+   },
+   {
+    "id": "special_adoption_judgment",
+    "ja": "特別養子：日本の家庭裁判所発行の審判書謄本及び確定証明書",
+    "en": "Special adoption: family court ruling copy and certificate of finality",
+    "ko": "특별양자: 일본 가정재판소 심판서 등본 및 확정증명서"
+   }
+  ],
+  "source": "docs/official/nihonjinhaigusha-child-acquisition_2026-10-24.txt"
+ },
+ {
+  "ruleId": "nihonjin_child_birth_or_adoption",
+  "sets": [
+   "nihonjin_haigusha_coe",
+   "nihonjin_haigusha_change"
+  ],
+  "kind": "document",
+  "mode": "one",
+  "options": [
+   {
+    "id": "jp_birth_acceptance",
+    "ja": "日本で出生：出生届受理証明書",
+    "en": "Born in Japan: certificate of acceptance of birth notification",
+    "ko": "일본 출생: 출생신고 수리증명서"
+   },
+   {
+    "id": "jp_recognition_acceptance",
+    "ja": "日本で出生：認知届受理証明書",
+    "en": "Born in Japan: certificate of acceptance of acknowledgment notification",
+    "ko": "일본 출생: 인지신고 수리증명서"
+   },
+   {
+    "id": "abroad_birth_certificate",
+    "ja": "海外で出生：出生国の機関から発行された出生証明書",
+    "en": "Born abroad: birth certificate issued in the country of birth",
+    "ko": "해외 출생: 출생국 기관 발행 출생증명서"
+   },
+   {
+    "id": "abroad_recognition_certificate",
+    "ja": "海外で出生：出生国の機関から発行された認知に係る証明書",
+    "en": "Born abroad: certificate of acknowledgment issued in the country of birth",
+    "ko": "해외 출생: 출생국 기관 발행 인지 관련 증명서"
+   },
+   {
+    "id": "special_adoption_acceptance",
+    "ja": "特別養子：特別養子縁組届出受理証明書",
+    "en": "Special adoption: certificate of acceptance of the adoption notification",
+    "ko": "특별양자: 특별양자결연 신고 수리증명서"
+   },
+   {
+    "id": "special_adoption_judgment",
+    "ja": "特別養子：日本の家庭裁判所発行の審判書謄本及び確定証明書",
+    "en": "Special adoption: family court ruling copy and certificate of finality",
+    "ko": "특별양자: 일본 가정재판소 심판서 등본 및 확정증명서"
+   }
+  ],
+  "source": "docs/official/nihonjinhaigusha-coe-checksheet-child_001426545.pdf"
+ },
+ {
+  "ruleId": "career_documents",
+  "sets": [
+   "education_acquisition",
+   "education_change",
+   "education_coe"
+  ],
+  "kind": "document",
+  "mode": "one",
+  "options": [
+   {
+    "id": "graduation_certificate",
+    "ja": "大学等の卒業証明書、これと同等以上の教育を受けたことを証明する文書又は専門士・高度専門士の称号の証明文書",
+    "en": "University graduation certificate, equivalent, or Senmonshi/Advanced Senmonshi title certificate",
+    "ko": "대학 등 졸업증명서, 동등 이상 교육 증명 또는 전문사·고도전문사 칭호 증명"
+   },
+   {
+    "id": "qualification_license",
+    "ja": "免許証等資格を有することを証明する文書の写し",
+    "en": "Copy of a license or other proof of qualification",
+    "ko": "면허증 등 자격 증명 문서 사본"
+   },
+   {
+    "id": "language_education_12y",
+    "ja": "当該外国語により12年以上教育を受けたことを証明する文書",
+    "en": "Proof of 12+ years of education in the foreign language (language teaching)",
+    "ko": "해당 외국어로 12년 이상 교육받은 증명(외국어 교육)"
+   },
+   {
+    "id": "work_experience_5y",
+    "ja": "当該科目の教育について５年以上従事した実務経験を証明する文書",
+    "en": "Proof of 5+ years of experience teaching the subject (non-language)",
+    "ko": "해당 과목 교육 5년 이상 실무경험 증명(외국어 외)"
+   }
+  ],
+  "source": "docs/official/kyoiku_2026-10-24.txt"
+ },
+ {
+  "ruleId": "activity_documents",
+  "sets": [
+   "hodo_acquisition",
+   "hodo_change",
+   "hodo_coe"
+  ],
+  "kind": "criteria",
+  "mode": "one",
+  "options": [
+   {
+    "id": "dispatched",
+    "ja": "(1)外国の報道機関から派遣される者の場合",
+    "en": "Dispatched by a foreign news organization",
+    "ko": "외국 보도기관에서 파견되는 경우"
+   },
+   {
+    "id": "employed_in_japan",
+    "ja": "(2)外国の報道機関に日本で雇用されることとなる者の場合",
+    "en": "Hired in Japan by a foreign news organization",
+    "ko": "외국 보도기관에 일본에서 고용되는 경우"
+   },
+   {
+    "id": "non_employment_contract",
+    "ja": "(3)外国の報道機関等との雇用以外の契約に基づいて活動する者（フリーランサー等）の場合",
+    "en": "Working under a non-employment contract (freelancer etc.)",
+    "ko": "고용 이외의 계약으로 활동하는 경우(프리랜서 등)"
+   }
+  ],
+  "source": "docs/official/hodo_2026-10-24.txt"
+ },
+ {
+  "ruleId": "bunka_achievements",
+  "sets": [
+   "bunka_katsudo_acquisition",
+   "bunka_katsudo_change",
+   "bunka_katsudo_coe"
+  ],
+  "kind": "document",
+  "mode": "one",
+  "options": [
+   {
+    "id": "recommendation_letter",
+    "ja": "関係団体からの推薦状",
+    "en": "Recommendation letter from a related organization",
+    "ko": "관계 단체의 추천장"
+   },
+   {
+    "id": "press_reports",
+    "ja": "過去の活動に関する報道",
+    "en": "Press coverage of past activities",
+    "ko": "과거 활동에 관한 보도"
+   },
+   {
+    "id": "awards",
+    "ja": "入賞、入選等の実績",
+    "en": "Record of awards or selections",
+    "ko": "입상·입선 등 실적"
+   },
+   {
+    "id": "works_list",
+    "ja": "過去の論文、作品等の目録",
+    "en": "List of past papers, works, etc.",
+    "ko": "과거 논문·작품 등의 목록"
+   },
+   {
+    "id": "equivalent",
+    "ja": "上記（１）～（４）に準ずる文書",
+    "en": "Documents equivalent to the above",
+    "ko": "위에 준하는 자료"
+   }
+  ],
+  "source": "docs/official/bunkakatsudo1_2026-12-05.txt"
+ },
+ {
+  "ruleId": "bunka_expense_capacity",
+  "sets": [
+   "bunka_katsudo_acquisition"
+  ],
+  "kind": "document",
+  "mode": "one",
+  "condition": {
+   "ja": "次のいずれかの選択は、申請人本人が経費を支弁する場合に適用する。",
+   "en": "The choice applies only when the applicant pays their own expenses.",
+   "ko": "선택은 신청인 본인이 경비를 부담하는 경우에만 적용된다."
+  },
+  "options": [
+   {
+    "id": "scholarship_certificate",
+    "ja": "給付金額及び給付期間を明示した奨学金給付に関する証明書",
+    "en": "Scholarship certificate stating amount and period",
+    "ko": "지급액과 기간을 명시한 장학금 증명서"
+   },
+   {
+    "id": "own_bank_balance",
+    "ja": "申請人本人名義の銀行等における預金残高証明書",
+    "en": "Bank balance certificate in the applicant's name",
+    "ko": "신청인 명의 예금잔액증명서"
+   },
+   {
+    "id": "equivalent",
+    "ja": "上記a～bに準ずる文書",
+    "en": "Documents equivalent to a–b",
+    "ko": "위 a~b에 준하는 문서"
+   }
+  ],
+  "source": "docs/official/bunkakatsudo1_2026-12-05.txt"
+ },
+ {
+  "ruleId": "bunka_expert_career",
+  "sets": [
+   "bunka_katsudo_acquisition",
+   "bunka_katsudo_change",
+   "bunka_katsudo_coe"
+  ],
+  "kind": "document",
+  "mode": "one",
+  "condition": {
+   "ja": "専門家の指導を受けて修得する場合（文化活動２）のみ。",
+   "en": "Only when learning under an expert's guidance (Cultural Activities 2).",
+   "ko": "전문가의 지도를 받아 수득하는 경우(문화활동 2)에만."
+  },
+  "options": [
+   {
+    "id": "license_copy",
+    "ja": "免許等の写し",
+    "en": "Copy of licenses etc.",
+    "ko": "면허 등 사본"
+   },
+   {
+    "id": "papers_works",
+    "ja": "論文、作品集等",
+    "en": "Papers, collections of works, etc.",
+    "ko": "논문, 작품집 등"
+   },
+   {
+    "id": "resume",
+    "ja": "履歴書",
+    "en": "Résumé",
+    "ko": "이력서"
+   }
+  ],
+  "source": "docs/official/bunkakatsudo2_2026-12-05.txt"
+ },
+ {
+  "ruleId": "geijutsu_activity_documents",
+  "sets": [
+   "geijutsu_acquisition"
+  ],
+  "kind": "criteria",
+  "mode": "one",
+  "options": [
+   {
+    "id": "with_contract",
+    "ja": "(1)公私の機関又は個人との契約に基づいて活動を行う場合",
+    "en": "Activities under a contract with an organization or individual",
+    "ko": "기관 또는 개인과의 계약에 따라 활동하는 경우"
+   },
+   {
+    "id": "without_contract",
+    "ja": "(2)公私の機関又は個人との契約に基づかないで活動を行う場合",
+    "en": "Activities not based on a contract",
+    "ko": "계약에 의하지 않고 활동하는 경우"
+   }
+  ],
+  "source": "docs/official/geijutsu_2026-10-18.txt"
+ },
+ {
+  "ruleId": "geijutsu_achievements",
+  "sets": [
+   "geijutsu_acquisition"
+  ],
+  "kind": "document",
+  "mode": "one",
+  "options": [
+   {
+    "id": "recommendation_letter",
+    "ja": "関係団体からの推薦状",
+    "en": "Recommendation letter from a related organization",
+    "ko": "관계 단체의 추천장"
+   },
+   {
+    "id": "press_reports",
+    "ja": "過去の活動に関する報道",
+    "en": "Press coverage of past activities",
+    "ko": "과거 활동에 관한 보도"
+   },
+   {
+    "id": "awards",
+    "ja": "入賞、入選等の実績",
+    "en": "Record of awards or selections",
+    "ko": "입상·입선 등 실적"
+   },
+   {
+    "id": "works_list",
+    "ja": "過去の作品等の目録",
+    "en": "List of past works",
+    "ko": "과거 작품 등의 목록"
+   },
+   {
+    "id": "equivalent",
+    "ja": "上記aからdに準ずるもの",
+    "en": "Documents equivalent to the above",
+    "ko": "위에 준하는 자료"
+   }
+  ],
+  "source": "docs/official/geijutsu_2026-10-18.txt"
+ },
+ {
+  "ruleId": "legal_accounting_license",
+  "sets": [
+   "houmu_kaikei_acquisition",
+   "houmu_kaikei_change",
+   "houmu_kaikei_coe"
+  ],
+  "kind": "criteria",
+  "mode": "one",
+  "options": [
+   {
+    "id": "bengoshi",
+    "ja": "弁護士",
+    "en": "Attorney (Bengoshi)",
+    "ko": "변호사"
+   },
+   {
+    "id": "shiho_shoshi",
+    "ja": "司法書士",
+    "en": "Judicial scrivener",
+    "ko": "사법서사"
+   },
+   {
+    "id": "land_house_investigator",
+    "ja": "土地家屋調査士",
+    "en": "Land and house investigator",
+    "ko": "토지가옥조사사"
+   },
+   {
+    "id": "foreign_law_attorney",
+    "ja": "外国法事務弁護士",
+    "en": "Registered foreign lawyer",
+    "ko": "외국법사무변호사"
+   },
+   {
+    "id": "cpa",
+    "ja": "公認会計士",
+    "en": "Certified public accountant",
+    "ko": "공인회계사"
+   },
+   {
+    "id": "foreign_cpa",
+    "ja": "外国公認会計士",
+    "en": "Foreign CPA",
+    "ko": "외국공인회계사"
+   },
+   {
+    "id": "tax_accountant",
+    "ja": "税理士",
+    "en": "Tax accountant",
+    "ko": "세리사"
+   },
+   {
+    "id": "labor_social_security",
+    "ja": "社会保険労務士",
+    "en": "Labor and social security attorney",
+    "ko": "사회보험노무사"
+   },
+   {
+    "id": "patent_attorney",
+    "ja": "弁理士",
+    "en": "Patent attorney",
+    "ko": "변리사"
+   },
+   {
+    "id": "maritime_procedure_agent",
+    "ja": "海事代理士",
+    "en": "Maritime procedure agent",
+    "ko": "해사대리사"
+   },
+   {
+    "id": "administrative_scrivener",
+    "ja": "行政書士",
+    "en": "Administrative scrivener",
+    "ko": "행정서사"
+   }
+  ],
+  "source": "docs/official/legalaccountingservices_2026-10-18.txt"
+ },
+ {
+  "ruleId": "resident_tax_certificates",
+  "sets": [
+   "ginou_jisshu_acquisition"
+  ],
+  "kind": "document",
+  "mode": "bothOrEither",
+  "options": [
+   {
+    "id": "taxation",
+    "ja": "住民税の課税（又は非課税）証明書",
+    "en": "Resident tax assessment (or non-taxation) certificate",
+    "ko": "주민세 과세(또는 비과세) 증명서"
+   },
+   {
+    "id": "payment",
+    "ja": "住民税の納税証明書",
+    "en": "Resident tax payment certificate",
+    "ko": "주민세 납세증명서"
+   }
+  ],
+  "source": "docs/official/ginoujisshu_2026-10-24.txt"
+ },
+ {
+  "ruleId": "resident_tax_certificates",
+  "sets": [
+   "hodo_renewal",
+   "tokutei_kenkyu_renewal",
+   "tokutei_joho_renewal"
+  ],
+  "kind": "document",
+  "mode": "bothOrEither",
+  "options": [
+   {
+    "id": "taxation",
+    "ja": "住民税の課税（又は非課税）証明書",
+    "en": "Resident tax assessment (or non-taxation) certificate",
+    "ko": "주민세 과세(또는 비과세) 증명서"
+   },
+   {
+    "id": "payment",
+    "ja": "住民税の納税証明書",
+    "en": "Resident tax payment certificate",
+    "ko": "주민세 납세증명서"
+   }
+  ],
+  "source": "docs/official/hodo_2026-10-24.txt"
+ },
+ {
+  "ruleId": "activity_documents",
+  "sets": [
+   "hodo_renewal"
+  ],
+  "kind": "criteria",
+  "mode": "one",
+  "condition": {
+   "ja": "転職後の初回の更新許可申請の場合のみ。",
+   "en": "Only for the first renewal after changing jobs.",
+   "ko": "이직 후 첫 갱신 신청인 경우에만."
+  },
+  "options": [
+   {
+    "id": "dispatched",
+    "ja": "(1)外国の報道機関から派遣される者の場合",
+    "en": "Dispatched by a foreign news organization",
+    "ko": "외국 보도기관에서 파견되는 경우"
+   },
+   {
+    "id": "employed_in_japan",
+    "ja": "(2)外国の報道機関に日本で雇用されることとなる者の場合",
+    "en": "Hired in Japan by a foreign news organization",
+    "ko": "외국 보도기관에 일본에서 고용되는 경우"
+   },
+   {
+    "id": "non_employment_contract",
+    "ja": "(3)外国の報道機関等との雇用以外の契約に基づいて活動する者（フリーランサー等）の場合",
+    "en": "Working under a non-employment contract (freelancer etc.)",
+    "ko": "고용 이외의 계약으로 활동하는 경우(프리랜서 등)"
+   }
+  ],
+  "source": "docs/official/hodo_2026-10-24.txt"
+ },
+ {
+  "ruleId": "activity_documents",
+  "sets": [
+   "artist_renewal",
+   "artist_change",
+   "artist_coe"
+  ],
+  "kind": "criteria",
+  "mode": "one",
+  "options": [
+   {
+    "id": "with_contract",
+    "ja": "(1)公私の機関又は個人との契約に基づいて活動を行う場合",
+    "en": "Activities under a contract with an organization or individual",
+    "ko": "기관 또는 개인과의 계약에 따라 활동하는 경우"
+   },
+   {
+    "id": "without_contract",
+    "ja": "(2)公私の機関又は個人との契約に基づかないで活動を行う場合",
+    "en": "Activities not based on a contract",
+    "ko": "계약에 의하지 않고 활동하는 경우"
+   }
+  ],
+  "source": "docs/official/geijutsu_2026-10-18.txt"
+ },
+ {
+  "ruleId": "artistic_achievements",
+  "sets": [
+   "artist_change",
+   "artist_coe"
+  ],
+  "kind": "document",
+  "mode": "one",
+  "options": [
+   {
+    "id": "recommendation_letter",
+    "ja": "関係団体からの推薦状",
+    "en": "Recommendation letter from a related organization",
+    "ko": "관계 단체의 추천장"
+   },
+   {
+    "id": "press_reports",
+    "ja": "過去の活動に関する報道",
+    "en": "Press coverage of past activities",
+    "ko": "과거 활동에 관한 보도"
+   },
+   {
+    "id": "awards",
+    "ja": "入賞、入選等の実績",
+    "en": "Record of awards or selections",
+    "ko": "입상·입선 등 실적"
+   },
+   {
+    "id": "works_list",
+    "ja": "過去の作品等の目録",
+    "en": "List of past works",
+    "ko": "과거 작품 등의 목록"
+   },
+   {
+    "id": "equivalent",
+    "ja": "上記aからdに準ずるもの",
+    "en": "Documents equivalent to the above",
+    "ko": "위에 준하는 자료"
+   }
+  ],
+  "source": "docs/official/geijutsu_2026-10-18.txt"
+ },
+ {
+  "ruleId": "resident_tax_certificates",
+  "sets": [
+   "ginou_jisshu_change",
+   "ginou_jisshu_renewal"
+  ],
+  "kind": "document",
+  "mode": "bothOrEither",
+  "options": [
+   {
+    "id": "taxation",
+    "ja": "住民税の課税（又は非課税）証明書",
+    "en": "Resident tax assessment (or non-taxation) certificate",
+    "ko": "주민세 과세(또는 비과세) 증명서"
+   },
+   {
+    "id": "payment",
+    "ja": "住民税の納税証明書",
+    "en": "Resident tax payment certificate",
+    "ko": "주민세 납세증명서"
+   }
+  ],
+  "source": "docs/official/ginoujisshu_2026-10-24.txt"
+ },
+ {
+  "ruleId": "bunka_expense_capacity",
+  "sets": [
+   "bunka_katsudo_renewal"
+  ],
+  "kind": "document",
+  "mode": "one",
+  "condition": {
+   "ja": "次のいずれかの選択は、申請人本人が経費を支弁する場合に適用する。",
+   "en": "The choice applies only when the applicant pays their own expenses.",
+   "ko": "선택은 신청인 본인이 경비를 부담하는 경우에만 적용된다."
+  },
+  "options": [
+   {
+    "id": "scholarship_certificate",
+    "ja": "給付金額及び給付期間を明示した奨学金給付に関する証明書",
+    "en": "Scholarship certificate stating amount and period",
+    "ko": "지급액과 기간을 명시한 장학금 증명서"
+   },
+   {
+    "id": "own_bank_balance",
+    "ja": "申請人本人名義の銀行等における預金残高証明書",
+    "en": "Bank balance certificate in the applicant's name",
+    "ko": "신청인 명의 예금잔액증명서"
+   },
+   {
+    "id": "equivalent",
+    "ja": "上記a～bに準ずる文書",
+    "en": "Documents equivalent to a–b",
+    "ko": "위 a~b에 준하는 문서"
+   }
+  ],
+  "source": "docs/official/bunkakatsudo1_2026-12-05.txt"
+ },
+ {
+  "ruleId": "bunka_expense_capacity",
+  "sets": [
+   "bunka_katsudo_change"
+  ],
+  "kind": "document",
+  "mode": "one",
+  "condition": {
+   "ja": "次のいずれかの選択は、申請人本人が経費を支弁する場合に適用する。",
+   "en": "The choice applies only when the applicant pays their own expenses.",
+   "ko": "선택은 신청인 본인이 경비를 부담하는 경우에만 적용된다."
+  },
+  "options": [
+   {
+    "id": "scholarship_certificate",
+    "ja": "給付金額及び給付期間を明示した奨学金給付に関する証明書",
+    "en": "Scholarship certificate stating amount and period",
+    "ko": "지급액과 기간을 명시한 장학금 증명서"
+   },
+   {
+    "id": "own_bank_balance",
+    "ja": "申請人本人名義の銀行等における預金残高証明書",
+    "en": "Bank balance certificate in the applicant's name",
+    "ko": "신청인 명의 예금잔액증명서"
+   },
+   {
+    "id": "equivalent",
+    "ja": "上記a～bに準ずる文書",
+    "en": "Documents equivalent to a–b",
+    "ko": "위 a~b에 준하는 문서"
+   }
+  ],
+  "source": "docs/official/bunkakatsudo1_2026-12-05.txt"
+ },
+ {
+  "ruleId": "bunka_expense_capacity",
+  "sets": [
+   "bunka_katsudo_coe"
+  ],
+  "kind": "document",
+  "mode": "one",
+  "condition": {
+   "ja": "次のいずれかの選択は、申請人本人が経費を支弁する場合に適用する。",
+   "en": "The choice applies only when the applicant pays their own expenses.",
+   "ko": "선택은 신청인 본인이 경비를 부담하는 경우에만 적용된다."
+  },
+  "options": [
+   {
+    "id": "scholarship_certificate",
+    "ja": "給付金額及び給付期間を明示した奨学金給付に関する証明書",
+    "en": "Scholarship certificate stating amount and period",
+    "ko": "지급액과 기간을 명시한 장학금 증명서"
+   },
+   {
+    "id": "own_bank_balance",
+    "ja": "申請人本人名義の銀行等における預金残高証明書",
+    "en": "Bank balance certificate in the applicant's name",
+    "ko": "신청인 명의 예금잔액증명서"
+   },
+   {
+    "id": "equivalent",
+    "ja": "上記a～bに準ずる文書",
+    "en": "Documents equivalent to a–b",
+    "ko": "위 a~b에 준하는 문서"
+   }
+  ],
+  "source": "docs/official/bunkakatsudo1_2026-12-05.txt"
+ },
+ {
+  "ruleId": "resident_tax_certificates",
+  "sets": [
+   "daigaku_sotsugyo_renewal"
+  ],
+  "kind": "document",
+  "mode": "one",
+  "options": [
+   {
+    "id": "taxation_certificate",
+    "ja": "住民税の課税（又は非課税）証明書",
+    "en": "Resident tax (or exemption) certificate",
+    "ko": "주민세 과세(비과세) 증명서"
+   },
+   {
+    "id": "tax_payment_certificate",
+    "ja": "住民税の納税証明書",
+    "en": "Resident tax payment certificate",
+    "ko": "주민세 납세증명서"
+   }
+  ],
+  "source": "docs/official/designatedactivities11_2026-10-18.txt"
+ },
+ {
+  "ruleId": "education_documents",
+  "sets": [
+   "daigaku_sotsugyo_change",
+   "daigaku_sotsugyo_coe",
+   "daigaku_sotsugyo_acquisition"
+  ],
+  "kind": "criteria",
+  "mode": "unknown",
+  "options": [
+   {
+    "id": "university",
+    "ja": "(1)本邦の大学卒業者又は大学院修了者",
+    "en": "Graduate of a Japanese university or graduate school",
+    "ko": "일본 대학 졸업자 또는 대학원 수료자"
+   },
+   {
+    "id": "niad_degree",
+    "ja": "(2)短大・高専卒業又は専門職大学前期課程修了後、機構の審査に合格して学士の学位を授与された者",
+    "en": "Junior college/KOSEN etc. graduate awarded a bachelor's degree by NIAD-QE",
+    "ko": "단기대학·고전 등 졸업 후 기구 심사로 학사학위를 받은 자"
+   },
+   {
+    "id": "advanced_senmonshi",
+    "ja": "(3)認定専修学校専門課程等の学科を修了し、高度専門士の称号を付与された者",
+    "en": "Completed a certified program and received the Advanced Senmonshi title",
+    "ko": "인정 전수학교 학과 수료 후 고도전문사 칭호를 받은 자"
+   }
+  ],
+  "source": "docs/official/designatedactivities11_2026-10-18.txt"
+ },
+ {
+  "ruleId": "business_description",
+  "sets": [
+   "daigaku_sotsugyo_change",
+   "daigaku_sotsugyo_coe",
+   "daigaku_sotsugyo_acquisition"
+  ],
+  "kind": "document",
+  "mode": "one",
+  "options": [
+   {
+    "id": "company_brochure",
+    "ja": "(1)勤務先の沿革、役員、組織、事業内容等が記載された案内書",
+    "en": "Company brochure (history, officers, organization, business)",
+    "ko": "연혁·임원·조직·사업내용이 기재된 안내서"
+   },
+   {
+    "id": "equivalent_document",
+    "ja": "(2)その他の勤務先等の作成した上記（１）に準ずる文書",
+    "en": "Other employer-prepared document equivalent to (1)",
+    "ko": "근무처가 작성한 (1)에 준하는 문서"
+   },
+   {
+    "id": "website_copy",
+    "ja": "(3)勤務先のホームページの写し（トップページのみで可）",
+    "en": "Copy of employer website (top page is enough)",
+    "ko": "근무처 홈페이지 사본(첫 화면만 가능)"
+   },
+   {
+    "id": "registry_certificate",
+    "ja": "(4)登記事項証明書",
+    "en": "Certificate of registered matters",
+    "ko": "등기사항증명서"
+   }
+  ],
+  "source": "docs/official/designatedactivities11_2026-10-18.txt"
+ },
+ {
+  "ruleId": "hsp_point_table",
+  "sets": [
+   "hsp_change_2"
+  ],
+  "kind": "document",
+  "mode": "one",
+  "options": [
+   {
+    "id": "sheet_i_a",
+    "ja": "高度専門職１号イ",
+    "en": "Highly Skilled Professional (i)(a)",
+    "ko": "고도전문직 1호 이"
+   },
+   {
+    "id": "sheet_i_b",
+    "ja": "高度専門職１号ロ",
+    "en": "Highly Skilled Professional (i)(b)",
+    "ko": "고도전문직 1호 로"
+   },
+   {
+    "id": "sheet_i_c",
+    "ja": "高度専門職１号ハ",
+    "en": "Highly Skilled Professional (i)(c)",
+    "ko": "고도전문직 1호 하"
+   }
+  ],
+  "source": "docs/official/highlyskilledprofessional_2026-10-18.txt"
+ },
+ {
+  "ruleId": "activity_materials",
+  "sets": [
+   "hsp_acquisition"
+  ],
+  "kind": "criteria",
+  "mode": "unknown",
+  "options": [
+   {
+    "id": "kyoju_to_hodo",
+    "ja": "「教授」から「報道」まで",
+    "en": "From 'Professor' to 'Journalist'",
+    "ko": "「교수」부터 「보도」까지"
+   },
+   {
+    "id": "keiei_to_gino",
+    "ja": "「経営・管理」から「技能」まで",
+    "en": "From 'Business Manager' to 'Skilled Labor'",
+    "ko": "「경영・관리」부터 「기능」까지"
+   }
+  ],
+  "source": "docs/official/highlyskilledprofessional_2026-10-18.txt"
+ },
+ {
+  "ruleId": "hsp_point_table",
+  "sets": [
+   "hsp_acquisition"
+  ],
+  "kind": "document",
+  "mode": "one",
+  "options": [
+   {
+    "id": "sheet_i_a",
+    "ja": "高度専門職１号イ",
+    "en": "Highly Skilled Professional (i)(a)",
+    "ko": "고도전문직 1호 이"
+   },
+   {
+    "id": "sheet_i_b",
+    "ja": "高度専門職１号ロ",
+    "en": "Highly Skilled Professional (i)(b)",
+    "ko": "고도전문직 1호 로"
+   },
+   {
+    "id": "sheet_i_c",
+    "ja": "高度専門職１号ハ",
+    "en": "Highly Skilled Professional (i)(c)",
+    "ko": "고도전문직 1호 하"
+   }
+  ],
+  "source": "docs/official/highlyskilledprofessional_2026-10-18.txt"
+ },
+ {
+  "ruleId": "business_description",
+  "sets": [
+   "kenkyu_acquisition",
+   "gino_acquisition",
+   "kenkyu_change",
+   "kenkyu_coe",
+   "gino_change",
+   "gino_coe"
+  ],
+  "kind": "document",
+  "mode": "unknown",
+  "options": [
+   {
+    "id": "guidebook",
+    "ja": "勤務先等の沿革、役員、組織、事業内容（主要取引先と取引実績を含む。）等が詳細に記載された案内書",
+    "en": "Company brochure detailing history, officers, organization and business (incl. main clients and records)",
+    "ko": "연혁, 임원, 조직, 사업내용(주요 거래처와 거래실적 포함) 등이 상세히 기재된 안내서"
+   },
+   {
+    "id": "equivalent_document",
+    "ja": "その他の勤務先等の作成した上記(1)に準ずる文書",
+    "en": "Other equivalent document prepared by the employer",
+    "ko": "기타 근무처 등이 작성한 위 (1)에 준하는 문서"
+   },
+   {
+    "id": "registry_certificate",
+    "ja": "登記事項証明書",
+    "en": "Certificate of registered matters",
+    "ko": "등기사항증명서"
+   }
+  ],
+  "source": "docs/official/skilledlabor-other_2026-10-18.txt"
+ },
+ {
+  "ruleId": "activity_documents",
+  "sets": [
+   "kigyonai_acquisition",
+   "kigyonai_change",
+   "kigyonai_coe"
+  ],
+  "kind": "criteria",
+  "mode": "one",
+  "options": [
+   {
+    "id": "same_corporation",
+    "ja": "法人を異にしない転勤の場合（転勤命令書の写し・辞令等の写し）",
+    "en": "Transfer within the same corporation (copy of transfer order / appointment letter)",
+    "ko": "법인이 같은 전근(전근명령서・사령 등의 사본)"
+   },
+   {
+    "id": "different_corporation",
+    "ja": "法人を異にする転勤の場合（労働条件を明示する文書）",
+    "en": "Transfer to a different corporation (document stating working conditions)",
+    "ko": "법인이 다른 전근(근로조건 명시 문서)"
+   },
+   {
+    "id": "officer",
+    "ja": "役員等労働者に該当しない者（定款・議事録の写し、又は所属団体の文書）",
+    "en": "Officers etc. who are not workers (articles/minutes, or organization's document)",
+    "ko": "임원 등 근로자가 아닌 자(정관・의사록 사본 또는 소속 단체 문서)"
+   }
+  ],
+  "source": "docs/official/intracompanytransferee_2026-10-18.txt"
+ },
+ {
+  "ruleId": "workplace_relation_documents",
+  "sets": [
+   "kigyonai_acquisition",
+   "kigyonai_change",
+   "kigyonai_coe"
+  ],
+  "kind": "criteria",
+  "mode": "one",
+  "options": [
+   {
+    "id": "within_corporation",
+    "ja": "同一の法人内の転勤の場合",
+    "en": "Transfer within the same corporation",
+    "ko": "동일 법인 내 전근"
+   },
+   {
+    "id": "secondment_to_japanese",
+    "ja": "日本法人への出向の場合",
+    "en": "Secondment to a Japanese corporation",
+    "ko": "일본 법인으로의 파견(출향)"
+   },
+   {
+    "id": "secondment_to_foreign",
+    "ja": "日本に事務所を有する外国法人への出向の場合",
+    "en": "Secondment to a foreign corporation with an office in Japan",
+    "ko": "일본에 사무소가 있는 외국 법인으로의 파견(출향)"
+   }
+  ],
+  "source": "docs/official/intracompanytransferee_2026-10-18.txt"
+ },
+ {
+  "ruleId": "previous_workplace_existence",
+  "sets": [
+   "kigyonai_acquisition",
+   "kigyonai_change",
+   "kigyonai_coe"
+  ],
+  "kind": "document",
+  "mode": "unknown",
+  "options": [
+   {
+    "id": "public_registry",
+    "ja": "公的機関から発行された法人登記に関する資料",
+    "en": "Corporate registration materials issued by a public authority",
+    "ko": "공적 기관이 발행한 법인등기 자료"
+   },
+   {
+    "id": "other_materials",
+    "ja": "納税状況、取引実績、船荷証券、輸出入許可書、広告等",
+    "en": "Tax payment status, transaction records, bills of lading, import/export permits, advertisements, etc.",
+    "ko": "납세상황, 거래실적, 선하증권, 수출입허가서, 광고 등"
+   }
+  ],
+  "source": "docs/official/intracompanytransferee_2026-10-18.txt"
+ },
+ {
+  "ruleId": "business_description",
+  "sets": [
+   "kigyonai_acquisition",
+   "kigyonai_change",
+   "kigyonai_coe"
+  ],
+  "kind": "document",
+  "mode": "one",
+  "options": [
+   {
+    "id": "guidebook",
+    "ja": "勤務先等の沿革、役員、組織、事業内容（主要取引先と取引実績を含む。）等が詳細に記載された案内書",
+    "en": "Company brochure detailing history, officers, organization and business (incl. main clients and records)",
+    "ko": "연혁, 임원, 조직, 사업내용(주요 거래처와 거래실적 포함) 등이 상세히 기재된 안내서"
+   },
+   {
+    "id": "equivalent_document",
+    "ja": "その他の勤務先等の作成した上記(1)に準ずる文書",
+    "en": "Other equivalent document prepared by the employer",
+    "ko": "기타 근무처 등이 작성한 위 (1)에 준하는 문서"
+   }
+  ],
+  "source": "docs/official/intracompanytransferee-change-notice-202604_001457117.pdf"
+ },
+ {
+  "ruleId": "resident_tax_certificates",
+  "sets": [
+   "kaigo_renewal"
+  ],
+  "kind": "document",
+  "mode": "bothOrEither",
+  "options": [
+   {
+    "id": "taxation",
+    "ja": "住民税の課税（又は非課税）証明書",
+    "en": "Resident tax assessment (or non-taxation) certificate",
+    "ko": "주민세 과세(또는 비과세) 증명서"
+   },
+   {
+    "id": "payment",
+    "ja": "住民税の納税証明書",
+    "en": "Resident tax payment certificate",
+    "ko": "주민세 납세증명서"
+   }
+  ],
+  "source": "docs/official/nursingcare_2026-10-18.txt"
+ },
+ {
+  "ruleId": "resident_tax_certificates",
+  "sets": [
+   "professor_renewal",
+   "kenkyu_renewal",
+   "education_renewal",
+   "artist_renewal",
+   "gino_renewal"
+  ],
+  "kind": "document",
+  "mode": "bothOrEither",
+  "options": [
+   {
+    "id": "taxation",
+    "ja": "住民税の課税（又は非課税）証明書",
+    "en": "Resident tax assessment (or non-taxation) certificate",
+    "ko": "주민세 과세(또는 비과세) 증명서"
+   },
+   {
+    "id": "payment",
+    "ja": "住民税の納税証明書",
+    "en": "Resident tax payment certificate",
+    "ko": "주민세 납세증명서"
+   }
+  ],
+  "source": "docs/official/professor-renewal-checksheet_001368411.pdf"
+ },
+ {
+  "ruleId": "resident_tax_certificates",
+  "sets": [
+   "shukyo_renewal"
+  ],
+  "kind": "document",
+  "mode": "bothOrEither",
+  "options": [
+   {
+    "id": "taxation",
+    "ja": "住民税の課税（又は非課税）証明書",
+    "en": "Resident tax assessment (or non-taxation) certificate",
+    "ko": "주민세 과세(또는 비과세) 증명서"
+   },
+   {
+    "id": "payment",
+    "ja": "住民税の納税証明書",
+    "en": "Resident tax payment certificate",
+    "ko": "주민세 납세증명서"
+   }
+  ],
+  "source": "docs/official/religiousactivities-renewal-checksheet_001365799.pdf"
+ },
+ {
+  "ruleId": "resident_tax_certificates",
+  "sets": [
+   "kigyonai_renewal"
+  ],
+  "kind": "document",
+  "mode": "bothOrEither",
+  "options": [
+   {
+    "id": "taxation",
+    "ja": "住民税の課税（又は非課税）証明書",
+    "en": "Resident tax assessment (or non-taxation) certificate",
+    "ko": "주민세 과세(또는 비과세) 증명서"
+   },
+   {
+    "id": "payment",
+    "ja": "住民税の納税証明書",
+    "en": "Resident tax payment certificate",
+    "ko": "주민세 납세증명서"
+   }
+  ],
+  "source": "docs/official/intracompanytransferee-change-notice-202604_001457117.pdf"
+ },
+ {
+  "ruleId": "return_duty_proof",
+  "sets": [
+   "kenshu_coe"
+  ],
+  "kind": "document",
+  "mode": "one",
+  "options": [
+   {
+    "id": "dispatch_letter",
+    "ja": "研修生派遣状",
+    "en": "Trainee dispatch letter",
+    "ko": "연수생 파견장"
+   },
+   {
+    "id": "reinstatement_certificate",
+    "ja": "復職予定証明書",
+    "en": "Certificate of planned reinstatement",
+    "ko": "복직예정증명서"
+   }
+  ],
+  "source": "docs/official/kenshu_2026-10-24.txt"
+ },
+ {
+  "ruleId": "activity_documents",
+  "sets": [
+   "tokutei_kenkyu_renewal",
+   "tokutei_kenkyu_change",
+   "tokutei_kenkyu_coe",
+   "tokutei_kenkyu_acquisition"
+  ],
+  "kind": "document",
+  "mode": "one",
+  "options": [
+   {
+    "id": "employment_contract",
+    "ja": "雇用契約書の写し",
+    "en": "Copy of employment contract",
+    "ko": "고용계약서 사본"
+   },
+   {
+    "id": "appointment_letter",
+    "ja": "辞令の写し",
+    "en": "Copy of appointment letter",
+    "ko": "사령 사본"
+   },
+   {
+    "id": "hiring_notice",
+    "ja": "採用通知書の写し",
+    "en": "Copy of notice of employment",
+    "ko": "채용통지서 사본"
+   },
+   {
+    "id": "equivalent",
+    "ja": "上記(1)〜(3)に準ずる文書",
+    "en": "Documents equivalent to (1)-(3)",
+    "ko": "위 (1)~(3)에 준하는 문서"
+   }
+  ],
+  "source": "docs/official/designatedactivities07_2026-10-18.txt"
+ },
+ {
+  "ruleId": "resident_tax_certificates",
+  "sets": [
+   "tokutei_kenkyu_change",
+   "tokutei_kenkyu_acquisition"
+  ],
+  "kind": "document",
+  "mode": "bothOrEither",
+  "condition": {
+   "ja": "転職した場合のみ必要。",
+   "en": "Required only if the applicant changed jobs.",
+   "ko": "이직한 경우에만 필요."
+  },
+  "options": [
+   {
+    "id": "taxation",
+    "ja": "住民税の課税（又は非課税）証明書",
+    "en": "Resident tax assessment (or non-taxation) certificate",
+    "ko": "주민세 과세(또는 비과세) 증명서"
+   },
+   {
+    "id": "payment",
+    "ja": "住民税の納税証明書",
+    "en": "Resident tax payment certificate",
+    "ko": "주민세 납세증명서"
+   }
+  ],
+  "source": "docs/official/designatedactivities07_2026-10-18.txt"
+ },
+ {
+  "ruleId": "activity_documents",
+  "sets": [
+   "tokutei_joho_renewal"
+  ],
+  "kind": "document",
+  "mode": "one",
+  "options": [
+   {
+    "id": "employment_certificate",
+    "ja": "在職証明書",
+    "en": "Certificate of employment",
+    "ko": "재직증명서"
+   },
+   {
+    "id": "appointment_letter",
+    "ja": "辞令の写し",
+    "en": "Copy of appointment letter",
+    "ko": "사령 사본"
+   },
+   {
+    "id": "employment_contract",
+    "ja": "雇用契約書の写し",
+    "en": "Copy of employment contract",
+    "ko": "고용계약서 사본"
+   },
+   {
+    "id": "equivalent",
+    "ja": "上記(1)〜(3)に準ずる文書",
+    "en": "Documents equivalent to (1)-(3)",
+    "ko": "위 (1)~(3)에 준하는 문서"
+   }
+  ],
+  "source": "docs/official/designatedactivities08_2026-10-18.txt"
+ },
+ {
+  "ruleId": "activity_documents",
+  "sets": [
+   "tokutei_joho_change",
+   "tokutei_joho_coe",
+   "tokutei_joho_acquisition"
+  ],
+  "kind": "document",
+  "mode": "one",
+  "options": [
+   {
+    "id": "employment_contract",
+    "ja": "雇用契約書の写し",
+    "en": "Copy of employment contract",
+    "ko": "고용계약서 사본"
+   },
+   {
+    "id": "appointment_letter",
+    "ja": "辞令の写し",
+    "en": "Copy of appointment letter",
+    "ko": "사령 사본"
+   },
+   {
+    "id": "hiring_notice",
+    "ja": "採用通知書の写し",
+    "en": "Copy of notice of employment",
+    "ko": "채용통지서 사본"
+   },
+   {
+    "id": "equivalent",
+    "ja": "上記(1)〜(3)に準ずる文書",
+    "en": "Documents equivalent to (1)-(3)",
+    "ko": "위 (1)~(3)에 준하는 문서"
+   }
+  ],
+  "source": "docs/official/designatedactivities08_2026-10-18.txt"
+ },
+ {
+  "ruleId": "resident_tax_certificates",
+  "sets": [
+   "tokutei_joho_change",
+   "tokutei_joho_acquisition"
+  ],
+  "kind": "document",
+  "mode": "bothOrEither",
+  "condition": {
+   "ja": "契約機関の変更があった場合のみ必要。",
+   "en": "Required only if the contracting organization changed.",
+   "ko": "계약기관이 변경된 경우에만 필요."
+  },
+  "options": [
+   {
+    "id": "taxation",
+    "ja": "住民税の課税（又は非課税）証明書",
+    "en": "Resident tax assessment (or non-taxation) certificate",
+    "ko": "주민세 과세(또는 비과세) 증명서"
+   },
+   {
+    "id": "payment",
+    "ja": "住民税の納税証明書",
+    "en": "Resident tax payment certificate",
+    "ko": "주민세 납세증명서"
+   }
+  ],
+  "source": "docs/official/designatedactivities08_2026-10-18.txt"
+ },
+ {
+  "ruleId": "employment_contract",
+  "sets": [
+   "gijinkoku_renewal"
+  ],
+  "kind": "criteria",
+  "mode": "one",
+  "condition": {
+   "ja": "カテゴリー3・4の企業等に転職後、初回の更新許可申請の場合",
+   "en": "First renewal after changing jobs to a Category 3 or 4 organization",
+   "ko": "카테고리 3·4 기업 등으로 이직 후 첫 갱신허가신청의 경우"
+  },
+  "options": [
+   {
+    "id": "labor_contract",
+    "ja": "(1)労働契約を締結する場合：労働条件を明示する文書",
+    "en": "(1) Employment contract: document stating the working conditions",
+    "ko": "(1) 근로계약을 체결하는 경우: 근로조건을 명시한 문서"
+   },
+   {
+    "id": "officer_jp",
+    "ja": "(2)日本法人の役員に就任する場合：役員報酬を定める定款の写し又は株主総会の議事録の写し",
+    "en": "(2) Officer of a Japanese corporation: articles of incorporation or shareholders' meeting minutes setting the remuneration",
+    "ko": "(2) 일본 법인의 임원으로 취임하는 경우: 임원보수를 정한 정관 사본 또는 주주총회 의사록 사본"
+   },
+   {
+    "id": "transfer_branch",
+    "ja": "(3)外国法人の日本支店への転勤・会社以外の団体の役員：地位・期間・報酬額を明らかにする文書",
+    "en": "(3) Transfer to a Japanese branch of a foreign corporation, or officer of a non-company body: document stating position, period and pay",
+    "ko": "(3) 외국 법인의 일본 지점 전근·회사 이외 단체의 임원: 지위·기간·보수액을 밝히는 문서"
+   }
+  ],
+  "source": "docs/official/gijinkoku_2026-10-18.txt:321"
+ },
+ {
+  "ruleId": "language_ability",
+  "sets": [
+   "gijinkoku_renewal"
+  ],
+  "kind": "criteria",
+  "mode": "one",
+  "condition": {
+   "ja": "業務内容の変更や転職等により、言語能力を用いた業務に主に従事することとなった場合（以前から同様の業務を続けている場合は不要）。日本語の場合、次のいずれかに該当すればB2相当とみなす（それ以外の言語・方法は原文に列挙なし）",
+   "en": "When the applicant comes to work mainly using language skills after a change of duties or jobs (not needed if continuing the same work). For Japanese, any one of the following counts as B2 (other languages/methods are not listed in the source)",
+   "ko": "업무 내용 변경이나 이직 등으로 언어 능력을 사용하는 업무에 주로 종사하게 된 경우(이전부터 같은 업무를 계속하면 불필요). 일본어의 경우 다음 중 하나에 해당하면 B2 상당으로 간주(그 외 언어·방법은 원문에 열거 없음)"
+  },
+  "options": [
+   {
+    "id": "jlpt_n2",
+    "ja": "JLPT・N2以上",
+    "en": "JLPT N2 or higher",
+    "ko": "JLPT N2 이상"
+   },
+   {
+    "id": "bjt_400",
+    "ja": "BJTビジネス日本語能力テスト400点以上",
+    "en": "BJT Business Japanese Proficiency Test 400+",
+    "ko": "BJT 비즈니스 일본어능력테스트 400점 이상"
+   },
+   {
+    "id": "eju_200",
+    "ja": "日本留学試験（日本語）200点以上",
+    "en": "EJU (Japanese) 200+",
+    "ko": "일본유학시험(일본어) 200점 이상"
+   },
+   {
+    "id": "jpt_525",
+    "ja": "JPT日本語能力試験525点以上",
+    "en": "JPT Japanese Proficiency Test 525+",
+    "ko": "JPT 일본어능력시험 525점 이상"
+   },
+   {
+    "id": "stay_20y",
+    "ja": "中長期在留者として20年以上在留",
+    "en": "20+ years in Japan as a mid- to long-term resident",
+    "ko": "중장기 재류자로서 20년 이상 재류"
+   },
+   {
+    "id": "jp_graduate",
+    "ja": "本邦の大学卒業、又は高等専門学校・専修学校の専門課程・専攻科の修了",
+    "en": "Graduated from a Japanese university, or completed a college of technology / specialized training college course",
+    "ko": "일본 대학 졸업 또는 고등전문학교·전수학교 전문과정·전공과 수료"
+   },
+   {
+    "id": "jp_school",
+    "ja": "我が国の義務教育を修了し高等学校を卒業",
+    "en": "Completed compulsory education and high school in Japan",
+    "ko": "일본의 의무교육 수료 및 고등학교 졸업"
+   }
+  ],
+  "source": "docs/official/gijinkoku_2026-10-18.txt:45"
+ },
+ {
+  "ruleId": "career_documents",
+  "sets": [
+   "gijinkoku_change"
+  ],
+  "kind": "document",
+  "mode": "one",
+  "condition": {
+   "ja": "(1)履歴書は必ず提出。(2)学歴又は職歴等は次のいずれか1つ。外国の文化に基盤を有する業務は、別に3年以上の実務経験を証明する文書",
+   "en": "(1) The CV is always required. (2) For education or work history, one of the following. For work based on foreign culture, proof of 3+ years of experience is also required",
+   "ko": "(1) 이력서는 반드시 제출. (2) 학력 또는 직력 등은 다음 중 하나. 외국 문화에 기반한 업무는 별도로 3년 이상의 실무경험 증명 문서"
+  },
+  "options": [
+   {
+    "id": "graduation",
+    "ja": "大学等の卒業証明書又は同等以上の教育を受けたことを証明する文書（DOEACC認定証を含む）",
+    "en": "Graduation certificate or proof of equivalent education (incl. DOEACC certificate)",
+    "ko": "대학 등의 졸업증명서 또는 동등 이상의 교육을 받았음을 증명하는 문서(DOEACC 인정증 포함)"
+   },
+   {
+    "id": "employment_record",
+    "ja": "在職証明書等で、関連する業務に従事した期間を証明する文書",
+    "en": "Certificate of employment etc. proving the period in related work",
+    "ko": "재직증명서 등 관련 업무에 종사한 기간을 증명하는 문서"
+   },
+   {
+    "id": "it_license",
+    "ja": "IT技術者：「情報処理技術」に関する試験・資格の合格証書又は資格証書",
+    "en": "IT engineer: certificate of a designated IT examination or qualification",
+    "ko": "IT 기술자: '정보처리기술' 관련 시험·자격의 합격증서 또는 자격증서"
+   }
+  ],
+  "source": "docs/official/gijinkoku_2026-10-18.txt:238"
+ },
+ {
+  "ruleId": "language_ability",
+  "sets": [
+   "gijinkoku_change"
+  ],
+  "kind": "criteria",
+  "mode": "one",
+  "condition": {
+   "ja": "主に言語能力を用いて対人業務等に従事する場合（翻訳・通訳、接客等）。日本語の場合、次のいずれかに該当すればB2相当とみなす（それ以外の言語・方法は原文に列挙なし）",
+   "en": "When working mainly in person-facing duties using language skills (translation, interpretation, customer service, etc.). For Japanese, any one of the following counts as B2 (other languages/methods are not listed in the source)",
+   "ko": "주로 언어 능력을 사용하여 대인 업무 등에 종사하는 경우(번역·통역, 접객 등). 일본어의 경우 다음 중 하나에 해당하면 B2 상당으로 간주(그 외 언어·방법은 원문에 열거 없음)"
+  },
+  "options": [
+   {
+    "id": "jlpt_n2",
+    "ja": "JLPT・N2以上",
+    "en": "JLPT N2 or higher",
+    "ko": "JLPT N2 이상"
+   },
+   {
+    "id": "bjt_400",
+    "ja": "BJTビジネス日本語能力テスト400点以上",
+    "en": "BJT Business Japanese Proficiency Test 400+",
+    "ko": "BJT 비즈니스 일본어능력테스트 400점 이상"
+   },
+   {
+    "id": "eju_200",
+    "ja": "日本留学試験（日本語）200点以上",
+    "en": "EJU (Japanese) 200+",
+    "ko": "일본유학시험(일본어) 200점 이상"
+   },
+   {
+    "id": "jpt_525",
+    "ja": "JPT日本語能力試験525点以上",
+    "en": "JPT Japanese Proficiency Test 525+",
+    "ko": "JPT 일본어능력시험 525점 이상"
+   },
+   {
+    "id": "stay_20y",
+    "ja": "中長期在留者として20年以上在留",
+    "en": "20+ years in Japan as a mid- to long-term resident",
+    "ko": "중장기 재류자로서 20년 이상 재류"
+   },
+   {
+    "id": "jp_graduate",
+    "ja": "本邦の大学卒業、又は高等専門学校・専修学校の専門課程・専攻科の修了",
+    "en": "Graduated from a Japanese university, or completed a college of technology / specialized training college course",
+    "ko": "일본 대학 졸업 또는 고등전문학교·전수학교 전문과정·전공과 수료"
+   },
+   {
+    "id": "jp_school",
+    "ja": "我が国の義務教育を修了し高等学校を卒業",
+    "en": "Completed compulsory education and high school in Japan",
+    "ko": "일본의 의무교육 수료 및 고등학교 졸업"
+   }
+  ],
+  "source": "docs/official/gijinkoku_2026-10-18.txt:45"
+ },
+ {
+  "ruleId": "withholding_tax_receipts",
+  "sets": [
+   "gijinkoku_change",
+   "gijinkoku_coe",
+   "gijinkoku_acquisition"
+  ],
+  "kind": "document",
+  "mode": "one",
+  "condition": {
+   "ja": "カテゴリー4で、源泉徴収の免除を受ける機関でない場合（給与支払事務所等の開設届出書の写しと併せて）",
+   "en": "Category 4 organizations not exempt from withholding (together with the payroll office notification)",
+   "ko": "카테고리 4이고 원천징수 면제 기관이 아닌 경우(급여지급사무소 등의 개설신고서 사본과 함께)"
+  },
+  "options": [
+   {
+    "id": "tax_receipts",
+    "ja": "(ア)直近3か月分の所得税徴収高計算書（領収日付印のあるものの写し）",
+    "en": "(a) Income tax payment statements for the last 3 months (copies with receipt stamp)",
+    "ko": "(ア) 최근 3개월분 소득세 징수고 계산서(영수일부인이 있는 것의 사본)"
+   },
+   {
+    "id": "special_approval",
+    "ja": "(イ)納期の特例を受けている場合：その承認を受けていることを明らかにする資料",
+    "en": "(b) If the special payment-date rule applies: proof of its approval",
+    "ko": "(イ) 납기 특례를 받는 경우: 그 승인을 받았음을 밝히는 자료"
+   }
+  ],
+  "source": "docs/official/gijinkoku_2026-10-18.txt:162"
+ },
+ {
+  "ruleId": "language_ability",
+  "sets": [
+   "gijinkoku_coe",
+   "gijinkoku_acquisition"
+  ],
+  "kind": "criteria",
+  "mode": "one",
+  "condition": {
+   "ja": "翻訳・通訳、接客等、言語能力を用いた対人業務に主に従事する場合。日本語の場合、次のいずれかに該当すればB2相当とみなす（それ以外の言語・方法は原文に列挙なし）",
+   "en": "When working mainly in person-facing duties using language skills (translation, interpretation, customer service, etc.). For Japanese, any one of the following counts as B2 (other languages/methods are not listed in the source)",
+   "ko": "번역·통역, 접객 등 언어 능력을 사용하는 대인 업무에 주로 종사하는 경우. 일본어의 경우 다음 중 하나에 해당하면 B2 상당으로 간주(그 외 언어·방법은 원문에 열거 없음)"
+  },
+  "options": [
+   {
+    "id": "jlpt_n2",
+    "ja": "JLPT・N2以上",
+    "en": "JLPT N2 or higher",
+    "ko": "JLPT N2 이상"
+   },
+   {
+    "id": "bjt_400",
+    "ja": "BJTビジネス日本語能力テスト400点以上",
+    "en": "BJT Business Japanese Proficiency Test 400+",
+    "ko": "BJT 비즈니스 일본어능력테스트 400점 이상"
+   },
+   {
+    "id": "eju_200",
+    "ja": "日本留学試験（日本語）200点以上",
+    "en": "EJU (Japanese) 200+",
+    "ko": "일본유학시험(일본어) 200점 이상"
+   },
+   {
+    "id": "jpt_525",
+    "ja": "JPT日本語能力試験525点以上",
+    "en": "JPT Japanese Proficiency Test 525+",
+    "ko": "JPT 일본어능력시험 525점 이상"
+   },
+   {
+    "id": "stay_20y",
+    "ja": "中長期在留者として20年以上在留",
+    "en": "20+ years in Japan as a mid- to long-term resident",
+    "ko": "중장기 재류자로서 20년 이상 재류"
+   },
+   {
+    "id": "jp_graduate",
+    "ja": "本邦の大学卒業、又は高等専門学校・専修学校の専門課程・専攻科の修了",
+    "en": "Graduated from a Japanese university, or completed a college of technology / specialized training college course",
+    "ko": "일본 대학 졸업 또는 고등전문학교·전수학교 전문과정·전공과 수료"
+   },
+   {
+    "id": "jp_school",
+    "ja": "我が国の義務教育を修了し高等学校を卒業",
+    "en": "Completed compulsory education and high school in Japan",
+    "ko": "일본의 의무교육 수료 및 고등학교 졸업"
+   }
+  ],
+  "source": "docs/official/gijinkoku_2026-10-18.txt:45"
+ },
+ {
+  "ruleId": "japanese_ability",
+  "sets": [
+   "keiei_kanri_renewal",
+   "keiei_kanri_change",
+   "keiei_kanri_coe",
+   "keiei_kanri_acquisition"
+  ],
+  "kind": "document",
+  "mode": "one",
+  "condition": {
+   "ja": "申請人又は常勤職員のいずれかがB2相当以上の日本語能力を有すること。説明書(1)は必ず。(2)住民票は申請人以外の者のとき、(4)賃金支払の文書は常勤職員のとき。(3)は次のいずれか1つ",
+   "en": "The applicant or a full-time employee must have B2-level Japanese. Statement (1) always; (2) residence certificate if the person is not the applicant; (4) wage documents if a full-time employee. For (3), one of the following",
+   "ko": "신청인 또는 상근직원 중 한 명이 B2 상당 이상의 일본어 능력을 가질 것. 설명서(1)는 반드시, (2) 주민표는 신청인 이외의 사람인 경우, (4) 임금 지급 문서는 상근직원인 경우. (3)은 다음 중 하나"
+  },
+  "options": [
+   {
+    "id": "exam",
+    "ja": "ア 試験により証明する場合：試験の合格証、成績証明書",
+    "en": "A. By examination: pass certificate or score report",
+    "ko": "ア 시험으로 증명하는 경우: 시험 합격증, 성적증명서"
+   },
+   {
+    "id": "other",
+    "ja": "イ その他の方法による場合：日本語能力を有する者の身分及び経歴を証する資料（卒業証明書等）",
+    "en": "B. By other means: documents proving the person's status and background (graduation certificate etc.)",
+    "ko": "イ 그 밖의 방법: 일본어 능력을 가진 사람의 신분 및 경력을 증명하는 자료(졸업증명서 등)"
+   }
+  ],
+  "source": "docs/official/businessmanager_2026-10-18.txt:123"
+ },
+ {
+  "ruleId": "activity_documents",
+  "sets": [
+   "keiei_kanri_change",
+   "keiei_kanri_coe"
+  ],
+  "kind": "criteria",
+  "mode": "one",
+  "options": [
+   {
+    "id": "officer_jp",
+    "ja": "(1)日本法人の役員に就任する場合：役員報酬を定める定款の写し又は株主総会の議事録の写し",
+    "en": "(1) Officer of a Japanese corporation: articles or shareholders' meeting minutes setting the remuneration",
+    "ko": "(1) 일본 법인의 임원 취임: 임원보수를 정한 정관 사본 또는 주주총회 의사록 사본"
+   },
+   {
+    "id": "transfer_branch",
+    "ja": "(2)外国法人の日本支店への転勤・会社以外の団体の役員：地位・期間・報酬額を明らかにする文書（派遣状、異動通知書等）",
+    "en": "(2) Transfer to a Japanese branch / officer of a non-company body: document stating position, period and pay (assignment letter etc.)",
+    "ko": "(2) 외국 법인의 일본 지점 전근·회사 이외 단체 임원: 지위·기간·보수액을 밝히는 문서(파견장, 이동통지서 등)"
+   },
+   {
+    "id": "manager_employed",
+    "ja": "(3)日本で管理者として雇用される場合：労働条件を明示する文書（雇用契約書等）",
+    "en": "(3) Employed as a manager in Japan: document stating the working conditions (employment contract etc.)",
+    "ko": "(3) 일본에서 관리자로 고용되는 경우: 근로조건을 명시한 문서(고용계약서 등)"
+   }
+  ],
+  "source": "docs/official/businessmanager_2026-10-18.txt:91"
+ },
+ {
+  "ruleId": "activity_documents",
+  "sets": [
+   "keiei_kanri_acquisition"
+  ],
+  "kind": "criteria",
+  "mode": "one",
+  "options": [
+   {
+    "id": "officer_jp",
+    "ja": "(1)日本法人の役員に就任する場合：役員報酬を定める定款の写し又は株主総会の議事録の写し",
+    "en": "(1) Officer of a Japanese corporation: articles or shareholders' meeting minutes setting the remuneration",
+    "ko": "(1) 일본 법인의 임원 취임: 임원보수를 정한 정관 사본 또는 주주총회 의사록 사본"
+   },
+   {
+    "id": "transfer_branch",
+    "ja": "(2)外国法人の日本支店への転勤・会社以外の団体の役員：地位・期間・報酬額を明らかにする文書（派遣状、異動通知書等）",
+    "en": "(2) Transfer to a Japanese branch / officer of a non-company body: document stating position, period and pay (assignment letter etc.)",
+    "ko": "(2) 외국 법인의 일본 지점 전근·회사 이외 단체 임원: 지위·기간·보수액을 밝히는 문서(파견장, 이동통지서 등)"
+   },
+   {
+    "id": "manager_employed",
+    "ja": "(3)日本で管理者として雇用される場合：労働条件を明示する文書（雇用契約書等）",
+    "en": "(3) Employed as a manager in Japan: document stating the working conditions (employment contract etc.)",
+    "ko": "(3) 일본에서 관리자로 고용되는 경우: 근로조건을 명시한 문서(고용계약서 등)"
+   }
+  ],
+  "source": "docs/official/businessmanager_2026-10-18.txt:360"
+ },
+ {
+  "ruleId": "activity_documents",
+  "sets": [
+   "gijinkoku_coe",
+   "gijinkoku_change",
+   "gijinkoku_acquisition"
+  ],
+  "kind": "criteria",
+  "mode": "one",
+  "options": [
+   {
+    "id": "labor_contract",
+    "ja": "(1)労働契約を締結する場合：労働条件を明示する文書",
+    "en": "(1) Employment contract: document stating the working conditions",
+    "ko": "(1) 근로계약을 체결하는 경우: 근로조건을 명시한 문서"
+   },
+   {
+    "id": "officer_jp",
+    "ja": "(2)日本法人の役員に就任する場合：役員報酬を定める定款の写し又は株主総会の議事録の写し",
+    "en": "(2) Officer of a Japanese corporation: articles of incorporation or shareholders' meeting minutes setting the remuneration",
+    "ko": "(2) 일본 법인의 임원으로 취임하는 경우: 임원보수를 정한 정관 사본 또는 주주총회 의사록 사본"
+   },
+   {
+    "id": "transfer_branch",
+    "ja": "(3)外国法人の日本支店への転勤・会社以外の団体の役員：地位・期間・報酬額を明らかにする文書",
+    "en": "(3) Transfer to a Japanese branch of a foreign corporation, or officer of a non-company body: document stating position, period and pay",
+    "ko": "(3) 외국 법인의 일본 지점 전근·회사 이외 단체의 임원: 지위·기간·보수액을 밝히는 문서"
+   }
+  ],
+  "source": "docs/official/gijinkoku_2026-10-18.txt:133"
+ },
+ {
+  "ruleId": "career_documents",
+  "sets": [
+   "gijinkoku_coe",
+   "gijinkoku_acquisition"
+  ],
+  "kind": "document",
+  "mode": "one",
+  "condition": {
+   "ja": "(1)履歴書は必ず提出。(2)学歴又は職歴等は次のいずれか1つ。外国の文化に基盤を有する業務は、別に3年以上の実務経験を証明する文書",
+   "en": "(1) The CV is always required. (2) For education or work history, one of the following. For work based on foreign culture, proof of 3+ years of experience is also required",
+   "ko": "(1) 이력서는 반드시 제출. (2) 학력 또는 직력 등은 다음 중 하나. 외국 문화에 기반한 업무는 별도로 3년 이상의 실무경험 증명 문서"
+  },
+  "options": [
+   {
+    "id": "graduation",
+    "ja": "大学等の卒業証明書又は同等以上の教育を受けたことを証明する文書（DOEACC認定証を含む）",
+    "en": "Graduation certificate or proof of equivalent education (incl. DOEACC certificate)",
+    "ko": "대학 등의 졸업증명서 또는 동등 이상의 교육을 받았음을 증명하는 문서(DOEACC 인정증 포함)"
+   },
+   {
+    "id": "employment_record",
+    "ja": "在職証明書等で、関連する業務に従事した期間を証明する文書",
+    "en": "Certificate of employment etc. proving the period in related work",
+    "ko": "재직증명서 등 관련 업무에 종사한 기간을 증명하는 문서"
+   },
+   {
+    "id": "it_license",
+    "ja": "IT技術者：「情報処理技術」に関する試験・資格の合格証書又は資格証書",
+    "en": "IT engineer: certificate of a designated IT examination or qualification",
+    "ko": "IT 기술자: '정보처리기술' 관련 시험·자격의 합격증서 또는 자격증서"
+   }
+  ],
+  "source": "docs/official/gijinkoku_2026-10-18.txt:142"
+ },
+ {
+  "ruleId": "business_description",
+  "sets": [
+   "gijinkoku_coe",
+   "gijinkoku_renewal",
+   "gijinkoku_acquisition"
+  ],
+  "kind": "document",
+  "mode": "one",
+  "options": [
+   {
+    "id": "brochure",
+    "ja": "(1)沿革・役員・組織・事業内容等が詳細に記載された案内書",
+    "en": "(1) Brochure detailing history, officers, organization and business",
+    "ko": "(1) 연혁·임원·조직·사업내용 등이 상세히 기재된 안내서"
+   },
+   {
+    "id": "equivalent",
+    "ja": "(2)その他の勤務先等の作成した(1)に準ずる文書",
+    "en": "(2) Other document prepared by the employer equivalent to (1)",
+    "ko": "(2) 그 밖에 근무처 등이 작성한 (1)에 준하는 문서"
+   }
+  ],
+  "source": "docs/official/gijinkoku_2026-10-18.txt:149"
+ },
+ {
+  "ruleId": "business_overview",
+  "sets": [
+   "gijinkoku_change"
+  ],
+  "kind": "document",
+  "mode": "one",
+  "options": [
+   {
+    "id": "brochure",
+    "ja": "(1)沿革・役員・組織・事業内容等が詳細に記載された案内書",
+    "en": "(1) Brochure detailing history, officers, organization and business",
+    "ko": "(1) 연혁·임원·조직·사업내용 등이 상세히 기재된 안내서"
+   },
+   {
+    "id": "equivalent",
+    "ja": "(2)その他の勤務先等の作成した(1)に準ずる文書",
+    "en": "(2) Other document prepared by the employer equivalent to (1)",
+    "ko": "(2) 그 밖에 근무처 등이 작성한 (1)에 준하는 문서"
+   }
+  ],
+  "source": "docs/official/gijinkoku_2026-10-18.txt:245"
+ },
+ {
+  "ruleId": "withholding_tax_receipts",
+  "sets": [
+   "gijinkoku_renewal"
+  ],
+  "kind": "document",
+  "mode": "one",
+  "condition": {
+   "ja": "カテゴリー3・4の企業等に転職後、初回の更新許可申請の場合。カテゴリー4で、源泉徴収の免除を受ける機関でない場合",
+   "en": "First renewal after changing jobs to a Category 3 or 4 organization. Category 4, not exempt from withholding",
+   "ko": "카테고리 3·4 기업 등으로 이직 후 첫 갱신허가신청의 경우. 카테고리 4이고 원천징수 면제 기관이 아닌 경우"
+  },
+  "options": [
+   {
+    "id": "tax_receipts",
+    "ja": "(ア)直近3か月分の所得税徴収高計算書（領収日付印のあるものの写し）",
+    "en": "(a) Income tax payment statements for the last 3 months (copies with receipt stamp)",
+    "ko": "(ア) 최근 3개월분 소득세 징수고 계산서(영수일부인이 있는 것의 사본)"
+   },
+   {
+    "id": "special_approval",
+    "ja": "(イ)納期の特例を受けている場合：その承認を受けていることを明らかにする資料",
+    "en": "(b) If the special payment-date rule applies: proof of its approval",
+    "ko": "(イ) 납기 특례를 받는 경우: 그 승인을 받았음을 밝히는 자료"
+   }
+  ],
+  "source": "docs/official/gijinkoku_2026-10-18.txt:341"
+ },
+ {
+  "ruleId": "business_description",
+  "sets": [
+   "keiei_kanri_coe",
+   "keiei_kanri_change",
+   "keiei_kanri_acquisition"
+  ],
+  "kind": "document",
+  "mode": "one",
+  "options": [
+   {
+    "id": "registry",
+    "ja": "(1)法人の登記事項証明書の写し（登記未了なら定款等の写し）",
+    "en": "(1) Copy of the corporate registry certificate (articles etc. if not yet registered)",
+    "ko": "(1) 법인 등기사항증명서 사본(등기 미완료 시 정관 등 사본)"
+   },
+   {
+    "id": "brochure",
+    "ja": "(2)沿革・役員・組織・事業内容等が詳細に記載された案内書",
+    "en": "(2) Brochure detailing history, officers, organization and business",
+    "ko": "(2) 연혁·임원·조직·사업내용 등이 상세히 기재된 안내서"
+   },
+   {
+    "id": "equivalent",
+    "ja": "(3)その他の勤務先等の作成した(2)に準ずる文書",
+    "en": "(3) Other document prepared by the employer equivalent to (2)",
+    "ko": "(3) 그 밖에 근무처 등이 작성한 (2)에 준하는 문서"
+   }
+  ],
+  "source": "docs/official/businessmanager_2026-10-18.txt:99"
+ },
+ {
+  "ruleId": "career_documents",
+  "sets": [
+   "keiei_kanri_coe",
+   "keiei_kanri_change",
+   "keiei_kanri_acquisition"
+  ],
+  "kind": "criteria",
+  "mode": "one",
+  "options": [
+   {
+    "id": "degree",
+    "ja": "(1)学歴による証明：博士・修士・専門職学位の学位証明書",
+    "en": "(1) By education: certificate of a doctoral, master's or professional degree",
+    "ko": "(1) 학력에 의한 증명: 박사·석사·전문직 학위의 학위증명서"
+   },
+   {
+    "id": "experience",
+    "ja": "(2)職歴による証明：ア 履歴書 と イ 在職証明書等（両方）",
+    "en": "(2) By work history: A. CV and B. certificate of employment etc. (both)",
+    "ko": "(2) 직력에 의한 증명: ア 이력서 와 イ 재직증명서 등(둘 다)"
+   }
+  ],
+  "source": "docs/official/businessmanager_2026-10-18.txt:127"
+ },
+ {
+  "ruleId": "office_facility_documents",
+  "sets": [
+   "keiei_kanri_coe",
+   "keiei_kanri_change",
+   "keiei_kanri_acquisition"
+  ],
+  "kind": "document",
+  "mode": "unknown",
+  "options": [
+   {
+    "id": "land_registry",
+    "ja": "(1)不動産登記簿謄本",
+    "en": "(1) Real estate registry transcript",
+    "ko": "(1) 부동산 등기부등본"
+   },
+   {
+    "id": "lease",
+    "ja": "(2)賃貸借契約書",
+    "en": "(2) Lease agreement",
+    "ko": "(2) 임대차계약서"
+   },
+   {
+    "id": "other",
+    "ja": "(3)その他の資料",
+    "en": "(3) Other documents",
+    "ko": "(3) 그 밖의 자료"
+   }
+  ],
+  "source": "docs/official/businessmanager_2026-10-18.txt:110"
+ },
+ {
+  "ruleId": "business_scale_documents",
+  "sets": [
+   "keiei_kanri_coe",
+   "keiei_kanri_change",
+   "keiei_kanri_acquisition"
+  ],
+  "kind": "document",
+  "mode": "unknown",
+  "options": [
+   {
+    "id": "staff",
+    "ja": "(1)常勤の職員が一人以上であることを明らかにする賃金支払の文書及び住民票その他",
+    "en": "(1) Wage documents and residence certificates showing at least one full-time employee",
+    "ko": "(1) 상근직원이 1명 이상임을 밝히는 임금 지급 문서 및 주민표 등"
+   },
+   {
+    "id": "balance_sheet",
+    "ja": "(2)貸借対照表",
+    "en": "(2) Balance sheet",
+    "ko": "(2) 대차대조표"
+   },
+   {
+    "id": "registry",
+    "ja": "(3)登記事項証明書（事業内容の(1)で提出していれば不要）",
+    "en": "(3) Registry certificate (not needed if already submitted as business content (1))",
+    "ko": "(3) 등기사항증명서(사업내용 (1)로 제출했다면 불필요)"
+   },
+   {
+    "id": "other",
+    "ja": "(3)その他事業の規模を明らかにする資料",
+    "en": "(3) Other documents showing the scale of the business",
+    "ko": "(3) 그 밖에 사업 규모를 밝히는 자료"
+   }
+  ],
+  "source": "docs/official/businessmanager_2026-10-18.txt:114"
+ },
+ {
+  "ruleId": "public_dues_documents",
+  "sets": [
+   "keiei_kanri_renewal"
+  ],
+  "kind": "document",
+  "mode": "applicable",
+  "condition": {
+   "ja": "所属機関が法人ならア、個人ならイの、該当する全ての資料（説明書(1)は必ず）",
+   "en": "All applicable items: A if the organization is a corporation, B if an individual (statement (1) always)",
+   "ko": "소속기관이 법인이면 ア, 개인이면 イ 중 해당하는 모든 자료(설명서 (1)은 반드시)"
+  },
+  "options": [
+   {
+    "id": "corp_labor",
+    "ja": "法人(ア)労働保険の加入・納付を証する文書",
+    "en": "Corporation (a) labour insurance enrolment and payment",
+    "ko": "법인(ア) 노동보험 가입·납부 증명 문서"
+   },
+   {
+    "id": "corp_social",
+    "ja": "法人(イ)社会保険の加入・納付を証する文書",
+    "en": "Corporation (b) social insurance enrolment and payment",
+    "ko": "법인(イ) 사회보험 가입·납부 증명 문서"
+   },
+   {
+    "id": "corp_national_tax",
+    "ja": "法人(ウ)源泉所得税等・法人税・消費税等の納税証明書",
+    "en": "Corporation (c) tax certificates: withholding, corporate and consumption tax",
+    "ko": "법인(ウ) 원천소득세 등·법인세·소비세 등 납세증명서"
+   },
+   {
+    "id": "corp_local_tax",
+    "ja": "法人(エ)法人住民税・法人事業税の納税証明書",
+    "en": "Corporation (d) tax certificates: corporate inhabitant and enterprise tax",
+    "ko": "법인(エ) 법인주민세·법인사업세 납세증명서"
+   },
+   {
+    "id": "ind_labor",
+    "ja": "個人(ア)労働保険の加入・納付を証する文書",
+    "en": "Individual (a) labour insurance enrolment and payment",
+    "ko": "개인(ア) 노동보험 가입·납부 증명 문서"
+   },
+   {
+    "id": "ind_social",
+    "ja": "個人(イ)社会保険の加入・納付を証する文書",
+    "en": "Individual (b) social insurance enrolment and payment",
+    "ko": "개인(イ) 사회보험 가입·납부 증명 문서"
+   },
+   {
+    "id": "ind_nhi",
+    "ja": "個人(ウ)国民健康保険の加入・納付を証する文書",
+    "en": "Individual (c) National Health Insurance enrolment and payment",
+    "ko": "개인(ウ) 국민건강보험 가입·납부 증명 문서"
+   },
+   {
+    "id": "ind_national_tax",
+    "ja": "個人(エ)源泉所得税等・申告所得税等・消費税等・相続税・贈与税の納税証明書",
+    "en": "Individual (d) national tax certificates",
+    "ko": "개인(エ) 국세 납세증명서"
+   },
+   {
+    "id": "ind_local_tax",
+    "ja": "個人(オ)個人住民税・個人事業税の納税証明書",
+    "en": "Individual (e) individual inhabitant and enterprise tax certificates",
+    "ko": "개인(オ) 개인주민세·개인사업세 납세증명서"
+   }
+  ],
+  "source": "docs/official/businessmanager_2026-10-18.txt:302"
+ }
+]

@@ -12,6 +12,7 @@ import {
   sourceHintText,
   translateCaution,
 } from "./clientGuideText";
+import { REVIEW_STATUS } from "../i18n/reviewStatus";
 import type { Lang } from "./lang";
 import type { Block } from "./model";
 import type { ClientGuideContent, GeneratedDocument } from "./types";
@@ -111,6 +112,10 @@ export function buildClientGuideBlocks(doc: GeneratedDocument, eyebrow: string, 
   const out: Block[] = [
     { kind: "eyebrow", text: eyebrow },
     { kind: "title", text: t.title },
+    // 書類名の訳（caseRequirements）が確認前の間は、仮訳であることを出力に明記する
+    ...(lang !== "ja" && REVIEW_STATUS.caseRequirements[lang] !== "reviewed"
+      ? [{ kind: "note" as const, text: t.provisionalNote }]
+      : []),
     // 宛名・氏名は、翻訳せず、原文のまま
     { kind: "subtitle", text: t.addressee(g?.addressee ?? c.case.caseName) },
     statusBlock,

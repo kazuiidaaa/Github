@@ -15,7 +15,7 @@ function make(procedureType: string, category: OrgCategory = ""): CaseRecord {
     workflowStatus: "preparing",
     createdAt: "",
     updatedAt: "",
-    applicant: { ...EMPTY_APPLICANT },
+    applicant: { ...EMPTY_APPLICANT, nationality: "Canada" /* 結核非発病証明書の対象外の国籍 */ },
     employment: { ...EMPTY_EMPLOYMENT, category },
     formDetails: { ...EMPTY_FORM_DETAILS },
     requirementStates: {},
@@ -169,6 +169,22 @@ describe("経営・管理 認定証明書交付申請のカテゴリー別判定
     expect(note(KEIEI_KANRI_RENEWAL, "public_dues_documents")).toContain("各職員の国民健康保険の加入状況は不要");
   });
 
+  // チェックシート（認定No.10・11・14・15ほか、変更・更新の同じ欄）の内訳の書類名が、注記にある
+  it("チェックシートの内訳の書類名が、注記にある", () => {
+    const note = (rs: typeof KEIEI_KANRI_COE, id: string) => rs.rules.find((x) => x.id === id)?.note ?? "";
+    for (const rs of [KEIEI_KANRI_RENEWAL, KEIEI_KANRI_COE, KEIEI_KANRI_CHANGE]) {
+      expect(note(rs, "business_licenses")).toContain("申請に当たっての説明書（参考様式）");
+      expect(note(rs, "japanese_ability")).toContain("日本語能力を有する者（申請人を除く。）の住民票");
+      expect(note(rs, "japanese_ability")).toContain("賃金支払に関する文書");
+    }
+    for (const rs of [KEIEI_KANRI_COE, KEIEI_KANRI_CHANGE]) {
+      for (const w of ["免除証明書", "給与支払事務所等の開設届出書", "所得税徴収高計算書", "納期の特例"]) expect(note(rs, "statutory_report_unavailable_reason")).toContain(w);
+      for (const w of ["学位証明書", "履歴書", "在職証明書"]) expect(note(rs, "career_documents")).toContain(w);
+      expect(note(rs, "business_description")).toContain("定款");
+    }
+    expect(note(KEIEI_KANRI_RENEWAL, "category_proof")).toContain("コワーキングスペースを事業所としている企業を除く。");
+  });
+
   it("注記を足しても、書類の数は変わらない（更新に事業計画書は足さない）", () => {
     expect(KEIEI_KANRI_RENEWAL.rules.some((x) => x.id === "business_plan")).toBe(false);
   });
@@ -179,11 +195,13 @@ function ruleOrder(id: string): number {
 }
 
 describe("経営・管理 更新・変更のカテゴリー別判定", () => {
-  it("更新：カテゴリー3・4で決算文書・登記事項証明書が必要、カテゴリー1は共通とカテゴリー証明のみ", () => {
+  it("更新：カテゴリー3・4で決算文書が必要（登記事項証明書は要確認）、カテゴリー1は共通とカテゴリー証明のみ", () => {
     const c1 = evaluate(make("renewal", "1"));
     expect(ids(c1, "required")).toEqual(["application_form", "photo", "passport_card", "category_proof"]);
     expect(ids(c1, "check")).toEqual([]);
-    expect(ids(evaluate(make("renewal", "4")), "required")).toEqual(expect.arrayContaining(["financial_statements", "registry_certificate"]));
+    expect(ids(evaluate(make("renewal", "4")), "required")).toContain("financial_statements");
+    // 登記事項証明書は「法人において行う場合」だけ。法人か個人事業かが未回答の間は要確認
+    expect(ids(evaluate(make("renewal", "4")), "check")).toContain("registry_certificate");
     expect(ids(evaluate(make("renewal", "2")), "required")).toContain("statutory_report_total");
   });
 

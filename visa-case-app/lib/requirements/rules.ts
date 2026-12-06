@@ -1,5 +1,5 @@
 import { eijuuOtherRuleSets } from "./eijuuOtherRules";
-import type { ApplicantIdentity, EijuuType, FormDetails, MedicalApplicantType, RenewalTimes, SchoolType, TeijushaType, TokuteiKatsudoType } from "../formDetails";
+import type { ApplicantIdentity, ConditionKey, EijuuType, FormDetails, MedicalApplicantType, RenewalTimes, SchoolType, TeijushaType, TokuteiKatsudoType } from "../formDetails";
 import { ryugakuSheetRules } from "./ryugakuSheets";
 import { tokuteiginouRuleSet, type TokuteiginouGrade } from "./tokuteiginouRules";
 import { bunkaKatsudoRuleSet } from "./bunkaKatsudoRules";
@@ -50,6 +50,8 @@ export interface RequirementRule {
   identities?: ApplicantIdentity[];
   /** required：必要、check：必要となる場合があり確認を要する、optional：提出は必須でないが、実務では取得するのが通例（不足にも要確認にも数えない） */
   level: "required" | "check" | "optional";
+  /** 当てはまるかを案件で尋ねる条件（level が check の書類）。「はい」で必要、「いいえ」で不要、未回答は check のまま */
+  ask?: ConditionKey;
   /** 入力された雇用・会社情報が真の場合のみ適用する条件 */
   when?: keyof Pick<EmploymentInfo, "withholdingSpecial">;
   note?: string;
@@ -204,6 +206,13 @@ const GIJIN_STATUTORY_REPORT_NAME = "前年分の職員の給与所得の源泉�
 const GIJIN_LANGUAGE_NAME = "業務上使用する言語について、CEFR・B2相当の言語能力を有することを証する資料";
 // ページの【お知らせ】注1（CEFR・B2相当の日本語能力とみなす場合）
 const GIJIN_LANGUAGE_DEEMED_NOTE = "日本語の場合は、JLPT・N2以上、BJTビジネス日本語能力テスト400点以上、日本留学試験（日本語）200点以上、JPT日本語能力試験525点以上、中長期在留者として20年以上の在留、本邦の大学卒業又は高等専門学校・専修学校の専門課程・専攻科の修了、我が国の義務教育修了と高等学校卒業のいずれかに該当すれば、B2相当の日本語能力を有するものとみなす";
+// 学歴・職歴の書類（認定・変更のチェックシート表2 No.8、案内ページ）の注記。「※５の資料…」は原文で IT技術者の資格証書の直後にあるため、同じ位置に書く
+const GIJIN_CAREER_NOTE =
+  "(1)申請に係る技術又は知識を要する職務に従事した機関及び内容並びに期間を明示した履歴書と、(2)学歴又は職歴等を証明する次のいずれか：" +
+  "大学等の卒業証明書又はこれと同等以上の教育を受けたことを証明する文書（DOEACC制度の資格保有者はDOEACC資格の認定証（レベルA・B・C））／" +
+  "在職証明書等で、関連する業務に従事した期間を証明する文書（大学・高等専門学校・高等学校・専修学校の専門課程等で当該技術又は知識に係る科目を専攻した期間の記載された学校の証明書を含む）／" +
+  "IT技術者は、法務大臣が特例告示で定める「情報処理技術」に関する試験又は資格の合格証書又は資格証書（【共通】5（専門士・高度専門士の称号の証明）の資料を提出している場合は不要）。" +
+  "外国の文化に基盤を有する思考又は感受性を必要とする業務に従事する場合（大学を卒業した者が翻訳・通訳又は語学の指導に従事する場合を除く）は、関連する業務について3年以上の実務経験を証明する文書";
 const GIJIN_VOCATIONAL_NAME = "専門士・高度専門士の称号を付与されたことを証明する文書（専攻科修了の場合は修了証明書）";
 const GIJIN_VOCATIONAL_NOTE = "専門学校を卒業した場合のみ。外国人留学生キャリア形成促進プログラムの認定学科修了者は認定学科修了証明書。認定学科修了証明書は、案内ページにあるが、チェックシート（PDF）にはないため要確認";
 const GIJIN_ONLINE_APPROVAL: RequirementRule = {
@@ -414,7 +423,7 @@ export const GIJINKOKU_COE: RuleSet = {
       party: "applicant",
       categories: ["3", "4"],
       level: "required",
-      note: "履歴書と、学歴又は職歴を証明する文書。外国の文化に基盤を有する業務では、3年以上の実務経験を証明する文書など、業務内容により異なる",
+      note: GIJIN_CAREER_NOTE,
     },
     { id: "registry_certificate", name: "登記事項証明書", party: "organization", categories: ["3", "4"], level: "required" },
     {
@@ -522,7 +531,7 @@ export const GIJINKOKU_CHANGE: RuleSet = {
       party: "applicant",
       categories: C34,
       level: "required",
-      note: "履歴書と、卒業証明書・在職証明書等のいずれか。IT技術者は情報処理技術の資格証書、外国の文化に基づく業務は3年以上の実務経験の証明",
+      note: GIJIN_CAREER_NOTE,
     },
     { id: "registry_certificate", name: "登記事項証明書", party: "organization", categories: C34, level: "required" },
     {
@@ -694,10 +703,12 @@ const KEIEI_DECLARATION_NAME = "所属機関の代表者に関する申告書（
 const KEIEI_NOTE_STAFF = "常勤職員の対象は、日本人、特別永住者、法別表第二の在留資格（永住者・日本人の配偶者等・永住者の配偶者等・定住者）で在留する外国人。法別表第一の在留資格の外国人は対象外（日本語能力を立証する者としては含まれる）。複数名いる場合は、少なくとも1名が基準を満たすことを確認できる資料でよい";
 const KEIEI_NOTE_BALANCE_SHEET = "最初の決算期が到来していない場合も、設立時又は設立後の任意の時点の貸借対照表を作成して提出する";
 const KEIEI_NOTE_FINANCIAL = "個人事業主は、直近年度の決算文書に加え、必要に応じて事業経費などに関する領収書等を提出する";
-const KEIEI_NOTE_JAPANESE = "申請人又は常勤職員のいずれかが、B2相当以上の日本語能力を有することが必要。日本人・特別永住者以外は、日本語能力試験（JLPT）N2以上、BJTビジネス日本語能力テスト400点以上、中長期在留者として20年以上の在留、本邦の大学等高等教育機関の卒業（高等専門学校・専門学校を含む。恒常的に外国語による授業を行う課程・通信課程を除く）、本邦の義務教育修了と高等学校卒業（中学校から編入した場合は該当しない）のいずれかに該当することを確認する。試験は合格証・成績証明書、その他は日本語能力を有する者の身分及び経歴を証する資料（住民票、卒業証明書等）。申請書（所属機関作成用1）3（11）の「内容」欄に具体的に記入する";
-const KEIEI_NOTE_CAREER = "経営管理又は申請に係る事業の業務に必要な技術・知識に係る分野の博士・修士・専門職の学位（外国で授与された相当する学位を含む）、又は事業の経営・管理の3年以上の経験が必要。特定活動の起業準備活動の期間も経験に含む";
+const KEIEI_NOTE_JAPANESE = "申請に当たっての説明書（参考様式）、日本語能力を有する者（申請人を除く。）の住民票、日本語能力を有することを証する資料、日本語能力を有する者が常勤の職員（申請人を除く。）である場合は当該職員に係る賃金支払に関する文書を提出する。申請人又は常勤職員のいずれかが、B2相当以上の日本語能力を有することが必要。日本人・特別永住者以外は、日本語能力試験（JLPT）N2以上、BJTビジネス日本語能力テスト400点以上、中長期在留者として20年以上の在留、本邦の大学等高等教育機関の卒業（高等専門学校・専門学校を含む。恒常的に外国語による授業を行う課程・通信課程を除く）、本邦の義務教育修了と高等学校卒業（中学校から編入した場合は該当しない）のいずれかに該当することを確認する。試験は合格証・成績証明書、その他は日本語能力を有する者の身分及び経歴を証する資料（住民票、卒業証明書等）。申請書（所属機関作成用1）3（11）の「内容」欄に具体的に記入する";
+const KEIEI_NOTE_CAREER = "学歴の場合は学位証明書、職歴の場合は関連する職務に従事した機関・活動の内容・期間を明示した履歴書と、従事した期間を証する文書（在職証明書等）を提出する。経営管理又は申請に係る事業の業務に必要な技術・知識に係る分野の博士・修士・専門職の学位（外国で授与された相当する学位を含む）、又は事業の経営・管理の3年以上の経験が必要。特定活動の起業準備活動の期間も経験に含む";
 const KEIEI_NOTE_BUSINESS_PLAN = "事業計画書を評価する専門家は、日本の中小企業診断士・公認会計士・税理士の資格を持つ者（施行後に対象者が変わる場合は入管庁のホームページで告知される）。申請人の会社の役員・従業員は評価者として認められない（外部顧問は差し支えない）";
-const KEIEI_NOTE_LICENSES = "在留許可を受けてからでないと取得できないなど、取得できないことに正当な理由が認められる場合は、取得できない具体的理由を説明した文書（様式自由）を提出する。取得状況は次回の在留期間更新許可申請時に確認される";
+const KEIEI_NOTE_LICENSES = "申請に当たっての説明書（参考様式）と、許認可の取得等をしていることを証する許可書等の写しを提出する。在留許可を受けてからでないと取得できないなど、取得できないことに正当な理由が認められる場合は、取得できない具体的理由を説明した文書（様式自由）を提出する。取得状況は次回の在留期間更新許可申請時に確認される";
+const KEIEI_NOTE_UNAVAILABLE_REASON = "カテゴリー4のみ。源泉徴収の免除を受ける機関は、外国法人の源泉徴収に対する免除証明書その他の源泉徴収を要しないことを明らかにする資料。それ以外の機関は、給与支払事務所等の開設届出書の写しと、直近3か月分の給与所得・退職所得等の所得税徴収高計算書（領収日付印のあるものの写し）又は納期の特例を受けている場合はその承認を受けていることを明らかにする資料";
+const KEIEI_NOTE_BUSINESS_DESCRIPTION = "法人の登記が完了していないときは、登記事項証明書の写しに代えて、定款その他法人において当該事業を開始しようとしていることを明らかにする書類の写し";
 const KEIEI_NOTE_OFFICE = "自宅を事業所と兼ねることは、原則として認められない";
 const KEIEI_NOTE_DUES_NHI = "社会保険への加入義務のない個人事業主でも、各職員の国民健康保険の加入状況は不要";
 
@@ -716,7 +727,7 @@ export const KEIEI_KANRI_RENEWAL: RuleSet = {
       party: "organization",
       categories: ["1"],
       level: "required",
-      note: "カテゴリー1：四季報の写し等のうち、提出可能な書類。日本貿易振興機構（JETRO）により対日投資支援企業として認定された企業であることを証明する文書は、更新のチェックシートのみに記載（案内ページには記載なし）。提出可能な書類がなければカテゴリー4となる",
+      note: "カテゴリー1：四季報の写し等のうち、提出可能な書類。日本貿易振興機構（JETRO）により対日投資支援企業として認定された企業（コワーキングスペースを事業所としている企業を除く。）であることを証明する文書は、更新のチェックシートのみに記載（案内ページには記載なし）。提出可能な書類がなければカテゴリー4となる",
       verify: true,
     },
     {
@@ -739,7 +750,8 @@ export const KEIEI_KANRI_RENEWAL: RuleSet = {
       name: "登記事項証明書",
       party: "organization",
       categories: C34,
-      level: "required",
+      // 原文は「当該事業を法人において行う場合には」の条件付き。法人か個人事業かは「当てはまるかの確認」で尋ねる（未回答は要確認）
+      level: "check",
       note: "事業を法人において行う場合のみ",
     },
     {
@@ -863,6 +875,7 @@ export const KEIEI_KANRI_COE: RuleSet = {
       party: "organization",
       categories: C34,
       level: "required",
+      note: KEIEI_NOTE_BUSINESS_DESCRIPTION,
     },
     {
       id: "financial_statements",
@@ -894,7 +907,7 @@ export const KEIEI_KANRI_COE: RuleSet = {
       party: "organization",
       categories: ["4"],
       level: "required",
-      note: "カテゴリー4のみ",
+      note: KEIEI_NOTE_UNAVAILABLE_REASON,
     },
     {
       id: "office_facility_documents",
@@ -978,6 +991,7 @@ export const KEIEI_KANRI_CHANGE: RuleSet = {
       party: "organization",
       categories: C34,
       level: "required",
+      note: KEIEI_NOTE_BUSINESS_DESCRIPTION,
     },
     {
       id: "financial_statements",
@@ -1041,6 +1055,7 @@ export const KEIEI_KANRI_CHANGE: RuleSet = {
       party: "organization",
       categories: ["4"],
       level: "required",
+      note: KEIEI_NOTE_UNAVAILABLE_REASON,
     },
   ],
 };
@@ -1888,7 +1903,7 @@ export const IRYO_RENEWAL: RuleSet = {
       ...iryoOtherLicense,
       level: "check",
       // 更新の案内ページには、資格を証明する文書の記載がない。チェックシートは、転職後の初回の更新で、医師・歯科医師以外の方に○（照合表 M-2）
-      note: "チェックシートで○（医師・歯科医師以外）。案内ページには記載なし",
+      note: "医師・歯科医師以外の方が、転職後の初回の更新許可申請を行う場合のみ。チェックシートで○（医師・歯科医師以外）。案内ページには記載なし",
       verify: true,
     },
     { ...iryoFacilityOverview, applicantTypes: ["other"], note: "医師・歯科医師以外の方が、転職後の初回の更新許可申請を行う場合のみ" },
@@ -2542,6 +2557,15 @@ export const SHUKYO_RENEWAL: RuleSet = {
   sources: [SHUKYO_PAGE_SOURCE, shukyoPdfSource("在留期間更新許可申請", "001365799")],
   rules: [
     ...procedureCommonRules("renewal"),
+    {
+      id: "dispatch_continuation",
+      name: "外国の宗教団体からの派遣状等の写し等派遣機関からの派遣の継続を証明する文書",
+      party: "organization",
+      categories: ALL,
+      level: "check",
+      note: "案内ページ（shukyo_2026-10-18.txt 111行）には「適宜」とあるが、チェックシート（更新 001365799）には無いため要確認",
+      verify: true,
+    },
     shukyoOrganizationOverview,
     {
       id: "resident_tax_certificates",
@@ -3991,6 +4015,14 @@ export const RYUGAKU_ACQUISITION: RuleSet = {
 
 // 留学の認定・変更・更新。申請書・写真・旅券等の共通の書類（procedureCommonRules）の後ろに、一覧表の書類を並べる。
 // 認定は、一覧表に「旅券の身分事項ページ（写し）」が○であるため、共通の任意の「旅券の写し」の代わりにその書類を置く（RY-2）
+// 認定の返信用封筒は、一覧表には無いが案内ページ（ryugaku_2026-10-24.txt 51行）の提出書類にあるため、共通の書類の後ろに置く
+const RYUGAKU_RETURN_ENVELOPE: RequirementRule = {
+  id: "return_envelope",
+  name: "返信用封筒（定形封筒に宛先を明記し、簡易書留用の切手を貼付したもの）",
+  party: "organization",
+  categories: ALL,
+  level: "required",
+};
 const ryugakuProcedureSet = (procedure: Exclude<RyugakuProcedure, "acquisition">, title: string): RuleSet => ({
   id: `ryugaku_${procedure}`,
   title,
@@ -3999,7 +4031,11 @@ const ryugakuProcedureSet = (procedure: Exclude<RyugakuProcedure, "acquisition">
   basis: "schoolType",
   checkedAt: RYUGAKU_CHECKED_AT,
   sources: [acquisitionStatusPageSource("留学", RYUGAKU_PAGE_URL, RYUGAKU_COMPARED_AT), ryugakuSheetSource(procedure)],
-  rules: [...procedureCommonRules(procedure).filter((r) => !(procedure === "coe" && r.id === "passport_copy")), ...ryugakuSheetRules(procedure)],
+  rules: [
+    ...procedureCommonRules(procedure).filter((r) => !(procedure === "coe" && r.id === "passport_copy")),
+    ...(procedure === "coe" ? [RYUGAKU_RETURN_ENVELOPE] : []),
+    ...ryugakuSheetRules(procedure),
+  ],
 });
 export const RYUGAKU_COE: RuleSet = ryugakuProcedureSet("coe", "留学 在留資格認定証明書交付申請");
 export const RYUGAKU_CHANGE: RuleSet = ryugakuProcedureSet("change", "留学 在留資格変更許可申請");
@@ -4191,7 +4227,7 @@ const NIHONJIN_HAIGUSHA_NEW_RULES: Record<string, RequirementRule> = {
     causes: ALL_CAUSES,
     identities: ["child"],
     level: "check",
-    note: "このページ（日本人の実子・特別養子の取得の節）には記載が無い。提示の要否は、行政書士が確認する",
+    note: "このページ（日本人の実子・特別養子の取得の節）には記載が無い。チェックシート（取得・実子・特別養子 001426551）の末尾には「申請時にパスポートの提示が必要となります」とある。提示の要否は、行政書士が確認する",
     verify: true,
   },
 };
@@ -5515,7 +5551,7 @@ export const GINOU_JISSHU_RENEWAL: RuleSet = {
   rules: [
     ...procedureCommonRules("renewal"),
     { id: "resident_tax_certificates", name: "住民税の課税（又は非課税）証明書及び納税証明書", party: "applicant", categories: ALL, level: "required", note: "各1通。1年間の総所得及び納税状況が記載されたもの。両方が記載されている証明書であれば、いずれか一方でよい（1月1日現在の住所地の市区町村から発行される）。発行されない場合は、最寄りの地方出入国在留管理官署に問い合わせる" },
-    { id: "myanmar_explanation", name: "説明書（第3号技能実習の一時帰国を行わなかった場合の参考様式）", party: "applicant", categories: ALL, level: "check", note: "ミャンマーにおける情勢不安を理由に、第3号技能実習における一時帰国を行わなかった技能実習生のみ", verify: true },
+    { id: "myanmar_explanation", name: "説明書（第3号技能実習の一時帰国を行わなかった場合の参考様式）", party: "applicant", categories: ALL, level: "check", ask: "myanmar", note: "ミャンマーにおける情勢不安を理由に、第3号技能実習における一時帰国を行わなかった技能実習生のみ", verify: true },
   ],
 };
 
@@ -5532,9 +5568,9 @@ export const KENSHU_COE: RuleSet = {
     { id: "invitation_reason", name: "招へい理由書", party: "organization", categories: ALL, level: "required", note: "1通。修得する技能等、招へいの経緯、研修の必要性等を記載する（書式自由）" },
     { id: "training_schedule", name: "研修実施予定表", party: "organization", categories: ALL, level: "required", note: "1通" },
     { id: "trainee_treatment", name: "研修生処遇概要書", party: "organization", categories: ALL, level: "required", note: "1通" },
-    { id: "abroad_relation", name: "本邦外で実施した研修と本邦の研修との関係を立証する資料", party: "organization", categories: ALL, level: "check", note: "1通。本邦外で研修（入国予定日前6か月以内に1か月以上、かつ160時間以上の非実務研修）を実施した場合のみ" },
-    { id: "abroad_organization", name: "本邦外で事前に研修を実施した機関の概要を明らかにする資料", party: "organization", categories: ALL, level: "check", note: "1通。本邦外で研修（入国予定日前6か月以内に1か月以上、かつ160時間以上の非実務研修）を実施した場合のみ" },
-    { id: "abroad_contents", name: "本邦外で実施した研修の内容を明らかにする資料", party: "organization", categories: ALL, level: "check", note: "1通。本邦外で研修（入国予定日前6か月以内に1か月以上、かつ160時間以上の非実務研修）を実施した場合のみ" },
+    { id: "abroad_relation", name: "本邦外で実施した研修と本邦の研修との関係を立証する資料", party: "organization", categories: ALL, level: "check", ask: "abroadTraining", note: "1通。本邦外で研修（入国予定日前6か月以内に1か月以上、かつ160時間以上の非実務研修）を実施した場合のみ" },
+    { id: "abroad_organization", name: "本邦外で事前に研修を実施した機関の概要を明らかにする資料", party: "organization", categories: ALL, level: "check", ask: "abroadTraining", note: "1通。本邦外で研修（入国予定日前6か月以内に1か月以上、かつ160時間以上の非実務研修）を実施した場合のみ" },
+    { id: "abroad_contents", name: "本邦外で実施した研修の内容を明らかにする資料", party: "organization", categories: ALL, level: "check", ask: "abroadTraining", note: "1通。本邦外で研修（入国予定日前6か月以内に1か月以上、かつ160時間以上の非実務研修）を実施した場合のみ" },
     { id: "return_duty_proof", name: "研修生派遣状又は復職予定証明書", party: "organization", categories: ALL, level: "required", note: "いずれか1通。本国の所属機関が作成した、帰国後に修得した技能等を要する業務に従事することを証する文書（書式自由）", verify: true },
     { id: "applicant_resume", name: "履歴書（職務経歴を含む）", party: "applicant", categories: ALL, level: "required", note: "1通" },
     { id: "instructor_resume", name: "研修指導員履歴書（職務経歴を含む）", party: "organization", categories: ALL, level: "required", note: "1通。研修指導員は、受入れ機関の常勤の職員で、修得しようとする技能等について5年以上の経験を有する者" },
@@ -5543,10 +5579,10 @@ export const KENSHU_COE: RuleSet = {
     { id: "host_overview", name: "受入れ機関概要書", party: "organization", categories: ALL, level: "required", note: "1通" },
     { id: "host_registration", name: "受入れ機関の登記事項証明書（履歴全部事項証明書）又は概要が分かるパンフレット等", party: "organization", categories: ALL, level: "required", note: "1通" },
     { id: "host_financials", name: "受入れ機関の損益計算書、貸借対照表等", party: "organization", categories: ALL, level: "required", note: "適宜", verify: true },
-    { id: "broker_overview", name: "あっせん機関概要書", party: "organization", categories: ALL, level: "check", note: "1通。あっせん機関がある場合のみ" },
-    { id: "broker_registration", name: "あっせん機関の登記事項証明書（履歴全部事項証明書）又は概要が分かるパンフレット等", party: "organization", categories: ALL, level: "check", note: "1通。あっせん機関がある場合のみ" },
-    { id: "broker_financials", name: "あっせん機関の損益計算書、貸借対照表等", party: "organization", categories: ALL, level: "check", note: "適宜。あっせん機関がある場合のみ" },
-    { id: "particle_dispatch_proof", name: "所属機関の業務の一環として派遣されるものであることを証する文書", party: "applicant", categories: ALL, level: "check", note: "1通。診療用粒子線照射装置臨床修練外国医師等に関する申請の場合のみ" },
+    { id: "broker_overview", name: "あっせん機関概要書", party: "organization", categories: ALL, level: "check", ask: "broker", note: "1通。あっせん機関がある場合のみ" },
+    { id: "broker_registration", name: "あっせん機関の登記事項証明書（履歴全部事項証明書）又は概要が分かるパンフレット等", party: "organization", categories: ALL, level: "check", ask: "broker", note: "1通。あっせん機関がある場合のみ" },
+    { id: "broker_financials", name: "あっせん機関の損益計算書、貸借対照表等", party: "organization", categories: ALL, level: "check", ask: "broker", note: "適宜。あっせん機関がある場合のみ" },
+    { id: "particle_dispatch_proof", name: "所属機関の業務の一環として派遣されるものであることを証する文書", party: "applicant", categories: ALL, level: "check", ask: "particleBeam", note: "1通。診療用粒子線照射装置臨床修練外国医師等に関する申請の場合のみ" },
   ],
 };
 

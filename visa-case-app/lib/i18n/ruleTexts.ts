@@ -5,6 +5,7 @@ import type { Lang } from "@/lib/documents/lang";
 import "@/lib/requirements/rules"; // 特定技能の訳表は、規則集合の組み立て時に登録される
 import { TOKUTEIGINOU_TRANSLATIONS } from "@/lib/requirements/tokuteiginouRules";
 import { BUNKA_KATSUDO_TRANSLATIONS } from "@/lib/requirements/bunkaKatsudoRules";
+import { NATIONALITY_TRANSLATIONS } from "@/lib/requirements/nationalityRules";
 import {
   TEIJUSHA_INCOME_TARGETS,
   TEIJUSHA_RESIDENCE_PERSONS,
@@ -89,6 +90,8 @@ export const RULE_TEXT_TRANSLATIONS: Record<string, Translated> = {
   ...TOKUTEIGINOU_TRANSLATIONS,
   // 文化活動（仮訳）
   ...BUNKA_KATSUDO_TRANSLATIONS,
+  // 国籍で要否が変わる書類（仮訳）
+  ...NATIONALITY_TRANSLATIONS,
   ...TEIJUSHA_PROCEDURE_GENERATED,
   // 書類名（clientGuideNames.ts にないもの）
   "在留期間更新許可申請書": ["Application for permission for extension of the period of stay", "체류기간 연장 허가 신청서"],
@@ -132,10 +135,6 @@ export const RULE_TEXT_TRANSLATIONS: Record<string, Translated> = {
     "If an employment contract is concluded, a document stating the working conditions. For appointment as an officer or transfer to the Japan branch of a foreign company, the documents given in the official guidance",
     "근로계약을 체결하는 경우에는 근로조건을 명시한 문서. 임원 취임·외국 법인의 일본 지점으로의 전근 등의 경우에는 공식 안내의 문서",
   ],
-  "履歴書と、卒業証明書・在職証明書等のいずれか。IT技術者は情報処理技術の資格証書、外国の文化に基づく業務は3年以上の実務経験の証明": [
-    "A résumé and either a graduation certificate, an employment certificate, etc. For IT engineers, a certificate of an information processing qualification; for work based on foreign culture, proof of 3 or more years of practical experience",
-    "이력서와 졸업증명서·재직증명서 등 중 하나. IT 기술자는 정보처리기술 자격증서, 외국 문화에 기반한 업무는 3년 이상의 실무 경험 증명",
-  ],
   "申請前6か月以内に正面から撮影された無帽・無背景で鮮明なもの。裏面に申請人の氏名を記載し、申請書の写真欄に貼付する": [
     "A clear photo taken from the front within 6 months before the application, without a hat and with a plain background. Write the applicant's name on the back and attach it to the photo field of the application form",
     "신청 전 6개월 이내에 정면에서 촬영한, 모자와 배경이 없는 선명한 것. 뒷면에 신청인의 성명을 기재하고 신청서의 사진란에 붙인다",
@@ -156,9 +155,9 @@ export const RULE_TEXT_TRANSLATIONS: Record<string, Translated> = {
     "For an employment contract, the notice of working conditions, etc. For appointment as an officer or transfer to the Japan branch of a foreign company, submit the materials given in the official guidance",
     "근로계약의 경우에는 근로조건통지서 등. 임원 취임·외국 법인의 일본 지점으로의 전근의 경우에는 공식 안내의 자료를 제출한다",
   ],
-  "履歴書と、学歴又は職歴を証明する文書。外国の文化に基盤を有する業務では、3年以上の実務経験を証明する文書など、業務内容により異なる": [
-    "A résumé and a document proving educational background or work history. For work based on foreign culture, this varies with the work, such as a document proving 3 or more years of practical experience",
-    "이력서와 학력 또는 경력을 증명하는 문서. 외국 문화에 기반을 둔 업무에서는 3년 이상의 실무 경험을 증명하는 문서 등 업무 내용에 따라 다르다",
+  "(1)申請に係る技術又は知識を要する職務に従事した機関及び内容並びに期間を明示した履歴書と、(2)学歴又は職歴等を証明する次のいずれか：大学等の卒業証明書又はこれと同等以上の教育を受けたことを証明する文書（DOEACC制度の資格保有者はDOEACC資格の認定証（レベルA・B・C））／在職証明書等で、関連する業務に従事した期間を証明する文書（大学・高等専門学校・高等学校・専修学校の専門課程等で当該技術又は知識に係る科目を専攻した期間の記載された学校の証明書を含む）／IT技術者は、法務大臣が特例告示で定める「情報処理技術」に関する試験又は資格の合格証書又は資格証書（【共通】5（専門士・高度専門士の称号の証明）の資料を提出している場合は不要）。外国の文化に基盤を有する思考又は感受性を必要とする業務に従事する場合（大学を卒業した者が翻訳・通訳又は語学の指導に従事する場合を除く）は、関連する業務について3年以上の実務経験を証明する文書": [
+    "(1) A résumé stating the organizations where the applicant engaged in work requiring the technology or knowledge applied for, and the content and period of that work, and (2) one of the following documents proving educational background or work history: a graduation certificate from a university, etc., or a document proving equivalent or higher education (for holders of a DOEACC qualification, the DOEACC certificate at level A, B or C) / an employment certificate, etc. proving the period engaged in related work (including a certificate from a university, college of technology, high school or specialized course of a vocational school stating the period of study of subjects related to the technology or knowledge) / for IT engineers, a pass certificate or qualification certificate for an examination or qualification on 'information processing technology' designated by the Minister of Justice by special public notice (not required if the document in [Common] item 5 (proof of the title of Diploma or Advanced Diploma) is submitted). For work requiring thinking or sensitivity based on a foreign culture (except a university graduate engaging in translation, interpretation or language instruction), a document proving 3 or more years of practical experience in related work",
+    "(1) 신청에 관한 기술 또는 지식을 요하는 직무에 종사한 기관 및 내용과 기간을 명시한 이력서와, (2) 학력 또는 경력 등을 증명하는 다음 중 하나: 대학 등의 졸업증명서 또는 이와 동등 이상의 교육을 받았음을 증명하는 문서(DOEACC 제도의 자격 보유자는 DOEACC 자격 인정증(레벨 A·B·C))／재직증명서 등으로 관련 업무에 종사한 기간을 증명하는 문서(대학·고등전문학교·고등학교·전수학교 전문과정 등에서 해당 기술 또는 지식에 관한 과목을 전공한 기간이 기재된 학교의 증명서 포함)／IT 기술자는 법무대신이 특례 고시로 정한 '정보처리기술'에 관한 시험 또는 자격의 합격증서 또는 자격증서(【공통】5(전문사·고도전문사 칭호의 증명)의 자료를 제출한 경우에는 불필요). 외국 문화에 기반을 둔 사고 또는 감수성을 필요로 하는 업무에 종사하는 경우(대학을 졸업한 사람이 번역·통역 또는 어학 지도에 종사하는 경우는 제외)는 관련 업무에 대해 3년 이상의 실무 경험을 증명하는 문서",
   ],
   "沿革、役員、組織、事業内容（主要取引先と取引実績を含む）等が記載されたもの、又はこれに準ずる文書": [
     "A document stating the history, officers, organization, business content (including main business partners and transaction record), etc., or an equivalent document",
@@ -187,9 +186,9 @@ export const RULE_TEXT_TRANSLATIONS: Record<string, Translated> = {
     "Category 1: a copy of the Japan Company Handbook, etc. / Categories 2 and 3: a copy of the summary table of statutory reports, such as the withholding tax slips for employees' salaries of the previous year. If no document can be submitted, the organization falls under Category 4",
     "카테고리 1: 『회사사계보』 사본 등／카테고리 2·3: 전년도 직원 급여소득 원천징수영수증 등의 법정조서합계표(사본). 제출 가능한 서류가 없으면 카테고리 4가 된다",
   ],
-  "カテゴリー1：四季報の写し等のうち、提出可能な書類。日本貿易振興機構（JETRO）により対日投資支援企業として認定された企業であることを証明する文書は、更新のチェックシートのみに記載（案内ページには記載なし）。提出可能な書類がなければカテゴリー4となる": [
-    "Category 1: whichever of the Japan Company Handbook copy, etc. can be submitted. The document proving that the company has been certified as a company supported for investment in Japan by the Japan External Trade Organization (JETRO) appears only in the renewal checklist (not on the guidance page). If no document can be submitted, the organization falls under Category 4",
-    "카테고리 1: 『회사사계보』 사본 등 중 제출 가능한 서류. 일본무역진흥기구(JETRO)로부터 대일투자지원기업으로 인정받은 기업임을 증명하는 문서는 연장 체크시트에만 기재되어 있다(안내 페이지에는 기재 없음). 제출 가능한 서류가 없으면 카테고리 4가 된다",
+  "カテゴリー1：四季報の写し等のうち、提出可能な書類。日本貿易振興機構（JETRO）により対日投資支援企業として認定された企業（コワーキングスペースを事業所としている企業を除く。）であることを証明する文書は、更新のチェックシートのみに記載（案内ページには記載なし）。提出可能な書類がなければカテゴリー4となる": [
+    "Category 1: whichever of the Japan Company Handbook copy, etc. can be submitted. The document proving that the company has been certified as a company supported for investment in Japan by the Japan External Trade Organization (JETRO) (excluding companies whose business office is a coworking space) appears only in the renewal checklist (not on the guidance page). If no document can be submitted, the organization falls under Category 4",
+    "카테고리 1: 『회사사계보』 사본 등 중 제출 가능한 서류. 일본무역진흥기구(JETRO)로부터 대일투자지원기업으로 인정받은 기업(코워킹 스페이스를 사업소로 하는 기업 제외)임을 증명하는 문서는 연장 체크시트에만 기재되어 있다(안내 페이지에는 기재 없음). 제출 가능한 서류가 없으면 카테고리 4가 된다",
   ],
   "事業を法人において行う場合のみ": ["Only if the business is conducted through a corporation", "사업을 법인에서 하는 경우에만"],
   "申請人が事業の管理に従事する場合のみ（チェックシートで△）": [
@@ -204,21 +203,29 @@ export const RULE_TEXT_TRANSLATIONS: Record<string, Translated> = {
     "Sole proprietors submit the financial statements for the most recent fiscal year and, where necessary, receipts and the like relating to business expenses",
     "개인사업주는 최근 연도의 결산 서류에 더하여, 필요에 따라 사업 경비 등에 관한 영수증 등을 제출한다",
   ],
-  "申請人又は常勤職員のいずれかが、B2相当以上の日本語能力を有することが必要。日本人・特別永住者以外は、日本語能力試験（JLPT）N2以上、BJTビジネス日本語能力テスト400点以上、中長期在留者として20年以上の在留、本邦の大学等高等教育機関の卒業（高等専門学校・専門学校を含む。恒常的に外国語による授業を行う課程・通信課程を除く）、本邦の義務教育修了と高等学校卒業（中学校から編入した場合は該当しない）のいずれかに該当することを確認する。試験は合格証・成績証明書、その他は日本語能力を有する者の身分及び経歴を証する資料（住民票、卒業証明書等）。申請書（所属機関作成用1）3（11）の「内容」欄に具体的に記入する": [
-    "Either the applicant or a full-time employee must have Japanese ability equivalent to B2 or higher. Other than Japanese nationals and special permanent residents, it is confirmed that the person meets one of the following: JLPT N2 or higher; a BJT Business Japanese Proficiency Test score of 400 or more; residence in Japan as a mid- to long-term resident for 20 years or more; graduation from a university or other higher education institution in Japan (including colleges of technology and specialized training colleges, but excluding courses regularly taught in a foreign language and correspondence courses); or completion of compulsory education in Japan and graduation from senior high school (not applicable if the person transferred in from junior high school). Submit the pass certificate or score report for a test, or otherwise materials proving the identity and career of the person with Japanese ability (certificate of residence, graduation certificate, etc.). Fill in the \"content\" column of item 3 (11) of the application (Form 1 for the affiliated organization) specifically",
-    "신청인 또는 상근 직원 중 어느 한 사람이 B2 상당 이상의 일본어 능력을 갖추어야 한다. 일본인·특별영주자 이외에는 일본어능력시험(JLPT) N2 이상, BJT 비즈니스 일본어능력테스트 400점 이상, 중장기 체류자로서 20년 이상 체류, 일본 내 대학 등 고등교육기관 졸업(고등전문학교·전문학교 포함. 상시적으로 외국어로 수업하는 과정·통신 과정 제외), 일본의 의무교육 수료 및 고등학교 졸업(중학교에서 편입한 경우는 해당하지 않음) 중 하나에 해당함을 확인한다. 시험은 합격증·성적증명서, 그 밖의 방법은 일본어 능력을 갖춘 사람의 신분 및 경력을 증명하는 자료(주민표, 졸업증명서 등)를 제출한다. 신청서(소속기관 작성용 1) 3(11)의 '내용' 란에 구체적으로 기입한다",
+  "申請に当たっての説明書（参考様式）、日本語能力を有する者（申請人を除く。）の住民票、日本語能力を有することを証する資料、日本語能力を有する者が常勤の職員（申請人を除く。）である場合は当該職員に係る賃金支払に関する文書を提出する。申請人又は常勤職員のいずれかが、B2相当以上の日本語能力を有することが必要。日本人・特別永住者以外は、日本語能力試験（JLPT）N2以上、BJTビジネス日本語能力テスト400点以上、中長期在留者として20年以上の在留、本邦の大学等高等教育機関の卒業（高等専門学校・専門学校を含む。恒常的に外国語による授業を行う課程・通信課程を除く）、本邦の義務教育修了と高等学校卒業（中学校から編入した場合は該当しない）のいずれかに該当することを確認する。試験は合格証・成績証明書、その他は日本語能力を有する者の身分及び経歴を証する資料（住民票、卒業証明書等）。申請書（所属機関作成用1）3（11）の「内容」欄に具体的に記入する": [
+    "Submit the explanatory statement for the application (reference form), the certificate of residence of the person with Japanese ability (excluding the applicant), materials proving Japanese ability, and, if the person with Japanese ability is a full-time employee (excluding the applicant), documents on wage payments to that employee. Either the applicant or a full-time employee must have Japanese ability equivalent to B2 or higher. Other than Japanese nationals and special permanent residents, it is confirmed that the person meets one of the following: JLPT N2 or higher; a BJT Business Japanese Proficiency Test score of 400 or more; residence in Japan as a mid- to long-term resident for 20 years or more; graduation from a university or other higher education institution in Japan (including colleges of technology and specialized training colleges, but excluding courses regularly taught in a foreign language and correspondence courses); or completion of compulsory education in Japan and graduation from senior high school (not applicable if the person transferred in from junior high school). Submit the pass certificate or score report for a test, or otherwise materials proving the identity and career of the person with Japanese ability (certificate of residence, graduation certificate, etc.). Fill in the \"content\" column of item 3 (11) of the application (Form 1 for the affiliated organization) specifically",
+    "신청에 관한 설명서(참고 양식), 일본어 능력을 갖춘 사람(신청인 제외)의 주민표, 일본어 능력을 증명하는 자료, 일본어 능력을 갖춘 사람이 상근 직원(신청인 제외)인 경우에는 그 직원의 임금 지급에 관한 문서를 제출한다. 신청인 또는 상근 직원 중 어느 한 사람이 B2 상당 이상의 일본어 능력을 갖추어야 한다. 일본인·특별영주자 이외에는 일본어능력시험(JLPT) N2 이상, BJT 비즈니스 일본어능력테스트 400점 이상, 중장기 체류자로서 20년 이상 체류, 일본 내 대학 등 고등교육기관 졸업(고등전문학교·전문학교 포함. 상시적으로 외국어로 수업하는 과정·통신 과정 제외), 일본의 의무교육 수료 및 고등학교 졸업(중학교에서 편입한 경우는 해당하지 않음) 중 하나에 해당함을 확인한다. 시험은 합격증·성적증명서, 그 밖의 방법은 일본어 능력을 갖춘 사람의 신분 및 경력을 증명하는 자료(주민표, 졸업증명서 등)를 제출한다. 신청서(소속기관 작성용 1) 3(11)의 '내용' 란에 구체적으로 기입한다",
   ],
-  "経営管理又は申請に係る事業の業務に必要な技術・知識に係る分野の博士・修士・専門職の学位（外国で授与された相当する学位を含む）、又は事業の経営・管理の3年以上の経験が必要。特定活動の起業準備活動の期間も経験に含む": [
-    "A doctorate, master's or professional degree in a field relating to business management or the technology or knowledge required for the business in question (including an equivalent degree conferred abroad), or at least 3 years of experience in business management or administration, is required. The period of the Designated Activities start-up preparation activities is included in the experience",
-    "경영관리 또는 신청에 관한 사업의 업무에 필요한 기술·지식 분야의 박사·석사·전문직 학위(외국에서 수여된 상당 학위 포함) 또는 사업의 경영·관리에 대한 3년 이상의 경험이 필요하다. 특정활동의 창업 준비 활동 기간도 경험에 포함된다",
+  "学歴の場合は学位証明書、職歴の場合は関連する職務に従事した機関・活動の内容・期間を明示した履歴書と、従事した期間を証する文書（在職証明書等）を提出する。経営管理又は申請に係る事業の業務に必要な技術・知識に係る分野の博士・修士・専門職の学位（外国で授与された相当する学位を含む）、又は事業の経営・管理の3年以上の経験が必要。特定活動の起業準備活動の期間も経験に含む": [
+    "For academic background, submit a degree certificate; for work experience, submit a résumé stating the organizations where the applicant engaged in related duties and the content and period of those activities, together with documents proving the period of those duties (certificate of employment, etc.). A doctorate, master's or professional degree in a field relating to business management or the technology or knowledge required for the business in question (including an equivalent degree conferred abroad), or at least 3 years of experience in business management or administration, is required. The period of the Designated Activities start-up preparation activities is included in the experience",
+    "학력의 경우에는 학위증명서, 경력의 경우에는 관련 직무에 종사한 기관·활동 내용·기간을 명시한 이력서와 종사한 기간을 증명하는 문서(재직증명서 등)를 제출한다. 경영관리 또는 신청에 관한 사업의 업무에 필요한 기술·지식 분야의 박사·석사·전문직 학위(외국에서 수여된 상당 학위 포함) 또는 사업의 경영·관리에 대한 3년 이상의 경험이 필요하다. 특정활동의 창업 준비 활동 기간도 경험에 포함된다",
   ],
   "事業計画書を評価する専門家は、日本の中小企業診断士・公認会計士・税理士の資格を持つ者（施行後に対象者が変わる場合は入管庁のホームページで告知される）。申請人の会社の役員・従業員は評価者として認められない（外部顧問は差し支えない）": [
     "The experts who evaluate the business plan are persons qualified in Japan as a Small and Medium Enterprise Management Consultant, Certified Public Accountant or Certified Tax Accountant (if the eligible persons change after enforcement, this will be announced on the Immigration Services Agency website). Officers and employees of the applicant's company are not accepted as evaluators (external advisors are acceptable)",
     "사업계획서를 평가하는 전문가는 일본의 중소기업진단사·공인회계사·세무사 자격을 가진 사람이다(시행 후 대상자가 변경되는 경우 출입국재류관리청 홈페이지에서 공지된다). 신청인 회사의 임원·직원은 평가자로 인정되지 않는다(외부 고문은 무방하다)",
   ],
-  "在留許可を受けてからでないと取得できないなど、取得できないことに正当な理由が認められる場合は、取得できない具体的理由を説明した文書（様式自由）を提出する。取得状況は次回の在留期間更新許可申請時に確認される": [
-    "If there is a justifiable reason why a license cannot be obtained, such as that it can be obtained only after the residence permission is granted, submit a document (free format) explaining the specific reason why it cannot be obtained. The status of acquisition will be checked at the next application for extension of the period of stay",
-    "재류허가를 받은 후가 아니면 취득할 수 없는 등, 취득할 수 없는 데에 정당한 이유가 인정되는 경우에는, 취득할 수 없는 구체적 이유를 설명한 문서(양식 자유)를 제출한다. 취득 상황은 다음 체류기간 갱신 허가 신청 시에 확인된다",
+  "申請に当たっての説明書（参考様式）と、許認可の取得等をしていることを証する許可書等の写しを提出する。在留許可を受けてからでないと取得できないなど、取得できないことに正当な理由が認められる場合は、取得できない具体的理由を説明した文書（様式自由）を提出する。取得状況は次回の在留期間更新許可申請時に確認される": [
+    "Submit the explanatory statement for the application (reference form) and copies of permits, etc. proving that the licenses have been obtained. If there is a justifiable reason why a license cannot be obtained, such as that it can be obtained only after the residence permission is granted, submit a document (free format) explaining the specific reason why it cannot be obtained. The status of acquisition will be checked at the next application for extension of the period of stay",
+    "신청에 관한 설명서(참고 양식)와 인허가를 취득했음을 증명하는 허가서 등의 사본을 제출한다. 재류허가를 받은 후가 아니면 취득할 수 없는 등, 취득할 수 없는 데에 정당한 이유가 인정되는 경우에는, 취득할 수 없는 구체적 이유를 설명한 문서(양식 자유)를 제출한다. 취득 상황은 다음 체류기간 갱신 허가 신청 시에 확인된다",
+  ],
+  "カテゴリー4のみ。源泉徴収の免除を受ける機関は、外国法人の源泉徴収に対する免除証明書その他の源泉徴収を要しないことを明らかにする資料。それ以外の機関は、給与支払事務所等の開設届出書の写しと、直近3か月分の給与所得・退職所得等の所得税徴収高計算書（領収日付印のあるものの写し）又は納期の特例を受けている場合はその承認を受けていることを明らかにする資料": [
+    "Category 4 only. Organizations exempt from withholding: a certificate of exemption from withholding for foreign corporations or other material showing that withholding is not required. Other organizations: a copy of the notification of establishment of a salary payment office, etc., and either the income tax collection statements for salary and retirement income, etc. for the last 3 months (copies bearing the receipt date stamp) or, if the special payment deadline applies, material showing that approval has been granted",
+    "카테고리 4만. 원천징수를 면제받는 기관은 외국법인의 원천징수에 대한 면제증명서 그 밖에 원천징수가 필요하지 않음을 밝히는 자료. 그 밖의 기관은 급여지급사무소 등의 개설신고서 사본과, 최근 3개월분의 급여소득·퇴직소득 등의 소득세 징수고 계산서(영수일자인이 있는 것의 사본) 또는 납기 특례를 받고 있는 경우에는 그 승인을 받았음을 밝히는 자료",
+  ],
+  "法人の登記が完了していないときは、登記事項証明書の写しに代えて、定款その他法人において当該事業を開始しようとしていることを明らかにする書類の写し": [
+    "If the corporate registration has not been completed, instead of a copy of the certificate of registered matters, a copy of the articles of incorporation or other document showing that the business is to be started by the corporation",
+    "법인 등기가 완료되지 않은 경우에는 등기사항증명서 사본 대신, 정관 그 밖에 법인에서 해당 사업을 시작하려 하고 있음을 밝히는 서류의 사본",
   ],
   "自宅を事業所と兼ねることは、原則として認められない": [
     "Using one's home also as the business office is not permitted in principle",
@@ -635,9 +642,9 @@ export const RULE_TEXT_TRANSLATIONS: Record<string, Translated> = {
     "Only for applicants other than doctors and dentists (\"Category 2\" in the guidance). One of: pharmacist, public health nurse, midwife, nurse, assistant nurse, dental hygienist, radiological technologist, physical therapist, occupational therapist, orthoptist, clinical engineer, prosthetist/orthotist, dental technician, speech-language-hearing therapist (the last two were added by the ministerial ordinance amendment in force from 16 November 2026)",
     "의사·치과의사 이외의 경우에만(안내의 '카테고리 2'). 약사, 보건사, 조산사, 간호사, 준간호사, 치과위생사, 진료방사선기사, 물리치료사, 작업치료사, 시능훈련사, 임상공학기사, 의지보조기기사, 치과기공사, 언어청각사 중 하나(치과기공사와 언어청각사는 2026년 11월 16일 시행 성령 개정으로 추가)",
   ],
-  "チェックシートで○（医師・歯科医師以外）。案内ページには記載なし": [
-    "Marked ○ on the checklist (for applicants other than doctors and dentists). Not listed on the guidance page",
-    "체크시트에서 ○(의사·치과의사 이외). 안내 페이지에는 기재 없음",
+  "医師・歯科医師以外の方が、転職後の初回の更新許可申請を行う場合のみ。チェックシートで○（医師・歯科医師以外）。案内ページには記載なし": [
+    "Only when an applicant other than a doctor or dentist applies for the first extension after changing jobs. Marked ○ on the checklist (for applicants other than doctors and dentists). Not listed on the guidance page",
+    "의사·치과의사 이외의 분이 이직 후 첫 갱신 허가 신청을 하는 경우에만. 체크시트에서 ○(의사·치과의사 이외). 안내 페이지에는 기재 없음",
   ],
   "医師・歯科医師以外の方が、転職後の初回の更新許可申請を行う場合のみ": [
     "Only if a person other than a doctor or dentist files the first renewal application after changing jobs",
@@ -1737,9 +1744,13 @@ export const RULE_TEXT_TRANSLATIONS: Record<string, Translated> = {
     "To be presented only; not a document to be submitted with a copy. Presentation is required even when someone other than the applicant submits the application documents",
     "제시만 하며, 제출 서류로 사본을 첨부하는 서류가 아니다. 신청인 이외의 사람이 신청 서류를 제출하는 경우에도 제시가 필요하다",
   ],
-  "このページ（日本人の実子・特別養子の取得の節）には記載が無い。提示の要否は、行政書士が確認する": [
-    "Not stated on this page (the acquisition section for a biological child or special adopted child of a Japanese national). The administrative scrivener confirms whether presentation is required",
-    "이 페이지(일본인의 친자·특별양자의 취득 항목)에는 기재가 없다. 제시의 필요 여부는 행정서사가 확인한다",
+  "このページ（日本人の実子・特別養子の取得の節）には記載が無い。チェックシート（取得・実子・特別養子 001426551）の末尾には「申請時にパスポートの提示が必要となります」とある。提示の要否は、行政書士が確認する": [
+    "Not stated on this page (the acquisition section for a biological child or special adopted child of a Japanese national). The checklist (acquisition, biological child or special adopted child, 001426551) ends with 'The passport must be presented at the time of application.' The administrative scrivener confirms whether presentation is required",
+    "이 페이지(일본인의 친자·특별양자의 취득 항목)에는 기재가 없다. 체크시트(취득·친자·특별양자 001426551)의 끝에는 '신청 시 여권 제시가 필요합니다'라고 되어 있다. 제시의 필요 여부는 행정서사가 확인한다",
+  ],
+  "案内ページ（shukyo_2026-10-18.txt 111行）には「適宜」とあるが、チェックシート（更新 001365799）には無いため要確認": [
+    "The guidance page (shukyo_2026-10-18.txt, line 111) lists it as 'as appropriate', but the checklist (extension, 001365799) does not, so it needs checking",
+    "안내 페이지(shukyo_2026-10-18.txt 111행)에는 '적의'로 되어 있으나, 체크시트(갱신 001365799)에는 없으므로 확인 필요",
   ],
   // 永住者の配偶者等・定住者の取得（Issue #420。照合表 acquisition-eijushahaigusha-2026-10-24.md・acquisition-teijusha-2026-10-24.md）。訳文は行政書士の確認前の下書き
   "永住者の配偶者等 在留資格取得許可申請（一部のみ整備）": ["Permanent Resident's Spouse etc. - Application for permission for acquisition of status of residence (partially covered)", "영주자의 배우자 등 체류자격 취득 허가 신청(일부만 정비)"],

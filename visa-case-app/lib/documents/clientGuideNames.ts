@@ -300,6 +300,10 @@ export const REQUIREMENT_NAME_TRANSLATIONS: Record<string, Translated> = {
   "申請人の活動の内容等を明らかにする資料": ["Materials showing the applicant's activities, etc.", "신청인의 활동 내용 등을 밝히는 자료"],
   "芸術上の活動歴を詳細に記載した履歴書": ["Résumé describing the applicant's artistic career in detail", "예술상의 활동 경력을 상세히 기재한 이력서"],
   "芸術活動上の業績を明らかにすることができるもの": ["Materials that can show the applicant's achievements in artistic activities", "예술 활동상의 업적을 밝힐 수 있는 것"],
+  "外国の宗教団体からの派遣状等の写し等派遣機関からの派遣の継続を証明する文書": [
+    "Document from the dispatching organization certifying the continuation of dispatch, such as a copy of the letter of dispatch from the foreign religious organization",
+    "외국 종교 단체로부터의 파견장 등의 사본 등 파견 기관으로부터의 파견 계속을 증명하는 문서",
+  ],
   "外国の宗教団体からの派遣状等の写し等派遣機関からの派遣期間、地位及び報酬を証明する文書": [
     "Document from the dispatching organization certifying the period of dispatch, position, and remuneration, such as a copy of the letter of dispatch from the foreign religious organization",
     "외국 종교 단체로부터의 파견장 등의 사본 등 파견 기관으로부터의 파견 기간, 지위 및 보수를 증명하는 문서",
