@@ -80,7 +80,7 @@ describe("永住者の配偶者等の取得（acquisition-eijushahaigusha-2026-1
     expect(ids(e, "check")).toEqual(["agent_identity_document", "identity_guarantee_birth", "household_residence_certificate_birth", "questionnaire_birth"]);
     expect(e.items.some((i) => ["marriage_certificate", "marital_exchange_materials"].includes(i.rule.id) && i.effective !== "not_required")).toBe(false);
     for (const id of ["identity_guarantee_birth", "household_residence_certificate_birth", "questionnaire_birth"]) {
-      expect(eh.rules.find((r) => r.id === id)!.note, id).toContain("本人が決める");
+      expect(eh.rules.find((r) => r.id === id)!.note, id).toContain("本人判断");
     }
   });
 
@@ -259,7 +259,7 @@ describe("定住者の取得（acquisition-teijusha-2026-10-24.md TJ-1〜TJ-32�
     ] as const) {
       const e = evaluate(make("定住者", cause, "adoptedJapanese"));
       expect(ids(e, "check"), id).toContain(id);
-      expect(tj.rules.find((r) => r.id === id)!.note, id).toContain("このページには記載が無い");
+      expect(tj.rules.find((r) => r.id === id)!.note, id).toContain("案内ページに無し");
       expect(e.items.find((i) => i.rule.id === id.replace("_adopted_japanese", ""))?.effective).toBe("not_required");
     }
     // 他の区分では、原文どおりの必須
@@ -271,7 +271,7 @@ describe("定住者の取得（acquisition-teijusha-2026-10-24.md TJ-1〜TJ-32�
     const e = evaluate(make("定住者", "other", "adoptedPermanent"));
     for (const id of ["teijusha_tax_certificates_adopted_permanent", "teijusha_residence_certificate_adopted_permanent", "teijusha_questionnaire_adopted_permanent"]) {
       expect(ids(e, "check"), id).toContain(id);
-      expect(tj.rules.find((r) => r.id === id)!.note, id).toContain("このページには記載が無い");
+      expect(tj.rules.find((r) => r.id === id)!.note, id).toContain("案内ページに無し");
     }
     expect(ids(e, "required")).toEqual([
       "application_form",

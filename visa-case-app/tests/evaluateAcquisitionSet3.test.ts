@@ -219,7 +219,7 @@ describe("特定活動（#432）", () => {
     const p = rs.rules.find((r) => r.id === "passport_presentation")!;
     expect(p.name).toBe("パスポート及び在留カード（提示）");
     expect(p.level).toBe("required");
-    expect(p.note).toContain("本人が決める");
+    expect(p.note).toContain("本人判断");
     expect(rs.rules.find((r) => r.id === "employment_reason")?.level).toBe("check");
     expect(rs.rules.some((r) => r.name.includes("扶養者"))).toBe(false);
   });

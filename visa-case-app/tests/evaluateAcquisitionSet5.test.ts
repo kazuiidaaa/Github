@@ -159,15 +159,14 @@ describe("日本人の配偶者等の取得（NH-1〜NH-20）", () => {
     for (const word of ["日本で出生した場合", "海外で出生した場合", "特別養子の場合"]) expect(birthDoc.note).toContain(word);
   });
 
-  it("NH-5：旅券の提示は、配偶者は必須（注記に申請人以外が提出する場合でも提示が必要）、実子・特別養子は確認が必要な書類（このページには記載が無い）", () => {
+  it("NH-5：旅券の提示は、配偶者は必須（注記に申請人以外が提出する場合でも提示が必要）、実子・特別養子は確認が必要な書類（案内ページに無し）", () => {
     const spouse = evaluate(make("日本人の配偶者等", "other", "spouse"));
     expect(ids(spouse, "required")).toContain("passport_presentation");
     expect(spouse.items.find((i) => i.rule.id === "passport_presentation")!.rule.note).toContain("申請人以外の方が申請書類を提出する場合であっても、提示が必要");
     const child = evaluate(make("日本人の配偶者等", "other", "child"));
     expect(ids(child, "check")).toContain("nihonjin_child_passport_presentation");
     expect(ids(child, "required")).not.toContain("passport_presentation");
-    expect(child.items.find((i) => i.rule.id === "nihonjin_child_passport_presentation")!.rule.note).toContain("このページ");
-    expect(child.items.find((i) => i.rule.id === "nihonjin_child_passport_presentation")!.rule.note).toContain("記載が無い");
+    expect(child.items.find((i) => i.rule.id === "nihonjin_child_passport_presentation")!.rule.note).toContain("案内ページに無し");
   });
 
   it("NH-14・NH-9・NH-10・NH-15：滞在費用・質問書・住民票・身元保証書は、身分に関わらず全事由の必須の1行。違いは注記に書く", () => {

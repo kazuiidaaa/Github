@@ -62,7 +62,7 @@ describe("evaluate: 技術・人文知識・国際業務／家族滞在の在留
     const cause = gij.rules.find((r) => r.id === "cause_proof")!;
     expect(cause.causes).toEqual(["birth", "other"]);
     expect(cause.level).toBe("required");
-    expect(cause.note).toContain("本人が決める");
+    expect(cause.note).toContain("本人判断");
     const e = gijEval("birth");
     // 写真は出生にも出す（R-3）
     expect(ids(e, "required")).toEqual(["application_form", "photo", "passport_presentation", "cause_proof"]);
