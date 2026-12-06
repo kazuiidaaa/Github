@@ -1,0 +1,1023 @@
+{
+ "gijinkoku_change:vocational_school_certificate": [
+  {
+   "where": "案内ページ（認定・変更）の専門士の証明",
+   "quote": "専門士又は高度専門士の称号を付与されたことを証明する文書　１通",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/gijinkoku.html"
+  },
+  {
+   "where": "案内ページ 認定学科修了証明書",
+   "quote": "認定学科修了証明書　１通）",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/gijinkoku.html"
+  },
+  {
+   "where": "チェックシート（変更・共通） No.5",
+   "quote": "※専門学校の専攻科を修了した者については、専攻科",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001367001.pdf"
+  },
+  {
+   "where": "チェックシート（認定・共通） No.5",
+   "quote": "専門学校を卒業し、専門士又は高度専門士の称号を付",
+   "present": true
+  }
+ ],
+ "gijinkoku_coe:vocational_school_certificate": [
+  {
+   "where": "案内ページ（認定・変更）の専門士の証明",
+   "quote": "専門士又は高度専門士の称号を付与されたことを証明する文書　１通",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/gijinkoku.html"
+  },
+  {
+   "where": "案内ページ 認定学科修了証明書",
+   "quote": "認定学科修了証明書　１通）",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/gijinkoku.html"
+  },
+  {
+   "where": "チェックシート（変更・共通） No.5",
+   "quote": "※専門学校の専攻科を修了した者については、専攻科",
+   "present": true
+  },
+  {
+   "where": "チェックシート（認定・共通） No.5",
+   "quote": "専門学校を卒業し、専門士又は高度専門士の称号を付",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001404131.pdf"
+  }
+ ],
+ "gijinkoku_change:dispatch_contract_documents": [
+  {
+   "where": "案内ページの派遣の資料",
+   "quote": "(2)申請人の派遣先での活動内容及び派遣契約期間を明らかにする次の資料の写し",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/gijinkoku.html"
+  },
+  {
+   "where": "案内ページ（更新）の管理台帳",
+   "quote": "c. 派遣元管理台帳　１通",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/gijinkoku.html"
+  },
+  {
+   "where": "チェックシート（変更・共通） No.6",
+   "quote": "労働者派遣個別契約書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001367001.pdf"
+  }
+ ],
+ "keiei_kanri_renewal:category_proof": [
+  {
+   "where": "案内ページ「更新」カテゴリー1",
+   "quote": "四季報の写し又は日本の証券取引所に上場していることを証明する文書（写し）",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/businessmanager.html"
+  },
+  {
+   "where": "案内ページ「更新」（JETRO認定の記載なし）",
+   "quote": "在留期間更新許可申請",
+   "present": false,
+   "url": "https://www.moj.go.jp/isa/applications/status/businessmanager.html"
+  },
+  {
+   "where": "チェックシート（更新） No.4",
+   "quote": "（JETRO）により対",
+   "present": true
+  }
+ ],
+ "keiei_kanri_renewal:office_facility_documents": [
+  {
+   "where": "案内ページ「更新」の提出書類（事務所用施設の記載なし）",
+   "quote": "在留期間更新許可申請",
+   "present": false,
+   "url": "https://www.moj.go.jp/isa/applications/status/businessmanager.html"
+  },
+  {
+   "where": "チェックシート（更新）（事務所用施設の記載なし）",
+   "quote": "（在留期間更新許可申請用）",
+   "present": false
+  },
+  {
+   "where": "案内ページ（認定・変更等）の事務所用施設",
+   "quote": "事務所用施設の存在を明らかにする資料",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/businessmanager.html"
+  }
+ ],
+ "keiei_kanri_coe:office_commission_documents": [
+  {
+   "where": "案内ページ「認定」の委託の資料",
+   "quote": "本邦事業所の設置について委託されていることが分かるもの（当該委託に係る契約書等）　提示",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/businessmanager.html"
+  },
+  {
+   "where": "案内ページ「認定」の該当者の注",
+   "quote": "２について、本邦に新たに事業所を設置する場合であって",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/businessmanager.html"
+  },
+  {
+   "where": "チェックシート（認定・共通）（委託の資料の記載なし）",
+   "quote": "「経営・管理」に係る提出書類一覧【カテゴリー１・２・３・４共通】",
+   "present": false
+  }
+ ],
+ "hsp_change_2:hsp2_activity_period": [
+  {
+   "where": "案内ページ「高度専門職2号への変更」の要件",
+   "quote": "本邦に３年以上在留して当該在留資格に該当する活動を行っていたこと。",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00004.html"
+  },
+  {
+   "where": "案内ページ「高度専門職2号への変更」の提出書類（活動期間の資料の記載なし）",
+   "quote": "在留資格変更許可申請（高度専門職２号）",
+   "present": false,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00004.html"
+  }
+ ],
+ "hsp_change_2:hsp2_good_conduct": [
+  {
+   "where": "案内ページ「高度専門職2号への変更」の要件",
+   "quote": "素行が善良であること。",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00004.html"
+  },
+  {
+   "where": "案内ページ「高度専門職2号への変更」の提出書類（素行の書類の記載なし）",
+   "quote": "在留資格変更許可申請（高度専門職２号）",
+   "present": false,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00004.html"
+  }
+ ],
+ "gijinkoku_acquisition:cause_proof": [
+  {
+   "where": "案内ページ「取得」（技人国）の事由を証する書類",
+   "quote": "（２）（１）以外の者で在留資格の取得を必要とするもの：その事由を証する書類",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/gijinkoku.html"
+  }
+ ],
+ "keiei_kanri_acquisition:cause_proof": [
+  {
+   "where": "案内ページ「取得」（経営・管理）の事由を証する書類",
+   "quote": "その事由を証する書類",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/businessmanager.html"
+  }
+ ],
+ "kenkyu_acquisition:cause_proof": [
+  {
+   "where": "案内ページ「取得」（研究）の事由を証する書類",
+   "quote": "（２）（１）以外の者で在留資格の取得を必要とするもの：その事由を証する書類",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/researcher.html"
+  }
+ ],
+ "kigyonai_acquisition:cause_proof": [],
+ "iryo_acquisition:cause_proof": [],
+ "gino_acquisition:cause_proof": [],
+ "kaigo_acquisition:cause_proof": [],
+ "professor_acquisition:cause_proof": [],
+ "education_acquisition:cause_proof": [],
+ "hodo_acquisition:cause_proof": [],
+ "bunka_katsudo_acquisition:cause_proof": [],
+ "geijutsu_acquisition:cause_proof": [],
+ "shukyo_acquisition:cause_proof": [],
+ "houmu_kaikei_acquisition:cause_proof": [],
+ "koyo_acquisition:cause_proof": [],
+ "ginou_jisshu_acquisition:cause_proof": [],
+ "ryugaku_acquisition:cause_proof": [],
+ "tokutei_kenkyu_acquisition:cause_proof": [],
+ "daigaku_sotsugyo_acquisition:cause_proof": [],
+ "tokutei_joho_acquisition:cause_proof": [],
+ "gijinkoku_acquisition:career_documents": [
+  {
+   "where": "案内ページ「取得」の学歴・職歴の文書",
+   "quote": "申請人の学歴及び職歴その他経歴等を証明する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/gijinkoku.html"
+  },
+  {
+   "where": "案内ページ「取得」IT資格の注",
+   "quote": "※ 【共通】６の資料を提出している場合は不要",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/gijinkoku.html"
+  },
+  {
+   "where": "案内ページ「取得」の実務経験の文書",
+   "quote": "関連する業務について３年以上の実務経験を証明する文書　１通",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/gijinkoku.html"
+  }
+ ],
+ "kazokutaizai_acquisition:parents_questionnaire": [
+  {
+   "where": "チェックシート（取得） No.6",
+   "quote": "出生した者の申請である場合",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/dependent.html"
+  },
+  {
+   "where": "案内ページ「取得」の質問書",
+   "quote": "質問書（PDF：26KB）　１通",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/dependent.html"
+  }
+ ],
+ "kenkyu_acquisition:financial_statements": [
+  {
+   "where": "案内ページ「取得」の決算文書",
+   "quote": "直近の年度の決算文書の写し。新規事業の場合は事業計画書　１通",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/researcher.html"
+  },
+  {
+   "where": "案内ページ「取得」の転勤の条件",
+   "quote": "（ただしカテゴリー３については転勤して研究を行う業務に従事する場合に限る。）",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/researcher.html"
+  },
+  {
+   "where": "チェックシート（認定・カテゴリー3・4） No.9",
+   "quote": "直近の年度の決算文書の写し（ただし転勤して研究を行う業務に従事する場合に限る。）",
+   "present": true
+  },
+  {
+   "where": "チェックシート（変更・カテゴリー3・4） No.9",
+   "quote": "直近の年度の決算文書の写し（ただし転勤して研究を行う業務に従事する場合に限る。）",
+   "present": true
+  }
+ ],
+ "eijusha_haigusha_acquisition:identity_guarantee_birth": [
+  {
+   "where": "案内ページ「取得」の身元保証書",
+   "quote": "配偶者（永住者）の身元保証書　１通",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/spouseorchildofpermanentresident.html"
+  },
+  {
+   "where": "案内ページ「取得」身元保証人の注",
+   "quote": "身元保証人には、日本に居住する配偶者（永住者）になっていただきます。",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/spouseorchildofpermanentresident.html"
+  },
+  {
+   "where": "チェックシート（取得） No.6",
+   "quote": "配偶者（永住者）の身元保証書",
+   "present": true
+  }
+ ],
+ "eijusha_haigusha_acquisition:household_residence_certificate_birth": [
+  {
+   "where": "案内ページ「取得」の住民票",
+   "quote": "配偶者（永住者）の世帯全員の記載のある住民票　１通",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/spouseorchildofpermanentresident.html"
+  },
+  {
+   "where": "チェックシート（取得） No.7",
+   "quote": "配偶者（永住者）の世帯全員の記載のある住民票",
+   "present": true
+  }
+ ],
+ "eijusha_haigusha_acquisition:questionnaire": [
+  {
+   "where": "案内ページ「取得」の質問書",
+   "quote": "質問書（PDF：387KB） １通",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/spouseorchildofpermanentresident.html"
+  },
+  {
+   "where": "案内ページ「取得」の新様式の注",
+   "quote": "新様式による提出をお願いします。",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/spouseorchildofpermanentresident.html"
+  },
+  {
+   "where": "チェックシート（取得） No.8",
+   "quote": "質問書",
+   "present": true
+  }
+ ],
+ "eijusha_haigusha_acquisition:questionnaire_birth": [
+  {
+   "where": "案内ページ「取得」の質問書",
+   "quote": "質問書（PDF：387KB） １通",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/spouseorchildofpermanentresident.html"
+  },
+  {
+   "where": "案内ページ「取得」の新様式の注",
+   "quote": "新様式による提出をお願いします。",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/spouseorchildofpermanentresident.html"
+  },
+  {
+   "where": "チェックシート（取得） No.8",
+   "quote": "質問書",
+   "present": true
+  }
+ ],
+ "teijusha_acquisition:nationality_proof_adopted_japanese": [
+  {
+   "where": "案内ページ「取得」（日本人が扶養する養子）（区分ごとの書類の記載なし）",
+   "quote": "在留資格取得許可申請",
+   "present": false,
+   "url": "https://www.moj.go.jp/isa/applications/status/longtermresident.html"
+  },
+  {
+   "where": "チェックシート（取得・日本人が扶養）（記載なし）",
+   "quote": "（在留資格取得許可申請用）",
+   "present": false
+  },
+  {
+   "where": "案内ページ「取得」（永住者等が扶養する養子）の国籍を証する書類",
+   "quote": "（１）日本の国籍を離脱した者：国籍を証する書類",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/longtermresident.html"
+  }
+ ],
+ "teijusha_acquisition:cause_proof_adopted_japanese": [
+  {
+   "where": "案内ページ「取得」（日本人が扶養する養子）（区分ごとの書類の記載なし）",
+   "quote": "在留資格取得許可申請",
+   "present": false,
+   "url": "https://www.moj.go.jp/isa/applications/status/longtermresident.html"
+  },
+  {
+   "where": "チェックシート（取得・日本人が扶養）（記載なし）",
+   "quote": "（在留資格取得許可申請用）",
+   "present": false
+  },
+  {
+   "where": "案内ページ「取得」（永住者等が扶養する養子）の事由を証する書類",
+   "quote": "（３）１及び２以外の者で在留資格の取得を必要とするもの：その事由を証する書類",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/longtermresident.html"
+  }
+ ],
+ "teijusha_acquisition:birth_certificate_adopted_japanese": [
+  {
+   "where": "案内ページ「取得」（日本人が扶養する養子）（区分ごとの書類の記載なし）",
+   "quote": "在留資格取得許可申請",
+   "present": false,
+   "url": "https://www.moj.go.jp/isa/applications/status/longtermresident.html"
+  },
+  {
+   "where": "チェックシート（取得・日本人が扶養）（記載なし）",
+   "quote": "（在留資格取得許可申請用）",
+   "present": false
+  },
+  {
+   "where": "案内ページ「取得」（永住者等が扶養する養子）の出生したことを証する書類",
+   "quote": "（２）出生した者：出生したことを証する書類",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/longtermresident.html"
+  },
+  {
+   "where": "案内ページ「取得」（日本人が扶養）の出生証明書",
+   "quote": "申請人の本国（外国）の機関から発行された出生証明書　１通",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/longtermresident.html"
+  }
+ ],
+ "teijusha_acquisition:teijusha_questionnaire": [
+  {
+   "where": "案内ページ「取得」（日系2世の配偶者）の質問書",
+   "quote": "質問書（PDF：387KB） １通",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/longtermresident.html"
+  },
+  {
+   "where": "案内ページ「取得」（日系3世の配偶者）の質問書",
+   "quote": "質問書（PDF：387KB） １通",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/longtermresident.html"
+  },
+  {
+   "where": "案内ページ「取得」（日系3世）の質問書",
+   "quote": "質問書(PDF：26KB)　１通",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/longtermresident.html"
+  },
+  {
+   "where": "チェックシート（取得・日系2世の配偶者） No.10",
+   "quote": "質問書",
+   "present": true
+  }
+ ],
+ "teijusha_acquisition:teijusha_questionnaire_adopted_permanent": [
+  {
+   "where": "案内ページ「取得」（永住者等が扶養する養子）（質問書の記載なし）",
+   "quote": "在留資格取得許可申請",
+   "present": false,
+   "url": "https://www.moj.go.jp/isa/applications/status/longtermresident.html"
+  },
+  {
+   "where": "チェックシート（取得・永住者等が扶養）（質問書の記載なし）",
+   "quote": "（在留資格取得許可申請用）",
+   "present": false
+  },
+  {
+   "where": "案内ページ「取得」（日本人が扶養する養子）の質問書",
+   "quote": "質問書(PDF：26KB)　１通",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/longtermresident.html"
+  }
+ ],
+ "teijusha_acquisition:teijusha_residence_certificate_adopted_permanent": [
+  {
+   "where": "案内ページ「取得」（永住者等が扶養する養子）（住民票の記載なし）",
+   "quote": "在留資格取得許可申請",
+   "present": false,
+   "url": "https://www.moj.go.jp/isa/applications/status/longtermresident.html"
+  },
+  {
+   "where": "チェックシート（取得・永住者等が扶養）（住民票の記載なし）",
+   "quote": "（在留資格取得許可申請用）",
+   "present": false
+  },
+  {
+   "where": "案内ページ「取得」（日本人が扶養する養子）の住民票",
+   "quote": "申請人の住民票（世帯全員の記載があるもの）　１通",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/longtermresident.html"
+  }
+ ],
+ "teijusha_acquisition:teijusha_tax_certificates_adopted_permanent": [
+  {
+   "where": "案内ページ「取得」（永住者等が扶養する養子）（住民税の証明書の記載なし）",
+   "quote": "在留資格取得許可申請",
+   "present": false,
+   "url": "https://www.moj.go.jp/isa/applications/status/longtermresident.html"
+  },
+  {
+   "where": "チェックシート（取得・永住者等が扶養）（住民税の証明書の記載なし）",
+   "quote": "（在留資格取得許可申請用）",
+   "present": false
+  },
+  {
+   "where": "案内ページ「取得」（日本人が扶養する養子）の住民税の証明書",
+   "quote": "日本人の方の直近１年分の住民税の課税（又は非課税）証明書及び納税証明書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/longtermresident.html"
+  }
+ ],
+ "teijusha_acquisition:teijusha_birth_notification_applicant": [
+  {
+   "where": "案内ページ「取得」（日系3世）の出生届出受理証明書",
+   "quote": "出生届出受理証明書（申請人のもの） １通",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/longtermresident.html"
+  },
+  {
+   "where": "案内ページ「取得」（日系3世）の届出の注",
+   "quote": "日本の役所に届出をしている場合にのみ提出していただきます。",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/longtermresident.html"
+  },
+  {
+   "where": "チェックシート（取得・日系3世） No.6",
+   "quote": "出生届出受理証明書（申請人のもの）",
+   "present": true
+  }
+ ],
+ "teijusha_acquisition:teijusha_japanese_family_register": [
+  {
+   "where": "案内ページ「取得」（日本人が扶養する養子）の戸籍謄本",
+   "quote": "日本人の方の戸籍謄本（全部事項証明書）　１通",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/longtermresident.html"
+  },
+  {
+   "where": "案内ページ「取得」の養子縁組届出受理証明書の注",
+   "quote": "養子縁組事実の記載がない場合には、戸籍謄本に加え養子縁組届出受理証明書の提出をしていただきます。",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/longtermresident.html"
+  },
+  {
+   "where": "案内ページの発行日の注",
+   "quote": "日本で発行される証明書は全て、発行日から３か月以内のものを提出してください。",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/longtermresident.html"
+  },
+  {
+   "where": "チェックシート（取得・日本人が扶養） No.4",
+   "quote": "戸籍謄本に養子縁組事実の記載がない場合に提出してください。",
+   "present": true
+  }
+ ],
+ "teijusha_acquisition:teijusha_birth_notification_child": [
+  {
+   "where": "案内ページ「取得」（永住者等が扶養する実子）の出生届出受理証明書",
+   "quote": "申請人の出生届出受理証明書　１通",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/longtermresident.html"
+  },
+  {
+   "where": "案内ページ「取得」（永住者の配偶者が扶養する実子）の出生届出受理証明書",
+   "quote": "申請人の出生届出受理証明書　１通",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/longtermresident.html"
+  },
+  {
+   "where": "チェックシート（取得・永住者の配偶者の実子） No.5",
+   "quote": "申請人の出生届出受理証明書",
+   "present": true
+  }
+ ],
+ "teijusha_acquisition:teijusha_foreign_birth_certificate": [
+  {
+   "where": "案内ページ「定住者（日系3世）」取得の【その他】(5)",
+   "quote": "両親及び申請人の本国（外国）の機関から発行された出生証明書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/longtermresident.html"
+  },
+  {
+   "where": "チェックシート（取得・日系3世）No.14",
+   "quote": "両親及び申請人の本国（外国）の機関から発行された出生証明書",
+   "present": true
+  }
+ ],
+ "teijusha_coe:teijusha_questionnaire": [
+  {
+   "where": "チェックシート（定住者・認定・日系2世の配偶者 No.10）",
+   "quote": "質問書",
+   "present": true
+  },
+  {
+   "where": "チェックシート（定住者・認定・日系3世の配偶者 No.11）",
+   "quote": "質問書",
+   "present": true
+  },
+  {
+   "where": "チェックシート（定住者・変更・日系2世の配偶者 No.9）",
+   "quote": "質問書",
+   "present": true
+  },
+  {
+   "where": "チェックシート（定住者・変更・日系3世の配偶者 No.10）",
+   "quote": "質問書",
+   "present": true
+  },
+  {
+   "where": "チェックシート（定住者・認定・日系3世）質問書の記載なし",
+   "quote": "（在留資格認定証明書交付申請用）",
+   "present": false,
+   "url": "https://www.moj.go.jp/isa/content/001426562.pdf"
+  },
+  {
+   "where": "チェックシート（定住者・変更・日系3世）質問書の記載なし",
+   "quote": "（在留資格変更許可申請用）",
+   "present": false
+  }
+ ],
+ "teijusha_change:teijusha_questionnaire": [
+  {
+   "where": "チェックシート（定住者・認定・日系2世の配偶者 No.10）",
+   "quote": "質問書",
+   "present": true
+  },
+  {
+   "where": "チェックシート（定住者・認定・日系3世の配偶者 No.11）",
+   "quote": "質問書",
+   "present": true
+  },
+  {
+   "where": "チェックシート（定住者・変更・日系2世の配偶者 No.9）",
+   "quote": "質問書",
+   "present": true
+  },
+  {
+   "where": "チェックシート（定住者・変更・日系3世の配偶者 No.10）",
+   "quote": "質問書",
+   "present": true
+  },
+  {
+   "where": "チェックシート（定住者・認定・日系3世）質問書の記載なし",
+   "quote": "（在留資格認定証明書交付申請用）",
+   "present": false
+  },
+  {
+   "where": "チェックシート（定住者・変更・日系3世）質問書の記載なし",
+   "quote": "（在留資格変更許可申請用）",
+   "present": false,
+   "url": "https://www.moj.go.jp/isa/content/001426564.pdf"
+  }
+ ],
+ "nihonjin_haigusha_coe:parents_questionnaire": [],
+ "nihonjin_haigusha_change:parents_questionnaire": [],
+ "eijusha_haigusha_change:questionnaire": [],
+ "eijusha_haigusha_coe:questionnaire": [],
+ "teijusha_coe:teijusha_adoption_notification_adopted_japanese": [
+  {
+   "where": "チェックシート（日本人の養子・認定）No.5",
+   "quote": "日本人の方の戸籍謄本に養子縁組事実の記載がない場合のみ",
+   "present": true
+  },
+  {
+   "where": "チェックシート（日本人の養子・変更）No.4",
+   "quote": "日本人の方の戸籍謄本に養子縁組事実の記載がない場合のみ",
+   "present": true
+  }
+ ],
+ "teijusha_change:teijusha_adoption_notification_adopted_japanese": [
+  {
+   "where": "チェックシート（日本人の養子・認定）No.5",
+   "quote": "日本人の方の戸籍謄本に養子縁組事実の記載がない場合のみ",
+   "present": true
+  },
+  {
+   "where": "チェックシート（日本人の養子・変更）No.4",
+   "quote": "日本人の方の戸籍謄本に養子縁組事実の記載がない場合のみ",
+   "present": true
+  }
+ ],
+ "hodo_acquisition:activity_documents": [
+  {
+   "where": "案内ページ「報道」認定の提出書類",
+   "quote": "申請人の活動の内容等を明らかにする次のいずれかの資料",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/journalist.html"
+  },
+  {
+   "where": "案内ページ「報道」変更の提出書類",
+   "quote": "申請人の活動の内容等を明らかにする次のいずれかの資料",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/journalist.html"
+  },
+  {
+   "where": "案内ページ「報道」取得の提出書類",
+   "quote": "申請人の活動の内容等を明らかにする次のいずれかの資料",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/journalist.html"
+  },
+  {
+   "where": "チェックシート（報道・認定）No.5 活動の内容等の資料",
+   "quote": "活動の内容等を明らかにする",
+   "present": true
+  },
+  {
+   "where": "チェックシート（報道・変更）No.5 活動の内容等の資料",
+   "quote": "活動の内容等を明らかにする",
+   "present": true
+  }
+ ],
+ "hodo_change:activity_documents": [
+  {
+   "where": "案内ページ「報道」認定の提出書類",
+   "quote": "申請人の活動の内容等を明らかにする次のいずれかの資料",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/journalist.html"
+  },
+  {
+   "where": "案内ページ「報道」変更の提出書類",
+   "quote": "申請人の活動の内容等を明らかにする次のいずれかの資料",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/journalist.html"
+  },
+  {
+   "where": "案内ページ「報道」取得の提出書類",
+   "quote": "申請人の活動の内容等を明らかにする次のいずれかの資料",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/journalist.html"
+  },
+  {
+   "where": "チェックシート（報道・認定）No.5 活動の内容等の資料",
+   "quote": "活動の内容等を明らかにする",
+   "present": true
+  },
+  {
+   "where": "チェックシート（報道・変更）No.5 活動の内容等の資料",
+   "quote": "活動の内容等を明らかにする",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001365757.pdf"
+  }
+ ],
+ "hodo_coe:activity_documents": [
+  {
+   "where": "案内ページ「報道」認定の提出書類",
+   "quote": "申請人の活動の内容等を明らかにする次のいずれかの資料",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/journalist.html"
+  },
+  {
+   "where": "案内ページ「報道」変更の提出書類",
+   "quote": "申請人の活動の内容等を明らかにする次のいずれかの資料",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/journalist.html"
+  },
+  {
+   "where": "案内ページ「報道」取得の提出書類",
+   "quote": "申請人の活動の内容等を明らかにする次のいずれかの資料",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/journalist.html"
+  },
+  {
+   "where": "チェックシート（報道・認定）No.5 活動の内容等の資料",
+   "quote": "活動の内容等を明らかにする",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001404123.pdf"
+  },
+  {
+   "where": "チェックシート（報道・変更）No.5 活動の内容等の資料",
+   "quote": "活動の内容等を明らかにする",
+   "present": true
+  }
+ ],
+ "nihonjin_haigusha_acquisition:nihonjin_spouse_family_register": [
+  {
+   "where": "案内ページ「日本人の配偶者」取得の提出書類",
+   "quote": "配偶者（日本人）の方の戸籍謄本（全部事項証明書）",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/spouseorchildofjapanese.html"
+  },
+  {
+   "where": "チェックシート（日本人の配偶者・取得）No.4",
+   "quote": "配偶者（日本人）の戸籍謄本（全部事項証明書）",
+   "present": true
+  }
+ ],
+ "nihonjin_haigusha_acquisition:nihonjin_child_birth_or_adoption": [
+  {
+   "where": "案内ページ「日本人の実子・特別養子」取得の提出書類",
+   "quote": "日本で出生した場合は次のいずれかの文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/spouseorchildofjapanese.html"
+  },
+  {
+   "where": "案内ページ「日本人の実子・特別養子」取得の提出書類",
+   "quote": "海外で出生した場合は次のいずれかの文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/spouseorchildofjapanese.html"
+  },
+  {
+   "where": "案内ページ「日本人の実子・特別養子」取得の提出書類",
+   "quote": "特別養子の場合は次のいずれかの文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/spouseorchildofjapanese.html"
+  },
+  {
+   "where": "チェックシート（実子・特別養子・取得）No.5",
+   "quote": "身分関係を証する文書",
+   "present": true
+  }
+ ],
+ "nihonjin_haigusha_acquisition:nihonjin_child_passport_presentation": [
+  {
+   "where": "案内ページ「日本人の実子・特別養子」取得（旅券の提示の記載なし）",
+   "quote": "在留資格取得許可申請",
+   "present": false,
+   "url": "https://www.moj.go.jp/isa/applications/status/spouseorchildofjapanese.html"
+  },
+  {
+   "where": "チェックシート（実子・特別養子・取得）末尾の注",
+   "quote": "※申請時にパスポートの提示が必要となります。",
+   "present": true
+  }
+ ],
+ "eijuu_nihonjin_haigusha:eijuu_identity_guarantee": [
+  {
+   "where": "永住チェックリスト（日本人の配偶者）No.19 身元保証書",
+   "quote": "身元保証人には、通常、日本に居住する日本人、永住者又は特別永住者の方になっていただきます。",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001422063.xlsx"
+  },
+  {
+   "where": "永住チェックリスト（日本人の実子）No.17 身元保証書",
+   "quote": "身元保証人には、通常、日本に居住する日本人、永住者又は特別永住者の方になっていただきます。",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001422064.xlsx"
+  },
+  {
+   "where": "永住チェックリスト（永住者の配偶者）No.18 身元保証書",
+   "quote": "身元保証人には、通常、日本に居住する日本人、永住者又は特別永住者の方になっていただきます。",
+   "present": true
+  },
+  {
+   "where": "案内ページ「永住許可申請1」11 身元保証に関する資料",
+   "quote": "身元保証人には、通常、配偶者の方になっていただきます。",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/index.html"
+  }
+ ],
+ "eijuu_eijusha_haigusha:eijuu_identity_guarantee": [
+  {
+   "where": "永住チェックリスト（日本人の配偶者）No.19 身元保証書",
+   "quote": "身元保証人には、通常、日本に居住する日本人、永住者又は特別永住者の方になっていただきます。",
+   "present": true
+  },
+  {
+   "where": "永住チェックリスト（日本人の実子）No.17 身元保証書",
+   "quote": "身元保証人には、通常、日本に居住する日本人、永住者又は特別永住者の方になっていただきます。",
+   "present": true
+  },
+  {
+   "where": "永住チェックリスト（永住者の配偶者）No.18 身元保証書",
+   "quote": "身元保証人には、通常、日本に居住する日本人、永住者又は特別永住者の方になっていただきます。",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001422065.xlsx"
+  },
+  {
+   "where": "案内ページ「永住許可申請1」11 身元保証に関する資料",
+   "quote": "身元保証人には、通常、配偶者の方になっていただきます。",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/index.html"
+  }
+ ],
+ "kaigo_renewal:dispatch_documents": [
+  {
+   "where": "チェックシート（介護・更新）No.7",
+   "quote": "派遣契約に基づいて就労する場合（申請人が被派遣者の場合）",
+   "present": true
+  },
+  {
+   "where": "案内ページ「介護」更新（派遣先の資料の記載なし）",
+   "quote": "在留期間更新許可申請",
+   "present": false,
+   "url": "https://www.moj.go.jp/isa/applications/status/nursingcare.html"
+  }
+ ],
+ "iryo_renewal:medical_license_other": [
+  {
+   "where": "チェックシート（医療・更新）No.6",
+   "quote": "医師・歯科医師以外の方が転職後の初回の更新許可申請を行う場合",
+   "present": true
+  },
+  {
+   "where": "案内ページ「医療」更新（資格の文書の記載なし）",
+   "quote": "在留期間更新許可申請",
+   "present": false,
+   "url": "https://www.moj.go.jp/isa/applications/status/medicalservices.html"
+  }
+ ],
+ "kenkyu_renewal:financial_statements": [
+  {
+   "where": "案内ページ「研究」更新の決算文書",
+   "quote": "（ただしカテゴリー３については転勤して研究を行う業務に従事する場合に限る。）",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/researcher.html"
+  },
+  {
+   "where": "チェックシート（研究・更新）No.9",
+   "quote": "直近の年度の決算文書の写し（ただし転勤して研究を行う業務",
+   "present": true
+  }
+ ],
+ "kenkyu_renewal:financial_statements_transfer": [
+  {
+   "where": "案内ページ「研究」更新の決算文書",
+   "quote": "（ただしカテゴリー３については転勤して研究を行う業務に従事する場合に限る。）",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/researcher.html"
+  },
+  {
+   "where": "チェックシート（研究・更新）No.9",
+   "quote": "直近の年度の決算文書の写し（ただし転勤して研究を行う業務",
+   "present": true
+  }
+ ],
+ "kenkyu_renewal:representative_declaration": [
+  {
+   "where": "案内ページ「研究」更新の転職後の注",
+   "quote": "カテゴリー３の場合は、提出書類１０は不要",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/researcher.html"
+  },
+  {
+   "where": "チェックシート（研究・更新）転職後の注",
+   "quote": "なお、カテゴリー３の場合は、提出資料１１は不要です。",
+   "present": true
+  },
+  {
+   "where": "チェックシート（研究・更新）No.10",
+   "quote": "所属機関の代表者に関する申告書（参考様式）",
+   "present": true
+  }
+ ],
+ "kenkyu_change:financial_statements": [
+  {
+   "where": "案内ページ「研究」変更の決算文書",
+   "quote": "（ただしカテゴリー３については転勤して研究を行う業務に従事する場合に限る。）",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/researcher.html"
+  },
+  {
+   "where": "チェックシート（研究・変更）No.9",
+   "quote": "直近の年度の決算文書の写し（ただし転勤して研究を行う業務",
+   "present": true
+  }
+ ],
+ "kenkyu_coe:financial_statements": [
+  {
+   "where": "案内ページ「研究」認定の決算文書",
+   "quote": "（ただしカテゴリー３については転勤して研究を行う業務に従事する場合に限る。）",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/researcher.html"
+  },
+  {
+   "where": "チェックシート（研究・認定）No.9",
+   "quote": "直近の年度の決算文書の写し（ただし転勤して研究を行う業務",
+   "present": true
+  }
+ ],
+ "education_renewal:non_employment_contract_copy": [
+  {
+   "where": "チェックシート（教育・更新）No.5",
+   "quote": "雇用以外の契約に基づいて業務に従事する場合",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001367669.pdf"
+  },
+  {
+   "where": "案内ページ「教育」更新の契約書の写し",
+   "quote": "業務従事に係る契約書（複数の機関との契約に基づいて業務に従事する場合は",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/instructor.html"
+  }
+ ],
+ "hodo_renewal:activity_documents": [
+  {
+   "where": "案内ページ「報道」更新の転職後の書類",
+   "quote": "申請人の活動の内容等を明らかにする次のいずれかの資料",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/journalist.html"
+  },
+  {
+   "where": "チェックシート（報道・更新）No.8",
+   "quote": "申請人の活動の内容等を明らかにする次のいずれかの資料",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001365760.pdf"
+  }
+ ],
+ "hodo_renewal:organization_overview": [
+  {
+   "where": "案内ページ「報道」更新の転職後の書類",
+   "quote": "外国の報道機関の概要（代表者名、沿革、組織、施設、職員数、報道実績等）",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/journalist.html"
+  },
+  {
+   "where": "チェックシート（報道・更新）報道機関の概要の記載なし",
+   "quote": "（在留期間更新許可申請用）",
+   "present": false,
+   "url": "https://www.moj.go.jp/isa/content/001365760.pdf"
+  }
+ ],
+ "shukyo_renewal:dispatch_continuation": [
+  {
+   "where": "案内ページ「宗教」更新の派遣の継続の文書",
+   "quote": "派遣機関からの派遣の継続を証明する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/religiousactivities.html"
+  },
+  {
+   "where": "チェックシート（宗教・更新）派遣の継続の文書の記載なし",
+   "quote": "（在留期間更新許可申請用）",
+   "present": false,
+   "url": "https://www.moj.go.jp/isa/content/001365799.pdf"
+  }
+ ],
+ "eijusha_haigusha_renewal:marriage_continuation_proof": [
+  {
+   "where": "チェックシート（永住者の配偶者等・更新）No.3",
+   "quote": "申請人に係る婚姻が継続していることを証明する文書",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/content/001426555.pdf"
+  }
+ ],
+ "tokuteiginou1_change:ssw_org_social_insurance": [],
+ "tokuteiginou1_coe:ssw_org_social_insurance": [],
+ "tokuteiginou2_change:ssw_org_social_insurance": [],
+ "tokuteiginou2_coe:ssw_org_social_insurance": [],
+ "tokuteiginou_change:ssw_org_social_insurance": [],
+ "tokuteiginou_coe:ssw_org_social_insurance": [],
+ "tanki_taizai_change:tanki_onward_passport": [
+  {
+   "where": "案内ページ「短期滞在」変更の提出書類（本邦以外に入国できる旅券の記載なし）",
+   "quote": "在留資格変更許可申請",
+   "present": false,
+   "url": "https://laws.e-gov.go.jp/law/356M50000010054"
+  }
+ ],
+ "tanki_taizai_change:tanki_stay_expenses": [
+  {
+   "where": "案内ページ「短期滞在」変更の提出書類（経費支弁能力の資料の記載なし）",
+   "quote": "在留資格変更許可申請",
+   "present": false,
+   "url": "https://laws.e-gov.go.jp/law/356M50000010054"
+  }
+ ],
+ "daigaku_sotsugyo_acquisition:passport_presentation": [
+  {
+   "where": "案内ページ「特定活動（本邦大学等卒業者）」取得の提出書類",
+   "quote": "パスポート及び在留カード　提示",
+   "present": true,
+   "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities11.html"
+  }
+ ]
+}

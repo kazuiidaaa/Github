@@ -1089,7 +1089,7 @@ const HSP_ACTIVITY_NOTE =
 const hspActivityMaterials: RequirementRule = { id: "activity_materials", name: HSP_ACTIVITY_NAME, party: "applicant", categories: ALL, level: "required", note: HSP_ACTIVITY_NOTE };
 const HSP_RETURN_ENVELOPE: RequirementRule = { id: "return_envelope", name: "返信用封筒（簡易書留用切手を貼付）", party: "applicant", categories: ALL, level: "required" };
 // 2号の変更で、施行規則の別表第三にあり、案内ページの提出書類に無いもの
-const HSP2_LAW_ONLY_NOTE = "施行規則別表第三のみ（案内ページに無し）。要否は本人判断";
+const HSP2_LAW_ONLY_NOTE = "案内ページに記載なし（施行規則別表第三にはあり）";
 
 /**
  * ポイント計算表で選んだ項目から導く、疎明資料の番号ごとの必要書類（Issue #186）。規則集合には載せず、evaluate が案件の入力から生成する。
@@ -1381,7 +1381,7 @@ const ACQUISITION_PROCEDURE_GUIDE_SOURCE: RuleSource = {
 // 高度専門職の取得（acquisition-2026-10-18.md の R-6）と同じく外す方を採った（照合表の推奨が、その扱いと同じとする）
 const GIJINKOKU_ACQUISITION_REMOVED_IDS = ["birth_certificate", "parents_questionnaire", "household_residence_certificate", "activity_materials", "passport_reason_statement"];
 // R-4：ACQUISITION_BY_CAUSE の注記の例（日米地位協定による在留者など）は、原文（gijinkoku_2026-10-18.txt 374〜376行。「（２）（１）以外の者で在留資格の取得を必要とするもの：その事由を証する書類」）に無いため外し、R-2 の注記だけにする
-const GIJINKOKU_ACQUISITION_CAUSE_PROOF_NOTE = "出生の場合も、この「その事由を証する書類」として扱う（乳児の扱いは本人判断）";
+const GIJINKOKU_ACQUISITION_CAUSE_PROOF_NOTE = "出生の場合も、この「その事由を証する書類」として扱う（乳児の扱いは担当者判断）";
 // R-3：写真は事由の別なく1葉（出生も含む）。注記は原文（gijinkoku_2026-10-18.txt 371〜373行）の年齢の注記（高度専門職の取得と同じ文言）。
 // 原文 373行の「中長期在留者とならない在留資格の取得では不要」は、技人国は中長期在留者となるため、人の判断（2026-10-18）で注記に書かない。
 // 名称の大きさは、人の判断（2026-10-18）で申請書のとおりにする。申請書（docs/official/acquisition-application-form_930004121.xlsx の写真欄の図形。xl/drawings/drawing1.xml）の表記は「40mm×30mm」。
@@ -1424,7 +1424,7 @@ const GIJINKOKU_ACQUISITION_CATEGORY_OVERRIDES: Record<string, Partial<Requireme
     verify: undefined,
   },
   career_documents: {
-    note: "履歴書と、学歴又は職歴を証明する文書。外国の文化に基盤を有する業務では、3年以上の実務経験を証明する文書など、業務内容により異なる。IT技術者の資格証書は、案内ページに「【共通】６の資料を提出している場合は不要」とあるが、【共通】６が指す書類は未確認（本人判断）",
+    note: "履歴書と、学歴又は職歴を証明する文書。外国の文化に基盤を有する業務では、3年以上の実務経験を証明する文書など、業務内容により異なる。IT技術者の資格証書は、案内ページに「【共通】６の資料を提出している場合は不要」とあるが、【共通】６が指す書類は未確認",
     verify: true,
   },
 };
@@ -3803,7 +3803,7 @@ export const TOKUTEI_KENKYU_ACQUISITION: RuleSet = {
 // R-8：この資格の取得の節は「パスポート及び在留カード 提示」（234行）のため、名称を原文のとおりにする
 const DAIGAKU_SOTSUGYO_ACQUISITION_PASSPORT: Partial<RequirementRule> = {
   name: "パスポート及び在留カード（提示）",
-  note: "提示のみで、提出書類としてコピーを付ける書類ではない。在留カードが無い場合は本人判断",
+  note: "提示のみで、提出書類としてコピーを付ける書類ではない。在留カードが無い場合は担当者判断",
 };
 export const DAIGAKU_SOTSUGYO_ACQUISITION: RuleSet = {
   id: "daigaku_sotsugyo_acquisition",
@@ -4205,7 +4205,7 @@ const NIHONJIN_HAIGUSHA_NEW_RULES: Record<string, RequirementRule> = {
       "該当する場合ごとに、次のいずれか1通。日本で出生した場合：(1)出生届受理証明書 (2)認知届受理証明書（発行日から3か月以内のもの。(2)は日本の役所に届出をしている場合のみ）。" +
       "海外で出生した場合：(1)出生国の機関から発行された出生証明書 (2)出生国の機関から発行された申請人の認知に係る証明書（認知に係る証明書がある方のみ）。" +
       "特別養子の場合：(1)特別養子縁組届出受理証明書 (2)日本の家庭裁判所発行の養子縁組に係る審判書謄本及び確定証明書。" +
-      "「出生したことを証する書類」との兼用は本人判断",
+      "「出生したことを証する書類」との兼用の可否は担当者判断",
     verify: true,
   },
   // NH-14：(1)(2)のどちらか。必須の1行にまとめる（家族滞在 R-19 案A と同じ形）
@@ -4250,7 +4250,7 @@ const NIHONJIN_HAIGUSHA_NEW_RULES: Record<string, RequirementRule> = {
     causes: ALL_CAUSES,
     identities: ["child"],
     level: "check",
-    note: "案内ページに無し。チェックシート001426551は提示必要と記載。本人判断",
+    note: "案内ページに記載なし（チェックシート001426551は提示必要と記載）",
     verify: true,
   },
 };
@@ -4440,7 +4440,7 @@ const EIJUSHA_HAIGUSHA_ACQUISITION_OVERRIDES: Record<string, Partial<Requirement
   agent_identity_document: GIJINKOKU_ACQUISITION_OVERRIDES.agent_identity_document,
   cause_proof: { note: undefined },
 };
-const EIJUSHA_HAIGUSHA_BIRTH_NOTE = "出生の子の書類は本人判断";
+const EIJUSHA_HAIGUSHA_BIRTH_NOTE = "出生の子の場合はこのページに記載なし";
 const EIJUSHA_HAIGUSHA_SPOUSE_NOTE = "配偶者の場合の書類（国籍離脱・その他の場合）";
 export const EIJUSHA_HAIGUSHA_ACQUISITION: RuleSet = {
   id: "eijusha_haigusha_acquisition",
@@ -4563,7 +4563,7 @@ const EIJUSHA_MARRIAGE_CONTINUATION = eijushaDoc({
   id: "marriage_continuation_proof",
   name: "申請人に係る婚姻が継続していることを証明する文書",
   level: "required",
-  note: "提出する文書は本人判断（シートに例なし）",
+  note: "文書の例はチェックシートに記載なし",
   verify: true,
 });
 const EIJUSHA_STAY_COST = eijushaDoc({ id: "stay_cost_documents", name: "日本での滞在費用を証明する資料", level: "required", note: EIJUSHA_STAY_COST_NOTE });
@@ -4627,7 +4627,7 @@ const TJ_C2: TeijushaType = "childJapaneseSpouse";
 const TJ_C3: TeijushaType = "childPermanentSpouse";
 const TJ_A1: TeijushaType = "adoptedJapanese";
 const TJ_A2: TeijushaType = "adoptedPermanent";
-const TEIJUSHA_NOT_LISTED_NOTE = "案内ページに無し（他区分にはあり）。要否は本人判断";
+const TEIJUSHA_NOT_LISTED_NOTE = "案内ページに記載なし（他の区分にはあり）";
 const TEIJUSHA_BANK_BOOK_NOTE = "預貯金通帳の写し 適宜（Web通帳の画面の写し等も可。加工できない状態で印刷したもの。Excel等は不可）";
 const TEIJUSHA_TAX_FOOTNOTE = "1月1日現在の住所の市区町村が発行する。総所得と納税状況の両方が記載されていれば一方でよい。発行されない場合は地方出入国在留管理官署に問い合わせる";
 const TEIJUSHA_TAX_NOTE = `各1通。${TEIJUSHA_TAX_FOOTNOTE}`;
@@ -4653,7 +4653,7 @@ const teijushaCauseRules: RequirementRule[] = ACQUISITION_BY_CAUSE.rules
         id: `${r.id}_adopted_japanese`,
         teijushaTypes: [TJ_A1],
         level: "check" as const,
-        note: `この区分（日本人が扶養する6歳未満の養子）の取得の案内には、事由の区分ごとの書類の記載がない。${TEIJUSHA_NOT_LISTED_NOTE}`,
+        note: `${TEIJUSHA_NOT_LISTED_NOTE}`,
       },
     ];
   });
@@ -4811,7 +4811,7 @@ export const TEIJUSHA_ACQUISITION: RuleSet = {
       causes: ALL_CAUSES,
       teijushaTypes: [TJ_N3],
       level: "check",
-      note: "1通。日本の役所に届出をしている場合のみ。「出生したことを証する書類」との兼用は本人判断",
+      note: "1通。日本の役所に届出をしている場合のみ。「出生したことを証する書類」との兼用の可否は担当者判断",
       verify: true,
     },
     {
@@ -4987,7 +4987,7 @@ export const TEIJUSHA_ACQUISITION: RuleSet = {
       causes: ALL_CAUSES,
       teijushaTypes: [TJ_C1, TJ_C3],
       level: "check",
-      note: "1通。日本の役所に届出をしている場合のみ。「出生したことを証する書類」との兼用は本人判断",
+      note: "1通。日本の役所に届出をしている場合のみ。「出生したことを証する書類」との兼用の可否は担当者判断",
       verify: true,
     },
     {
@@ -4997,7 +4997,7 @@ export const TEIJUSHA_ACQUISITION: RuleSet = {
       causes: ALL_CAUSES,
       teijushaTypes: [TJ_N3S, TJ_C1, TJ_C2, TJ_C3, TJ_A1, TJ_A2],
       level: "required",
-      note: "1通。「出生したことを証する書類」とは別の行。兼用は本人判断",
+      note: "1通。「出生したことを証する書類」とは別の行。兼用の可否は担当者判断",
       verify: true,
     },
     // TJ-28：養子（永住者・定住者・特別永住者が扶養）の書類
@@ -5460,7 +5460,7 @@ function eijuuRulesOf(family: EijuuFamily): RequirementRule[] {
     // 親族一覧表：一覧表では配偶者の区分だけにある（案内ページ：「実子又は特別養子を除く」）
     rule("eijuu_relatives_list", "親族一覧表", "required", "案内ページでは、申請人が「日本人の配偶者等」又は「永住者の配偶者等」（実子又は特別養子を除く。）の在留資格である場合に提出する", [spouseType]),
     // EJ-9（人の判断 2026-10-26）：一覧表の文言に、区分ごとの保証人の目安を注記する（目安の記載は行政書士が確認）
-    rule("eijuu_identity_guarantee", "身元保証書", "required", "身元保証人には、通常、日本に居住する日本人、永住者又は特別永住者の方になっていただく。配偶者の区分は、通常、配偶者（永住許可申請１の案内）。実子の場合は本人判断"),
+    rule("eijuu_identity_guarantee", "身元保証書", "required", "身元保証人には、通常、日本に居住する日本人、永住者又は特別永住者の方になっていただく。配偶者の区分は、通常、配偶者（永住許可申請１の案内）。実子の場合は担当者判断"),
     rule("eijuu_identity_guarantee_documents", "身元保証書に係る資料", "required", "身元保証人の身分事項を明らかにする書類（運転免許証、在留カードの写し等）"),
     rule("eijuu_written_acknowledgment", "了解書", "required", "出入国在留管理庁のホームページからダウンロードできる"),
     // EJ-4（人の判断 2026-10-26）：ページのみの提示書類を必須の2行で足す（取得の passport_presentation に倣う）
@@ -5711,7 +5711,7 @@ const kazokuProcedureSet = (procedure: CommonProcedure): RuleSet =>
   );
 
 // 短期滞在：認定証明書の対象外。変更は写真が不要（施行規則第20条第3項第3号）。更新の案内の提示は旅券だけ
-const TANKI_LAW_ONLY_NOTE = "施行規則別表第三のみ（案内ページに無し）。要否は本人判断";
+const TANKI_LAW_ONLY_NOTE = "案内ページに記載なし（施行規則別表第三にはあり）";
 // 案内ページは URL が控えに無いため出典に URL を入れない（推測で書かない。acquisition-tanki-taizai の R-7 と同じ）
 const TANKI_SOURCE: RuleSource = { ...IMMIGRATION_REGULATION_SOURCE, title: "出入国管理及び難民認定法施行規則（e-Gov法令検索）。提出書類は入管庁の短期滞在の案内の控え（URL 未確認）による" };
 const TANKI_TAIZAI_RULES: Record<"change" | "renewal", RequirementRule[]> = {

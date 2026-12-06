@@ -25,6 +25,7 @@ import { sswFields } from "@/lib/sswOptions";
 import { CONDITION_KEYS, type ConditionKey } from "@/lib/formDetails";
 import { logAudit, newId, updateCase } from "@/lib/store";
 import { useAutoSave } from "@/lib/useAutoSave";
+import checkPoints from "@/lib/requirements/checkPoints.json";
 import {
   REQUIREMENT_STATUSES,
   type CaseRecord,
@@ -377,6 +378,7 @@ export function RequirementsPanel({
                   today={today}
                   onPatch={patch}
                   choice={choiceOf(ruleSetId, i.rule.id)}
+                  refs={CHECK_POINTS[`${ruleSetId}:${i.rule.id}`]}
                   selected={selectedOptions(record.requirementStates, i.rule.id)}
                   onChoose={choose}
                   photo={i.rule.id === "photo" ? findDocumentOfType(record.documents, "photo") : undefined}
@@ -501,11 +503,16 @@ export function RequirementsPanel({
   );
 }
 
+type CheckPoint = { where: string; quote: string; present: boolean; url?: string };
+/** 要否が原文だけでは決まらない行の確認先（「規則集合:規則」）。空の配列は未特定 */
+const CHECK_POINTS: Record<string, CheckPoint[]> = checkPoints;
+
 export function Row({
   item,
   today,
   onPatch,
   choice,
+  refs,
   selected = [],
   onChoose,
   photo,
@@ -514,6 +521,7 @@ export function Row({
   item: EvaluatedItem;
   today: string;
   onPatch: (id: string, change: Partial<RequirementState>, action: string) => void;
+  refs?: CheckPoint[];
   /** 原文の選択肢（lib/requirements/choices.ts）。あれば、条件・必要数・選択肢を分けて出し、注記の全文は畳む */
   choice?: RequirementChoice;
   selected?: string[];
@@ -550,6 +558,19 @@ export function Row({
               </details>
             )}
           </>
+        )}
+        {refs && (
+          <details className="mt-1 text-xs text-muted">
+            <summary className="min-h-[44px] cursor-pointer py-3">{t(refs.length ? "caseRequirements.checkPoints" : "caseRequirements.checkPointsNone")}</summary>
+            <ul className="list-disc pl-4">
+              {refs.map((r) => (
+                <li key={r.where + r.quote}>
+                  {r.url ? <a href={r.url} target="_blank" rel="noreferrer" className="underline">{r.where}</a> : r.where}
+                  {" "}({t(r.present ? "caseRequirements.checkPointPresent" : "caseRequirements.checkPointAbsent")}) 「{r.quote}」
+                </li>
+              ))}
+            </ul>
+          </details>
         )}
         {rule.verify && <Badge tone="blue">{t("caseRequirements.verifyBadge")}</Badge>}
         {rule.id === "photo" && (
