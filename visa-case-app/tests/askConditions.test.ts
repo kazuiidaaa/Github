@@ -162,7 +162,7 @@ describe("永住の住民税・社会保険（事業主）", () => {
 
   it("対象期間が違えば、別の質問になる", () => {
     const keys = new Set(rules.map((r) => askOf(r)?.key).filter((k) => /^(taxNotWithheld|socialEmployer)/.test(k ?? "")));
-    expect([...keys].sort()).toEqual(["socialEmployer1y", "socialEmployer2y", "socialEmployerPoint", "taxNotWithheld1y", "taxNotWithheld3y", "taxNotWithheld5y", "taxNotWithheldPoint"]);
+    expect([...keys].sort()).toEqual(["socialEmployer1y", "socialEmployer2y", "taxNotWithheld1y", "taxNotWithheld3y", "taxNotWithheld5y"]);
   });
 
   it("対象期間ごとの質問に結ぶ。事業主の2書類は、どちらを出すか決まらないため partial", () => {
@@ -170,7 +170,8 @@ describe("永住の住民税・社会保険（事業主）", () => {
     expect(target.length).toBeGreaterThan(0);
     for (const r of target) {
       const employer = r.id.includes("social_insurance");
-      expect(askOf(r)?.partial, r.id).toBe(employer);
+      // 高度人材（点数で期間が違う）は、長い方で尋ねるため partial
+      expect(askOf(r)?.partial, r.id).toBe(employer || r.name.includes("80点以上"));
       expect(CONDITION_KEYS, r.id).toContain(askOf(r)?.key);
     }
   });

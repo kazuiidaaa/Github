@@ -53,8 +53,16 @@ function hasInput(key: string, s: RequirementState): boolean {
   return key.startsWith("choice:") || s.status !== "not_received" || !!s.dueDate || !!s.override || !!s.note;
 }
 
+/** 質問の意味（対象期間・誰の分か）は規則集合と区分で変わる。変わったら回答を消し、前の「いいえ」で不要にしない */
+function dropAnswers(before: CaseRecord, after: CaseRecord): CaseRecord {
+  const scope = (c: CaseRecord) => [ruleSetOfCase(c)?.id, c.formDetails.eijuuType, c.formDetails.teijushaType].join();
+  if (Object.keys(after.formDetails?.conditions ?? {}).length === 0 || !ruleSetOfCase(before) || scope(before) === scope(after)) return after;
+  return { ...after, formDetails: { ...after.formDetails, conditions: {} } };
+}
+
 /** 案件の変更（before → after）に合わせて、after の requirementStates の行を退避・復元する */
-export function carryOverStates(before: CaseRecord, after: CaseRecord): CaseRecord {
+export function carryOverStates(before: CaseRecord, next: CaseRecord): CaseRecord {
+  const after = dropAnswers(before, next);
   const keys = Object.keys(after.requirementStates);
   if (keys.length === 0) return after;
   const was = contentsOf(before);

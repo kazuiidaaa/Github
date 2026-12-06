@@ -47,3 +47,22 @@ describe("ご案内書類の確認中の書類", () => {
     }
   });
 });
+
+describe("質問の意味が変わる変更", () => {
+  const answered = (): CaseRecord => {
+    const c = base();
+    return { ...c, procedureType: "permanent", currentStatus: "高度専門職", requirementStates: {}, formDetails: { ...c.formDetails, conditions: { taxNotWithheld1y: "no", nhiPast: "no" } } };
+  };
+
+  it("在留資格を変えると回答を消す", () => {
+    const before = answered();
+    expect(carryOverStates(before, { ...before, currentStatus: "技能" }).formDetails.conditions).toEqual({});
+    expect(carryOverStates(before, { ...before, memo: "x" }).formDetails.conditions).toEqual(before.formDetails.conditions);
+  });
+
+  it("高度人材は、1年の「いいえ」だけでは住民税の書類を不要にしない", () => {
+    const doc = evaluate(answered()).items.find((i) => i.rule.id === "eijuu_resident_tax_timely")!;
+    expect(doc.ask).toEqual({ key: "taxNotWithheld3y", partial: true });
+    expect(doc.effective).toBe("check");
+  });
+});

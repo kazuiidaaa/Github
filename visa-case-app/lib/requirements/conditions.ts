@@ -179,13 +179,15 @@ export function askOf(rule: RequirementRule): Ask | undefined {
   const note = rule.note ?? "";
   // 身分を証する文書は多くの規則の表にあるため、ここでまとめて質問に結ぶ。注記の条件が「本人以外」でない行は対象にしない
   if (/^(eijuu_)?agent_identity_document$/.test(rule.id) && note.includes("本人以外")) return { key: "proxy", partial: false };
-  // 永住の住民税（特別徴収でない期間）と社会保険（事業主）。対象期間は名称の年数（高度人材は区分で変わる）ごとに別の質問。
+  // 永住の住民税（特別徴収でない期間）と社会保険（事業主）。対象期間は名称の年数ごとに別の質問。高度人材は70点と80点で期間が違い、
+  // 点数の入力が無いため、長い方の期間で尋ねる（「いいえ」はどちらでも不要。「はい」は必要と決めない）。
   // 住民税は「ある方は提出・全期間特別徴収なら不要」で言い切れる。事業主の2書類はどちらを出すか決まらないため partial
   const eijuu = /^eijuu_(resident_tax_timely|social_insurance_)/.exec(rule.id)?.[1];
   if (eijuu) {
     const employer = eijuu === "social_insurance_";
-    const period = rule.name.includes("80点以上") ? "Point" : `${/^直近(\d)年/.exec(rule.name)![1]}y`;
-    return { key: `${employer ? "socialEmployer" : "taxNotWithheld"}${period}` as ConditionKey, partial: employer };
+    const points = rule.name.includes("80点以上");
+    const years = points ? (employer ? 2 : 3) : /^直近(\d)年/.exec(rule.name)![1];
+    return { key: `${employer ? "socialEmployer" : "taxNotWithheld"}${years}y` as ConditionKey, partial: employer || points };
   }
   const exact = EXACT_NOTES.find(([re]) => re.test(note));
   if (exact) return { key: exact[1][0].key, partial: exact[2] ?? false, all: exact[1] };
@@ -195,7 +197,9 @@ export function askOf(rule: RequirementRule): Ask | undefined {
     if (!m) continue;
     const rest = NOT_CONDITIONS.reduce((s, re) => s.replace(re, ""), note.slice(0, m.index) + note.slice(m.index + m[0].length));
     // 条件でない文を除いた残りが、句点と「のみ」だけなら、条件はこれで全部
-    const whole = !a.partial && (a.whole || /^(のみ|である|。)*$/.test(rest));
+    // 国民健康保険の期間は直近2年間で尋ねる。対象期間が2年と言い切れない書類は「当てはまる」でも必要と決めない
+    const shorter = a.key === "nhiPast" && !rule.name.includes("直近2年");
+    const whole = !a.partial && !shorter && (a.whole || /^(のみ|である|。)*$/.test(rest));
     return { key: a.key, partial: !whole };
   }
   return undefined;

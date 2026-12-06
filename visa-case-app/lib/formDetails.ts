@@ -187,10 +187,8 @@ export const CONDITION_KEYS = [
   "taxNotWithheld1y",
   "taxNotWithheld3y",
   "taxNotWithheld5y",
-  "taxNotWithheldPoint",
   "socialEmployer1y",
   "socialEmployer2y",
-  "socialEmployerPoint",
 ] as const;
 export type ConditionKey = (typeof CONDITION_KEYS)[number];
 /** 書類が要るための条件の1つ（質問 key の答えが is のとき満たす） */
