@@ -100,10 +100,18 @@ const NOTE_ASKS: { key: ConditionKey; phrase: RegExp; whole?: boolean; partial?:
   { key: "cohabitant", phrase: /^本邦に居住する方と同居する場合のみ提出する$/ },
   { key: "adoptionNotInRegister", phrase: /^日本人の方の戸籍謄本に養子縁組事実の記載がない場合のみ提出する$/ },
   { key: "sswGrade2", phrase: /^特定技能2号の場合のみ/ },
+  // 70点以上の一覧表だけの行。ない場合は出す物がない
+  { key: "contribution", phrase: /^70点以上の一覧表のみにある。ある場合のみ$/, partial: true },
 ];
 
-/** 注記に条件が2つ書かれている書類。注記の書き出し（または全体）が一致するものだけを結ぶ */
-const TWO_CONDITIONS: [RegExp, Need[]][] = [
+const yes = (key: ConditionKey): Need => ({ key, is: "yes" });
+const no = (key: ConditionKey): Need => ({ key, is: "no" });
+
+const GUIDED = "直近の在留期間更新許可申請時において、資格外活動許可に係る指導を受けている場合";
+const WORK_INCOME = "本邦での資格外活動許可により得た収入や報酬を滞在費支弁に充てている場合";
+
+/** 注記の全体（または書き出し）が一致するものだけを結ぶ。条件が複数なら全部。3番目が true は、ほかにも条件が残る */
+const EXACT_NOTES: [RegExp, Need[], boolean?][] = [
   // 留学の提出書類一覧表の備考
   [/^高校に入学する場合であって、学生交換計画又はこれに準ずる国際交流計画を策定していない場合$/, [{ key: "highSchool", is: "yes" }, { key: "exchangePlan", is: "no" }]],
   [/^本国法において申請人が未成年である場合。ただし、学生交換計画を策定している場合は不要。$/, [{ key: "minorUnderHomeLaw", is: "yes" }, { key: "exchangePlan", is: "no" }]],
@@ -111,6 +119,33 @@ const TWO_CONDITIONS: [RegExp, Need[]][] = [
   // 就労資格の案内の、転職後の初回の更新で出す源泉徴収の書類
   [/^転職後、初回の更新許可申請の場合のみ。源泉徴収の免除を受ける機関の場合のみ。/, [{ key: "jobChangeFirstRenewal", is: "yes" }, { key: "withholdingExempt", is: "yes" }]],
   [/^転職後、初回の更新許可申請の場合のみ。納期の特例の承認を受けている場合$/, [{ key: "jobChangeFirstRenewal", is: "yes" }, { key: "paymentSpecialRule", is: "yes" }]],
+  // 以下の原文の場所は docs/official/reconciliation/conditions-2026-12-06.md
+  [/^(「研究（転勤）」|基準省令ただし書きの適用を受ける者（転勤）)の場合のみ/, [yes("researchTransfer")]],
+  [/^旅券を提示できない場合のみ$/, [yes("noPassport")]],
+  [/^申請取次者が書類を提出する場合のみ$/, [yes("agentSubmits")]],
+  [/^(1通。)?日本において養子縁組を成立させた場合のみ(提出する)?$/, [yes("adoptedInJapan")]],
+  [/^一度も入管当局へ提出したことがない方のみ$/, [yes("criminalRecordNeverSubmitted")]],
+  [/^申請人が「定住者」の方の扶養を受ける日系人の場合で、一度も入管当局へ提出したことがない方のみ$/, [yes("nikkeiDependent"), yes("criminalRecordNeverSubmitted")]],
+  [/^常勤職員として「教授」で在留していた方が、更新申請時点で転職等により非常勤職員となっている場合のみ$/, [yes("professorNowPartTime")]],
+  [/^医師・歯科医師以外の場合のみ/, [yes("notDoctorDentist")]],
+  [/^医師・歯科医師以外の方が、転職後の初回の更新許可申請を行う場合のみ$/, [yes("notDoctorDentist"), yes("jobChangeFirstRenewal")]],
+  [/派遣状等（[^）]*）に、地位・職歴が記載されている場合は提出不要（チェックシートで△）$/, [no("careerInDispatchLetter")]],
+  [/^住民税の納付を証明する資料を提出できない場合のみ$/, [yes("cannotProveTaxPayment")]],
+  [/^80点以上として、提出資料の一部の省略を希望する場合のみ$/, [yes("omitAs80Points")]],
+  [/^申請時に、社会保険適用事業所の事業主である場合のみ/, [yes("employerNow")]],
+  [/^「特別高度人材」の確認を受けて1年以上継続して在留している場合(?=。|$)/, [yes("jskipConfirmedYear")]],
+  [/^直近の在留諸申請時以降、新たに奨学金の給付を受ける場合（国費留学制度によるものを除く。/, [yes("newScholarshipNotGov")]],
+  [/^直近の在留諸申請時以降、新たに奨学金の給付を受ける場合（詳細は/, [yes("newScholarship")]],
+  [/^所属機関が大学・専修学校専門課程（専ら日本語教育を受ける者を除く。）以外の場合$/, [no("universityOrVocational")]],
+  // 留学の更新の備考（別表で分かれる注記は、どの国でも共通の条件だけを結び、partial にする）
+  [new RegExp(`^${GUIDED}$`), [yes("guidedOnWork")]],
+  [new RegExp(`^滞在費を本人支弁とする場合。${GUIDED}$`), [yes("payerSelf"), yes("guidedOnWork")]],
+  [new RegExp(`^滞在費を他人支弁とする場合。${GUIDED}$`), [yes("payerOther"), yes("guidedOnWork")]],
+  // 書類の名前に、アルバイトの期間（1年以上・1年未満）の条件が残る
+  [new RegExp(`^滞在費を本人支弁とする場合。(${GUIDED}、かつ、${WORK_INCOME}|${WORK_INCOME}、かつ、${GUIDED})$`), [yes("payerSelf"), yes("guidedOnWork"), yes("workIncomeForCosts")], true],
+  [/^滞在費を本人支弁とする場合。【別表掲載国・地域】本邦での資格外活動許可により/, [yes("payerSelf"), yes("workIncomeForCosts")], true],
+  [/^滞在費を他人支弁とする場合。本邦に居住するものが経費支弁者となる場合、かつ、(直近の在留期間更新許可申請時において、)?資格外活動許可に係る指導を受けている場合$/, [yes("payerOther"), yes("payerInJapan"), yes("guidedOnWork")]],
+  [/^滞在費を他人支弁とする場合。【別表掲載国・地域】本邦に居住するものが経費支弁者となる場合/, [yes("payerOther"), yes("payerInJapan")], true],
 ];
 
 /** 注記のうち、条件ではないと原文で確かめた文。判定の前に取り除く（残りが空なら「当てはまる」で必要） */
@@ -132,6 +167,10 @@ const NOT_CONDITIONS: RegExp[] = [
   /^適宜（例：祖父母及び父母の旅券、死亡証明書、運転免許証等）/,
   /^例：祖父母及び父母の旅券、死亡証明書、運転免許証等/,
   /^1通。/,
+  // 就労資格の案内：書類の中身の説明
+  /沿革、役員、組織、事業内容（主要取引先と取引実績を含む）等が記載されたもの、又はこれに準ずる文書/,
+  // チェックシートの条件付きの記号
+  /^（チェックシートで△）$/,
 ];
 
 /** 規則が尋ねる条件。規則に ask があればそれ（「当てはまる」で必要）、なければ注記の文言から引く */
@@ -141,8 +180,8 @@ export function askOf(rule: RequirementRule): Ask | undefined {
   const note = rule.note ?? "";
   // 身分を証する文書は多くの規則の表にあるため、ここでまとめて質問に結ぶ。注記の条件が「本人以外」でない行は対象にしない
   if (/^(eijuu_)?agent_identity_document$/.test(rule.id) && note.includes("本人以外")) return { key: "proxy", partial: false };
-  const two = TWO_CONDITIONS.find(([re]) => re.test(note));
-  if (two) return { key: two[1][0].key, partial: false, all: two[1] };
+  const exact = EXACT_NOTES.find(([re]) => re.test(note));
+  if (exact) return { key: exact[1][0].key, partial: exact[2] ?? false, all: exact[1] };
   for (const a of NOTE_ASKS) {
     if (a.name && !a.name.test(rule.name)) continue;
     const m = a.phrase.exec(note);

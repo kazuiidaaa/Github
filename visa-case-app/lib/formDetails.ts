@@ -163,6 +163,25 @@ export const CONDITION_KEYS = [
   "japaneseStudyYear",
   "paymentSpecialRule",
   "healthInsuranceNow",
+  // 注記の文言どおりの条件（conditions.ts の EXACT_NOTES・NOTE_ASKS）
+  "researchTransfer",
+  "noPassport",
+  "agentSubmits",
+  "adoptedInJapan",
+  "criminalRecordNeverSubmitted",
+  "professorNowPartTime",
+  "notDoctorDentist",
+  "careerInDispatchLetter",
+  "cannotProveTaxPayment",
+  "omitAs80Points",
+  "employerNow",
+  "jskipConfirmedYear",
+  "guidedOnWork",
+  "workIncomeForCosts",
+  "payerInJapan",
+  "newScholarship",
+  "newScholarshipNotGov",
+  "universityOrVocational",
 ] as const;
 export type ConditionKey = (typeof CONDITION_KEYS)[number];
 /** 書類が要るための条件の1つ（質問 key の答えが is のとき満たす） */

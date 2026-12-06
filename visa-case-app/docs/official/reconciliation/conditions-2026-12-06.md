@@ -53,3 +53,28 @@ partial の内訳: もとの210件のうち87件は残る条件が無くなっ�
 - 個人事業主の労働保険・社会保険の書類は、適用事業所かどうかで分ける
 - 国民健康保険・国民年金の書類は、ほかの条件や代わりの書類があるため、条件を満たしても要確認のまま
 - 区分「一定の実績」の①〜⑤は、どれを出すか事務所が選ぶため要確認のまま
+
+## 追加分（2026-12-06 その2）
+
+上の件数の表はこの追加の前のものです。追加後は、質問に結んでいない 267 → 220、partial 281 → 251（決まらない理由の合計 548 → 471）。
+
+注記の全体（又は書き出し）が一致するものだけを `conditions.ts` の `EXACT_NOTES` で結びます。
+
+| 質問のキー | 根拠 |
+|---|---|
+| researchTransfer | `researcher_2026-10-18.txt`（転勤の場合の様式と資料） |
+| adoptedInJapan / criminalRecordNeverSubmitted | 定住者のチェックシート（PDF）と取得の案内ページ。規則の注記 |
+| professorNowPartTime | `kyoju_2026-10-24.txt` 82行 |
+| notDoctorDentist | `medicalservices_2026-10-18.txt`（区分の表） |
+| careerInDispatchLetter | `shukyo_2026-10-18.txt` 73・95・137行 |
+| cannotProveTaxPayment / omitAs80Points / employerNow | `highlyskilledprofessional_2026-10-18.txt`（高度専門職2号） |
+| guidedOnWork / workIncomeForCosts / payerInJapan / newScholarship〜 | 留学の更新のチェックシートの備考（`ryugakuSheets.ts`） |
+| noPassport / agentSubmits / universityOrVocational / jskipConfirmedYear | 規則の注記（原文の場所は今回読み直していない） |
+
+残したもの（今回確かめた理由）:
+
+- 「転職した場合」「契約機関が変更された場合」: いつの転職・変更かが原文に無い。
+- 永住の住民税・社会保険（事業主）: 以前の判断のとおり結ばない。
+- 高度専門職2号の住民税の納付の資料: 案内ページに「直近5年間」と「直近3年間」が並ぶ。
+- 高度専門職の永住の計算表・結果通知書: 70点の場合の過去の時点の行が `eijuu_koudo` に無く、「当てはまらない」を不要と言い切れない。
+- 留学の「各種確認書」の一覧表の行: 本表と別紙が1行で、不要になるのは別紙だけ。
