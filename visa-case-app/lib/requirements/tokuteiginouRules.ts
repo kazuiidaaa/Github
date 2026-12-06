@@ -27,6 +27,8 @@ function join(parts: (Text | undefined)[]): string | undefined {
 const t = (ja: string, en: string, ko: string): Text => [ja, en, ko];
 
 // ---- 注記の部品 ----
+const yes = (key: ConditionKey): Need => ({ key, is: "yes" });
+const no = (key: ConditionKey): Need => ({ key, is: "no" });
 const SIGNED = t("申請人の署名と、申請人が十分に理解できる言語での記載が必要", "Requires the applicant's signature and text in a language the applicant fully understands", "신청인의 서명과 신청인이 충분히 이해할 수 있는 언어로의 기재가 필요");
 const LANGUAGE = t("申請人が十分に理解できる言語での記載が必要", "Must be written in a language the applicant fully understands", "신청인이 충분히 이해할 수 있는 언어로 기재해야 함");
 const OMIT_ACCEPTED = t("同一年度内に特定技能外国人を既に受け入れている機関、又は一定の実績があり適正な受入れが見込まれる機関は省略可", "May be omitted by organizations that have already accepted Specified Skilled Workers in the same fiscal year, or that have a track record and are expected to accept them properly", "같은 연도 안에 특정기능 외국인을 이미 받아들인 기관, 또는 일정한 실적이 있어 적정한 수용이 예상되는 기관은 생략 가능");
@@ -201,6 +203,24 @@ function rule(id: string, name: Text, party: RequirementRule["party"], level: "r
   return { id, name: name[0], party, categories: ALL_CATEGORIES, level, ...(note ? { note } : {}) };
 }
 
+const FILED: Record<string, ConditionKey> = {
+  ssw_resident_tax_payment: "sswFiledTaxPayment",
+  ssw_resident_tax_assessment: "sswFiledTaxAssessment",
+  ssw_withholding_slip: "sswFiledSlip",
+  ssw_health_insurance: "sswFiledHealthInsurance",
+  ssw_nhi_payment: "sswFiledNhiPayment",
+  ssw_pension_record: "sswFiledPensionRecord",
+  ssw_pension_payment: "sswFiledPensionPayment",
+};
+/** 「省略可」がある書類は、前提の条件に当てはまり、省略を選ばなければ必要。省略するかは事務所が選ぶ */
+function omissionNeeds({ id, notes = [] }: Row): Need[] | undefined {
+  const has = (t: Text) => notes.includes(t);
+  if (!has(OMIT_ACCEPTED) && !has(OMIT_PAST_YEAR)) return undefined;
+  const premise = ([[WAGE_RULES, "wageRules"], [MEDIATOR, "broker"], [NHI, "nhiNow"], [PENSION, "pensionNow"]] as const).filter(([t]) => has(t)).map(([, key]) => yes(key));
+  const omit: ConditionKey[] = [...(has(OMIT_ACCEPTED) ? ["sswOmitAccepted" as const] : []), ...(has(OMIT_PAST_YEAR) ? [FILED[id]] : []), ...(has(PENSION_OMIT) ? ["sswPensionByReceipts" as const] : [])];
+  return [...premise, ...omit.map(no)];
+}
+
 /** 共通書類（申請書・写真・旅券）を除く、特定技能の規則 */
 export function tokuteiginouRules(procedure: CommonProcedure, grade: TokuteiginouGrade): RequirementRule[] {
   const applies = (grades?: readonly Grade[]) => !grades || grade === 0 || grades.includes(grade);
@@ -209,7 +229,9 @@ export function tokuteiginouRules(procedure: CommonProcedure, grade: Tokuteigino
     const only = onlyNote(r.grades);
     const built = rule(r.id, r.name, "applicant", only ? "check" : r.level, [only, ...(r.notes ?? [])]);
     // 号が未指定で片方の号だけの行は、質問の答えだけでは要否が決まらないため結ばない
-    return r.ask && !only ? { ...built, ask: r.ask } : built;
+    if (only) return built;
+    const asks = omissionNeeds(r);
+    return asks ? { ...built, asks } : r.ask ? { ...built, ask: r.ask } : built;
   });
   if (procedure !== "renewal") {
     rules.push(rule("ssw_bilateral", BILATERAL_NAME, "applicant", "check", [BILATERAL[procedure][grade]]));
@@ -331,8 +353,6 @@ const ORG_TABLE: Record<SswOrgType, Record<string, boolean>> = {
   },
 };
 
-const yes = (key: ConditionKey): Need => ({ key, is: "yes" });
-const no = (key: ConditionKey): Need => ({ key, is: "no" });
 // 支援体制の書類（第2表の注記: 支援体制①②③の場合で、全部を委託しない場合）。③でなければ①か②
 const SUPPORT_NEEDS: Record<string, Need[]> = {
   ssw_org_accepted_list: [yes("sswSupportTrackRecord"), no("fullEntrust")],

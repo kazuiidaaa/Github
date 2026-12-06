@@ -329,7 +329,7 @@ export const GIJINKOKU_RENEWAL: RuleSet = {
       note: "直近1年分の総所得及び納税状況が記載されたもの",
     },
     {
-      id: "employment_contract",
+      id: "employment_contract", ask: "jobChangeFirstRenewal",
       name: "活動内容等を明らかにするいずれかの資料（労働条件を明示する文書、役員報酬を定める定款の写し等）",
       party: "organization",
       categories: ["3", "4"],
@@ -350,6 +350,7 @@ export const GIJINKOKU_RENEWAL: RuleSet = {
       name: "直近年度の決算文書の写し",
       party: "organization",
       categories: ["3", "4"],
+      ask: "jobChangeFirstRenewal",
       level: "check",
       note: `${GIJIN_FIRST_RENEWAL_NOTE}。新規事業の場合は事業計画書`,
     },
@@ -2292,9 +2293,9 @@ export const EDUCATION_RENEWAL: RuleSet = {
       verify: true,
       note: "チェックシートに△の凡例がないため要確認。複数の機関との契約に基づいて業務に従事する場合は、そのすべての機関との間の契約書の写し",
     },
-    { ...educationActivityDocuments, level: "check", note: `${EDUCATION_FIRST_RENEWAL_AFTER_JOB_CHANGE}。${educationActivityDocuments.note}` },
-    { ...educationBusinessDocuments, level: "check", note: `${EDUCATION_FIRST_RENEWAL_AFTER_JOB_CHANGE}。${educationBusinessDocuments.note}` },
-    { ...educationFinancialStatements, level: "check", note: `${EDUCATION_FIRST_RENEWAL_AFTER_JOB_CHANGE}（新規事業の場合は事業計画書）` },
+    { ...educationActivityDocuments, level: "check", ask: "jobChangeFirstRenewal", note: `${EDUCATION_FIRST_RENEWAL_AFTER_JOB_CHANGE}。${educationActivityDocuments.note}` },
+    { ...educationBusinessDocuments, level: "check", ask: "jobChangeFirstRenewal", note: `${EDUCATION_FIRST_RENEWAL_AFTER_JOB_CHANGE}。${educationBusinessDocuments.note}` },
+    { ...educationFinancialStatements, level: "check", ask: "jobChangeFirstRenewal", note: `${EDUCATION_FIRST_RENEWAL_AFTER_JOB_CHANGE}（新規事業の場合は事業計画書）` },
   ],
 };
 
@@ -2408,7 +2409,7 @@ export const HODO_RENEWAL: RuleSet = {
       note: "1年間の総所得及び納税状況が記載されたもの。両方が記載されている証明書であれば、いずれか一方でよい（1月1日現在の住所地の市区町村から発行される）。入国後間もない場合や転居等で発行されないときは、最寄りの出入国在留管理官署に問い合わせる",
     },
     { ...hodoRegisteredEmployerProof, level: "check", note: HODO_FIRST_RENEWAL_NOTE },
-    { ...hodoActivityDocuments, level: "check", note: `${HODO_FIRST_RENEWAL_NOTE}。${hodoActivityDocuments.note}` },
+    { ...hodoActivityDocuments, level: "check", ask: "jobChangeFirstRenewal", note: `${HODO_FIRST_RENEWAL_NOTE}。${hodoActivityDocuments.note}` },
     {
       ...hodoOrganizationOverview,
       level: "check",
@@ -2788,7 +2789,7 @@ export const GINO_RENEWAL: RuleSet = {
     },
     { ...ginoActivityDocuments, level: "check", note: GINO_FIRST_RENEWAL_NOTE },
     { ...kenkyuBusinessMaterials, level: "check", note: GINO_FIRST_RENEWAL_NOTE },
-    { ...ginoFinancialStatements, level: "check", note: `${GINO_FIRST_RENEWAL_NOTE}。新規事業の場合は事業計画書` },
+    { ...ginoFinancialStatements, level: "check", ask: "jobChangeFirstRenewal", note: `${GINO_FIRST_RENEWAL_NOTE}。新規事業の場合は事業計画書` },
     ...ginoWithholdingRules.map((r) => ({
       ...r,
       level: "check" as const,

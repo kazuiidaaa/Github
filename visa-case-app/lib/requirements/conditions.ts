@@ -58,7 +58,10 @@ const NOTE_ASKS: { key: ConditionKey; phrase: RegExp; whole?: boolean; partial?:
   { key: "variableHours", phrase: /^1年単位の変形労働時間制を採用している場合は必要/ },
   // 特定技能の第1表・技能の案内「技能実習」で在留していたことがある場合
   { key: "formerTrainee", phrase: /過去に技能実習の活動に従事していた場合は必要|^「技能実習」の在留資格で在留していたことがある場合のみ/ },
-  // 定住者の案内「日本の役所に届出をしている場合にのみ提出」。届出の種類は書類の名前で分ける
+  // 定住者の案内「日本の役所に届出をしている場合にのみ提出」。届出の種類と、誰の届出かは書類の名前で分ける
+  { key: "notifiedMarriageAncestors", phrase: /日本の役所に届出を?し?ている場合のみ/, name: /婚姻届出.*祖父母と両親/, whole: true },
+  { key: "notifiedDeathAncestors", phrase: /日本の役所に届出を?し?ている場合のみ/, name: /死亡届出.*祖父母と両親/, whole: true },
+  { key: "notifiedBirthSelf", phrase: /日本の役所に届出を?し?ている場合のみ/, name: /申請人の出生届出|出生届出受理証明書（申請人/, whole: true },
   { key: "notifiedMarriage", phrase: /日本の役所に届出を?し?ている場合のみ/, name: /婚姻届出/, partial: true },
   { key: "notifiedBirth", phrase: /日本の役所に届出を?し?ている場合のみ/, name: /出生届出/, partial: true },
   { key: "notifiedDeath", phrase: /日本の役所に届出を?し?ている場合のみ/, name: /死亡届出/, partial: true },
@@ -92,7 +95,6 @@ const NOTE_ASKS: { key: ConditionKey; phrase: RegExp; whole?: boolean; partial?:
   { key: "specialScholarshipStudent", phrase: /^高校に特待生として入学する場合$/ },
   { key: "minorUnderHomeLaw", phrase: /^本国法において申請人が未成年である場合/ },
   { key: "minorLivingAlone", phrase: /^18歳未満の申請人が単身で生活する場合（入寮等する場合を除く。）/ },
-  { key: "minorLivingAlone", phrase: /^18歳未満の申請人が高校に入学し、単身で生活する場合（入寮等する場合を除く。）/, partial: true },
   { key: "deniedBefore", phrase: /^在留資格認定証明書交付申請の不交付処分.*不許可処分を受けたことがある場合$/ },
   { key: "recognitionCertificate", phrase: /^認知に係る証明書がある方のみ提出する$/ },
   { key: "wantsFiveYears", phrase: /^在留期間「5年」を希望する場合に提出が必要（未成年者を除く）/, whole: true },
@@ -112,6 +114,9 @@ const WORK_INCOME = "本邦での資格外活動許可により得た収入や�
 /** 注記の全体（または書き出し）が一致するものだけを結ぶ。条件が複数なら全部。3番目が true は、ほかにも条件が残る */
 const EXACT_NOTES: [RegExp, Need[], boolean?][] = [
   // 留学の提出書類一覧表の備考
+  [/^18歳未満の申請人が高校に入学し、単身で生活する場合（入寮等する場合を除く。）$/, [{ key: "minorLivingAlone", is: "yes" }, { key: "highSchool", is: "yes" }]],
+  [/^18歳未満の申請人が高校に入学し、単身で生活する場合（入寮等する場合を除く。）であって、直近の在留諸申請時から変更が生じている場合$/, [{ key: "minorLivingAlone", is: "yes" }, { key: "highSchool", is: "yes" }, { key: "supportArrangementChanged", is: "yes" }]],
+  [/^18歳未満の申請人が単身で生活する場合（入寮等する場合を除く。）であって、直近の在留諸申請時から変更が生じている場合$/, [{ key: "minorLivingAlone", is: "yes" }, { key: "supportArrangementChanged", is: "yes" }]],
   [/^高校に入学する場合であって、学生交換計画又はこれに準ずる国際交流計画を策定していない場合$/, [{ key: "highSchool", is: "yes" }, { key: "exchangePlan", is: "no" }]],
   [/^本国法において申請人が未成年である場合。ただし、学生交換計画を策定している場合は不要。$/, [{ key: "minorUnderHomeLaw", is: "yes" }, { key: "exchangePlan", is: "no" }]],
   [/^高校に入学する場合であって、かつ、教育機関において１年以上の日本語学習歴を有している場合$/, [{ key: "highSchool", is: "yes" }, { key: "japaneseStudyYear", is: "yes" }]],
@@ -140,8 +145,8 @@ const EXACT_NOTES: [RegExp, Need[], boolean?][] = [
   [new RegExp(`^${GUIDED}$`), [yes("guidedOnWork")]],
   [new RegExp(`^滞在費を本人支弁とする場合。${GUIDED}$`), [yes("payerSelf"), yes("guidedOnWork")]],
   [new RegExp(`^滞在費を他人支弁とする場合。${GUIDED}$`), [yes("payerOther"), yes("guidedOnWork")]],
-  // 書類の名前に、アルバイトの期間（1年以上・1年未満）の条件が残る
-  [new RegExp(`^滞在費を本人支弁とする場合。(${GUIDED}、かつ、${WORK_INCOME}|${WORK_INCOME}、かつ、${GUIDED})$`), [yes("payerSelf"), yes("guidedOnWork"), yes("workIncomeForCosts")], true],
+  // アルバイトの期間（1年以上・1年未満）は書類の名前にあり、askOf で足す
+  [new RegExp(`^滞在費を本人支弁とする場合。(${GUIDED}、かつ、${WORK_INCOME}|${WORK_INCOME}、かつ、${GUIDED})$`), [yes("payerSelf"), yes("guidedOnWork"), yes("workIncomeForCosts")]],
   [/^滞在費を本人支弁とする場合。【別表掲載国・地域】本邦での資格外活動許可により/, [yes("payerSelf"), yes("workIncomeForCosts")], true],
   [/^滞在費を他人支弁とする場合。本邦に居住するものが経費支弁者となる場合、かつ、(直近の在留期間更新許可申請時において、)?資格外活動許可に係る指導を受けている場合$/, [yes("payerOther"), yes("payerInJapan"), yes("guidedOnWork")]],
   [/^滞在費を他人支弁とする場合。【別表掲載国・地域】本邦に居住するものが経費支弁者となる場合/, [yes("payerOther"), yes("payerInJapan")], true],
@@ -182,15 +187,23 @@ export function askOf(rule: RequirementRule): Ask | undefined {
   // 永住の住民税（特別徴収でない期間）と社会保険（事業主）。対象期間は名称の年数ごとに別の質問。高度人材は70点と80点で期間が違い、
   // 点数の入力が無いため、長い方の期間で尋ねる（「いいえ」はどちらでも不要。「はい」は必要と決めない）。
   // 住民税は「ある方は提出・全期間特別徴収なら不要」で言い切れる。事業主の2書類はどちらを出すか決まらないため partial
-  const eijuu = /^eijuu_(resident_tax_timely|social_insurance_)/.exec(rule.id)?.[1];
+  const [eijuuDoc = "", eijuu] = /^eijuu_(resident_tax_timely|social_insurance_\w+)/.exec(rule.id) ?? [];
   if (eijuu) {
-    const employer = eijuu === "social_insurance_";
+    const employer = eijuu.startsWith("social");
     const points = rule.name.includes("80点以上");
     const years = points ? (employer ? 2 : 3) : /^直近(\d)年/.exec(rule.name)![1];
-    return { key: `${employer ? "socialEmployer" : "taxNotWithheld"}${years}y` as ConditionKey, partial: employer || points };
+    const key = `${employer ? "socialEmployer" : "taxNotWithheld"}${years}y` as ConditionKey;
+    if (!employer) return { key, partial: points };
+    // 事業主は「領収証書の写し」か「納入証明書等」のいずれか。どちらを出すかを尋ねる
+    const chosen: Need = { key: "socialByCertificate", is: eijuuDoc.includes("certificate") ? "yes" : "no" };
+    return { key, partial: points, all: [yes(key), chosen] };
   }
   const exact = EXACT_NOTES.find(([re]) => re.test(note));
-  if (exact) return { key: exact[1][0].key, partial: exact[2] ?? false, all: exact[1] };
+  if (exact) {
+    const period = /アルバイト[^）]*１年(以上|未満)/.exec(rule.name)?.[1];
+    const all = period ? [...exact[1], period === "以上" ? yes("partTimeOverYear") : no("partTimeOverYear")] : exact[1];
+    return { key: all[0].key, partial: exact[2] ?? false, all };
+  }
   for (const a of NOTE_ASKS) {
     if (a.name && !a.name.test(rule.name)) continue;
     const m = a.phrase.exec(note);

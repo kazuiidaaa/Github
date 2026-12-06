@@ -94,9 +94,12 @@ describe("永住（定住者の方）：国民健康保険の加入", () => {
 });
 
 describe("質問に結ぶ書類（注記の文言から）", () => {
-  it("特定技能の国民健康保険・国民年金は、省略できる場合があるため「当てはまる」だけでは必要にしない", () => {
+  it("特定技能の国民健康保険・国民年金は、加入していて省略を選ばなければ必要", () => {
     const rule = RULE_SETS.flatMap((r) => r.rules).find((r) => r.id === "ssw_pension_record");
-    expect(rule && askOf(rule)).toEqual({ key: "pensionNow", partial: true });
+    expect(rule && askOf(rule)).toMatchObject({
+      partial: false,
+      all: [{ key: "pensionNow", is: "yes" }, { key: "sswFiledPensionRecord", is: "no" }, { key: "sswPensionByReceipts", is: "no" }],
+    });
   });
 
   it("留学の滞在費の送金証明書は、区切り行と備考の両方の条件を尋ねる", () => {
@@ -165,13 +168,17 @@ describe("永住の住民税・社会保険（事業主）", () => {
     expect([...keys].sort()).toEqual(["socialEmployer1y", "socialEmployer2y", "taxNotWithheld1y", "taxNotWithheld3y", "taxNotWithheld5y"]);
   });
 
-  it("対象期間ごとの質問に結ぶ。事業主の2書類は、どちらを出すか決まらないため partial", () => {
+  it("対象期間ごとの質問に結ぶ。事業主の2書類は、出す方を尋ねて片方だけ必要", () => {
     const target = rules.filter((r) => /eijuu_(resident_tax_timely|social_insurance_(receipt|certificate))/.test(r.id));
     expect(target.length).toBeGreaterThan(0);
     for (const r of target) {
       const employer = r.id.includes("social_insurance");
       // 高度人材（点数で期間が違う）は、長い方で尋ねるため partial
-      expect(askOf(r)?.partial, r.id).toBe(employer || r.name.includes("80点以上"));
+      expect(askOf(r)?.partial, r.id).toBe(r.name.includes("80点以上"));
+      if (employer) {
+        expect(r.note, r.id).toMatch(/いずれか/);
+        expect(askOf(r)?.all?.[1], r.id).toEqual({ key: "socialByCertificate", is: r.id.includes("certificate") ? "yes" : "no" });
+      }
       expect(CONDITION_KEYS, r.id).toContain(askOf(r)?.key);
     }
   });
@@ -228,4 +235,22 @@ describe("注記の文言どおりに結んだ条件", () => {
     expect(ask("滞在費を本人支弁とする場合。直近の在留期間更新許可申請時において、資格外活動許可に係る指導を受けている場合")).toMatchObject({ partial: false, all: [{ key: "payerSelf", is: "yes" }, { key: "guidedOnWork", is: "yes" }] });
   });
 
+});
+
+describe("答えれば要否が決まるように足した質問", () => {
+  const all = RULE_SETS.flatMap((s) => s.rules);
+  const needs = (id: string) => askOf(all.find((r) => r.id === id)!);
+  const keys = (id: string) => needs(id)?.all?.map((n) => `${n.key}=${n.is}`);
+
+  it("特定技能の省略可の書類は、省略を選ばなければ必要", () => {
+    expect(keys("ssw_wage_rules")).toEqual(["wageRules=yes", "sswOmitAccepted=no"]);
+    expect(keys("ssw_resident_tax_payment")).toEqual(["sswFiledTaxPayment=no"]);
+  });
+
+  it("届出は誰のものかで別の質問にし、アルバイトの期間は書類の名前で分ける", () => {
+    expect(needs("teijusha_marriage_notification_grandparents")).toMatchObject({ key: "notifiedMarriageAncestors", partial: false });
+    expect(needs("teijusha_birth_notification_applicant")).toMatchObject({ key: "notifiedBirthSelf", partial: false });
+    expect(keys("ryugaku_selfTax")).toContain("partTimeOverYear=yes");
+    expect(keys("ryugaku_selfPayslip")).toContain("partTimeOverYear=no");
+  });
 });
