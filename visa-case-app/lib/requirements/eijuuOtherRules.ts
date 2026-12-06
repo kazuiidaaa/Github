@@ -30,7 +30,8 @@ const WHO: Record<Kind, Tr> = {
   teijusha: ["申請人及び申請人を扶養する方の分。", "For the applicant and the person supporting the applicant. ", "신청인 및 신청인을 부양하는 사람의 서류. "],
   kazoku: ["申請人及び申請人を扶養する方の分。", "For the applicant and the person supporting the applicant. ", "신청인 및 신청인을 부양하는 사람의 서류. "],
   work: ["申請人の分。", "For the applicant. ", "신청인의 서류. "],
-  koudo: ["申請人の分。", "For the applicant. ", "신청인의 서류. "],
+  // 案内ページ（eijuu4-1a・4-1i-2a-2i・5）は所得・納税と年金・保険に扶養する方を含む。チェックシート(xlsx)には記載が無い
+  koudo: ["申請人の分。扶養を受けている場合は、扶養する方の分も。", "For the applicant, and also for the person supporting the applicant, if any. ", "신청인의 서류. 부양을 받고 있는 경우에는 부양하는 사람의 서류도. "],
 };
 
 const join = (...parts: Tr[]): Tr => [parts.map((p) => p[0]).join(""), parts.map((p) => p[1]).join(""), parts.map((p) => p[2]).join("")];
