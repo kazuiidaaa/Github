@@ -230,7 +230,8 @@ describe("規則の書類名の訳", () => {
   });
 
   it("訳表の書類名は、現在の規則に実在する（規則の書類名を変えたときの、訳の取り残しを防ぐ）", () => {
-    const current = new Set(ruleNames.map((r) => r.name));
+    // 台帳は申請書も持つため、申請書を除く ruleNames ではなく全規則と照らす
+    const current = new Set([...ruleNames, ...RULE_SETS.flatMap((s) => s.rules)].map((r) => r.name));
     for (const name of Object.keys(REQUIREMENT_NAME_TRANSLATIONS)) expect(current.has(name), name).toBe(true);
   });
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { EMPTY_FORM_DETAILS, type ApplicantIdentity } from "../lib/formDetails";
 import { identityNotice } from "../lib/i18n/caseRequirements";
-import { RULE_TEXT_TRANSLATIONS, ruleDocumentName, ruleText } from "../lib/i18n/ruleTexts";
+import { ruleDocumentName, ruleText } from "../lib/i18n/ruleTexts";
 import { evaluate, ruleSetOfCase } from "../lib/requirements/evaluate";
 import { RULE_SETS, ruleSetComparedAt, type RuleSet } from "../lib/requirements/rules";
 import { EMPTY_APPLICANT, EMPTY_EMPLOYMENT, type CaseRecord, type ProcedureType } from "../lib/types";
@@ -205,7 +205,7 @@ describe("日本人の配偶者等の認定・変更・更新（coe-change-renew
     expect(nameOf(SETS.change)).toBe("日本人（申請人の親又は養親）の戸籍謄本又は除籍謄本（全部事項証明書）");
     expect(nameOf(RULE_SETS.find((r) => r.id === "nihonjin_haigusha_acquisition")!)).toBe("日本人の方（申請人の親又は養親）の戸籍謄本又は除籍謄本（全部事項証明書）");
     for (const name of [nameOf(SETS.coe)!, nameOf(SETS.change)!]) {
-      expect(RULE_TEXT_TRANSLATIONS[name], name).toBeTruthy();
+      expect(ruleDocumentName("en", name), name).not.toBe(name);
     }
   });
 
