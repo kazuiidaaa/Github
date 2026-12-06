@@ -120,7 +120,7 @@ export const COE_SPEC: OfficialFormSpec = {
     I: variantForm(COE_FORM_N, "I", "930004028", contentUrl("930004028"), "2026-10-05"),
     L: variantForm(COE_FORM_N, "L", "930004032", contentUrl("930004032"), "2026-10-05"),
     M: variantForm(COE_FORM_N, "M", "001448690", contentUrl("001448690"), "2026-10-19"),
-    U: variantForm(COE_FORM_N, "U", "930004059", contentUrl("930004059"), "2026-10-05"),
+    U: variantForm(COE_FORM_N, "U", "930004059", contentUrl("930004059"), "2026-12-06"),
   },
   // 認定の案件は、現に有する在留資格がない（海外からの呼び寄せ）ため、在留資格による対象外の判定はしない。
   isInScope: (s) => s.procedureType === "coe",
