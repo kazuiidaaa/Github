@@ -19,7 +19,7 @@ export function LoadingNotice({ error }: { error?: string }) {
   return (
     <div role="status" className="flex flex-col items-center gap-3 px-4 py-16 text-sm text-slate-500">
       <FancyLoader />
-      <p>{t("common.loading")}</p>
+      <p className="loading-text">{t("common.loading")}</p>
     </div>
   );
 }

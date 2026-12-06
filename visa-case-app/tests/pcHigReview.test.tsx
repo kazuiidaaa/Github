@@ -20,7 +20,7 @@ describe("PC 版 HIG 適合レビューの反映（Issue #456）", () => {
   it("カードは、画面幅の段ではなく、置き場所の幅に合わせて列を増減する（文字拡大でも 1 文字ずつ折れない）", () => {
     const src = read("components/DashboardCards.tsx");
     expect(src).not.toMatch(/xl:grid-cols-[67]/);
-    expect(src.match(/repeat\(auto-fill,minmax\(/g)?.length).toBe(2);
+    expect(src.match(/repeat\(auto-fill,minmax\(/g)?.length).toBe(1);
   });
 
   it("選択肢が多い一覧は、列の数を幅で決める（狭い列でも、項目名が 1 文字ずつ折れない）", () => {

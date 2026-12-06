@@ -11,7 +11,7 @@ import { isMobileLoginPath, isMobilePath, isMobileResetPath, MOBILE_LOGIN } from
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { isMisconfigured, isSupabaseEnabled } from "@/lib/supabase";
 
-const MIN_LOADING_MS = 1400;
+const MIN_LOADING_MS = 1800;
 
 /** Supabase 利用時、未ログインの場合はログイン画面へ移動する（データ自体は行単位の保護で守られる） */
 export function AuthGate({ children }: { children: ReactNode }) {
