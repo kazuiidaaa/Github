@@ -207,7 +207,8 @@
       "birth_certificate",
       "activity_materials",
       "hsp_point_table",
-      "hsp_point_evidence"
+      "hsp_point_evidence",
+      "hsp_jskip_materials"
     ],
     "digest": "27a989dbd913823c9ab6d42d67155ea4491e74b2769c9dbcbee977299d062dae"
   },

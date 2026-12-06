@@ -66,9 +66,9 @@ const REASON_IF_UNABLE: Tr = [
 
 /** 高度人材のポイントで申請する場合の案内（在留資格が高度専門職でない区分に足す） */
 const POINT_ROUTE: Tr = [
-  "ポイント計算で70点以上又は80点以上を有する「高度人材外国人」として申請する場合のみ。このときは、住民税・年金等の対象期間が短くなる（80点以上：1年、70点以上：住民税3年・年金等2年）ため、案内ページの4の一覧表を確認する",
-  "Only when applying as a highly skilled professional with 70 or 80 points or more. In that case the periods for resident tax and pension etc. are shorter (80 points or more: 1 year; 70 points or more: 3 years for resident tax and 2 years for pension etc.), so check the list for category 4 on the official page",
-  "포인트 계산에서 70점 이상 또는 80점 이상인 '고도인재 외국인'으로 신청하는 경우에만. 이 경우 주민세·연금 등의 대상 기간이 짧아지므로(80점 이상: 1년, 70점 이상: 주민세 3년·연금 등 2년), 안내 페이지 4의 일람표를 확인한다",
+  "ポイント計算で70点以上又は80点以上を有する「高度人材外国人」として申請する場合のみ。このときは、住民税・年金等の対象期間が短くなる（80点以上：1年、70点以上：住民税3年・年金等2年）ため、案内ページの4の一覧表を確認する。所得・納税と年金・医療保険の資料は、扶養する方の分も（案内ページ）",
+  "Only when applying as a highly skilled professional with 70 or 80 points or more. In that case the periods for resident tax and pension etc. are shorter (80 points or more: 1 year; 70 points or more: 3 years for resident tax and 2 years for pension etc.), so check the list for category 4 on the official page. Income, tax, pension and health insurance documents are also needed for the person supporting the applicant (official page)",
+  "포인트 계산에서 70점 이상 또는 80점 이상인 '고도인재 외국인'으로 신청하는 경우에만. 이 경우 주민세·연금 등의 대상 기간이 짧아지므로(80점 이상: 1년, 70점 이상: 주민세 3년·연금 등 2년), 안내 페이지 4의 일람표를 확인한다. 소득·납세 및 연금·의료보험 자료는 부양하는 사람의 것도 필요(안내 페이지)",
 ];
 
 function body(kind: Kind): RequirementRule[] {
@@ -258,9 +258,9 @@ const CONTRIBUTION = rule(
 );
 
 const JSKIP_ROUTE: Tr = [
-  "「特別高度人材」の基準に該当するが確認を受けていない方として申請する場合のみ。住民税・年金等の対象期間は1年になるため、案内ページの5の一覧表を確認する",
-  "Only when applying as a person who meets the J-Skip criteria but has not had it confirmed. The periods for resident tax and pension etc. become 1 year, so check the list for category 5 on the official page",
-  "'특별고도인재' 기준에 해당하지만 확인을 받지 않은 사람으로 신청하는 경우에만. 주민세·연금 등의 대상 기간이 1년이 되므로 안내 페이지 5의 일람표를 확인한다",
+  "「特別高度人材」の基準に該当するが確認を受けていない方として申請する場合のみ。住民税・年金等の対象期間は1年になるため、案内ページの5の一覧表を確認する。所得・納税と年金・医療保険の資料は、扶養する方の分も（案内ページ）",
+  "Only when applying as a person who meets the J-Skip criteria but has not had it confirmed. The periods for resident tax and pension etc. become 1 year, so check the list for category 5 on the official page. Income, tax, pension and health insurance documents are also needed for the person supporting the applicant (official page)",
+  "'특별고도인재' 기준에 해당하지만 확인을 받지 않은 사람으로 신청하는 경우에만. 주민세·연금 등의 대상 기간이 1년이 되므로 안내 페이지 5의 일람표를 확인한다. 소득·납세 및 연금·의료보험 자료는 부양하는 사람의 것도 필요(안내 페이지)",
 ];
 
 const annualIncome = (note: Tr): RequirementRule =>

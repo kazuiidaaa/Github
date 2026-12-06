@@ -540,7 +540,8 @@ export function Row({
   const { rule, state } = item;
   // 質問に答える前（ask があるのに回答の理由でない）は、担当者判断にしない
   const shown = {
-    either: choice?.kind === "document" && choice.mode === "one",
+    // 条件の質問に答える前は、「いずれか」で条件を隠さない
+    either: choice?.kind === "document" && choice.mode === "one" && (item.result === "required" || !item.ask),
     judge: !!refs && (!item.ask || item.reasonCode.kind === "answered"),
   };
   const t = useT();

@@ -1136,7 +1136,7 @@ const hspPointRules = (tableNote: string): RequirementRule[] => [
     note: "該当する全項目の資料は不要。審査の過程で、追加の資料を求められる場合がある。ポイント計算表の項目を選ぶと、その疎明資料の番号（①〜㉑）ごとの項目が、この下に出る（docs/hsp-point-evidence.md）",
     verify: true,
   },
-  { id: "hsp_jskip_materials", name: "特別高度人材の基準に当たることを証する資料", party: "applicant", categories: ALL, level: "check", note: "特別高度人材として申請する場合。ポイント計算表に代わる資料（施行規則別表第三）。基準は、1号イ・ロが年収2000万円以上かつ修士以上の学位か実務経験10年以上、1号ハが年収4000万円以上かつ経営・管理の経験5年以上（特別高度人材の基準を定める省令）", verify: true },
+  { id: "hsp_jskip_materials", name: "特別高度人材の基準に当たることを証する資料", party: "applicant", categories: ALL, level: "check", note: "特別高度人材として申請する場合。ポイント計算表に代わる資料（施行規則別表第三）。基準は、1号イ・ロが年収2000万円以上かつ修士・専門職学位以上か実務経験10年以上、1号ハが年収4000万円以上かつ経営・管理の経験5年以上（特別高度人材の基準を定める省令）。2号の所得・納税などの書類で、特別高度人材の対象期間は未確認", verify: true },
 ];
 
 /** 高度専門職2号には認定・更新の手続がないため、それらの規則（1号）には2号の表記を一致させない（Issue #212） */
@@ -1365,6 +1365,7 @@ export const HSP_ACQUISITION: RuleSet = {
       note: HSP_ACQUISITION_EVIDENCE_NOTE,
       verify: true,
     },
+    { id: "hsp_jskip_materials", name: "特別高度人材の基準に当たることを証する資料", party: "applicant", causes: ALL_CAUSES, level: "check", note: "特別高度人材として申請する場合。ポイント計算表に代わる資料（施行規則別表第三）。基準は、1号イ・ロが年収2000万円以上かつ修士・専門職学位以上か実務経験10年以上、1号ハが年収4000万円以上かつ経営・管理の経験5年以上（特別高度人材の基準を定める省令）。2号の所得・納税などの書類で、特別高度人材の対象期間は未確認", verify: true },
   ],
 };
 
