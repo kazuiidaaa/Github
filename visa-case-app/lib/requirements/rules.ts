@@ -1,5 +1,5 @@
 import { eijuuOtherRuleSets } from "./eijuuOtherRules";
-import type { ApplicantIdentity, ConditionKey, EijuuType, FormDetails, MedicalApplicantType, RenewalTimes, SchoolType, TeijushaType, TokuteiKatsudoType } from "../formDetails";
+import type { ApplicantIdentity, ConditionKey, Need, EijuuType, FormDetails, MedicalApplicantType, RenewalTimes, SchoolType, TeijushaType, TokuteiKatsudoType } from "../formDetails";
 import { ryugakuSheetRules } from "./ryugakuSheets";
 import { tokuteiginouRuleSet, type TokuteiginouGrade } from "./tokuteiginouRules";
 import { bunkaKatsudoRuleSet } from "./bunkaKatsudoRules";
@@ -52,6 +52,9 @@ export interface RequirementRule {
   level: "required" | "check" | "optional";
   /** 当てはまるかを案件で尋ねる条件（level が check の書類）。「はい」で必要、「いいえ」で不要、未回答は check のまま */
   ask?: ConditionKey;
+  /** 条件が複数の書類。全部満たせば必要（asksPartial なら、ほかにも条件が残る） */
+  asks?: readonly Need[];
+  asksPartial?: boolean;
   /** 入力された雇用・会社情報が真の場合のみ適用する条件 */
   when?: keyof Pick<EmploymentInfo, "withholdingSpecial">;
   note?: string;

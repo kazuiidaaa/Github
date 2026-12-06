@@ -16,7 +16,7 @@ import { useLang, useT } from "@/lib/i18n/LanguageProvider";
 import { useLabels } from "@/lib/i18n/labels";
 import { ruleText } from "@/lib/i18n/ruleTexts";
 import { evaluate, type EvaluatedItem, type Result } from "@/lib/requirements/evaluate";
-import { answerOf } from "@/lib/requirements/conditions";
+import { answerOf, needsOf } from "@/lib/requirements/conditions";
 import { ruleSetComparedAt } from "@/lib/requirements/rules";
 import { choiceOf, selectedOptions, withSelection, type RequirementChoice } from "@/lib/requirements/choices";
 import { isOverdue, progressOf } from "@/lib/requirements/progress";
@@ -128,7 +128,7 @@ export function RequirementsPanel({
   const [editingId, setEditingId] = useState<string | null>(null);
 
   // この案件の書類が尋ねる条件だけを出す
-  const asked = CONDITION_KEYS.filter((k) => ev.items.some((i) => i.ask?.key === k));
+  const asked = CONDITION_KEYS.filter((k) => ev.items.some((i) => i.ask && needsOf(i.ask).some((n) => n.key === k)));
 
   function answer(key: ConditionKey, value: "" | "yes" | "no") {
     updateCase(record.id, (c) => {

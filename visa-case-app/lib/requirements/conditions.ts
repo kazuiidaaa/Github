@@ -1,4 +1,4 @@
-import type { ConditionKey } from "../formDetails";
+import type { ConditionKey, Need } from "../formDetails";
 import type { CaseRecord } from "../types";
 import type { RequirementRule } from "./rules";
 
@@ -6,7 +6,12 @@ import type { RequirementRule } from "./rules";
 export interface Ask {
   key: ConditionKey;
   partial: boolean;
+  /** 条件が複数のとき、その全部（key は先頭）。1つでも満たさなければ不要、全部満たせば（partial でなければ）必要 */
+  all?: readonly Need[];
 }
+
+/** 書類が尋ねる質問と、満たす答え */
+export const needsOf = (ask: Ask): readonly Need[] => ask.all ?? [{ key: ask.key, is: "yes" }];
 
 /**
  * 注記の文言から、書類を質問に結ぶ表。文言は docs/official の原文で確かめたものだけを置く（原文で意味が確かめられない条件は置かない）。
@@ -118,6 +123,7 @@ const NOT_CONDITIONS: RegExp[] = [
 
 /** 規則が尋ねる条件。規則に ask があればそれ（「当てはまる」で必要）、なければ注記の文言から引く */
 export function askOf(rule: RequirementRule): Ask | undefined {
+  if (rule.asks) return { key: rule.asks[0].key, partial: rule.asksPartial ?? false, all: rule.asks };
   if (rule.ask) return { key: rule.ask, partial: false };
   const note = rule.note ?? "";
   // 身分を証する文書は多くの規則の表にあるため、ここでまとめて質問に結ぶ。注記の条件が「本人以外」でない行は対象にしない
