@@ -60,7 +60,7 @@ export function ClientGuideSheet({ doc, lang = DEFAULT_LANG }: { doc: GeneratedD
                 {b.rows.map(([k, v]) => (
                   <div key={k} className="contents">
                     <dt className="text-slate-500">{k}</dt>
-                    <dd className="whitespace-pre-wrap">{v}</dd>
+                    <dd className="whitespace-pre-wrap [overflow-wrap:anywhere]">{v}</dd>
                   </div>
                 ))}
               </dl>

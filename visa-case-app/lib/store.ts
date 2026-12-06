@@ -1,5 +1,6 @@
 "use client";
 
+import { carryOverStates } from "./requirements/carryover";
 import { readUiLang, subscribeUiLang } from "./i18n/store";
 import type { Lang } from "./documents/lang";
 import { localizeDemoCases, localizeDemoGroups } from "./demoLocalize";
@@ -399,7 +400,7 @@ export async function settleWrites(): Promise<string> {
 export function updateCase(id: string, fn: (c: CaseRecord) => CaseRecord) {
   const target = cases.find((c) => c.id === id);
   if (!target) return;
-  saveCase({ ...fn(target), updatedAt: new Date().toISOString() });
+  saveCase({ ...carryOverStates(target, fn(target)), updatedAt: new Date().toISOString() });
 }
 
 /**

@@ -67,6 +67,7 @@ export function MobileCaseDetail({ record }: { record: CaseRecord }) {
   const procedure = PROCEDURE_TYPES.find((p) => p.value === record.procedureType)?.label ?? "";
   const empty = t("mobileDetail.empty");
   const ev = evaluate(record);
+  const checking = ev.toCheck.filter((i) => i.rule.id !== "application_form");
   const checks = sortChecks(record.checks);
   const unresolved = unresolvedCount(record.checks);
   const fields: [MessageKey, string][] = [
@@ -153,6 +154,14 @@ export function MobileCaseDetail({ record }: { record: CaseRecord }) {
           </>
         )}
       </GroupedList>
+
+      {checking.length > 0 && (
+        <GroupedList header={t("caseRequirements.checkingHeading")}>
+          {checking.map((i) => (
+            <GroupedRow key={i.rule.id} title={requirementName(t, lang, i.rule)} />
+          ))}
+        </GroupedList>
+      )}
 
       <GroupedList
         header={t("mobileDetail.checks")}
