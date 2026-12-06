@@ -162,6 +162,7 @@ export const CONDITION_KEYS = [
   "sswUninvolvedOfficer",
   "japaneseStudyYear",
   "paymentSpecialRule",
+  "healthInsuranceNow",
 ] as const;
 export type ConditionKey = (typeof CONDITION_KEYS)[number];
 /** 書類が要るための条件の1つ（質問 key の答えが is のとき満たす） */

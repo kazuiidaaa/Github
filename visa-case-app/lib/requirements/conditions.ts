@@ -23,6 +23,8 @@ export const needsOf = (ask: Ask): readonly Need[] => ask.all ?? [{ key: ask.key
 const NOTE_ASKS: { key: ConditionKey; phrase: RegExp; whole?: boolean; partial?: boolean; name?: RegExp }[] = [
   // 永住の一覧表「現在、国民健康保険に加入している方は提出してください」。ほかの文は対象者・黒塗り・理由書の案内で、条件ではない
   { key: "nhiNow", phrase: /現在、国民健康保険に加入している(場合|方)は?に?提出する/, whole: true },
+  // 永住の一覧表「現在、健康保険に加入している方は提出してください」（国民健康保険の書類は別の行）。ほかの文は黒塗り・保険証が使えない場合の案内で、条件ではない
+  { key: "healthInsuranceNow", phrase: /現在、健康保険に加入している(場合|方)は?に?提出する/, whole: true },
   // 永住の一覧表「直近２年間において国民健康保険に加入していた期間がある方は、提出してください」（同上）
   { key: "nhiPast", phrase: /(この期間|直近[12]年間)(に|において)国民健康保険に加入していた期間がある(場合|方)は?/, whole: true },
   { key: "nhiPast", phrase: /この期間に加入していた期間がある場合/, name: /国民健康保険/, whole: true },

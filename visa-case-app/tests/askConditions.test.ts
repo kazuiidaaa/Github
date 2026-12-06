@@ -198,3 +198,11 @@ describe("注記に条件が2つある書類", () => {
     });
   });
 });
+
+describe("健康保険の被保険者証", () => {
+  it("現在の健康保険の加入を尋ねる。国民健康保険の質問とは別", () => {
+    const rule = (note: string) => ({ id: "x", name: "健康保険被保険者証", party: "applicant" as const, categories: [], level: "check" as const, note });
+    expect(askOf(rule("現在、健康保険に加入している方は提出する"))).toMatchObject({ key: "healthInsuranceNow", partial: false });
+    expect(askOf(rule("現在、国民健康保険に加入している方は提出する"))).toMatchObject({ key: "nhiNow" });
+  });
+});
