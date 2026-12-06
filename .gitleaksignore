@@ -1,0 +1,2 @@
+# 誤検知: テストの条件名（秘密情報ではない）
+697bbc15fa6c876edde545580ef3ab08b64fe04e:visa-case-app/tests/carryover.test.ts:generic-api-key:65
