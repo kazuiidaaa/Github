@@ -116,15 +116,15 @@ function CasesView() {
           </p>
           {!canEdit && <p className="mb-2 text-xs text-slate-500">{t("caseList.viewOnly")}</p>}
           {empty ? (
-            <p role={emptyRole} className="mac-card rounded-2xl border border-slate-200 bg-white px-4 py-10 text-center text-sm text-slate-500">
+            <p role={emptyRole} className="px-4 py-10 text-center text-sm text-slate-500">
               {loaded && cases.length > 0 && pendingCount === 0 ? t("caseList.noCardNone") : empty}
             </p>
           ) : (
-            <ul className={`${stagger} space-y-3`}>
+            <ul className={`${stagger} plain-list divide-y divide-slate-200 border-y border-slate-200`}>
               {rows.map(({ record: c }) => (
-                <li key={c.id} className="grid gap-3 mac-card rounded-2xl border border-slate-200 bg-white p-4 text-sm md:grid-cols-[1fr_2fr] md:items-center">
+                <li key={c.id} className="home-row grid gap-3 px-2 py-3 text-sm md:grid-cols-[1fr_2fr] md:items-center">
                   <div>
-                    <Link href={`/cases/${c.id}`} className="font-medium text-blue-700 hover:underline">
+                    <Link href={`/cases/${c.id}`} className="font-bold hover:underline">
                       {c.caseName}
                     </Link>
                     <p className="mt-1 text-slate-600">{c.applicant.legalName || <span className="text-slate-400">{t("caseList.notEntered")}</span>}</p>
@@ -160,7 +160,7 @@ function CasesView() {
           </button>
         </div>
       )}
-      <div className="@container">
+      <div className="@container home-beat home-beat-2">
       <CaseListTable
         rows={shown}
         groupHeads={groupHeads}
@@ -189,9 +189,9 @@ function CasesView() {
       />
 
       {/* 置き場所の幅が足りないとき（狭い画面幅、または文字を大きくしたとき）は、表に代えてカード形式で表示する */}
-      <ul className={`${stagger} space-y-3 @[44rem]:hidden`}>
+      <ul className={`${stagger} plain-list divide-y divide-slate-200 border-y border-slate-200 @[44rem]:hidden`}>
         {empty && (
-          <li role={emptyRole} className="mac-card rounded-2xl border border-slate-200 bg-white px-4 py-10 text-center text-sm text-slate-500">
+          <li role={emptyRole} className="px-4 py-10 text-center text-sm text-slate-500">
             {empty}
             {loaded && cases.length > 0 && active && (
               <button type="button" onClick={() => go(DEFAULT_FILTER)} className="mt-2 block min-h-[44px] w-full text-blue-700 hover:underline">
@@ -216,8 +216,8 @@ function CasesView() {
               <GroupHeading name={groupHeads.get(headId)!.name} count={groupHeads.get(headId)!.count} />
             </li>
           )}
-          <li className={`relative mac-card rounded-2xl border border-slate-200 bg-white p-4 text-sm transition-colors active:bg-slate-100 ${c.groupId && groupHeads.has(c.groupId) ? "ml-3" : ""}`}>
-            <Link href={`/cases/${c.id}`} className="font-medium text-blue-700 after:absolute after:inset-0 hover:underline">
+          <li className={`home-row px-2 py-3 text-sm active:bg-slate-100 ${c.groupId && groupHeads.has(c.groupId) ? "ml-3" : ""}`}>
+            <Link href={`/cases/${c.id}`} className="font-bold after:absolute after:inset-0 hover:underline">
               {c.caseName}
             </Link>
             {c.groupId && groupHeads.has(c.groupId) && c.groupRelation && (

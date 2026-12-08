@@ -42,7 +42,7 @@ export function ResidenceStatusCell({ record: c }: { record: CaseRecord }) {
 export function StatusBadges({ record: c, metrics: m }: { record: CaseRecord; metrics: CaseMetrics }) {
   const t = useT();
   return (
-    <div className="flex flex-col items-start gap-1 md:gap-0">
+    <div className="flex flex-wrap items-center gap-1">
       <WorkflowBadge status={c.workflowStatus} />
       {m.missingCount > 0 && <Badge tone="yellow">{t("caseList.missingBadge", { count: m.missingCount })}</Badge>}
       {m.unconfirmed && <Badge tone="gray">{t("caseList.unconfirmedInfo")}</Badge>}
@@ -118,17 +118,17 @@ export function CaseListTable({
     links[next].focus();
   }
   return (
-    <div className="hidden overflow-hidden rounded-mac-group border border-separator bg-grouped-surface @[44rem]:block [&_span.rounded-full]:whitespace-normal">
+    <div className="hidden @[44rem]:block [&_span.rounded-full]:whitespace-normal">
       <table className="w-full table-fixed text-left text-mac-body">
         <caption className="sr-only">{t("caseList.tableCaption")}</caption>
         <colgroup>
-          <col className="w-[27%]" />
-          <col className="w-[14%]" />
           <col className="w-[22%]" />
-          <col className="w-[17%]" />
+          <col className="w-[13%]" />
           <col className="w-[20%]" />
+          <col className="w-[18%]" />
+          <col className="w-[27%]" />
         </colgroup>
-        <thead className="bg-window text-mac-footnote text-muted">
+        <thead className="border-b border-separator text-mac-footnote text-muted">
           <tr>
             <SortHeader column="name" label={t("caseList.colName")} filter={filter} onSort={onSort} />
             <PlainHeader>{t("caseList.colProcedure")}</PlainHeader>
@@ -152,7 +152,7 @@ export function CaseListTable({
             return (
               <Fragment key={c.id}>
               {headId && (
-                <tr className="border-t border-separator bg-window">
+                <tr className="border-t border-separator">
                   <th scope="colgroup" colSpan={5} className="px-3 py-2 text-left text-mac-footnote font-bold">
                     <GroupHeading name={groupHeads.get(headId)!.name} count={groupHeads.get(headId)!.count} />
                   </th>
@@ -160,7 +160,7 @@ export function CaseListTable({
               )}
               <tr
                 data-selected={isSelected ? "true" : undefined}
-                className={`relative border-t border-separator align-top transition-colors hover:bg-window active:bg-sidebar data-[selected=true]:bg-sidebar-selected data-[selected=true]:shadow-[inset_4px_0_0_var(--focus-ring)]`}
+                className={`home-row border-b border-separator align-top active:bg-sidebar data-[selected=true]:bg-sidebar-selected data-[selected=true]:shadow-[inset_4px_0_0_var(--focus-ring)]`}
               >
                 <td className={`min-w-0 py-3 pr-3 break-words ${inGroup ? "pl-7" : "pl-3"}`}>
                   <Link
@@ -168,7 +168,7 @@ export function CaseListTable({
                     data-row-link
                     aria-current={isSelected ? "true" : undefined}
                     onFocus={() => setSelected(c.id)}
-                    className={`rounded-mac-control text-blue-700 after:absolute after:inset-0 hover:underline ${isSelected ? "font-bold" : "font-medium"}`}
+                    className={`rounded-mac-control after:absolute after:inset-0 hover:underline font-bold`}
                   >
                     {c.caseName}
                   </Link>
