@@ -9,18 +9,15 @@ import { summarize } from "../lib/caseMetrics";
 const read = (p: string) => readFileSync(join(__dirname, "..", p), "utf8");
 
 describe("PC 版 HIG 適合レビューの反映（Issue #456）", () => {
-  it("案件一覧の件数カードは、印（mac-metric）と、見えない説明（読み上げには残す）を持つ", () => {
+  it("案件一覧の件数は、押せる1行にし、説明は読み上げに残す", () => {
     const m = renderToStaticMarkup(<DashboardCards summary={summarize([])} active={null} onSelect={() => {}} />);
-    expect(m).toContain("mac-metric");
-    expect(m).toContain("mac-metric-compact");
-    expect(m).toContain("md:sr-only");
+    expect(m).toContain("aria-pressed=");
     expect(m).toContain("aria-describedby=");
+    expect(m).toContain("sr-only");
   });
 
-  it("カードは、画面幅の段ではなく、置き場所の幅に合わせて列を増減する（文字拡大でも 1 文字ずつ折れない）", () => {
-    const src = read("components/DashboardCards.tsx");
-    expect(src).not.toMatch(/xl:grid-cols-[67]/);
-    expect(src.match(/repeat\(auto-fill,minmax\(/g)?.length).toBe(1);
+  it("件数の行は、幅が足りなければ折り返す（文字拡大でも 1 文字ずつ折れない）", () => {
+    expect(read("components/DashboardCards.tsx")).toContain("flex flex-wrap");
   });
 
   it("選択肢が多い一覧は、列の数を幅で決める（狭い列でも、項目名が 1 文字ずつ折れない）", () => {

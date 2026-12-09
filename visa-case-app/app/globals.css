@@ -297,15 +297,6 @@
     --tw-ring-color: color-mix(in srgb, var(--focus-ring) 45%, transparent);
   }
   /* 件数カード（案件一覧・ホーム）：グループ化した面と同じ角丸・枠。中のボタンの焦点の輪も、カードの角丸に沿わせる（従来は上だけ 16px で、輪が四角く見えた） */
-  :root:not(:has(.m-root)) .mac-metric {
-    border-radius: var(--radius-mac-group);
-  }
-  :root:not(:has(.m-root)) .mac-metric:not(.border-accent) {
-    border-color: var(--color-separator);
-  }
-  :root:not(:has(.m-root)) .mac-metric > :is(button, a) {
-    border-radius: inherit;
-  }
   /* 説明・注意・エラーの枠：グループ化した面と同じ角丸 10px（従来は 12px で不揃い。Issue #456 HIG レビューの未対応分） */
   :root:not(:has(.m-root)) .mac-notice {
     border-radius: var(--radius-mac-group);
@@ -615,38 +606,6 @@ button:not(:disabled):active {
   }
 
   /* 件数：同じ形のカードの横並びをやめ、「項目名 数」の文字の列にする */
-  :root:not(:has(.m-root)) .plain-ui .mac-metric-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 1.5rem;
-  }
-  :root:not(:has(.m-root)) .plain-ui .mac-metric-row > .mac-metric {
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-    transform: none;
-  }
-  :root:not(:has(.m-root)) .plain-ui .mac-metric > :is(button[aria-describedby], a) {
-    display: flex;
-    min-height: 44px;
-    align-items: baseline;
-    gap: 0.5rem;
-    border-bottom: 2px solid transparent;
-    border-radius: 0;
-    padding: 0.5rem 0;
-  }
-  :root:not(:has(.m-root)) .plain-ui .mac-metric > button[aria-pressed="true"] {
-    border-bottom-color: var(--accent);
-    font-weight: 700;
-  }
-  :root:not(:has(.m-root)) .plain-ui .mac-metric-label {
-    font-size: var(--text-mac-footnote);
-  }
-  :root:not(:has(.m-root)) .plain-ui .mac-metric-value {
-    margin: 0;
-    font-size: var(--text-mac-title3);
-  }
 
   /* 絞り込み：一段小さい部品にする */
   :root:not(:has(.m-root)) .plain-ui .case-filters select {
@@ -815,7 +774,7 @@ button:not(:disabled):active {
 /* 一覧の行：行全体を押せるようにし、ホバーはごく淡い地色だけ */
 .home-row { position: relative; transition: background-color 0.12s; }
 /* 緩急：反応はすぐ（0秒）、戻りはゆっくり */
-.home-row:hover { background: color-mix(in srgb, var(--accent) 4%, transparent); transition-duration: 0s; }
+.home-row:not([data-selected]):hover { background: color-mix(in srgb, var(--accent) 4%, transparent); transition-duration: 0s; }
 
 /* 緩急：件数はすぐ、要対応は一拍おいて、最近の案件はさらに後から。速く出て、長くかけて止まる */
 .home-beat { transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), translate 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
