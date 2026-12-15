@@ -9,7 +9,7 @@
 5. `npm test`
 
 ## 判断
-- Node は 22 系。`@types/node` が 22 系であり、手元の確認も 22 系のため。
+- Node は 22 系。手元の確認も 22 系のため。
 - 依存関係は、`actions/setup-node` の `cache: npm` で保存する。
 - 環境変数は設定しない（秘密情報を書かない）。未設定のままで、build とテストが通ることを確認済み。
 - 権限は `contents: read` のみ。

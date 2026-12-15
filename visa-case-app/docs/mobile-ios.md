@@ -20,7 +20,7 @@ Next.js 16 の資料（`node_modules/next/dist/docs/01-app/`）で確認した�
 - `app/m/layout.tsx`：viewport（viewport-fit=cover、明暗の themeColor）、`MobileShell`。
 - `app/m/page.tsx`：`/m` は `/m/cases` へ移す。
 - `app/m/mobile.css`：safe-area、チップ・検索欄・区切り線。すべて `.m-root` 配下に限定。
-- `app/m/cases`（一覧）、`app/m/cases/[id]`（詳細）、`app/m/cases/new`（新規登録）、`app/m/account`（アカウント。暫定の最小版）、`app/m/login`（ログイン）。
+- `app/m/cases`（一覧）、`app/m/cases/[id]`（詳細）、`app/m/cases/new`（新規登録）、`app/m/account`（アカウント）、`app/m/login`（ログイン）。
 - `components/mobile/`：TabBar、LargeTitleHeader、BackLink、SearchField、FilterChips、Sheet、CaseFilterSheet、CaseRow、GroupedList / GroupedRow、MenuButton、LoadingSpinner、PullToRefresh、MobileShell、paths（パス判定）。案件の型や store に依存しない。props は各ファイルの日本語コメントを参照。
 - 文言：`lib/i18n/messages/mobile.ts`（区分 `mobile`。日本語・英語・韓国語。英語・韓国語は他の区分と同じく下書き扱い）。
 
@@ -33,7 +33,7 @@ Next.js 16 の資料（`node_modules/next/dist/docs/01-app/`）で確認した�
 ## 画面構成と HIG 適合レビューの反映（Issue #456）
 - 下部タブは「案件」「アカウント」の 2 つ。新規登録は「操作」なので、タブでなく案件一覧のナビゲーションバー右の「+」（権限があるときだけ）。`/m/cases/new` は「案件」タブの配下として扱う。
 - 一覧の行・空状態の新規リンク・新規作成後の遷移は、すべて iPhone 版（`/m/cases/[id]`、`/m/cases/new`）。
-- アカウント（`/m/account`）は暫定の最小版：ログイン中のユーザー（useSession）、ログアウト（signOut）、デモの終了（exitDemo）、言語・明暗の切り替え（PC 版と同じ LanguageSwitcher / ThemeToggle）。認証の経路は新設しない。パスワード変更・メンバー管理は PC 版の `/account`（端末の振り分け対象外）へ移る。iPhone 版の本格的なアカウント・再設定の完了画面・メンバー管理の画面は、最後の PR で扱う（ログインは下の「ログイン」で追加済み）。
+- アカウント（`/m/account`）：ログイン中のユーザー（useSession）、ログアウト（signOut）、デモの終了（exitDemo）、言語・明暗の切り替え（PC 版と同じ LanguageSwitcher / ThemeToggle）。認証の経路は新設しない。パスワード変更とメンバー一覧（閲覧のみ）は下の「アカウント本格版」、再設定の完了画面は「パスワード再設定の完了」を参照。メンバーの追加・削除は PC 版の `/account`。
 - 並び順は、絞り込みシートの中で選ぶ（ナビゲーションバーに並び替えの記号は置かない）。
 - 絞り込みと並び替えは、検索欄の横のボタン 1 つで開くシート（下の「案件一覧を軽くする」）に集約した。
 - 詳細の行は「項目名（左）・値（右。長いときは下の右寄せ）」（GroupedRow の `label` / `value`）。DOM の順は項目名、値で、VoiceOver も同じ順に読む。
@@ -109,7 +109,6 @@ OS の文字サイズや、ブラウザーの文字拡大（html の font-size 2
 ## 残り
 - 「PC 版を開く」は、各画面の末尾にある（Cookie をセットして `/` へ移る）。
 - themeColor は OS の明暗に従う。画面内の「表示」切り替えには追随しない。
-- iPhone 版のアカウント（本格版）・再設定の完了画面（`/reset-password`）・メンバー管理（上記のとおり最後の PR）。
 
 ## PC 版から iPhone 版への自動の振り分け（proxy.ts）
 Next.js 16 の proxy（旧 Middleware。`node_modules/next/dist/docs/01-app/03-api-reference/03-file-conventions/proxy.md`）で確認した要点：ルート直下の `proxy.ts` が `proxy` 関数を export する。既定の実行環境は Node.js で、`runtime` は指定できない。`matcher` が無いと静的ファイルを含む全リクエストで動くので、対象を限る。matcher は定数でなければならない。RSC のリクエストでは `rsc`・`next-router-prefetch` などの内部ヘッダーは proxy から見えず、HTML と同じ判定になる。
@@ -124,8 +123,8 @@ Next.js 16 の proxy（旧 Middleware。`node_modules/next/dist/docs/01-app/03-a
 | `/cases/new` | `/m/cases/new` |
 | `/cases/<id>`（id は英数字・`-`・`_` の 1〜64 文字） | `/m/cases/<id>` |
 
-- 上記以外（`/cases/<id>/…` の下位パス（edit など）、書類、`/account`、`/login`、`/reset-password`、`/about`、`/api`）は振り分けない。iPhone 版に対応画面が無い、または認証・API であるため。`/cases/new` は予約語として `/m/cases/new` に固定し、id とは扱わない。id の形に合わない値（`.`・`%`・空白・65 文字以上など）は振り分けない。
-- `proxy.ts` は認証をしない。リダイレクトのみ。`/m` の画面は従来どおり `AuthGate` の内側にあり、未ログインなら `/login` へ移る。
+- 上記以外（`/cases/<id>/…` の下位パス（edit など）、書類、`/account`、`/login`、`/reset-password`、`/about`、`/api`）は振り分けない。対応表に載せていない画面、または認証・API であるため。`/cases/new` は予約語として `/m/cases/new` に固定し、id とは扱わない。id の形に合わない値（`.`・`%`・空白・65 文字以上など）は振り分けない。
+- `proxy.ts` は認証をしない。リダイレクトのみ。`/m` の画面は従来どおり `AuthGate` の内側にあり、未ログインなら `/m/login` へ移る。
 - GET と HEAD のみ。POST（Server Function など）は触らない。
 - 判定は `lib/deviceRedirect.ts`（純粋関数）、テストは `tests/deviceRedirect.test.ts`。
 

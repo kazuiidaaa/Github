@@ -33,7 +33,7 @@ NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_xxxxxxxx
 
 ## 5. 動作確認の観点
 - 案件を作成し、在留カードを登録して、「申請人情報」タブで手入力・下書き保存・確認済み化・再編集ができること。
-- Supabase の **Table Editor** で `cases` / `applicants` / `documents` / `document_extractions` / `audit_logs` に記録されること。
+- Supabase の **Table Editor** で `cases` / `applicants` / `documents` / `audit_logs` に記録されること。
 - **Storage > documents** に、ファイルが「事務所ID/案件ID/書類ID.拡張子」で保存され（JPG/PNG/PDF、20MBまで）、公開されていないこと。
 - ログアウト後、案件画面を開くとログイン画面へ移動すること。
 
@@ -51,7 +51,7 @@ NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_xxxxxxxx
 | documents | アップロードした書類（実体は非公開ストレージ） |
 | document_extractions | （廃止済み・未使用。OCRの抽出候補。後続の移行で削除予定） |
 | employment_details | 雇用・会社情報（所属機関のカテゴリーを含む） |
-| requirement_states | 必要書類ごとの、提出済み・判定の上書き・理由の記録 |
+| requirement_states | 必要書類ごとの、収集状況・期限・判定の上書き・理由の記録 |
 | case_checks | 申請前チェックの項目ごとの状態・メモ・確認日時（行政書士が付ける管理状態） |
 | audit_logs | 案件作成・書類登録・確定などの記録（追記のみ） |
 
